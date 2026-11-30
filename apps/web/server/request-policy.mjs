@@ -25,6 +25,15 @@ export function redirectCanonicalPage(request, response, environment = process.e
     return false;
   }
 
+  // Parsing can remove dot segments and turn a single-slash request target
+  // into a network-path reference. Never pass that ambiguous target onward or
+  // put it into a Location header.
+  if (url.origin !== "http://localhost" || url.pathname.startsWith("//")) {
+    response.statusCode = 400;
+    response.end();
+    return true;
+  }
+
   const isApi = url.pathname === "/api" || url.pathname.startsWith("/api/");
   const host = String(request.headers.host ?? "").toLowerCase();
   let canonicalOrigin = "";

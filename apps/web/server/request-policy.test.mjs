@@ -40,6 +40,48 @@ describe("canonical redirects", () => {
     expect(response.headers.get("location")).toBe("/en/history?from=search");
   });
 
+  it.each([
+    "/%2e%2e//evil.example/foo/",
+    "/a/..//evil.example/foo/",
+    "/.%2e//evil.example/foo/",
+    "/%2E%2E///"
+  ])("rejects a raw request target that normalizes to a network path: %s", async (path) => {
+    // fetch normalizes dot segments before sending; http.request preserves the
+    // raw request target so the server boundary sees the attack representation.
+    for (const method of ["GET", "HEAD"]) {
+      const response = await new Promise((resolve, reject) => {
+        const request = http.request(`${baseUrl}`, { path, method }, (result) => {
+          result.resume();
+          result.on("end", () => resolve(result));
+        });
+        request.on("error", reject);
+        request.end();
+      });
+      expect(response.statusCode).toBe(400);
+      expect(response.headers.location).toBeUndefined();
+    }
+  });
+
+  it("rejects a request target whose parsed origin differs from the local base", () => {
+    const response = { setHeader: () => { throw new Error("unexpected redirect"); }, end: () => {} };
+    expect(redirectCanonicalPage({ method: "GET", url: "/\t/evil.example/foo/", headers: {} }, response, {})).toBe(true);
+    expect(response.statusCode).toBe(400);
+  });
+
+  it("rejects ambiguous normalized paths on the production Railway alias too", () => {
+    const response = { setHeader: () => { throw new Error("unexpected redirect"); }, end: () => {} };
+    expect(redirectCanonicalPage({ method: "GET", url: "/%2e%2e//evil.example/foo/", headers: {
+      host: "open-plovdivweb-production.up.railway.app"
+    } }, response, { RAILWAY_ENVIRONMENT_NAME: "production", PUBLIC_SITE_URL: "https://example.org" })).toBe(true);
+    expect(response.statusCode).toBe(400);
+  });
+
+  it("preserves a safe encoded path and its query", async () => {
+    const response = await fetch(`${baseUrl}/routes/stone%2Fbridge/?from=map`, { redirect: "manual" });
+    expect(response.status).toBe(308);
+    expect(response.headers.get("location")).toBe("/routes/stone%2Fbridge?from=map");
+  });
+
   it("redirects only the configured production Railway alias to the canonical origin", () => {
     const headers = {};
     const response = { setHeader: (name, value) => { headers[name] = value; }, end: () => {} };
