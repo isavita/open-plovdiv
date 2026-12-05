@@ -1,0 +1,156 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://openplovdiv.example/schemas/bus-stop-fix.schema.json",
+  "title": "Open Plovdiv bus stop to fix",
+  "description": "One public-transport stop with a documented problem, the official channel for reporting it and a dated history. Records never hold details of the people who reported a problem: additionalProperties is false throughout so reporter fields cannot be added by accident.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "district_bg",
+    "stop",
+    "issue_bg",
+    "issue_en",
+    "request_bg",
+    "authority",
+    "channel",
+    "updates",
+    "reviewed_at"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^stop-[0-9]{1,4}-[a-z0-9-]+$" },
+    "kind": { "enum": ["repair", "cleanup"] },
+    "district_bg": { "type": "string", "minLength": 1 },
+    "stop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "name_bg", "place_bg", "place_en", "lat", "lng", "osm_node_id"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[0-9]{1,4}$", "description": "Public stop number shown at the stop and on the arrival boards." },
+        "name_bg": { "type": "string", "minLength": 1 },
+        "place_bg": { "type": "string", "minLength": 1 },
+        "place_en": { "type": "string", "minLength": 1 },
+        "lat": { "type": "number", "minimum": 42.08, "maximum": 42.2 },
+        "lng": { "type": "number", "minimum": 24.65, "maximum": 24.85 },
+        "osm_node_id": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "issue_bg": { "type": "string", "minLength": 10 },
+    "issue_en": { "type": "string", "minLength": 10 },
+    "request_bg": { "type": "string", "minLength": 10 },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name_bg", "name_en", "confirmed", "sources"],
+      "properties": {
+        "name_bg": { "type": "string", "minLength": 1 },
+        "name_en": { "type": "string", "minLength": 1 },
+        "confirmed": {
+          "type": "boolean",
+          "description": "True only when a public source names this body as responsible for stops like this one."
+        },
+        "note_bg": { "type": "string" },
+        "note_en": { "type": "string" },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/definitions/evidence" }
+        }
+      }
+    },
+    "channel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name_bg", "name_en", "url", "addressee_bg", "checked_at"],
+      "properties": {
+        "name_bg": { "type": "string", "minLength": 1 },
+        "name_en": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "pattern": "^https://" },
+        "addressee_bg": { "type": "string", "minLength": 1 },
+        "note_bg": { "type": "string" },
+        "note_en": { "type": "string" },
+        "checked_at": { "type": "string", "format": "date" }
+      }
+    },
+    "updates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "date_basis", "status", "text_bg", "text_en", "evidence"],
+        "properties": {
+          "date": { "type": "string", "format": "date" },
+          "date_basis": {
+            "enum": ["event", "published"],
+            "description": "\"published\" when the exact day is unknown and the update is dated by the publication that reports it (shown as \"by <date>\")."
+          },
+          "status": { "enum": ["verified", "submitted", "responded", "fixed"] },
+          "method": {
+            "enum": ["published_photo", "on_site", "official_record"],
+            "description": "How a \"verified\" update was checked. Required for verified updates."
+          },
+          "text_bg": { "type": "string", "minLength": 10 },
+          "text_en": { "type": "string", "minLength": 10 },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/definitions/evidence" }
+          }
+        }
+      }
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "url", "page_url", "credit", "license", "license_url", "taken_at"],
+        "properties": {
+          "role": { "enum": ["before", "after"] },
+          "url": { "type": "string", "pattern": "^https://" },
+          "page_url": { "type": "string", "pattern": "^https://" },
+          "credit": { "type": "string", "minLength": 1 },
+          "license": { "type": "string", "minLength": 1 },
+          "license_url": { "type": "string", "pattern": "^https://" },
+          "taken_at": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A cleanup only gets a join button when an organiser has confirmed a date and a signup link.",
+      "required": ["organiser_bg", "organiser_en", "date", "signup_url", "confirmed_at", "source_url"],
+      "properties": {
+        "organiser_bg": { "type": "string", "minLength": 1 },
+        "organiser_en": { "type": "string", "minLength": 1 },
+        "date": { "type": "string", "format": "date" },
+        "signup_url": { "type": "string", "pattern": "^https://" },
+        "confirmed_at": { "type": "string", "format": "date" },
+        "source_url": { "type": "string", "pattern": "^https://" }
+      }
+    },
+    "reviewed_at": { "type": "string", "format": "date" }
+  },
+  "definitions": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "publisher", "title", "published_at"],
+      "properties": {
+        "kind": { "enum": ["media_report", "official_document", "official_page", "registration", "photo"] },
+        "publisher": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "title_en": { "type": "string" },
+        "url": { "type": "string", "pattern": "^https://" },
+        "reference": {
+          "type": "string",
+          "description": "A registration number for a submitted report (e.g. an incoming number). Never a name, email or phone."
+        },
+        "published_at": { "type": "string", "format": "date" }
+      }
+    }
+  }
+}

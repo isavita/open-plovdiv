@@ -224,6 +224,12 @@ const datasets = [
     dataPath: "data/curated/neighbourhood-histories.json",
     schemaPath: "data/schemas/neighbourhood-history.schema.json",
     minRecords: 12
+  },
+  {
+    label: "bus stop fixes",
+    dataPath: "data/curated/bus-stop-fixes.json",
+    schemaPath: "data/schemas/bus-stop-fix.schema.json",
+    minRecords: 3
   }
 ];
 
@@ -1930,6 +1936,136 @@ function assertNeighbourhoodHistories(loaded) {
   );
 }
 
+/**
+ * "Спирки за оправяне" follow-through rules. The schema already forbids
+ * reporter fields (additionalProperties: false); these checks keep the status
+ * honest: a status only advances on a dated update with evidence, a stop is
+ * only "fixed" with public confirmation or a before/after photo pair, and a
+ * cleanup only offers a join button for an organiser-confirmed date.
+ */
+function assertBusStopFixes(loaded) {
+  const records = loaded.get("bus stop fixes");
+  const statusOrder = ["verified", "submitted", "responded", "fixed"];
+  const today = new Date().toISOString().slice(0, 10);
+  const emailPattern = /[\w.+-]+@[\w-]+\.[\w.-]+/;
+  // +359 / 0-prefixed Bulgarian numbers with at least 8 digits after the prefix.
+  const phonePattern = /(?:\+359|\b0)[\s-]?\d(?:[\s-]?\d){7,}/;
+  const publicConfirmationKinds = new Set(["media_report", "official_document", "official_page"]);
+
+  const ids = new Set();
+  const codes = new Set();
+  for (const record of records) {
+    const label = `bus stop fixes: ${record.id}`;
+    if (!record.id.startsWith(`stop-${record.stop.code}-`)) {
+      throw new Error(`${label} id must start with stop-${record.stop.code}- (its public stop number)`);
+    }
+    const key = `${record.stop.code}:${record.kind}`;
+    if (codes.has(key)) throw new Error(`${label} repeats stop ${record.stop.code} for the same kind of problem`);
+    codes.add(key);
+    ids.add(record.id);
+
+    const evidenceItems = [
+      ...record.authority.sources,
+      ...record.updates.flatMap((update) => update.evidence)
+    ];
+    for (const item of evidenceItems) {
+      if (!item.url && !(item.kind === "registration" && item.reference)) {
+        throw new Error(`${label} evidence "${item.title}" needs a public URL (or a registration reference)`);
+      }
+      if (item.published_at > today) throw new Error(`${label} evidence "${item.title}" is dated in the future`);
+    }
+
+    const updates = record.updates.map((update, index) => ({ update, index }));
+    updates.sort((a, b) => a.update.date.localeCompare(b.update.date) || a.index - b.index);
+    if (updates.some(({ index }, position) => index !== position)) {
+      throw new Error(`${label} updates must be listed in date order`);
+    }
+    if (record.updates[0].status !== "verified") {
+      throw new Error(`${label} must start with a "verified" update — a problem is checked before it is tracked`);
+    }
+    let previousRank = -1;
+    for (const update of record.updates) {
+      const where = `${label} update ${update.date} (${update.status})`;
+      if (update.date > today) throw new Error(`${where} is in the future`);
+      if (update.status === "verified" && !update.method) {
+        throw new Error(`${where} must say how it was verified (method)`);
+      }
+      if (update.status !== "verified" && update.method) {
+        throw new Error(`${where} has a method; only verified updates carry one`);
+      }
+      const rank = statusOrder.indexOf(update.status);
+      if (update.status !== "verified" && rank < previousRank) {
+        throw new Error(`${where} moves the status backwards; a stop that breaks again needs a new "verified" update`);
+      }
+      previousRank = rank;
+      // An event-dated update may cite later coverage; one dated by its
+      // publication must not cite anything newer than that date.
+      for (const item of update.evidence) {
+        if (update.date_basis === "published" && item.published_at > update.date) {
+          throw new Error(`${where} is dated by publication but cites evidence published later (${item.published_at})`);
+        }
+      }
+      if (update.status === "fixed") {
+        const publicConfirmation = update.evidence.some(
+          (item) => publicConfirmationKinds.has(item.kind) && item.url
+        );
+        const photoRoles = new Set(
+          (record.photos ?? [])
+            .filter((photo) => openMediaLicensePattern.test(photo.license))
+            .map((photo) => photo.role)
+        );
+        if (!publicConfirmation && !(photoRoles.has("before") && photoRoles.has("after"))) {
+          throw new Error(
+            `${where} needs a public confirmation (media report or official record) or an openly licensed before/after photo pair`
+          );
+        }
+      }
+    }
+
+    for (const photo of record.photos ?? []) {
+      if (!openMediaLicensePattern.test(photo.license)) {
+        throw new Error(`${label} photo ${photo.url} is not openly licensed (${photo.license})`);
+      }
+    }
+
+    if (record.kind === "cleanup" && record.event) {
+      if (record.event.confirmed_at > record.event.date) {
+        throw new Error(`${label} event was "confirmed" after its own date`);
+      }
+      if (record.event.confirmed_at > today) throw new Error(`${label} event confirmation is dated in the future`);
+    }
+    if (record.kind === "repair" && record.event) {
+      throw new Error(`${label} is a repair; only cleanups take a volunteer event`);
+    }
+
+    if (record.channel.checked_at > today || record.reviewed_at > today) {
+      throw new Error(`${label} channel check or review date is in the future`);
+    }
+
+    // No reporter details anywhere in the free text: names are not
+    // machine-checkable, but emails and phone numbers are.
+    const freeText = JSON.stringify(record);
+    if (emailPattern.test(freeText)) throw new Error(`${label} contains an email address`);
+    if (phonePattern.test(freeText.replace(/https:\/\/[^"\s]+/g, ""))) {
+      throw new Error(`${label} contains what looks like a phone number`);
+    }
+  }
+
+  if (new Set(records.map((record) => record.district_bg)).size > 1) {
+    console.warn("bus stop fixes: records span more than one district — check the page intro still fits");
+  }
+
+  // Evidence titles stay in their original language (title_en is an English
+  // display label only), so leave them out of the translation requirement.
+  const copy = records.map((record) => ({
+    ...record,
+    authority: { ...record.authority, sources: [] },
+    updates: record.updates.map(({ evidence, ...update }) => update)
+  }));
+  const translatedCount = assertTranslatedStrings("bus stop fixes", copy);
+  console.log(`bus stop fixes checks passed: ${records.length} stops, ${translatedCount} translated strings`);
+}
+
 assertProjectBudgetLinks(loaded.get("projects"), loaded.get("budget items"));
 assertCommunityProjectLinks(loaded.get("community initiatives"), loaded.get("projects"));
 assertMayorArchiveCompleteness(loaded.get("city archive"));
@@ -1949,5 +2085,6 @@ assertEditorialReviewReport(loaded);
 assertSourceCoverageReport();
 assertWalkingRoutes(loaded);
 assertNeighbourhoodHistories(loaded);
+assertBusStopFixes(loaded);
 
 console.log("data validation passed");

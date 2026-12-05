@@ -1,0 +1,252 @@
+[
+  {
+    "id": "stop-156-piano",
+    "kind": "repair",
+    "district_bg": "Централен",
+    "stop": {
+      "code": "156",
+      "name_bg": "Пиано",
+      "place_bg": "бул. „Руски“, срещу Бунарджика",
+      "place_en": "Ruski Boulevard, opposite Bunardzhika Hill",
+      "lat": 42.146503,
+      "lng": 24.741131,
+      "osm_node_id": 10741922351
+    },
+    "issue_bg": "Навесът е с изпочупени стъкла — не е останало нито едно здраво.",
+    "issue_en": "The shelter's glass is smashed — not a single pane is left intact.",
+    "request_bg": "Моля, подменете счупените стъкла и обезопасете навеса.",
+    "authority": {
+      "name_bg": "ОП „Организация и контрол на транспорта“ към Община Пловдив",
+      "name_en": "The municipal transport enterprise (OKT), Plovdiv Municipality",
+      "confirmed": true,
+      "note_bg": "Общинското предприятие отговаря на сигнали за спирките. Стъклата на спирките по концесията се подменят от концесионера „Елиза 1999“.",
+      "note_en": "The municipal enterprise answers reports about bus stops. Glass at stops under the concession is replaced by the concessionaire, Eliza 1999.",
+      "sources": [
+        {
+          "kind": "media_report",
+          "publisher": "Plovdiv24",
+          "title": "Млад пловдивчанин се зае с нелека задача",
+          "title_en": "A young Plovdiv resident takes on a tough task",
+          "url": "https://www.plovdiv24.bg/novini/plovdiv/Mlad-plovdivchanin-se-zae-s-neleka-zadacha-1983778",
+          "published_at": "2024-01-29"
+        },
+        {
+          "kind": "media_report",
+          "publisher": "Plovdiv24",
+          "title": "Вандали потрошиха 19 спирки в „Западен“",
+          "title_en": "Vandals smash 19 bus stops in Zapaden district",
+          "url": "https://www.plovdiv24.bg/novini/plovdiv/Vandali-potroshiha-19-spirki-v-Zapaden-3009485",
+          "published_at": "2026-08-13"
+        },
+        {
+          "kind": "media_report",
+          "publisher": "Plovdiv24",
+          "title": "7 ключови линии от градския транспорт ще работят до 23:30, махат лафките от спирките",
+          "title_en": "Seven key bus lines to run until 23:30 as kiosks are removed from stops",
+          "url": "https://www.plovdiv24.bg/novini/plovdiv/7-klyuchovi-linii-ot-gradskiya-transport-shte-rabotyat-do-23-30-mahat-lafkite-ot-spirkite-3039476",
+          "published_at": "2026-10-14"
+        }
+      ]
+    },
+    "channel": {
+      "name_bg": "Район „Централен“ — форма за сигнали",
+      "name_en": "Tsentralen District — online report form",
+      "url": "https://plovdivcentral.org/predlozheniya-mneniya-i-signali/",
+      "addressee_bg": "Район „Централен“, Община Пловдив",
+      "note_bg": "Формата изисква име, имейл и телефон. Попълвате ги директно при районната администрация — Open Plovdiv не ги вижда.",
+      "note_en": "The form asks for your name, email and phone. You give them directly to the district administration — Open Plovdiv never sees them.",
+      "checked_at": "2026-12-05"
+    },
+    "updates": [
+      {
+        "date": "2026-11-15",
+        "date_basis": "published",
+        "status": "verified",
+        "method": "published_photo",
+        "text_bg": "Читателка изпраща на Plovdiv24 снимка на спирката. По думите ѝ на навеса няма нито едно здраво стъкло.",
+        "text_en": "A reader sends Plovdiv24 a photo of the stop. She says not one pane of the shelter is still intact.",
+        "evidence": [
+          {
+            "kind": "media_report",
+            "publisher": "Plovdiv24",
+            "title": "Спирка в Пловдив няма нито едно здраво стъкло, въпрос на време да стане инцидент",
+            "title_en": "A Plovdiv bus stop without a single intact pane: an accident is only a matter of time",
+            "url": "https://www.plovdiv24.bg/novini/plovdiv/Spirka-v-Plovdiv-nyama-nito-edno-zdravo-stuklo-vupros-na-vreme-da-stane-incident-3056892",
+            "published_at": "2026-11-15"
+          }
+        ]
+      }
+    ],
+    "reviewed_at": "2026-12-05"
+  },
+  {
+    "id": "stop-205-tsentralna-gara",
+    "kind": "repair",
+    "district_bg": "Централен",
+    "stop": {
+      "code": "205",
+      "name_bg": "Централна гара",
+      "place_bg": "бул. „Христо Ботев“, до Централна гара",
+      "place_en": "Hristo Botev Boulevard, next to the Central Railway Station",
+      "lat": 42.134845,
+      "lng": 24.741438,
+      "osm_node_id": 10744861361
+    },
+    "issue_bg": "Старият стъклен покрив е с липсващи стъкла, металната конструкция е ръждясала, а останалите стъкла са покрити с клони и листа.",
+    "issue_en": "The old glass roof has missing panes, its metal frame is rusted and the remaining glass is covered in branches and leaves.",
+    "request_bg": "Моля, проверете покривната конструкция, подменете липсващите стъкла и почистете покрива.",
+    "authority": {
+      "name_bg": "ОП „Организация и контрол на транспорта“ към Община Пловдив",
+      "name_en": "The municipal transport enterprise (OKT), Plovdiv Municipality",
+      "confirmed": false,
+      "note_bg": "Публично не е уточнено дали този навес е общински, или е включен в концесията на спирките.",
+      "note_en": "It has not been stated publicly whether this shelter is municipal or part of the bus-stop concession.",
+      "sources": [
+        {
+          "kind": "media_report",
+          "publisher": "Plovdiv24",
+          "title": "Млад пловдивчанин се зае с нелека задача",
+          "title_en": "A young Plovdiv resident takes on a tough task",
+          "url": "https://www.plovdiv24.bg/novini/plovdiv/Mlad-plovdivchanin-se-zae-s-neleka-zadacha-1983778",
+          "published_at": "2024-01-29"
+        }
+      ]
+    },
+    "channel": {
+      "name_bg": "Район „Централен“ — форма за сигнали",
+      "name_en": "Tsentralen District — online report form",
+      "url": "https://plovdivcentral.org/predlozheniya-mneniya-i-signali/",
+      "addressee_bg": "Район „Централен“, Община Пловдив",
+      "note_bg": "Формата изисква име, имейл и телефон. Попълвате ги директно при районната администрация — Open Plovdiv не ги вижда.",
+      "note_en": "The form asks for your name, email and phone. You give them directly to the district administration — Open Plovdiv never sees them.",
+      "checked_at": "2026-12-05"
+    },
+    "updates": [
+      {
+        "date": "2026-09-20",
+        "date_basis": "published",
+        "status": "verified",
+        "method": "published_photo",
+        "text_bg": "„Марица“ публикува снимки на покрива: липсват няколко стъкла, а металните части са ръждясали.",
+        "text_en": "Marica publishes photos of the roof: several panes are missing and the metal parts are rusted.",
+        "evidence": [
+          {
+            "kind": "media_report",
+            "publisher": "Marica.bg",
+            "title": "Покривът на спирка в центъра на Пловдив на косъм от срутване",
+            "title_en": "Bus-stop roof in central Plovdiv close to collapse",
+            "url": "https://www.marica.bg/plovdiv/gradat/pokrivat-na-spirka-v-centara-na-plovdiv-na-kosam-ot-srutvane",
+            "published_at": "2026-09-20"
+          },
+          {
+            "kind": "media_report",
+            "publisher": "Novini247",
+            "title": "Страховито изглежда старият стъклен покрив на спирката на бул. „Христо Ботев“",
+            "title_en": "The old glass roof of the stop on Hristo Botev Boulevard looks frightening (republished from Marica)",
+            "url": "https://novini247.com/novini/strahovito-izglejda-%C2%A0stariyat-staklen-pokriv-na-spirkata-na-bul-hristo_11218773.html",
+            "published_at": "2026-09-20"
+          }
+        ]
+      }
+    ],
+    "reviewed_at": "2026-12-05"
+  },
+  {
+    "id": "stop-11-tunela-yug-zapad",
+    "kind": "repair",
+    "district_bg": "Централен",
+    "stop": {
+      "code": "11",
+      "name_bg": "Тунела – юг (запад)",
+      "place_bg": "бул. „Цар Борис III Обединител“, южно от тунела",
+      "place_en": "Tsar Boris III Obedinitel Boulevard, south of the tunnel",
+      "lat": 42.144575,
+      "lng": 24.75131,
+      "osm_node_id": 10737721882
+    },
+    "issue_bg": "Голямо странично стъкло на навеса се беше откъртило и стоеше опряно на съседния навес — можеше да падне при вятър.",
+    "issue_en": "A large side pane had come loose and was leaning against the next shelter — it could have fallen in the wind.",
+    "request_bg": "Моля, обезопасете откъртеното стъкло на навеса.",
+    "authority": {
+      "name_bg": "ОП „Организация и контрол на транспорта“ към Община Пловдив",
+      "name_en": "The municipal transport enterprise (OKT), Plovdiv Municipality",
+      "confirmed": true,
+      "note_bg": "Общинското предприятие отговаря на сигнали за спирките. Стъклата на спирките по концесията се подменят от концесионера „Елиза 1999“.",
+      "note_en": "The municipal enterprise answers reports about bus stops. Glass at stops under the concession is replaced by the concessionaire, Eliza 1999.",
+      "sources": [
+        {
+          "kind": "media_report",
+          "publisher": "Plovdiv24",
+          "title": "Опасен елемент притесни пловдивчанин",
+          "title_en": "A dangerous loose panel worries a Plovdiv resident",
+          "url": "https://www.plovdiv24.bg/novini/plovdiv/Opasen-element-pritesni-plovdivchanin-2095894",
+          "published_at": "2024-04-29"
+        }
+      ]
+    },
+    "channel": {
+      "name_bg": "Район „Централен“ — форма за сигнали",
+      "name_en": "Tsentralen District — online report form",
+      "url": "https://plovdivcentral.org/predlozheniya-mneniya-i-signali/",
+      "addressee_bg": "Район „Централен“, Община Пловдив",
+      "note_bg": "Формата изисква име, имейл и телефон. Попълвате ги директно при районната администрация — Open Plovdiv не ги вижда.",
+      "note_en": "The form asks for your name, email and phone. You give them directly to the district administration — Open Plovdiv never sees them.",
+      "checked_at": "2026-12-05"
+    },
+    "updates": [
+      {
+        "date": "2024-04-29",
+        "date_basis": "published",
+        "status": "verified",
+        "method": "published_photo",
+        "text_bg": "Читател изпраща на Plovdiv24 снимки на откъртеното стъкло и предупреждава, че може да падне.",
+        "text_en": "A reader sends Plovdiv24 photos of the loose pane and warns that it could fall.",
+        "evidence": [
+          {
+            "kind": "media_report",
+            "publisher": "Plovdiv24",
+            "title": "Опасен елемент притесни пловдивчанин",
+            "title_en": "A dangerous loose panel worries a Plovdiv resident",
+            "url": "https://www.plovdiv24.bg/novini/plovdiv/Opasen-element-pritesni-plovdivchanin-2095894",
+            "published_at": "2024-04-29"
+          }
+        ]
+      },
+      {
+        "date": "2024-04-29",
+        "date_basis": "published",
+        "status": "submitted",
+        "text_bg": "Редакцията на Plovdiv24 предава сигнала на ОП „Организация и контрол на транспорта“.",
+        "text_en": "The Plovdiv24 newsroom passes the report on to the municipal transport enterprise (OKT).",
+        "evidence": [
+          {
+            "kind": "media_report",
+            "publisher": "Plovdiv24",
+            "title": "Опасен елемент притесни пловдивчанин",
+            "title_en": "A dangerous loose panel worries a Plovdiv resident",
+            "url": "https://www.plovdiv24.bg/novini/plovdiv/Opasen-element-pritesni-plovdivchanin-2095894",
+            "published_at": "2024-04-29"
+          }
+        ]
+      },
+      {
+        "date": "2024-04-29",
+        "date_basis": "published",
+        "status": "fixed",
+        "text_bg": "Часове по-късно ОП ОКТ връща стъклото на мястото му и го закрепва с нови, по-здрави елементи.",
+        "text_en": "Within hours OKT puts the pane back in place and secures it with new, sturdier fixings.",
+        "evidence": [
+          {
+            "kind": "media_report",
+            "publisher": "Plovdiv24",
+            "title": "Опасен елемент притесни пловдивчанин",
+            "title_en": "A dangerous loose panel worries a Plovdiv resident",
+            "url": "https://www.plovdiv24.bg/novini/plovdiv/Opasen-element-pritesni-plovdivchanin-2095894",
+            "published_at": "2024-04-29"
+          }
+        ]
+      }
+    ],
+    "reviewed_at": "2026-12-05"
+  }
+]

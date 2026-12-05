@@ -13,6 +13,8 @@ import {
 import { field, localeForLang, localizePath } from "@i18n/utils";
 import { commonsImageUrl } from "@lib/commons";
 import { communityInitiatives, projects } from "@lib/data";
+import { busStopLabels } from "@lib/busStopLabels";
+import { sectionMotifs } from "@lib/motifs";
 
 type Props = { lang: Lang };
 const { lang } = Astro.props;
@@ -233,6 +235,7 @@ const editorialCopy: Record<
   }});
 
 const copy = editorialCopy[lang];
+const busStopCopy = busStopLabels(lang);
 const categories = Array.from(new Set(communityInitiatives.map((item) => item.category))).sort();
 const projectLinks = Object.fromEntries(
   projects.map((project) => [
@@ -376,6 +379,22 @@ const clientConfig = {
           );
         })}
       </div>
+    </div>
+  </section>
+
+  <section class="community-stops-callout" data-section="community" aria-labelledby="community-stops-title">
+    <div class="container">
+      <a class="community-stops-link" href={localizePath("/community/bus-stops", lang)}>
+        <span class="community-stops-plate" aria-hidden="true" set:html={sectionMotifs["bus-stops"]} />
+        <span class="community-stops-copy">
+          <span class="eyebrow">{busStopCopy.calloutEyebrow}</span>
+          <strong id="community-stops-title">{busStopCopy.title}</strong>
+          <span>{busStopCopy.calloutText}</span>
+        </span>
+        <span class="community-stops-cta">
+          {busStopCopy.calloutLink}<span class="arrow" aria-hidden="true"><LinkIcon /></span>
+        </span>
+      </a>
     </div>
   </section>
 
@@ -813,6 +832,68 @@ const clientConfig = {
 
   .community-hero-tile figcaption a {
     color: rgb(255 255 255 / 72%);
+  }
+
+  .community-stops-callout {
+    background: var(--bg);
+    padding: clamp(28px, 4vw, 44px) 0 0;
+  }
+
+  .community-stops-link {
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--section-accent, var(--data-places));
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-card);
+    color: var(--ink);
+    display: grid;
+    gap: 12px 24px;
+    grid-template-columns: 150px minmax(0, 1fr) auto;
+    padding: 16px 22px;
+    text-decoration: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .community-stops-link:hover,
+  .community-stops-link:focus-visible {
+    border-color: var(--section-accent, var(--data-places));
+  }
+
+  .community-stops-plate {
+    color: var(--section-accent, var(--data-places));
+    display: block;
+  }
+
+  .community-stops-plate :global(svg) {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .community-stops-copy {
+    display: grid;
+    gap: 4px;
+  }
+
+  .community-stops-copy strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+    line-height: 1.1;
+  }
+
+  .community-stops-copy span:last-child {
+    color: var(--ink-2);
+  }
+
+  .community-stops-cta {
+    align-items: center;
+    color: var(--brand);
+    display: inline-flex;
+    font-family: var(--font-ui);
+    font-weight: 760;
+    gap: 8px;
+    white-space: nowrap;
   }
 
   .community-directory {
@@ -1322,6 +1403,15 @@ const clientConfig = {
   }
 
   @media (max-width: 620px) {
+    .community-stops-link {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 16px;
+    }
+
+    .community-stops-plate {
+      max-width: 160px;
+    }
+
     .community-hero {
       padding: 40px 0 58px;
     }

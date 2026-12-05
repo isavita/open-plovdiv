@@ -1,0 +1,1126 @@
+---
+import Layout from "@layouts/Layout.astro";
+import { field, localizePath, ui, type Lang } from "@i18n/utils";
+import { romanizeBulgarian } from "@lib/bulgarianTransliteration";
+import { districtLabel, formatDate } from "@lib/format";
+import { sectionMotifs } from "@lib/motifs";
+import {
+  STOP_STATUSES,
+  busStopFixes,
+  cardAction,
+  currentStatus,
+  orderedUpdates,
+  osmNodeUrl,
+  reportDraft,
+  sortForDisplay,
+  statusTrack,
+  type StopEvidence,
+  type StopStatus,
+  type StopUpdate
+} from "@lib/busStops";
+import {
+  busStopLabels,
+  busStopStatusHints,
+  busStopStatusLabels,
+  fillLabel
+} from "@lib/busStopLabels";
+
+type Props = {
+  lang: Lang;
+};
+
+const { lang } = Astro.props;
+const t = busStopLabels(lang);
+const statusLabels = busStopStatusLabels(lang);
+const statusHints = busStopStatusHints(lang);
+const community = ui[lang].community;
+
+// The page is prerendered: "today" is the build date. Upcoming cleanup events
+// are re-checked in the browser so a past date never keeps its join button.
+const today = new Date().toISOString().slice(0, 10);
+
+const statusColor: Record<StopStatus, string> = {
+  verified: "var(--data-events)",
+  submitted: "var(--data-growth)",
+  responded: "var(--data-sources)",
+  fixed: "var(--data-places)"
+};
+
+const local = (record: unknown, base: string): string => field(record as Record<string, unknown>, base, lang);
+// Ukrainian and Russian readers can read the Bulgarian district name as is;
+// the other locales get the site's usual romanised form.
+const districtName = (value: string): string =>
+  lang === "bg" || lang === "uk" || lang === "ru" ? value : districtLabel(value, lang);
+const stopName = (nameBg: string): string =>
+  lang === "bg" || lang === "uk" || lang === "ru" ? nameBg : romanizeBulgarian(nameBg);
+const date = (iso: string): string => formatDate(iso, lang);
+const updateDate = (update: StopUpdate): string =>
+  update.date_basis === "published" ? fillLabel(t.byDate, { date: date(update.date) }) : date(update.date);
+const evidenceTitle = (item: StopEvidence): string => (lang === "en" && item.title_en ? item.title_en : item.title);
+const evidenceTitleLang = (item: StopEvidence): string | undefined =>
+  lang === "en" && item.title_en ? undefined : "bg";
+const firstLink = (update: StopUpdate): StopEvidence | undefined => update.evidence.find((item) => item.url);
+
+const records = sortForDisplay(busStopFixes);
+const cards = records.map((record) => {
+  const status = currentStatus(record);
+  const action = cardAction(record, today);
+  const verified = orderedUpdates(record).filter((update) => update.status === "verified").at(-1);
+  return {
+    record,
+    status,
+    action,
+    track: statusTrack(record),
+    history: [...orderedUpdates(record)].reverse(),
+    verified,
+    name: stopName(record.stop.name_bg),
+    showBulgarianName: stopName(record.stop.name_bg) !== record.stop.name_bg,
+    place: local(record.stop, "place"),
+    issue: local(record, "issue"),
+    authorityName: local(record.authority, "name"),
+    authorityNote: record.authority.note_bg ? local(record.authority, "note") : "",
+    channelName: local(record.channel, "name"),
+    channelNote: record.channel.note_bg ? local(record.channel, "note") : "",
+    draft: action.kind === "report" ? reportDraft(record) : ""
+  };
+});
+
+const openCount = cards.filter((card) => card.status !== "fixed").length;
+const fixedCount = cards.length - openCount;
+const districts = [...new Set(records.map((record) => record.district_bg))];
+const districtNote =
+  districts.length === 1 ? fillLabel(t.districtNote, { district: districtName(districts[0]) }) : "";
+
+const mapConfig = {
+  markers: cards.map((card) => ({
+    id: card.record.id,
+    name: `${t.stopNumber} ${card.record.stop.code} · ${card.name}`,
+    status: statusLabels[card.status],
+    color: statusColor[card.status],
+    lat: card.record.stop.lat,
+    lng: card.record.stop.lng
+  }))
+};
+
+const clientConfig = { copied: t.copied, copyFailed: t.copyFailed };
+const dataHref = "/data/bus-stop-fixes.json";
+---
+
+<Layout lang={lang} path="/community/bus-stops" title={t.title} description={t.lead}>
+  <section class="section hero hero-compact bs-hero" data-section="community">
+    <div class="container">
+      <div class="section-plate compact" aria-hidden="true" set:html={sectionMotifs["bus-stops"]} />
+      <p class="bs-back">
+        <a href={localizePath("/community", lang)}><span aria-hidden="true">←</span> {community.title}</a>
+      </p>
+      <p class="eyebrow">{community.eyebrow}</p>
+      <h1>{t.title}</h1>
+      <p class="lead">{t.lead}</p>
+      {districtNote && <p class="bs-district-note">{districtNote}</p>}
+
+      <div class="bs-summary">
+        <p class="bs-stat">
+          <strong>{openCount}</strong>
+          <span>{t.statOpen}</span>
+        </p>
+        <p class="bs-stat">
+          <strong>{fixedCount}</strong>
+          <span>{t.statFixed}</span>
+        </p>
+        <ol class="bs-flow" aria-label={t.legendTitle}>
+          {STOP_STATUSES.map((status) => (
+            <li style={`--bs-status:${statusColor[status]}`}>
+              <span class="bs-dot" aria-hidden="true"></span>
+              {statusLabels[status]}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bs-section" id="stops">
+    <div class="container bs-layout">
+      <div class="bs-cards">
+        {cards.map((card) => {
+          const { record, status, action } = card;
+          const draftId = `draft-${record.id}`;
+          return (
+            <article class="bs-card" id={record.id} data-status={status} style={`--bs-status:${statusColor[status]}`}>
+              <header class="bs-card-head">
+                <p class="bs-card-kicker">
+                  <span class="bs-chip">
+                    <span class="bs-dot" aria-hidden="true"></span>
+                    {statusLabels[status]}
+                  </span>
+                  <span class="bs-stop-no">{t.stopNumber} {record.stop.code}</span>
+                  {record.kind === "cleanup" && <span class="bs-kind">{t.kindCleanup}</span>}
+                </p>
+                <h2>
+                  {card.name}
+                  {card.showBulgarianName && (
+                    <span class="bs-name-bg" lang="bg">{record.stop.name_bg}</span>
+                  )}
+                </h2>
+                <p class="bs-place">{card.place}</p>
+              </header>
+
+              <p class="bs-issue"><strong>{t.issueLabel}:</strong> {card.issue}</p>
+
+              {action.kind === "report" && (
+                <div class="bs-action bs-action-report">
+                  <p class="bs-action-title">{t.reportTitle}</p>
+                  <p class="bs-action-lead">{t.reportLead}</p>
+                  <div class="bs-action-buttons">
+                    <button type="button" class="button secondary" data-bs-copy={draftId} hidden>
+                      {t.copyDraft}
+                    </button>
+                    <a class="button" href={action.channel.url} target="_blank" rel="noreferrer">
+                      {t.openChannel}
+                      <span class="bs-sr">{t.newTab}</span>
+                      <span class="arrow" aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                  <p class="bs-copy-status" data-bs-copy-status={draftId} role="status" aria-live="polite"></p>
+                  <p class="bs-channel meta">
+                    <strong>{t.channelLabel}:</strong> {card.channelName}
+                    {card.channelNote && <> — {card.channelNote}</>}
+                  </p>
+                  <details class="bs-draft" data-bs-draft={draftId}>
+                    <summary>{t.draftSummary}</summary>
+                    <label class="bs-sr" for={draftId}>
+                      {t.draftSummary} — {t.stopNumber} {record.stop.code}
+                    </label>
+                    <textarea id={draftId} lang="bg" rows="14" readonly spellcheck="false">{card.draft}</textarea>
+                    <p class="meta">{t.draftNote}</p>
+                  </details>
+                </div>
+              )}
+
+              {action.kind === "follow" && (
+                <div class="bs-action bs-action-follow">
+                  <p class="bs-action-title">
+                    {action.update.status === "responded" ? t.followResponded : t.followSubmitted}
+                  </p>
+                  <p>
+                    <time datetime={action.update.date}>{updateDate(action.update)}</time> — {local(action.update, "text")}
+                  </p>
+                  {firstLink(action.update) && (
+                    <p class="meta">
+                      {t.source}:{" "}
+                      <a href={firstLink(action.update)?.url} target="_blank" rel="noreferrer">
+                        {firstLink(action.update)?.publisher}
+                      </a>
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {action.kind === "fixed" && (
+                <div class="bs-action bs-action-fixed">
+                  <p class="bs-action-title">
+                    <span aria-hidden="true">✓ </span>{statusLabels.fixed} ·{" "}
+                    <time datetime={action.update.date}>{updateDate(action.update)}</time>
+                  </p>
+                  <p>{local(action.update, "text")}</p>
+                  {firstLink(action.update) && (
+                    <p class="meta">
+                      {t.source}:{" "}
+                      <a href={firstLink(action.update)?.url} target="_blank" rel="noreferrer">
+                        {firstLink(action.update)?.publisher}
+                      </a>
+                    </p>
+                  )}
+                  {record.photos && record.photos.length > 0 && (
+                    <div class="bs-photos">
+                      {record.photos.map((photo) => (
+                        <figure>
+                          <img src={photo.url} alt="" loading="lazy" decoding="async" width="640" height="480" />
+                          <figcaption>
+                            <strong>{photo.role === "before" ? t.photoBefore : t.photoAfter}</strong> ·{" "}
+                            <time datetime={photo.taken_at}>{date(photo.taken_at)}</time> ·{" "}
+                            <a href={photo.page_url} target="_blank" rel="noreferrer">
+                              {photo.credit} · {photo.license}
+                            </a>
+                          </figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {action.kind === "join" && (
+                <div class="bs-action bs-action-join" data-bs-event-date={action.event.date}>
+                  <p class="bs-action-title">{t.joinTitle}</p>
+                  <p>
+                    <time datetime={action.event.date}>{date(action.event.date)}</time> · {t.organiser}:{" "}
+                    {local(action.event, "organiser")}
+                  </p>
+                  <div class="bs-action-buttons">
+                    <a class="button" href={action.event.signup_url} target="_blank" rel="noreferrer">
+                      {t.join}
+                      <span class="bs-sr">{t.newTab}</span>
+                    </a>
+                  </div>
+                </div>
+              )}
+
+              {(action.kind === "await-organiser" || action.kind === "join") && (
+                <p class="bs-action bs-action-await" data-bs-await hidden={action.kind === "join"}>
+                  {t.awaitOrganiser}
+                </p>
+              )}
+
+              <ol class="bs-track" aria-label={t.trackLabel}>
+                {card.track.map((step) => (
+                  <li class={`is-${step.state}`} style={`--bs-step:${statusColor[step.status]}`}>
+                    <span class="bs-track-dot" aria-hidden="true"></span>
+                    <span class="bs-track-label">{statusLabels[step.status]}</span>
+                    {step.update && step.state !== "todo" && (
+                      <time datetime={step.update.date}>{date(step.update.date)}</time>
+                    )}
+                    <span class="bs-sr">
+                      {step.state === "current"
+                        ? `(${t.trackCurrent})`
+                        : step.state === "skipped"
+                          ? `(${t.trackSkipped})`
+                          : step.state === "todo"
+                            ? `(${t.trackTodo})`
+                            : ""}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+
+              <dl class="bs-facts">
+                <div>
+                  <dt>{t.responsible}</dt>
+                  <dd>
+                    {card.authorityName}
+                    {!record.authority.confirmed && <span class="bs-unconfirmed"> ({t.unconfirmed})</span>}
+                  </dd>
+                </div>
+                {card.verified?.method && (
+                  <div>
+                    <dt>{t.evidenceLabel}</dt>
+                    <dd>
+                      {t[`method_${card.verified.method}`]} ·{" "}
+                      <time datetime={card.verified.date}>{updateDate(card.verified)}</time>
+                    </dd>
+                  </div>
+                )}
+              </dl>
+
+              <details class="bs-history">
+                <summary>{t.history}</summary>
+                <ol class="bs-history-list">
+                  {card.history.map((update) => (
+                    <li style={`--bs-step:${statusColor[update.status]}`}>
+                      <p class="bs-history-head">
+                        <time datetime={update.date}>{updateDate(update)}</time>
+                        <strong>{statusLabels[update.status]}</strong>
+                      </p>
+                      <p>{local(update, "text")}</p>
+                      <ul class="bs-evidence">
+                        {update.evidence.map((item) => (
+                          <li>
+                            {item.url ? (
+                              <a href={item.url} target="_blank" rel="noreferrer">{item.publisher}</a>
+                            ) : (
+                              <span>{item.publisher}</span>
+                            )}
+                            {" — "}
+                            <span lang={evidenceTitleLang(item)}>{evidenceTitle(item)}</span>
+                            {item.reference && <span> · {item.reference}</span>}
+                            {" · "}
+                            <time datetime={item.published_at}>{date(item.published_at)}</time>
+                          </li>
+                        ))}
+                      </ul>
+                    </li>
+                  ))}
+                </ol>
+                <div class="bs-authority">
+                  <p class="bs-subhead">{t.authoritySources}</p>
+                  {card.authorityNote && <p>{card.authorityNote}</p>}
+                  <ul class="bs-evidence">
+                    {record.authority.sources.map((item) => (
+                      <li>
+                        {item.url ? (
+                          <a href={item.url} target="_blank" rel="noreferrer">{item.publisher}</a>
+                        ) : (
+                          <span>{item.publisher}</span>
+                        )}
+                        {" — "}
+                        <span lang={evidenceTitleLang(item)}>{evidenceTitle(item)}</span>
+                        {" · "}
+                        <time datetime={item.published_at}>{date(item.published_at)}</time>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <p class="meta bs-card-foot">
+                  <a href={osmNodeUrl(record)} target="_blank" rel="noreferrer">{t.osm}</a>
+                  {" · "}
+                  {fillLabel(t.channelChecked, { date: date(record.channel.checked_at) })}
+                  {" · "}
+                  {t.reviewed}: <time datetime={record.reviewed_at}>{date(record.reviewed_at)}</time>
+                </p>
+              </details>
+            </article>
+          );
+        })}
+      </div>
+
+      <aside class="bs-map-aside" aria-label={t.mapTitle}>
+        <figure class="card map-card bs-map-card">
+          <div class="bs-map" id="bs-map"></div>
+          <figcaption class="meta">{t.mapNote}</figcaption>
+        </figure>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section bs-how" aria-labelledby="bs-how-title">
+    <div class="container">
+      <h2 id="bs-how-title">{t.howTitle}</h2>
+      <ol class="bs-legend">
+        {STOP_STATUSES.map((status) => (
+          <li style={`--bs-status:${statusColor[status]}`}>
+            <span class="bs-chip">
+              <span class="bs-dot" aria-hidden="true"></span>
+              {statusLabels[status]}
+            </span>
+            <span>{statusHints[status]}</span>
+          </li>
+        ))}
+      </ol>
+      <ul class="bs-how-list">
+        <li>{t.how1}</li>
+        <li>{t.how2}</li>
+        <li>{t.how3}</li>
+      </ul>
+      <p class="notice bs-privacy">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <span>
+          {t.privacy}{" "}
+          <a href={dataHref} type="application/json">{t.dataLink}</a>
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <script type="application/json" id="bs-map-config" set:html={JSON.stringify(mapConfig)}></script>
+  <script type="application/json" id="bs-client-config" set:html={JSON.stringify(clientConfig)}></script>
+  <script>
+    import "leaflet/dist/leaflet.css";
+
+    const text: { copied: string; copyFailed: string } = JSON.parse(
+      document.getElementById("bs-client-config")?.textContent ?? "{}"
+    );
+
+    // --- „Копирай текста“: clipboard first, manual selection as the fallback.
+    function selectDraft(textarea: HTMLTextAreaElement): void {
+      const details = textarea.closest("details");
+      if (details) details.open = true;
+      textarea.focus();
+      textarea.select();
+    }
+
+    async function copyDraft(textarea: HTMLTextAreaElement): Promise<boolean> {
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(textarea.value);
+          return true;
+        }
+      } catch {
+        // fall through to the legacy path
+      }
+      try {
+        selectDraft(textarea);
+        return document.execCommand("copy");
+      } catch {
+        return false;
+      }
+    }
+
+    document.querySelectorAll<HTMLButtonElement>("[data-bs-copy]").forEach((button) => {
+      const id = button.dataset.bsCopy ?? "";
+      const textarea = document.getElementById(id) as HTMLTextAreaElement | null;
+      const status = document.querySelector<HTMLElement>(`[data-bs-copy-status="${id}"]`);
+      if (!textarea) return;
+      button.hidden = false;
+      button.addEventListener("click", async () => {
+        const ok = await copyDraft(textarea);
+        if (status) status.textContent = ok ? text.copied : text.copyFailed;
+        if (!ok) selectDraft(textarea);
+      });
+    });
+
+    // --- Cleanups: a join button only while the confirmed date is ahead.
+    const localToday = new Date();
+    const todayIso = [
+      localToday.getFullYear(),
+      String(localToday.getMonth() + 1).padStart(2, "0"),
+      String(localToday.getDate()).padStart(2, "0")
+    ].join("-");
+    document.querySelectorAll<HTMLElement>("[data-bs-event-date]").forEach((block) => {
+      if ((block.dataset.bsEventDate ?? "") >= todayIso) return;
+      block.hidden = true;
+      const waiting = block.parentElement?.querySelector<HTMLElement>("[data-bs-await]");
+      if (waiting) waiting.hidden = false;
+    });
+
+    // --- Map: an extra view of the same cards; a marker scrolls to its card.
+    type StopMarker = { id: string; name: string; status: string; color: string; lat: number; lng: number };
+    const mapEl = document.getElementById("bs-map");
+    const config: { markers: StopMarker[] } = JSON.parse(
+      document.getElementById("bs-map-config")?.textContent ?? "{}"
+    );
+    const esc = (v: unknown) =>
+      String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+
+    async function initMap(): Promise<void> {
+      if (!mapEl || !config.markers?.length) return;
+      const leaflet = await import("leaflet");
+      const L = leaflet.default;
+      const map = L.map(mapEl, { scrollWheelZoom: false });
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors"
+      }).addTo(map);
+      const points: Array<[number, number]> = [];
+      for (const marker of config.markers) {
+        points.push([marker.lat, marker.lng]);
+        const label = `${marker.name} — ${marker.status}`;
+        const pin = L.marker([marker.lat, marker.lng], {
+          title: label,
+          alt: label,
+          icon: L.divIcon({
+            className: "",
+            html: `<span class="bs-map-marker" style="--bs-status:${esc(marker.color)}"></span>`,
+            iconSize: [20, 20],
+            iconAnchor: [10, 10]
+          })
+        }).addTo(map);
+        pin.bindTooltip(label, { direction: "top", offset: [0, -10] });
+        pin.on("click", () => {
+          const card = document.getElementById(marker.id);
+          if (!card) return;
+          card.scrollIntoView({ behavior: "smooth", block: "start" });
+          card.classList.remove("bs-card-flash");
+          void card.offsetWidth;
+          card.classList.add("bs-card-flash");
+        });
+      }
+      map.fitBounds(points, { padding: [36, 36], maxZoom: 16 });
+      mapEl.classList.add("is-ready");
+    }
+
+    if (mapEl) {
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              io.disconnect();
+              void initMap();
+            }
+          },
+          { rootMargin: "200px 0px" }
+        );
+        io.observe(mapEl);
+      } else {
+        void initMap();
+      }
+    }
+  </script>
+
+  <style>
+    .bs-back {
+      margin: 0 0 10px;
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+    }
+
+    .bs-back a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .bs-district-note {
+      margin: 10px 0 0;
+      max-width: 64ch;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .bs-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 22px;
+      margin-top: 22px;
+    }
+
+    .bs-stat {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 0;
+      font-family: var(--font-ui);
+    }
+
+    .bs-stat strong {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .bs-stat span {
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .bs-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .bs-flow li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bs-flow li + li::before {
+      content: "→";
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .bs-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--bs-status);
+    }
+
+    .bs-sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+      padding: 0;
+    }
+
+    .bs-section {
+      padding-top: 28px;
+    }
+
+    .bs-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .bs-cards {
+      display: grid;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .bs-card {
+      display: grid;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--bs-status);
+      border-radius: var(--r-md);
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+      padding: 18px;
+      scroll-margin-top: 90px;
+    }
+
+    .bs-card-flash {
+      animation: bs-card-flash 1.6s ease;
+    }
+
+    @keyframes bs-card-flash {
+      0%,
+      60% {
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--bs-status) 55%, transparent);
+      }
+      100% {
+        box-shadow: var(--shadow-card);
+      }
+    }
+
+    .bs-card-head {
+      display: grid;
+      gap: 6px;
+    }
+
+    .bs-card-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin: 0;
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 760;
+    }
+
+    .bs-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid color-mix(in srgb, var(--bs-status) 60%, transparent);
+      border-radius: var(--r-pill);
+      background: color-mix(in srgb, var(--bs-status) 13%, var(--surface));
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 760;
+      padding: 4px 11px;
+      white-space: nowrap;
+    }
+
+    .bs-stop-no,
+    .bs-kind {
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .bs-card h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 6vw, 1.9rem);
+      line-height: 1.08;
+      overflow-wrap: break-word;
+    }
+
+    .bs-name-bg {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    .bs-place {
+      margin: 0;
+      color: var(--ink-2);
+      font-weight: 650;
+    }
+
+    .bs-issue {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.5;
+    }
+
+    .bs-action {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      border-left: 4px solid var(--bs-status);
+      border-radius: var(--r-sm);
+      background: var(--surface-2);
+      padding: 14px;
+    }
+
+    .bs-action[hidden] {
+      display: none;
+    }
+
+    .bs-action p {
+      margin: 0;
+    }
+
+    .bs-action-title {
+      font-family: var(--font-ui);
+      font-weight: 780;
+    }
+
+    .bs-action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .bs-action-buttons .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .bs-action-buttons .button[hidden] {
+      display: none;
+    }
+
+    .bs-copy-status:empty {
+      display: none;
+    }
+
+    .bs-copy-status {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .bs-channel {
+      line-height: 1.45;
+    }
+
+    .bs-draft summary,
+    .bs-history summary {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      cursor: pointer;
+      color: var(--brand);
+      font-family: var(--font-ui);
+      font-weight: 720;
+    }
+
+    .bs-draft textarea {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      margin: 6px 0 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font: 0.88rem/1.5 var(--font-ui);
+      padding: 10px 12px;
+      resize: vertical;
+    }
+
+    .bs-photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      gap: 10px;
+    }
+
+    .bs-photos figure {
+      margin: 0;
+    }
+
+    .bs-photos img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--r-sm);
+    }
+
+    .bs-photos figcaption {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .bs-track {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-family: var(--font-ui);
+    }
+
+    .bs-track li {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      align-content: start;
+      gap: 4px;
+      padding: 0 2px;
+      text-align: center;
+    }
+
+    .bs-track li + li::before {
+      position: absolute;
+      top: 7px;
+      right: 50%;
+      width: 100%;
+      height: 2px;
+      background: var(--line-strong);
+      content: "";
+      z-index: 0;
+    }
+
+    .bs-track li.is-done::before,
+    .bs-track li.is-current::before,
+    .bs-track li.is-skipped::before {
+      background: color-mix(in srgb, var(--bs-status) 70%, var(--line-strong));
+    }
+
+    .bs-track-dot {
+      position: relative;
+      z-index: 1;
+      width: 16px;
+      height: 16px;
+      box-sizing: border-box;
+      border: 2px solid var(--line-strong);
+      border-radius: 50%;
+      background: var(--surface);
+    }
+
+    .is-done .bs-track-dot {
+      border-color: var(--bs-step);
+      background: var(--bs-step);
+    }
+
+    .is-current .bs-track-dot {
+      border-color: var(--bs-step);
+      background: var(--bs-step);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--bs-step) 28%, transparent);
+    }
+
+    .is-skipped .bs-track-dot {
+      border-style: dashed;
+      border-color: var(--muted);
+    }
+
+    .bs-track-label {
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .is-done .bs-track-label,
+    .is-current .bs-track-label {
+      color: var(--ink);
+    }
+
+    .is-current .bs-track-label {
+      font-weight: 820;
+    }
+
+    .bs-track time {
+      color: var(--muted);
+      font-size: 0.7rem;
+    }
+
+    .bs-facts {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    .bs-facts dt {
+      color: var(--muted);
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      font-weight: 760;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .bs-facts dd {
+      margin: 2px 0 0;
+    }
+
+    .bs-unconfirmed {
+      color: var(--warning);
+      font-weight: 700;
+    }
+
+    .bs-history {
+      border-top: 1px solid var(--line);
+      padding-top: 4px;
+    }
+
+    .bs-history-list {
+      display: grid;
+      gap: 14px;
+      margin: 8px 0 14px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bs-history-list > li {
+      border-left: 3px solid var(--bs-step);
+      padding-left: 12px;
+    }
+
+    .bs-history-list p {
+      margin: 0 0 4px;
+    }
+
+    .bs-history-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+    }
+
+    .bs-history-head time {
+      color: var(--muted);
+    }
+
+    .bs-evidence {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .bs-evidence a {
+      font-weight: 700;
+    }
+
+    .bs-authority p {
+      margin: 0 0 6px;
+    }
+
+    .bs-subhead {
+      font-family: var(--font-ui);
+      font-weight: 760;
+    }
+
+    .bs-card-foot {
+      margin: 12px 0 4px;
+    }
+
+    .bs-map-card {
+      margin: 0;
+      overflow: hidden;
+      border-radius: var(--r-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    .bs-map {
+      height: clamp(260px, 70vw, 360px);
+      background: var(--surface-3);
+    }
+
+    .bs-map-card figcaption {
+      padding: 11px 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+    }
+
+    .bs-how h2 {
+      margin: 0 0 16px;
+    }
+
+    .bs-legend {
+      display: grid;
+      gap: 12px;
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bs-legend li {
+      display: grid;
+      gap: 6px;
+      justify-items: start;
+      line-height: 1.5;
+    }
+
+    .bs-how-list {
+      display: grid;
+      gap: 8px;
+      margin: 0 0 20px;
+      padding-left: 20px;
+      max-width: 72ch;
+      line-height: 1.55;
+    }
+
+    .bs-privacy a {
+      font-weight: 700;
+    }
+
+    @media (max-width: 559px) {
+      .bs-action-buttons .button {
+        width: 100%;
+      }
+    }
+
+    @media (min-width: 720px) {
+      .bs-legend {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 980px) {
+      .bs-layout {
+        grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+        align-items: start;
+      }
+
+      .bs-map-aside {
+        position: sticky;
+        top: 96px;
+      }
+
+      .bs-map {
+        height: 460px;
+      }
+    }
+  </style>
+
+  <style is:global>
+    /* Status marker injected through a Leaflet divIcon. */
+    .bs-map-marker {
+      position: relative;
+      display: block;
+      width: 18px;
+      height: 18px;
+      box-sizing: border-box;
+      border: 3px solid var(--surface);
+      border-radius: 50%;
+      background: var(--bs-status, var(--brand));
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+
+    .bs-map-marker::after {
+      position: absolute;
+      inset: -14px;
+      content: "";
+    }
+
+    .bs-map .leaflet-control-zoom a {
+      width: 44px;
+      height: 44px;
+      border-color: var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      line-height: 44px;
+    }
+  </style>
+</Layout>

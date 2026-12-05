@@ -22,6 +22,7 @@ const PUBLIC_STATIC_PATHS = [
   "/archive",
   "/data-sources",
   "/community",
+  "/community/bus-stops",
   "/privacy"
 ] as const;
 

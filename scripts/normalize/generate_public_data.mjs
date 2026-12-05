@@ -22,6 +22,7 @@ const protectedFieldBases = new Set(["actor", "architect", "birthplace", "builde
 const files = [
   "walking-routes.json",
   "neighbourhood-histories.json",
+  "bus-stop-fixes.json",
   "projects.json",
   "community-initiatives.json",
   "budget-items.json",

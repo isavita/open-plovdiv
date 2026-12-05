@@ -10,6 +10,7 @@ import {
 } from "./data";
 import { neighbourhoodHistories } from "./neighbourhoods";
 import { neighbourhoodLabels } from "./neighbourhoodLabels";
+import { busStopLabels } from "./busStopLabels";
 import { editorialReviewStatusLabel } from "./editorial";
 import { routeLabels } from "./routeLabels";
 import { walkingRoutes } from "./routes";
@@ -194,6 +195,7 @@ function buildPageItems(lang: Lang): SiteSearchItem[] {
   const t = ui[lang] as unknown as Record<string, any>;
   const routes = routeLabels(lang);
   const neighbourhoods = neighbourhoodLabels(lang);
+  const busStops = busStopLabels(lang);
   const fallback = String(t.site.tagline);
   const pages: Array<[string, string, string, unknown[]?]> = [
     ["/", t.site.name, t.site.tagline, [t.nav.home]],
@@ -208,6 +210,7 @@ function buildPageItems(lang: Lang): SiteSearchItem[] {
     ["/overview", t.nav.overview, t.overview.lead],
     ["/projects", t.nav.projects, t.projects.lead],
     ["/community", t.nav.community, t.community.lead],
+    ["/community/bus-stops", busStops.title, busStops.lead, [busStops.calloutText]],
     ["/archive", t.nav.archive, t.archive?.lead ?? fallback],
     ["/data-sources", t.footer.sources, t.footer.dataNote],
     [

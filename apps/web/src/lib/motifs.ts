@@ -316,6 +316,26 @@ export const sectionMotifs: Record<string, string> = {
     ${personGlyphSmall(131.5, 32.7)}`
   ),
 
+  // A bus shelter with one cracked pane beside its stop sign, and a map pin
+  // on the street line: a specific stop, followed until it is fixed.
+  "bus-stops": svg(
+    `<path class="motif-contour" d="M0 76H320" fill="none"/>
+    <path class="motif-contour dim" d="M24 84C90 80 220 82 296 78" fill="none"/>
+    <rect class="motif-sheet" x="98" y="16" width="112" height="9" rx="2"/>
+    <rect class="motif-fill soft" x="106" y="25" width="96" height="40"/>
+    <line class="motif-link" x1="138" y1="25" x2="138" y2="65"/>
+    <line class="motif-link" x1="170" y1="25" x2="170" y2="65"/>
+    <path class="motif-glyph" d="M150 30l-4 9 7 4-5 11"/>
+    <line class="motif-glyph" x1="106" y1="25" x2="106" y2="76"/>
+    <line class="motif-glyph" x1="202" y1="25" x2="202" y2="76"/>
+    <line class="motif-cap" x1="116" y1="58" x2="192" y2="58"/>
+    <line class="motif-glyph" x1="240" y1="32" x2="240" y2="76"/>
+    <circle class="motif-glyph-head" cx="240" cy="24" r="11"/>
+    <rect class="motif-fill" x="234" y="19" width="12" height="9" rx="2"/>
+    <g class="motif-pin"><path d="M60 70c4.8-7.2 12-15.4 12-23.7a12 12 0 1 0 -24 0c0 8.3 7.2 16.5 12 23.7z"/>
+    <circle class="motif-pin-hole" cx="60" cy="46.3" r="4"/></g>`
+  ),
+
   // A ledger with ruled rows, verified with a check seal.
   "data-sources": svg(
     `<rect class="motif-sheet" x="78" y="16" width="124" height="56" rx="3"/>

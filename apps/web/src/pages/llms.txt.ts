@@ -23,6 +23,7 @@ export const GET: APIRoute = ({ site }) => {
     shortLink("Mayors", "/en/mayors", "Mayoral terms and associated historical records."),
     shortLink("Projects", "/en/projects", "Public project records, sources and status."),
     shortLink("Community", "/en/community", "A directory of existing community initiatives."),
+    shortLink("Bus stops to fix", "/en/community/bus-stops", "Specific damaged bus stops, the official channel for reporting each one and a dated history of what happened next."),
     shortLink("Archive", "/en/archive", "Historical archive material and its sources."),
     shortLink("Data and sources", "/en/data-sources", "Sources, methods and data limitations.")
   ];
@@ -39,6 +40,7 @@ export const GET: APIRoute = ({ site }) => {
     shortLink("历任市长", "/zh/mayors", "历任市长及其历史记录。"),
     shortLink("项目", "/zh/projects", "公共项目、来源和状态。"),
     shortLink("社区", "/zh/community", "现有社区倡议。"),
+    shortLink("待修复的公交站", "/zh/community/bus-stops", "具体的受损公交站、官方举报渠道和有日期的后续进展。"),
     shortLink("档案", "/zh/archive", "历史档案资料及其来源。"),
     shortLink("数据与来源", "/zh/data-sources", "数据来源、方法与局限。")
   ];
