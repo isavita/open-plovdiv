@@ -993,8 +993,33 @@ const dataHref = "/data/bus-stop-fixes.json";
       target?.focus();
     }
 
+    // Each stop keeps its own draft: switching stops neither loses what was
+    // typed nor carries it over to a stop it was not written about.
+    type DraftState = { kinds: string[]; details: string };
+    const drafts = new Map<string, DraftState>();
+
+    function stashDraft(): void {
+      if (!selected) return;
+      const kinds = problemInputs.filter((input) => input.checked).map((input) => input.value);
+      const details = detailsInput?.value ?? "";
+      if (kinds.length || details.trim()) drafts.set(selected.code, { kinds, details });
+      else drafts.delete(selected.code);
+    }
+
+    function restoreDraft(code: string): void {
+      const saved = drafts.get(code);
+      problemInputs.forEach((input) => {
+        input.checked = Boolean(saved?.kinds.includes(input.value));
+      });
+      if (detailsInput) detailsInput.value = saved?.details ?? "";
+    }
+
     function selectStop(stop: IndexedStop, options: { distance?: number; zoom?: boolean; scroll?: boolean } = {}): void {
       if (!panel || !nameEl) return;
+      if (selected?.code !== stop.code) {
+        stashDraft();
+        restoreDraft(stop.code);
+      }
       selected = stop;
       const channel = config.channels[stop.district_bg];
       const distance =
@@ -1071,6 +1096,7 @@ const dataHref = "/data/bus-stop-fixes.json";
     });
 
     otherStopButton?.addEventListener("click", () => {
+      stashDraft();
       selected = null;
       if (panel) panel.hidden = true;
       if (pickHint) pickHint.hidden = false;
@@ -2292,6 +2318,26 @@ const dataHref = "/data/bus-stop-fixes.json";
       .bs-action-buttons .button {
         width: 100%;
       }
+
+      /* On a phone the first screen should reach „Намери ме“ and search:
+         the back link already names the section, and the hero lead says
+         what the tool does. */
+      .section.bs-hero {
+        padding: 12px 0 10px;
+      }
+
+      .bs-hero .eyebrow,
+      .bs-tool-head p {
+        display: none;
+      }
+
+      .bs-hero .lead {
+        margin-bottom: 0;
+      }
+
+      .bs-tool-head h2 {
+        margin: 0;
+      }
     }
 
     @media (min-width: 720px) {
@@ -2316,11 +2362,14 @@ const dataHref = "/data/bus-stop-fixes.json";
         height: 560px;
       }
 
-      .bs-tool-side {
-        max-height: 640px;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        padding-right: 2px;
+    }
+
+    /* The page scrolls the report; on screens tall enough to hold the whole
+       map column, the map stays in view beside it. */
+    @media (min-width: 980px) and (min-height: 820px) {
+      .bs-tool-map-col {
+        position: sticky;
+        top: 90px;
       }
     }
   </style>
