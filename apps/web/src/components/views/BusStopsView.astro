@@ -214,7 +214,6 @@ const dataHref = "/data/bus-stop-fixes.json";
                   enterkeyhint="search"
                   autocomplete="off"
                   spellcheck="false"
-                  disabled
                   placeholder={fillLabel(t.searchPlaceholder, { example: searchExample })}
                 />
               </div>
@@ -679,6 +678,7 @@ const dataHref = "/data/bus-stop-fixes.json";
     import { PROBLEM_PHRASES_BG, buildReportDraft, mailtoHref, type ProblemKind } from "@lib/busStopDraft";
     import { romanizeBulgarian } from "@lib/bulgarianTransliteration";
     import { normalizeSearchText } from "@lib/searchCore";
+    import { stopNumberQuery } from "@lib/busStopSearch";
 
     type Stop = {
       osm_node_id: number;
@@ -911,7 +911,8 @@ const dataHref = "/data/bus-stop-fixes.json";
     function searchStops(query: string): IndexedStop[] {
       const norm = normalizeSearchText(query);
       if (!norm) return [];
-      const digits = /^\d+$/.test(norm) ? norm : "";
+      // Read "№156" before normalising: NFKD turns "№" into "No".
+      const digits = stopNumberQuery(query);
       const words = norm.split(" ");
       const scored: Array<[number, IndexedStop]> = [];
       for (const stop of stops) {
@@ -929,6 +930,9 @@ const dataHref = "/data/bus-stop-fixes.json";
     }
 
     function runSearch(): void {
+      // Until the stops load, the status line says so; a query typed in the
+      // meantime is rerun as soon as they arrive.
+      if (!stops.length) return;
       const query = searchInput?.value ?? "";
       if (!normalizeSearchText(query)) {
         showNearest();
@@ -1143,19 +1147,13 @@ const dataHref = "/data/bus-stop-fixes.json";
       return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
     }
 
-    async function initTool(): Promise<void> {
-      if (!mapEl) return;
-      // „Намери ме“ and search stay disabled until the stops have loaded, so
-      // an early tap is never silently ignored.
+    // The stop list drives search and „Намери ме“ on its own, so both work
+    // even if the map library or its tiles fail to load.
+    async function loadStops(): Promise<void> {
       setStatus(text.loadingStops);
-      mapEl.setAttribute("aria-busy", "true");
-      const [leaflet, response] = await Promise.all([
-        import("leaflet"),
-        fetch(config.stopsUrl).catch(() => null)
-      ]);
-      if (!response?.ok) {
-        setStatus(text.stopsFailed);
-      } else {
+      try {
+        const response = await fetch(config.stopsUrl);
+        if (!response.ok) throw new Error(String(response.status));
         const json: { stops: Stop[] } = await response.json();
         stops = json.stops.map((stop) => {
           const label = displayName(stop);
@@ -1164,7 +1162,23 @@ const dataHref = "/data/bus-stop-fixes.json";
           );
           return { ...stop, label, key };
         });
+      } catch {
+        stops = [];
       }
+      if (!stops.length) {
+        setStatus(text.stopsFailed);
+        return;
+      }
+      setStatus("");
+      if (locateButton) locateButton.disabled = false;
+      if (normalizeSearchText(searchInput?.value ?? "")) runSearch();
+    }
+
+    async function initMap(stopsReady: Promise<void>): Promise<void> {
+      if (!mapEl) return;
+      mapEl.setAttribute("aria-busy", "true");
+      const leaflet = await import("leaflet");
+      await stopsReady;
 
       const L = leaflet.default;
       const map = L.map(mapEl, { scrollWheelZoom: false, preferCanvas: true, zoomSnap: 0.5 });
@@ -1314,14 +1328,12 @@ const dataHref = "/data/bus-stop-fixes.json";
       };
       mapEl.classList.add("is-ready");
       mapEl.removeAttribute("aria-busy");
-      if (stops.length) {
-        setStatus("");
-        if (locateButton) locateButton.disabled = false;
-        if (searchInput) searchInput.disabled = false;
-      }
+      // A stop picked from the list before the map was ready.
+      if (selected) mapApi.focusStop(selected, true);
     }
 
-    void initTool();
+    const stopsReady = loadStops();
+    initMap(stopsReady).catch(() => mapEl?.removeAttribute("aria-busy"));
   </script>
 
   <style>
@@ -1426,10 +1438,6 @@ const dataHref = "/data/bus-stop-fixes.json";
 
     .bs-side-hint[hidden] {
       display: none;
-    }
-
-    .bs-search input:disabled {
-      opacity: 0.6;
     }
 
     .bs-locate[disabled] {
