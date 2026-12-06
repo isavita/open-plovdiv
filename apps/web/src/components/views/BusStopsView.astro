@@ -136,6 +136,7 @@ const toolConfig = {
     describeOther: t.describeOther,
     sendEmailNote: t.sendEmailNote,
     noMailApp: t.noMailApp,
+    closest: t.closest,
     stopsFailed: t.stopsFailed,
     copied: t.copied,
     copyFailed: t.copyFailed
@@ -193,6 +194,9 @@ const dataHref = "/data/bus-stop-fixes.json";
                 >
                 <span>{t.locate}</span>
               </button>
+              <button type="button" class="button secondary bs-clear" id="bs-clear-location" hidden>
+                {t.clearLocation}
+              </button>
               <div class="bs-search">
                 <label class="bs-sr" for="bs-search">{t.searchLabel}</label>
                 <input
@@ -222,6 +226,7 @@ const dataHref = "/data/bus-stop-fixes.json";
             <div class="bs-results" id="bs-results" hidden>
               <p class="bs-results-title" id="bs-results-title"></p>
               <ul class="bs-results-list" id="bs-results-list" aria-labelledby="bs-results-title"></ul>
+              <p class="meta bs-side-hint" id="bs-side-hint" hidden>{t.sideHint}</p>
             </div>
 
             <p class="bs-pick-hint" id="bs-pick-hint">{t.pickHint}</p>
@@ -756,6 +761,8 @@ const dataHref = "/data/bus-stop-fixes.json";
     const formLink = $<HTMLAnchorElement>("bs-form-link");
     const preview = $<HTMLTextAreaElement>("bs-preview");
     const otherStopButton = $<HTMLButtonElement>("bs-other-stop");
+    const clearLocationButton = $<HTMLButtonElement>("bs-clear-location");
+    const sideHint = $<HTMLParagraphElement>("bs-side-hint");
     const problemInputs = [...document.querySelectorAll<HTMLInputElement>('input[name="bs-problem"]')];
 
     // Spelled-out units read naturally after "на" / "away" ("на 50 метра").
@@ -801,11 +808,18 @@ const dataHref = "/data/bus-stop-fixes.json";
     type MapApi = {
       focusStop: (stop: IndexedStop | null, zoom?: boolean) => void;
       showUser: (lat: number, lng: number, accuracy: number, nearby: IndexedStop[]) => void;
+      clearUser: () => void;
     };
     let mapApi: MapApi | null = null;
 
     // --- Results list (nearest or search matches).
-    function renderResults(title: string, items: Array<{ stop: IndexedStop; distance?: number }>, empty = ""): void {
+    function renderResults(
+      title: string,
+      items: Array<{ stop: IndexedStop; distance?: number }>,
+      empty = "",
+      markClosest = false
+    ): void {
+      if (sideHint) sideHint.hidden = !markClosest;
       if (!resultsBox || !resultsTitle || !resultsList) return;
       resultsTitle.textContent = title;
       resultsList.replaceChildren();
@@ -815,11 +829,13 @@ const dataHref = "/data/bus-stop-fixes.json";
         li.textContent = empty;
         resultsList.append(li);
       }
-      for (const { stop, distance } of items) {
+      items.forEach(({ stop, distance }, index) => {
         const li = document.createElement("li");
         const button = document.createElement("button");
         button.type = "button";
         button.className = "bs-result";
+        const closest = markClosest && index === 0;
+        if (closest) button.classList.add("is-closest");
         if (selected?.osm_node_id === stop.osm_node_id) button.setAttribute("aria-current", "true");
         const no = document.createElement("span");
         no.className = "bs-result-no";
@@ -839,15 +855,21 @@ const dataHref = "/data/bus-stop-fixes.json";
         }
         meta.textContent = bits.join(" · ");
         button.append(no, name, meta);
+        if (closest) {
+          const badge = document.createElement("span");
+          badge.className = "bs-result-badge";
+          badge.textContent = text.closest;
+          button.append(badge);
+        }
         button.addEventListener("click", () => selectStop(stop, { distance, zoom: true }));
         li.append(button);
         resultsList.append(li);
-      }
+      });
       resultsBox.hidden = false;
     }
 
     function showNearest(): void {
-      if (nearest.length) renderResults(text.nearestTitle, nearest);
+      if (nearest.length) renderResults(text.nearestTitle, nearest, "", true);
       else if (resultsBox) resultsBox.hidden = true;
     }
 
@@ -1028,6 +1050,18 @@ const dataHref = "/data/bus-stop-fixes.json";
       if (first) selectStop(first, { zoom: true });
     });
 
+    clearLocationButton?.addEventListener("click", () => {
+      userPosition = null;
+      nearest = [];
+      mapApi?.clearUser();
+      clearLocationButton.hidden = true;
+      setStatus("");
+      if (distanceEl) distanceEl.textContent = "";
+      if (normalizeSearchText(searchInput?.value ?? "")) runSearch();
+      else if (resultsBox) resultsBox.hidden = true;
+      locateButton?.focus();
+    });
+
     // --- „Намери ме“: the position stays in this page.
     locateButton?.addEventListener("click", () => {
       if (!("geolocation" in navigator)) {
@@ -1053,6 +1087,7 @@ const dataHref = "/data/bus-stop-fixes.json";
           }
           setStatus("");
           if (searchInput) searchInput.value = "";
+          if (clearLocationButton) clearLocationButton.hidden = false;
           showNearest();
           mapApi?.showUser(lat, lng, accuracy, nearest.slice(0, 3).map((item) => item.stop));
           resultsBox?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1120,10 +1155,36 @@ const dataHref = "/data/bus-stop-fixes.json";
           fillOpacity: tracked ? 1 : 0.85
         }).addTo(map);
         marker.bindTooltip(stopTitle(stop), { direction: "top", offset: [0, -6] });
-        marker.on("click", () => selectStop(stop));
         dots.push({ stop, marker, tracked });
       }
 
+      // A finger is wider than a 4-8 px dot: a tap selects the closest stop
+      // within TAP_RADIUS screen pixels, without drawing the dots any bigger.
+      const TAP_RADIUS = 28;
+      map.on("click", (event) => {
+        const tap = event.containerPoint;
+        let best: IndexedStop | null = null;
+        let bestDistance = TAP_RADIUS;
+        for (const { stop } of dots) {
+          const point = map.latLngToContainerPoint([stop.lat, stop.lng]);
+          const distance = point.distanceTo(tap);
+          if (distance <= bestDistance) {
+            best = stop;
+            bestDistance = distance;
+          }
+        }
+        if (best) selectStop(best);
+      });
+
+      const closestRing = L.circleMarker([0, 0], {
+        renderer,
+        radius: 12,
+        weight: 3,
+        dashArray: "4 4",
+        color: colours.user,
+        fill: false,
+        interactive: false
+      });
       const selectedRing = L.circleMarker([0, 0], {
         renderer,
         radius: 15,
@@ -1164,6 +1225,7 @@ const dataHref = "/data/bus-stop-fixes.json";
         selectedRing.setStyle({ color: colours.dot });
         userDot.setStyle({ color: colours.ring, fillColor: colours.user });
         userAccuracy.setStyle({ color: colours.user, fillColor: colours.user });
+        closestRing.setStyle({ color: colours.user });
       };
       map.on("zoomend", () => {
         const radius = radiusFor(map.getZoom());
@@ -1199,8 +1261,14 @@ const dataHref = "/data/bus-stop-fixes.json";
           userAccuracy.setLatLng([lat, lng]).setRadius(Math.min(accuracy, 500)).addTo(map);
           userDot.setLatLng([lat, lng]).addTo(map);
           userDot.bindTooltip(text.youAreHere, { direction: "top", offset: [0, -8] });
+          if (nearby[0]) closestRing.setLatLng([nearby[0].lat, nearby[0].lng]).addTo(map);
           const bounds = L.latLngBounds([[lat, lng], ...nearby.map((stop) => [stop.lat, stop.lng] as [number, number])]);
           map.fitBounds(bounds, { padding: [40, 40], maxZoom: 18 });
+        },
+        clearUser() {
+          userAccuracy.remove();
+          userDot.remove();
+          closestRing.remove();
         }
       };
       mapEl.classList.add("is-ready");
@@ -1294,6 +1362,23 @@ const dataHref = "/data/bus-stop-fixes.json";
       gap: 8px;
       min-height: 48px;
       flex: 0 0 auto;
+    }
+
+    .bs-clear {
+      min-height: 48px;
+    }
+
+    .bs-clear[hidden] {
+      display: none;
+    }
+
+    .bs-side-hint {
+      margin: 8px 0 0;
+      line-height: 1.45;
+    }
+
+    .bs-side-hint[hidden] {
+      display: none;
     }
 
     .bs-locate[disabled] {
@@ -2208,6 +2293,23 @@ const dataHref = "/data/bus-stop-fixes.json";
       grid-column: 1 / -1;
       color: var(--muted);
       font-size: 0.82rem;
+    }
+
+    .bs-results-list .bs-result.is-closest {
+      border-color: var(--data-sources);
+      border-width: 2px 2px 2px 4px;
+    }
+
+    .bs-results-list .bs-result-badge {
+      grid-column: 1 / -1;
+      justify-self: start;
+      border-radius: var(--r-pill);
+      background: color-mix(in srgb, var(--data-sources) 18%, var(--surface));
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 0.74rem;
+      font-weight: 780;
+      padding: 2px 9px;
     }
 
     .bs-results-list .bs-results-empty {
