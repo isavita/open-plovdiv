@@ -51,6 +51,11 @@
     "checked_at": {
       "type": "string",
       "format": "date"
+    },
+    "sender_details_source_url": {
+      "type": "string",
+      "pattern": "^https://",
+      "description": "Set when the district says an emailed report without the sender's full name, address and phone is verified first and may go unprocessed; the page that says so."
     }
   }
 }

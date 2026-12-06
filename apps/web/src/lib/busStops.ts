@@ -105,6 +105,8 @@ export type DistrictReportChannel = {
   email_source_url: string;
   form_url: string | null;
   checked_at: string;
+  /** The district asks emailed reports for full name, address and phone (source page). */
+  sender_details_source_url?: string;
 };
 
 export const districtReportChannels = districtReportChannelsJson as DistrictReportChannel[];

@@ -1728,6 +1728,23 @@ const labelTable = {
     "Przystanki po obu stronach ulicy zwykle mają różne numery — sprawdź tablicę.",
     "As paragens de cada lado da rua costumam ter números diferentes — confira a placa."
   ),
+  senderDetailsNote: row(
+    "Преди да изпратите, добавете в имейла трите си имена, точен адрес и телефон за обратна връзка. Ако имате снимка, прикачете я там.",
+    "Before you send, add your full name, exact address and a phone number for follow-up to the email. If you have a photo, attach it there.",
+    "Bevor Sie senden: Ergänzen Sie in der E-Mail Ihren vollständigen Namen, Ihre genaue Adresse und eine Telefonnummer für Rückfragen. Wenn Sie ein Foto haben, hängen Sie es dort an.",
+    "Avant d’envoyer, ajoutez dans l’e-mail vos nom et prénoms, votre adresse exacte et un téléphone pour vous recontacter. Si vous avez une photo, joignez-la à l’e-mail.",
+    "Prima di inviare, aggiungi nell’email nome e cognome completi, indirizzo esatto e un telefono per essere ricontattato. Se hai una foto, allegala lì.",
+    "Göndermeden önce e-postaya tam adınızı, açık adresinizi ve size ulaşılabilecek bir telefon numarası ekleyin. Fotoğrafınız varsa oraya ekleyin.",
+    "Antes de enviar, añade en el correo tu nombre completo, tu dirección exacta y un teléfono de contacto. Si tienes una foto, adjúntala ahí.",
+    "Πριν το στείλετε, προσθέστε στο email το πλήρες ονοματεπώνυμό σας, την ακριβή διεύθυνσή σας και ένα τηλέφωνο επικοινωνίας. Αν έχετε φωτογραφία, επισυνάψτε τη εκεί.",
+    "送信する前に、メールに氏名（フルネーム）、正確な住所、連絡先の電話番号を書き加えてください。写真があれば、そのメールに添付してください。",
+    "发送前，请在邮件中补充您的全名、详细地址和回访电话。如有照片，请作为附件添加到邮件中。",
+    "Bago ipadala, idagdag sa email ang buo mong pangalan, eksaktong address at numero ng telepono para matawagan ka. Kung may larawan ka, ilakip ito roon.",
+    "Перш ніж надіслати, додайте в лист своє повне ім’я, точну адресу й телефон для зворотного зв’язку. Якщо маєте фото, прикріпіть його там.",
+    "Перед отправкой добавьте в письмо полное имя, точный адрес и телефон для обратной связи. Если есть фото, прикрепите его там же.",
+    "Przed wysłaniem dopisz w e-mailu imię i nazwisko, dokładny adres i telefon kontaktowy. Jeśli masz zdjęcie, załącz je tam.",
+    "Antes de enviar, acrescente no e-mail o seu nome completo, a morada exata e um telefone para contacto. Se tiver uma fotografia, anexe-a aí."
+  ),
   calloutEyebrow: row(
     "Проследяване",
     "Follow-through",

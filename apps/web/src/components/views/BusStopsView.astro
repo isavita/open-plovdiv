@@ -88,7 +88,8 @@ const cards = records.map((record) => {
     channelName: local(record.channel, "name"),
     channelNote: record.channel.note_bg ? local(record.channel, "note") : "",
     draft: action.kind === "report" ? reportDraft(record) : undefined,
-    email: channelForDistrict(record.district_bg)?.email
+    email: channelForDistrict(record.district_bg)?.email,
+    senderDetailsSource: channelForDistrict(record.district_bg)?.sender_details_source_url
   };
 });
 
@@ -111,7 +112,13 @@ const toolConfig = {
   channels: Object.fromEntries(
     channels.map((channel) => [
       channel.district_bg,
-      { email: channel.email, form_url: channel.form_url, addressee_bg: channel.addressee_bg, title: channel.title }
+      {
+        email: channel.email,
+        form_url: channel.form_url,
+        addressee_bg: channel.addressee_bg,
+        title: channel.title,
+        senderDetailsSource: channel.sender_details_source_url ?? null
+      }
     ])
   ),
   tracked: Object.fromEntries(
@@ -269,6 +276,14 @@ const dataHref = "/data/bus-stop-fixes.json";
 
               <p class="bs-report-error" id="bs-report-error" role="alert" hidden></p>
 
+              <p class="bs-sender-note" id="bs-sender-note" hidden>
+                <span>{t.senderDetailsNote}</span>{" "}
+                <a id="bs-sender-source" href="#channels" target="_blank" rel="noreferrer">
+                  {t.source}
+                  <span class="bs-sr">{t.newTab}</span>
+                </a>
+              </p>
+
               <div class="bs-action-buttons">
                 <a class="button bs-send" id="bs-send" href="#bs-problems">
                   <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"
@@ -364,6 +379,15 @@ const dataHref = "/data/bus-stop-fixes.json";
                 <div class="bs-action bs-action-report">
                   <p class="bs-action-title">{t.reportTitle}</p>
                   <p class="bs-action-lead">{t.reportLead}</p>
+                  {card.senderDetailsSource && (
+                    <p class="bs-sender-note">
+                      <span>{t.senderDetailsNote}</span>{" "}
+                      <a href={card.senderDetailsSource} target="_blank" rel="noreferrer">
+                        {t.source}
+                        <span class="bs-sr">{t.newTab}</span>
+                      </a>
+                    </p>
+                  )}
                   <div class="bs-action-buttons">
                     {card.email ? (
                       <a class="button" href={mailtoHref(card.email, card.draft.subject, card.draft.emailBody)}>
@@ -604,6 +628,7 @@ const dataHref = "/data/bus-stop-fixes.json";
                 <span class="bs-muted">{t.noForm}</span>
               )}
             </p>
+            {channel.sender_details_source_url && <p class="bs-sender-note">{t.senderDetailsNote}</p>}
             <p class="meta">
               {t.source}:{" "}
               <a href={channel.email_source_url} target="_blank" rel="noreferrer">
@@ -662,7 +687,13 @@ const dataHref = "/data/bus-stop-fixes.json";
       district_bg: string;
     };
     type IndexedStop = Stop & { label: string; key: string };
-    type Channel = { email: string; form_url: string | null; addressee_bg: string; title: string };
+    type Channel = {
+      email: string;
+      form_url: string | null;
+      addressee_bg: string;
+      title: string;
+      senderDetailsSource: string | null;
+    };
     type Tracked = { id: string; status: string; colorVar: string };
     type ToolConfig = {
       locale: string;
@@ -763,6 +794,8 @@ const dataHref = "/data/bus-stop-fixes.json";
     const otherStopButton = $<HTMLButtonElement>("bs-other-stop");
     const clearLocationButton = $<HTMLButtonElement>("bs-clear-location");
     const sideHint = $<HTMLParagraphElement>("bs-side-hint");
+    const senderNote = $<HTMLParagraphElement>("bs-sender-note");
+    const senderSource = $<HTMLAnchorElement>("bs-sender-source");
     const problemInputs = [...document.querySelectorAll<HTMLInputElement>('input[name="bs-problem"]')];
 
     // Spelled-out units read naturally after "на" / "away" ("на 50 метра").
@@ -983,6 +1016,8 @@ const dataHref = "/data/bus-stop-fixes.json";
         }
       }
 
+      if (senderNote) senderNote.hidden = !channel?.senderDetailsSource;
+      if (senderSource && channel?.senderDetailsSource) senderSource.href = channel.senderDetailsSource;
       if (channel) {
         if (sendNote) sendNote.textContent = fill(text.sendEmailNote, { email: channel.email });
         if (noMailApp) noMailApp.textContent = fill(text.noMailApp, { email: channel.email });
@@ -1639,6 +1674,26 @@ const dataHref = "/data/bus-stop-fixes.json";
 
     .bs-report-error[hidden] {
       display: none;
+    }
+
+    .bs-sender-note {
+      margin: 0;
+      border-left: 4px solid var(--data-events);
+      border-radius: var(--r-sm);
+      background: color-mix(in srgb, var(--data-events) 10%, var(--surface));
+      color: var(--ink);
+      font-weight: 650;
+      line-height: 1.5;
+      padding: 10px 12px;
+    }
+
+    .bs-sender-note[hidden] {
+      display: none;
+    }
+
+    .bs-sender-note a {
+      font-weight: 700;
+      white-space: nowrap;
     }
 
     .bs-send.is-waiting {
