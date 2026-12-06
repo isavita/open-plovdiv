@@ -131,6 +131,7 @@ const toolConfig = {
     stopNumber: t.stopNumber,
     locate: t.locate,
     locating: t.locating,
+    loadingStops: t.loadingStops,
     locateFailed: t.locateFailed,
     locateFar: t.locateFar,
     youAreHere: t.youAreHere,
@@ -185,7 +186,7 @@ const dataHref = "/data/bus-stop-fixes.json";
         <div class="bs-tool-grid" data-bs-tool>
           <div class="bs-tool-map-col">
             <div class="bs-toolbar">
-              <button type="button" class="button bs-locate" id="bs-locate">
+              <button type="button" class="button bs-locate" id="bs-locate" disabled>
                 <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"
                   ><circle cx="12" cy="12" r="4" fill="currentColor"></circle><circle
                     cx="12"
@@ -213,6 +214,7 @@ const dataHref = "/data/bus-stop-fixes.json";
                   enterkeyhint="search"
                   autocomplete="off"
                   spellcheck="false"
+                  disabled
                   placeholder={fillLabel(t.searchPlaceholder, { example: searchExample })}
                 />
               </div>
@@ -1143,6 +1145,10 @@ const dataHref = "/data/bus-stop-fixes.json";
 
     async function initTool(): Promise<void> {
       if (!mapEl) return;
+      // „Намери ме“ and search stay disabled until the stops have loaded, so
+      // an early tap is never silently ignored.
+      setStatus(text.loadingStops);
+      mapEl.setAttribute("aria-busy", "true");
       const [leaflet, response] = await Promise.all([
         import("leaflet"),
         fetch(config.stopsUrl).catch(() => null)
@@ -1307,6 +1313,12 @@ const dataHref = "/data/bus-stop-fixes.json";
         }
       };
       mapEl.classList.add("is-ready");
+      mapEl.removeAttribute("aria-busy");
+      if (stops.length) {
+        setStatus("");
+        if (locateButton) locateButton.disabled = false;
+        if (searchInput) searchInput.disabled = false;
+      }
     }
 
     void initTool();
@@ -1414,6 +1426,10 @@ const dataHref = "/data/bus-stop-fixes.json";
 
     .bs-side-hint[hidden] {
       display: none;
+    }
+
+    .bs-search input:disabled {
+      opacity: 0.6;
     }
 
     .bs-locate[disabled] {
