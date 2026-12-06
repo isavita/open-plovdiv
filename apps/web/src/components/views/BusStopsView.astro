@@ -1141,21 +1141,36 @@ const dataHref = "/data/bus-stop-fixes.json";
         (position) => {
           locateButton.disabled = false;
           const { latitude: lat, longitude: lng, accuracy } = position.coords;
-          userPosition = { lat, lng };
-          nearest = stops
-            .map((stop) => ({ stop, distance: distanceMeters(userPosition!, stop) }))
+          const here = { lat, lng };
+          const closestStops = stops
+            .map((stop) => ({ stop, distance: distanceMeters(here, stop) }))
             .sort((a, b) => a.distance - b.distance)
             .slice(0, 5);
-          if (!nearest.length || nearest[0].distance > 5000) {
+          // A search typed while the position was on its way stays, with its
+          // results; the position only adds distances to them.
+          const searching = Boolean(normalizeSearchText(searchInput?.value ?? ""));
+          if (!closestStops.length || closestStops[0].distance > 5000) {
+            // Outside Plovdiv: forget the position (and any earlier one), so
+            // no later result shows a distance from somewhere else.
+            userPosition = null;
             nearest = [];
+            mapApi?.clearUser();
+            if (clearLocationButton) clearLocationButton.hidden = true;
+            if (distanceEl) distanceEl.textContent = "";
             setStatus(text.locateFar);
-            if (resultsBox) resultsBox.hidden = true;
+            if (searching) runSearch();
+            else if (resultsBox) resultsBox.hidden = true;
             return;
           }
+          userPosition = here;
+          nearest = closestStops;
           setStatus("");
-          if (searchInput) searchInput.value = "";
           if (clearLocationButton) clearLocationButton.hidden = false;
-          showNearest();
+          if (searching) runSearch();
+          else showNearest();
+          if (selected && distanceEl) {
+            distanceEl.textContent = fill(text.distanceAway, { distance: formatDistance(distanceMeters(here, selected)) });
+          }
           mapApi?.showUser(lat, lng, accuracy, nearest.slice(0, 3).map((item) => item.stop));
           resultsBox?.scrollIntoView({ behavior: "smooth", block: "nearest" });
         },
