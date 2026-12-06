@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://openplovdiv.example/schemas/district-report-channel.schema.json",
+  "title": "Open Plovdiv district report channel",
+  "description": "The official address a resident writes to about a problem in one of Plovdiv's six districts. The email must appear on the source page; the form is the district's own web form, if it has one.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "district_bg",
+    "addressee_bg",
+    "email",
+    "email_source_url",
+    "form_url",
+    "checked_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^district-[a-z]+$"
+    },
+    "district_bg": {
+      "enum": [
+        "Централен",
+        "Източен",
+        "Западен",
+        "Северен",
+        "Южен",
+        "Тракия"
+      ]
+    },
+    "addressee_bg": {
+      "type": "string",
+      "minLength": 1
+    },
+    "email": {
+      "type": "string",
+      "pattern": "^[a-z0-9._-]+@[a-z0-9.-]+\\.bg$"
+    },
+    "email_source_url": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "form_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^https://"
+    },
+    "checked_at": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

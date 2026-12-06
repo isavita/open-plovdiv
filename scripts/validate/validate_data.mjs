@@ -230,6 +230,18 @@ const datasets = [
     dataPath: "data/curated/bus-stop-fixes.json",
     schemaPath: "data/schemas/bus-stop-fix.schema.json",
     minRecords: 3
+  },
+  {
+    label: "bus stops (OpenStreetMap)",
+    dataPath: "data/curated/bus-stops-osm.json",
+    schemaPath: "data/schemas/bus-stops-osm.schema.json",
+    topLevel: "object"
+  },
+  {
+    label: "district report channels",
+    dataPath: "data/curated/district-report-channels.json",
+    schemaPath: "data/schemas/district-report-channel.schema.json",
+    minRecords: 6
   }
 ];
 
@@ -2066,6 +2078,57 @@ function assertBusStopFixes(loaded) {
   console.log(`bus stop fixes checks passed: ${records.length} stops, ${translatedCount} translated strings`);
 }
 
+/**
+ * The report tool on /community/bus-stops: every numbered stop on the map and
+ * one official address per district. A stop must map to a district that has
+ * a channel, or its report would have nowhere to go.
+ */
+function assertBusStopReportTool(loaded) {
+  const { stops } = loaded.get("bus stops (OpenStreetMap)");
+  const channels = loaded.get("district report channels");
+  const today = new Date().toISOString().slice(0, 10);
+
+  const districts = new Set(channels.map((channel) => channel.district_bg));
+  if (districts.size !== channels.length || districts.size !== 6) {
+    throw new Error("district report channels: expected exactly one channel for each of the six districts");
+  }
+  for (const channel of channels) {
+    if (channel.checked_at > today) throw new Error(`district report channels: ${channel.district_bg} checked in the future`);
+  }
+
+  const codes = new Set();
+  const nodes = new Set();
+  for (const stop of stops) {
+    if (codes.has(stop.code)) throw new Error(`bus stops: stop number ${stop.code} appears twice`);
+    if (nodes.has(stop.osm_node_id)) throw new Error(`bus stops: OSM node ${stop.osm_node_id} appears twice`);
+    codes.add(stop.code);
+    nodes.add(stop.osm_node_id);
+    if (!districts.has(stop.district_bg)) {
+      throw new Error(`bus stops: stop ${stop.code} is in "${stop.district_bg}", which has no report channel`);
+    }
+  }
+  for (const district of districts) {
+    if (!stops.some((stop) => stop.district_bg === district)) {
+      throw new Error(`bus stops: no stops in ${district} — the OpenStreetMap fetch looks incomplete`);
+    }
+  }
+
+  // Every tracked stop must be on the report map, at the same place.
+  for (const record of loaded.get("bus stop fixes")) {
+    const stop = stops.find((item) => item.code === record.stop.code);
+    if (!stop) throw new Error(`bus stop fixes: ${record.id} is not in the OpenStreetMap stop list`);
+    if (stop.district_bg !== record.district_bg) {
+      throw new Error(`bus stop fixes: ${record.id} is in ${record.district_bg}, the stop list says ${stop.district_bg}`);
+    }
+    const dLat = (stop.lat - record.stop.lat) * 111_000;
+    const dLng = (stop.lng - record.stop.lng) * 82_000;
+    if (Math.hypot(dLat, dLng) > 60) {
+      throw new Error(`bus stop fixes: ${record.id} is more than 60 m from stop ${stop.code} on the map`);
+    }
+  }
+  console.log(`bus stop report tool checks passed: ${stops.length} stops, ${channels.length} district channels`);
+}
+
 assertProjectBudgetLinks(loaded.get("projects"), loaded.get("budget items"));
 assertCommunityProjectLinks(loaded.get("community initiatives"), loaded.get("projects"));
 assertMayorArchiveCompleteness(loaded.get("city archive"));
@@ -2086,5 +2149,6 @@ assertSourceCoverageReport();
 assertWalkingRoutes(loaded);
 assertNeighbourhoodHistories(loaded);
 assertBusStopFixes(loaded);
+assertBusStopReportTool(loaded);
 
 console.log("data validation passed");

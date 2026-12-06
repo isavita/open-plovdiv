@@ -139,21 +139,29 @@ describe("status track", () => {
 
 describe("report draft", () => {
   const record = fixture([update("verified", "2026-11-15")]);
-  const draft = reportDraft(record);
+  const { subject, text: draft, emailBody } = reportDraft(record);
 
   it("names the stop, its location, the problem and the evidence in Bulgarian", () => {
     expect(draft).toContain("спирка № 999 „Тестова“, бул. „Тестов“");
     expect(draft).toContain("район „Централен“");
-    expect(draft).toContain("Координати: 42.14, 24.74 — https://www.openstreetmap.org/node/1");
+    expect(draft).toContain("Местоположение: 42.14, 24.74 — https://www.openstreetmap.org/node/1");
     expect(draft).toContain("Проблем: Счупено стъкло на навеса.");
     expect(draft).toContain("документиран публично на 15.11.2026: https://example.org/report");
     expect(draft).toContain("Моля, подменете стъклото.");
     expect(draft).toContain("ОП „Организация и контрол на транспорта“");
-    expect(draft.split("\n")[0]).toMatch(/^Относно: /);
+    expect(draft.split("\n")[0]).toBe(`Относно: ${subject}`);
+    expect(subject).toBe("Сигнал за спирка № 999 „Тестова“");
+  });
+
+  it("leaves the subject line out of the email body", () => {
+    expect(emailBody.startsWith("До: ")).toBe(true);
+    expect(draft.endsWith(emailBody)).toBe(true);
+    expect(emailBody.trimEnd().endsWith("С уважение,")).toBe(true);
   });
 
   it("contains nothing about the person who sends it", () => {
     expect(draft).not.toMatch(/@|\+359|\bимейл\b|телефон:/i);
+    expect(emailBody).not.toMatch(/@|\+359/);
   });
 });
 
@@ -168,7 +176,7 @@ describe("published records", () => {
       const action = cardAction(record, today);
       if (currentStatus(record) === "verified" && record.kind === "repair") {
         expect(action.kind, record.id).toBe("report");
-        const draft = reportDraft(record);
+        const { text: draft } = reportDraft(record);
         expect(draft, record.id).toContain(`№ ${record.stop.code}`);
         expect(draft, record.id).toContain(record.stop.place_bg);
       }

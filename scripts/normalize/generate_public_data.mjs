@@ -115,6 +115,20 @@ for (const file of files) {
   console.log(`generated apps/web/public/data/${file}`);
 }
 
+// Every numbered stop for the report map on /community/bus-stops. The phone
+// downloads it whole, so it ships compact (one stop per line) rather than
+// pretty-printed. © OpenStreetMap contributors, ODbL.
+{
+  const busStops = JSON.parse(fs.readFileSync(path.join(root, "data/curated/bus-stops-osm.json"), "utf8"));
+  const { stops, ...meta } = busStops;
+  const lines = stops.map((stop) => JSON.stringify(stop));
+  fs.writeFileSync(
+    path.join(publicDir, "bus-stops-osm.json"),
+    `${JSON.stringify(meta).slice(0, -1)},"stops":[\n${lines.join(",\n")}\n]}\n`
+  );
+  console.log("generated apps/web/public/data/bus-stops-osm.json");
+}
+
 // Walking-route geometry ships both as raw GeoJSON records and as GPX tracks
 // (stops as numbered waypoints + the OSRM line as a track) so visitors can
 // load a route into any map app or GPS device for offline use.

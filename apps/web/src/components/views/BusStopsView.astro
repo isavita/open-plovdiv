@@ -1,13 +1,16 @@
 ---
 import Layout from "@layouts/Layout.astro";
-import { field, localizePath, ui, type Lang } from "@i18n/utils";
+import { field, localeForLang, localizePath, ui, type Lang } from "@i18n/utils";
 import { romanizeBulgarian } from "@lib/bulgarianTransliteration";
 import { districtLabel, formatDate } from "@lib/format";
 import { sectionMotifs } from "@lib/motifs";
+import { PROBLEM_KINDS, mailtoHref } from "@lib/busStopDraft";
 import {
   STOP_STATUSES,
   busStopFixes,
   cardAction,
+  channelForDistrict,
+  districtReportChannels,
   currentStatus,
   orderedUpdates,
   osmNodeUrl,
@@ -39,12 +42,15 @@ const community = ui[lang].community;
 // are re-checked in the browser so a past date never keeps its join button.
 const today = new Date().toISOString().slice(0, 10);
 
-const statusColor: Record<StopStatus, string> = {
-  verified: "var(--data-events)",
-  submitted: "var(--data-growth)",
-  responded: "var(--data-sources)",
-  fixed: "var(--data-places)"
+const statusVar: Record<StopStatus, string> = {
+  verified: "--data-events",
+  submitted: "--data-growth",
+  responded: "--data-sources",
+  fixed: "--data-places"
 };
+const statusColor = Object.fromEntries(
+  Object.entries(statusVar).map(([status, name]) => [status, `var(${name})`])
+) as Record<StopStatus, string>;
 
 const local = (record: unknown, base: string): string => field(record as Record<string, unknown>, base, lang);
 // Ukrainian and Russian readers can read the Bulgarian district name as is;
@@ -81,7 +87,8 @@ const cards = records.map((record) => {
     authorityNote: record.authority.note_bg ? local(record.authority, "note") : "",
     channelName: local(record.channel, "name"),
     channelNote: record.channel.note_bg ? local(record.channel, "note") : "",
-    draft: action.kind === "report" ? reportDraft(record) : ""
+    draft: action.kind === "report" ? reportDraft(record) : undefined,
+    email: channelForDistrict(record.district_bg)?.email
   };
 });
 
@@ -91,18 +98,51 @@ const districts = [...new Set(records.map((record) => record.district_bg))];
 const districtNote =
   districts.length === 1 ? fillLabel(t.districtNote, { district: districtName(districts[0]) }) : "";
 
-const mapConfig = {
-  markers: cards.map((card) => ({
-    id: card.record.id,
-    name: `${t.stopNumber} ${card.record.stop.code} · ${card.name}`,
-    status: statusLabels[card.status],
-    color: statusColor[card.status],
-    lat: card.record.stop.lat,
-    lng: card.record.stop.lng
-  }))
+const districtTitle = (district_bg: string): string => fillLabel(t.districtName, { district: districtName(district_bg) });
+const channels = districtReportChannels.map((channel) => ({ ...channel, title: districtTitle(channel.district_bg) }));
+const channelsChecked = channels.map((channel) => channel.checked_at).sort()[0];
+
+// Everything the in-browser report tool needs. The stops themselves load as
+// a static file (/data/bus-stops-osm.json, © OpenStreetMap contributors).
+const toolConfig = {
+  locale: localeForLang(lang),
+  romanize: !(lang === "bg" || lang === "uk" || lang === "ru"),
+  stopsUrl: "/data/bus-stops-osm.json",
+  channels: Object.fromEntries(
+    channels.map((channel) => [
+      channel.district_bg,
+      { email: channel.email, form_url: channel.form_url, addressee_bg: channel.addressee_bg, title: channel.title }
+    ])
+  ),
+  tracked: Object.fromEntries(
+    cards.map((card) => [
+      card.record.stop.code,
+      { id: card.record.id, status: statusLabels[card.status], colorVar: statusVar[card.status] }
+    ])
+  ),
+  labels: {
+    stopNumber: t.stopNumber,
+    locate: t.locate,
+    locating: t.locating,
+    locateFailed: t.locateFailed,
+    locateFar: t.locateFar,
+    youAreHere: t.youAreHere,
+    nearestTitle: t.nearestTitle,
+    resultsTitle: t.resultsTitle,
+    noResults: t.noResults,
+    distanceAway: t.distanceAway,
+    trackedNotice: t.trackedNotice,
+    chooseProblem: t.chooseProblem,
+    describeOther: t.describeOther,
+    sendEmailNote: t.sendEmailNote,
+    noMailApp: t.noMailApp,
+    stopsFailed: t.stopsFailed,
+    copied: t.copied,
+    copyFailed: t.copyFailed
+  }
 };
 
-const clientConfig = { copied: t.copied, copyFailed: t.copyFailed };
+const searchExample = lang === "bg" || lang === "uk" || lang === "ru" ? "Пиано" : romanizeBulgarian("Пиано");
 const dataHref = "/data/bus-stop-fixes.json";
 ---
 
@@ -116,7 +156,159 @@ const dataHref = "/data/bus-stop-fixes.json";
       <p class="eyebrow">{community.eyebrow}</p>
       <h1>{t.title}</h1>
       <p class="lead">{t.lead}</p>
-      {districtNote && <p class="bs-district-note">{districtNote}</p>}
+    </div>
+  </section>
+
+  <section class="section bs-tool-section" id="report" aria-labelledby="bs-tool-title" data-section="community">
+    <div class="container">
+      <div class="bs-tool">
+        <header class="bs-tool-head">
+          <h2 id="bs-tool-title">{t.toolTitle}</h2>
+          <p>{t.toolLead}</p>
+        </header>
+
+        <noscript>
+          <p class="notice bs-noscript">
+            <span class="notice-icon" aria-hidden="true">i</span>
+            <span>{t.noJs} <a href="#channels">{t.channelsTitle}</a></span>
+          </p>
+        </noscript>
+
+        <div class="bs-tool-grid" data-bs-tool>
+          <div class="bs-tool-map-col">
+            <div class="bs-toolbar">
+              <button type="button" class="button bs-locate" id="bs-locate">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"
+                  ><circle cx="12" cy="12" r="4" fill="currentColor"></circle><circle
+                    cx="12"
+                    cy="12"
+                    r="8"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"></circle><path
+                    d="M12 1v3M12 20v3M1 12h3M20 12h3"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"></path></svg
+                >
+                <span>{t.locate}</span>
+              </button>
+              <div class="bs-search">
+                <label class="bs-sr" for="bs-search">{t.searchLabel}</label>
+                <input
+                  id="bs-search"
+                  type="search"
+                  inputmode="search"
+                  enterkeyhint="search"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder={fillLabel(t.searchPlaceholder, { example: searchExample })}
+                />
+              </div>
+            </div>
+            <p class="bs-tool-status" id="bs-tool-status" role="status" aria-live="polite"></p>
+            <div class="bs-tool-map" id="bs-tool-map" role="region" aria-label={t.mapTitle}></div>
+            <p class="meta bs-map-credit">
+              {t.locatePrivacy}
+              <br />
+              {t.stopsCredit}:{" "}
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer"
+                >© OpenStreetMap contributors (ODbL)</a
+              >
+            </p>
+          </div>
+
+          <div class="bs-tool-side">
+            <div class="bs-results" id="bs-results" hidden>
+              <p class="bs-results-title" id="bs-results-title"></p>
+              <ul class="bs-results-list" id="bs-results-list" aria-labelledby="bs-results-title"></ul>
+            </div>
+
+            <p class="bs-pick-hint" id="bs-pick-hint">{t.pickHint}</p>
+
+            <section class="bs-report" id="bs-report" aria-labelledby="bs-report-name" hidden>
+              <header class="bs-report-head">
+                <p class="bs-report-kicker">
+                  <span id="bs-report-no"></span>
+                  <span id="bs-report-district"></span>
+                  <span id="bs-report-distance"></span>
+                </p>
+                <h3 id="bs-report-name" tabindex="-1"></h3>
+                <p class="bs-name-bg" id="bs-report-name-bg" lang="bg" hidden></p>
+                <button type="button" class="bs-link-button" id="bs-other-stop">{t.otherStop}</button>
+              </header>
+
+              <p class="bs-tracked-notice" id="bs-tracked" hidden>
+                <span class="bs-dot" aria-hidden="true"></span>
+                <span id="bs-tracked-text"></span>{" "}
+                <a id="bs-tracked-link" href="#stops">{t.trackedLink}</a>
+              </p>
+
+              <fieldset class="bs-problems" id="bs-problems">
+                <legend>{t.problemTitle}</legend>
+                <div class="bs-problem-chips">
+                  {PROBLEM_KINDS.map((kind) => (
+                    <label class="bs-problem">
+                      <input type="checkbox" name="bs-problem" value={kind} />
+                      <span>{t[`problem_${kind}`]}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <div class="bs-details">
+                <label for="bs-details">{t.detailsLabel}</label>
+                <textarea id="bs-details" rows="3" aria-describedby="bs-details-hint"></textarea>
+                <p class="meta" id="bs-details-hint">{t.detailsHint}</p>
+              </div>
+
+              <p class="bs-report-error" id="bs-report-error" role="alert" hidden></p>
+
+              <div class="bs-action-buttons">
+                <a class="button bs-send" id="bs-send" href="#bs-problems">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"
+                    ><path
+                      d="M3 6h18v12H3z M3 7l9 6 9-6"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linejoin="round"></path></svg
+                  >
+                  <span>{t.sendEmail}</span>
+                </a>
+                <button type="button" class="button secondary" id="bs-copy">{t.copyDraft}</button>
+              </div>
+              <p class="bs-copy-status" id="bs-copy-status" role="status" aria-live="polite"></p>
+              <p class="meta bs-send-note" id="bs-send-note"></p>
+              <p class="meta bs-send-alt">
+                <span id="bs-no-mail-app"></span>{" "}
+                <a id="bs-form-link" href="#channels" target="_blank" rel="noreferrer" hidden>
+                  {t.orForm}
+                  <span class="bs-sr">{t.newTab}</span>
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+              </p>
+
+              <details class="bs-draft">
+                <summary>{t.draftSummary}</summary>
+                <label class="bs-sr" for="bs-preview">{t.draftSummary}</label>
+                <textarea id="bs-preview" lang="bg" rows="14" readonly spellcheck="false"></textarea>
+                <p class="meta">{t.draftNote}</p>
+              </details>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bs-section" id="stops" aria-labelledby="bs-tracked-title">
+    <div class="container">
+      <header class="bs-section-head">
+        <h2 id="bs-tracked-title">{t.trackedTitle}</h2>
+        <p>{t.trackedLead}</p>
+        {districtNote && <p class="bs-district-note">{districtNote}</p>}
+      </header>
 
       <div class="bs-summary">
         <p class="bs-stat">
@@ -136,11 +328,7 @@ const dataHref = "/data/bus-stop-fixes.json";
           ))}
         </ol>
       </div>
-    </div>
-  </section>
 
-  <section class="section bs-section" id="stops">
-    <div class="container bs-layout">
       <div class="bs-cards">
         {cards.map((card) => {
           const { record, status, action } = card;
@@ -156,34 +344,46 @@ const dataHref = "/data/bus-stop-fixes.json";
                   <span class="bs-stop-no">{t.stopNumber} {record.stop.code}</span>
                   {record.kind === "cleanup" && <span class="bs-kind">{t.kindCleanup}</span>}
                 </p>
-                <h2>
+                <h3>
                   {card.name}
                   {card.showBulgarianName && (
                     <span class="bs-name-bg" lang="bg">{record.stop.name_bg}</span>
                   )}
-                </h2>
+                </h3>
                 <p class="bs-place">{card.place}</p>
               </header>
 
               <p class="bs-issue"><strong>{t.issueLabel}:</strong> {card.issue}</p>
 
-              {action.kind === "report" && (
+              {action.kind === "report" && card.draft && (
                 <div class="bs-action bs-action-report">
                   <p class="bs-action-title">{t.reportTitle}</p>
                   <p class="bs-action-lead">{t.reportLead}</p>
                   <div class="bs-action-buttons">
+                    {card.email ? (
+                      <a class="button" href={mailtoHref(card.email, card.draft.subject, card.draft.emailBody)}>
+                        {t.sendEmail}
+                      </a>
+                    ) : (
+                      <a class="button" href={action.channel.url} target="_blank" rel="noreferrer">
+                        {t.openChannel}
+                        <span class="bs-sr">{t.newTab}</span>
+                        <span class="arrow" aria-hidden="true">↗</span>
+                      </a>
+                    )}
                     <button type="button" class="button secondary" data-bs-copy={draftId} hidden>
                       {t.copyDraft}
                     </button>
-                    <a class="button" href={action.channel.url} target="_blank" rel="noreferrer">
-                      {t.openChannel}
-                      <span class="bs-sr">{t.newTab}</span>
-                      <span class="arrow" aria-hidden="true">↗</span>
-                    </a>
                   </div>
                   <p class="bs-copy-status" data-bs-copy-status={draftId} role="status" aria-live="polite"></p>
+                  {card.email && <p class="meta">{fillLabel(t.sendEmailNote, { email: card.email })}</p>}
                   <p class="bs-channel meta">
-                    <strong>{t.channelLabel}:</strong> {card.channelName}
+                    <strong>{t.channelLabel}:</strong>{" "}
+                    <a href={action.channel.url} target="_blank" rel="noreferrer">
+                      {card.channelName}
+                      <span class="bs-sr">{t.newTab}</span>
+                      <span aria-hidden="true"> ↗</span>
+                    </a>
                     {card.channelNote && <> — {card.channelNote}</>}
                   </p>
                   <details class="bs-draft" data-bs-draft={draftId}>
@@ -191,7 +391,7 @@ const dataHref = "/data/bus-stop-fixes.json";
                     <label class="bs-sr" for={draftId}>
                       {t.draftSummary} — {t.stopNumber} {record.stop.code}
                     </label>
-                    <textarea id={draftId} lang="bg" rows="14" readonly spellcheck="false">{card.draft}</textarea>
+                    <textarea id={draftId} lang="bg" rows="14" readonly spellcheck="false">{card.draft.text}</textarea>
                     <p class="meta">{t.draftNote}</p>
                   </details>
                 </div>
@@ -372,13 +572,42 @@ const dataHref = "/data/bus-stop-fixes.json";
           );
         })}
       </div>
+    </div>
+  </section>
 
-      <aside class="bs-map-aside" aria-label={t.mapTitle}>
-        <figure class="card map-card bs-map-card">
-          <div class="bs-map" id="bs-map"></div>
-          <figcaption class="meta">{t.mapNote}</figcaption>
-        </figure>
-      </aside>
+  <section class="section bs-channels" id="channels" aria-labelledby="bs-channels-title">
+    <div class="container">
+      <h2 id="bs-channels-title">{t.channelsTitle}</h2>
+      <p class="bs-channels-lead">{fillLabel(t.channelsLead, { date: date(channelsChecked) })}</p>
+      <ul class="bs-channel-list">
+        {channels.map((channel) => (
+          <li>
+            <p class="bs-channel-name">{channel.title}</p>
+            <p class="bs-channel-links">
+              <span class="bs-channel-kind">{t.emailLabel}:</span>{" "}
+              <a href={`mailto:${channel.email}`}>{channel.email}</a>
+            </p>
+            <p class="bs-channel-links">
+              <span class="bs-channel-kind">{t.formLabel}:</span>{" "}
+              {channel.form_url ? (
+                <a href={channel.form_url} target="_blank" rel="noreferrer">
+                  {new URL(channel.form_url).hostname.replace(/^www\./, "")}
+                  <span class="bs-sr">{t.newTab}</span>
+                  <span aria-hidden="true"> ↗</span>
+                </a>
+              ) : (
+                <span class="bs-muted">{t.noForm}</span>
+              )}
+            </p>
+            <p class="meta">
+              {t.source}:{" "}
+              <a href={channel.email_source_url} target="_blank" rel="noreferrer">
+                {new URL(channel.email_source_url).hostname.replace(/^www\./, "")}
+              </a>
+            </p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -397,8 +626,8 @@ const dataHref = "/data/bus-stop-fixes.json";
         ))}
       </ol>
       <ul class="bs-how-list">
-        <li>{t.how1}</li>
         <li>{t.how2}</li>
+        <li>{t.how1}</li>
         <li>{t.how3}</li>
       </ul>
       <p class="notice bs-privacy">
@@ -411,34 +640,59 @@ const dataHref = "/data/bus-stop-fixes.json";
     </div>
   </section>
 
-  <script type="application/json" id="bs-map-config" set:html={JSON.stringify(mapConfig)}></script>
-  <script type="application/json" id="bs-client-config" set:html={JSON.stringify(clientConfig)}></script>
+  <script type="application/json" id="bs-tool-config" set:html={JSON.stringify(toolConfig)}></script>
   <script>
     import "leaflet/dist/leaflet.css";
+    import type { CircleMarker } from "leaflet";
+    import { PROBLEM_PHRASES_BG, buildReportDraft, mailtoHref, type ProblemKind } from "@lib/busStopDraft";
+    import { romanizeBulgarian } from "@lib/bulgarianTransliteration";
+    import { normalizeSearchText } from "@lib/searchCore";
 
-    const text: { copied: string; copyFailed: string } = JSON.parse(
-      document.getElementById("bs-client-config")?.textContent ?? "{}"
-    );
+    type Stop = {
+      osm_node_id: number;
+      code: string;
+      name_bg: string | null;
+      lat: number;
+      lng: number;
+      district_bg: string;
+    };
+    type IndexedStop = Stop & { label: string; key: string };
+    type Channel = { email: string; form_url: string | null; addressee_bg: string; title: string };
+    type Tracked = { id: string; status: string; colorVar: string };
+    type ToolConfig = {
+      locale: string;
+      romanize: boolean;
+      stopsUrl: string;
+      channels: Record<string, Channel>;
+      tracked: Record<string, Tracked>;
+      labels: Record<string, string>;
+    };
 
-    // --- „Копирай текста“: clipboard first, manual selection as the fallback.
-    function selectDraft(textarea: HTMLTextAreaElement): void {
+    const config: ToolConfig = JSON.parse(document.getElementById("bs-tool-config")?.textContent ?? "{}");
+    const text = config.labels ?? {};
+    const fill = (template: string, values: Record<string, string>): string =>
+      template.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match);
+    const $ = <T extends HTMLElement>(id: string): T | null => document.getElementById(id) as T | null;
+
+    // --- Copying: clipboard first, manual selection as the fallback.
+    function selectText(textarea: HTMLTextAreaElement): void {
       const details = textarea.closest("details");
       if (details) details.open = true;
       textarea.focus();
       textarea.select();
     }
 
-    async function copyDraft(textarea: HTMLTextAreaElement): Promise<boolean> {
+    async function copyText(value: string, textarea: HTMLTextAreaElement): Promise<boolean> {
       try {
         if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(textarea.value);
+          await navigator.clipboard.writeText(value);
           return true;
         }
       } catch {
         // fall through to the legacy path
       }
       try {
-        selectDraft(textarea);
+        selectText(textarea);
         return document.execCommand("copy");
       } catch {
         return false;
@@ -452,9 +706,9 @@ const dataHref = "/data/bus-stop-fixes.json";
       if (!textarea) return;
       button.hidden = false;
       button.addEventListener("click", async () => {
-        const ok = await copyDraft(textarea);
+        const ok = await copyText(textarea.value, textarea);
         if (status) status.textContent = ok ? text.copied : text.copyFailed;
-        if (!ok) selectDraft(textarea);
+        if (!ok) selectText(textarea);
       });
     });
 
@@ -472,68 +726,487 @@ const dataHref = "/data/bus-stop-fixes.json";
       if (waiting) waiting.hidden = false;
     });
 
-    // --- Map: an extra view of the same cards; a marker scrolls to its card.
-    type StopMarker = { id: string; name: string; status: string; color: string; lat: number; lng: number };
-    const mapEl = document.getElementById("bs-map");
-    const config: { markers: StopMarker[] } = JSON.parse(
-      document.getElementById("bs-map-config")?.textContent ?? "{}"
-    );
-    const esc = (v: unknown) =>
-      String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    // --- Report tool: every stop on a map, „Намери ме“, search, and a
+    // ready-made email to the stop's district. Nothing leaves the browser
+    // except through the visitor's own mail app or clipboard.
+    const mapEl = $<HTMLDivElement>("bs-tool-map");
+    const statusEl = $<HTMLParagraphElement>("bs-tool-status");
+    const locateButton = $<HTMLButtonElement>("bs-locate");
+    const searchInput = $<HTMLInputElement>("bs-search");
+    const resultsBox = $<HTMLDivElement>("bs-results");
+    const resultsTitle = $<HTMLParagraphElement>("bs-results-title");
+    const resultsList = $<HTMLUListElement>("bs-results-list");
+    const pickHint = $<HTMLParagraphElement>("bs-pick-hint");
+    const panel = $<HTMLElement>("bs-report");
+    const nameEl = $<HTMLHeadingElement>("bs-report-name");
+    const nameBgEl = $<HTMLParagraphElement>("bs-report-name-bg");
+    const numberEl = $<HTMLSpanElement>("bs-report-no");
+    const districtEl = $<HTMLSpanElement>("bs-report-district");
+    const distanceEl = $<HTMLSpanElement>("bs-report-distance");
+    const trackedEl = $<HTMLParagraphElement>("bs-tracked");
+    const trackedText = $<HTMLSpanElement>("bs-tracked-text");
+    const trackedLink = $<HTMLAnchorElement>("bs-tracked-link");
+    const detailsInput = $<HTMLTextAreaElement>("bs-details");
+    const errorEl = $<HTMLParagraphElement>("bs-report-error");
+    const sendLink = $<HTMLAnchorElement>("bs-send");
+    const copyButton = $<HTMLButtonElement>("bs-copy");
+    const copyStatus = $<HTMLParagraphElement>("bs-copy-status");
+    const sendNote = $<HTMLParagraphElement>("bs-send-note");
+    const noMailApp = $<HTMLSpanElement>("bs-no-mail-app");
+    const formLink = $<HTMLAnchorElement>("bs-form-link");
+    const preview = $<HTMLTextAreaElement>("bs-preview");
+    const otherStopButton = $<HTMLButtonElement>("bs-other-stop");
+    const problemInputs = [...document.querySelectorAll<HTMLInputElement>('input[name="bs-problem"]')];
 
-    async function initMap(): Promise<void> {
-      if (!mapEl || !config.markers?.length) return;
-      const leaflet = await import("leaflet");
+    // Spelled-out units read naturally after "на" / "away" ("на 50 метра").
+    const meters = new Intl.NumberFormat(config.locale, {
+      style: "unit",
+      unit: "meter",
+      unitDisplay: "long",
+      maximumFractionDigits: 0
+    });
+    const kilometres = new Intl.NumberFormat(config.locale, {
+      style: "unit",
+      unit: "kilometer",
+      unitDisplay: "long",
+      maximumFractionDigits: 1
+    });
+    const formatDistance = (value: number): string =>
+      value < 1000 ? meters.format(Math.max(10, Math.round(value / 10) * 10)) : kilometres.format(value / 1000);
+
+    function distanceMeters(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
+      const R = 6371000;
+      const toRad = (deg: number) => (deg * Math.PI) / 180;
+      const dLat = toRad(b.lat - a.lat);
+      const dLng = toRad(b.lng - a.lng);
+      const s = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(s));
+    }
+
+    const displayName = (stop: Stop): string =>
+      stop.name_bg ? (config.romanize ? romanizeBulgarian(stop.name_bg) : stop.name_bg) : "";
+    const stopTitle = (stop: IndexedStop): string =>
+      stop.label ? `${text.stopNumber} ${stop.code} · ${stop.label}` : `${text.stopNumber} ${stop.code}`;
+
+    let stops: IndexedStop[] = [];
+    let selected: IndexedStop | null = null;
+    let userPosition: { lat: number; lng: number } | null = null;
+    let nearest: Array<{ stop: IndexedStop; distance: number }> = [];
+
+    function setStatus(message: string): void {
+      if (statusEl) statusEl.textContent = message;
+    }
+
+    // Map handles, filled once Leaflet has loaded.
+    type MapApi = {
+      focusStop: (stop: IndexedStop | null, zoom?: boolean) => void;
+      showUser: (lat: number, lng: number, accuracy: number, nearby: IndexedStop[]) => void;
+    };
+    let mapApi: MapApi | null = null;
+
+    // --- Results list (nearest or search matches).
+    function renderResults(title: string, items: Array<{ stop: IndexedStop; distance?: number }>, empty = ""): void {
+      if (!resultsBox || !resultsTitle || !resultsList) return;
+      resultsTitle.textContent = title;
+      resultsList.replaceChildren();
+      if (items.length === 0 && empty) {
+        const li = document.createElement("li");
+        li.className = "bs-results-empty";
+        li.textContent = empty;
+        resultsList.append(li);
+      }
+      for (const { stop, distance } of items) {
+        const li = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "bs-result";
+        if (selected?.osm_node_id === stop.osm_node_id) button.setAttribute("aria-current", "true");
+        const no = document.createElement("span");
+        no.className = "bs-result-no";
+        no.textContent = `${text.stopNumber} ${stop.code}`;
+        const name = document.createElement("span");
+        name.className = "bs-result-name";
+        name.textContent = stop.label || "—";
+        const meta = document.createElement("span");
+        meta.className = "bs-result-meta";
+        const bits = [config.channels[stop.district_bg]?.title ?? stop.district_bg];
+        if (distance !== undefined) bits.unshift(fill(text.distanceAway, { distance: formatDistance(distance) }));
+        const tracked = config.tracked[stop.code];
+        if (tracked) {
+          bits.push(tracked.status);
+          button.style.setProperty("--bs-status", `var(${tracked.colorVar})`);
+          button.classList.add("is-tracked");
+        }
+        meta.textContent = bits.join(" · ");
+        button.append(no, name, meta);
+        button.addEventListener("click", () => selectStop(stop, { distance, zoom: true }));
+        li.append(button);
+        resultsList.append(li);
+      }
+      resultsBox.hidden = false;
+    }
+
+    function showNearest(): void {
+      if (nearest.length) renderResults(text.nearestTitle, nearest);
+      else if (resultsBox) resultsBox.hidden = true;
+    }
+
+    function searchStops(query: string): IndexedStop[] {
+      const norm = normalizeSearchText(query);
+      if (!norm) return [];
+      const digits = /^\d+$/.test(norm) ? norm : "";
+      const words = norm.split(" ");
+      const scored: Array<[number, IndexedStop]> = [];
+      for (const stop of stops) {
+        let score = -1;
+        if (digits) {
+          if (stop.code === digits) score = 0;
+          else if (stop.code.startsWith(digits)) score = 1;
+        } else if (words.every((word) => stop.key.includes(word))) {
+          score = stop.key.startsWith(norm) || stop.key.includes(` ${norm}`) ? 2 : 3;
+        }
+        if (score >= 0) scored.push([score, stop]);
+      }
+      scored.sort((a, b) => a[0] - b[0] || Number(a[1].code) - Number(b[1].code));
+      return scored.slice(0, 8).map(([, stop]) => stop);
+    }
+
+    function runSearch(): void {
+      const query = searchInput?.value ?? "";
+      if (!normalizeSearchText(query)) {
+        showNearest();
+        return;
+      }
+      const matches = searchStops(query).map((stop) => ({
+        stop,
+        distance: userPosition ? distanceMeters(userPosition, stop) : undefined
+      }));
+      renderResults(text.resultsTitle, matches, text.noResults);
+    }
+
+    // --- The report panel.
+    const chosenKinds = (): ProblemKind[] =>
+      problemInputs.filter((input) => input.checked).map((input) => input.value as ProblemKind);
+
+    function validation(): string {
+      const kinds = chosenKinds();
+      const details = detailsInput?.value.trim() ?? "";
+      if (kinds.some((kind) => kind !== "other") || details) return "";
+      return kinds.includes("other") ? text.describeOther : text.chooseProblem;
+    }
+
+    function currentDraft() {
+      if (!selected) return null;
+      const channel = config.channels[selected.district_bg];
+      if (!channel) return null;
+      const kinds = chosenKinds().filter((kind) => kind !== "other");
+      const details = detailsInput?.value.trim() ?? "";
+      const problems = kinds.map((kind) => PROBLEM_PHRASES_BG[kind]);
+      const draft = buildReportDraft({
+        stop: selected,
+        addressee_bg: channel.addressee_bg,
+        // Only the visitor's own words: they become the problem line.
+        problems: problems.length ? problems : [details],
+        details: problems.length ? details : ""
+      });
+      return { channel, draft };
+    }
+
+    function refreshDraft(): void {
+      const current = currentDraft();
+      if (!current || !sendLink || !preview) return;
+      const { channel, draft } = current;
+      preview.value = draft.text;
+      sendLink.href = mailtoHref(channel.email, draft.subject, draft.emailBody);
+      const invalid = Boolean(validation());
+      sendLink.classList.toggle("is-waiting", invalid);
+      sendLink.setAttribute("aria-describedby", invalid ? "bs-report-error" : "bs-send-note");
+      if (!invalid && errorEl) errorEl.hidden = true;
+    }
+
+    function showError(message: string): void {
+      if (!errorEl) return;
+      errorEl.textContent = message;
+      errorEl.hidden = false;
+      const target = message === text.describeOther ? detailsInput : problemInputs[0];
+      target?.focus();
+    }
+
+    function selectStop(stop: IndexedStop, options: { distance?: number; zoom?: boolean; scroll?: boolean } = {}): void {
+      if (!panel || !nameEl) return;
+      selected = stop;
+      const channel = config.channels[stop.district_bg];
+      const distance =
+        options.distance ?? (userPosition ? distanceMeters(userPosition, stop) : undefined);
+
+      if (numberEl) numberEl.textContent = `${text.stopNumber} ${stop.code}`;
+      if (districtEl) districtEl.textContent = channel?.title ?? stop.district_bg;
+      if (distanceEl) {
+        distanceEl.textContent = distance !== undefined ? fill(text.distanceAway, { distance: formatDistance(distance) }) : "";
+      }
+      nameEl.textContent = stop.label || `${text.stopNumber} ${stop.code}`;
+      if (nameBgEl) {
+        const showBg = Boolean(stop.name_bg && stop.label !== stop.name_bg);
+        nameBgEl.hidden = !showBg;
+        nameBgEl.textContent = showBg ? stop.name_bg : "";
+      }
+
+      const tracked = config.tracked[stop.code];
+      if (trackedEl && trackedText && trackedLink) {
+        trackedEl.hidden = !tracked;
+        if (tracked) {
+          trackedEl.style.setProperty("--bs-status", `var(${tracked.colorVar})`);
+          trackedText.textContent = fill(text.trackedNotice, { status: tracked.status });
+          trackedLink.href = `#${tracked.id}`;
+        }
+      }
+
+      if (channel) {
+        if (sendNote) sendNote.textContent = fill(text.sendEmailNote, { email: channel.email });
+        if (noMailApp) noMailApp.textContent = fill(text.noMailApp, { email: channel.email });
+        if (formLink) {
+          formLink.hidden = !channel.form_url;
+          if (channel.form_url) formLink.href = channel.form_url;
+        }
+      }
+      if (copyStatus) copyStatus.textContent = "";
+      if (errorEl) errorEl.hidden = true;
+
+      panel.hidden = false;
+      if (pickHint) pickHint.hidden = true;
+      refreshDraft();
+      mapApi?.focusStop(stop, options.zoom);
+      resultsList?.querySelectorAll(".bs-result").forEach((button) => button.removeAttribute("aria-current"));
+
+      if (options.scroll !== false) {
+        panel.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+        nameEl.focus({ preventScroll: true });
+      }
+    }
+
+    problemInputs.forEach((input) => input.addEventListener("change", refreshDraft));
+    detailsInput?.addEventListener("input", refreshDraft);
+
+    sendLink?.addEventListener("click", (event) => {
+      const problem = validation();
+      if (problem) {
+        event.preventDefault();
+        showError(problem);
+      }
+    });
+
+    copyButton?.addEventListener("click", async () => {
+      const problem = validation();
+      if (problem) {
+        showError(problem);
+        return;
+      }
+      if (!preview) return;
+      const ok = await copyText(preview.value, preview);
+      if (copyStatus) copyStatus.textContent = ok ? text.copied : text.copyFailed;
+      if (!ok) selectText(preview);
+    });
+
+    otherStopButton?.addEventListener("click", () => {
+      selected = null;
+      if (panel) panel.hidden = true;
+      if (pickHint) pickHint.hidden = false;
+      mapApi?.focusStop(null);
+      searchInput?.focus({ preventScroll: true });
+      searchInput?.scrollIntoView({ behavior: "auto", block: "center" });
+    });
+
+    let searchTimer = 0;
+    searchInput?.addEventListener("input", () => {
+      window.clearTimeout(searchTimer);
+      searchTimer = window.setTimeout(runSearch, 120);
+    });
+    searchInput?.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+      event.preventDefault();
+      const first = searchStops(searchInput.value)[0];
+      if (first) selectStop(first, { zoom: true });
+    });
+
+    // --- „Намери ме“: the position stays in this page.
+    locateButton?.addEventListener("click", () => {
+      if (!("geolocation" in navigator)) {
+        setStatus(text.locateFailed);
+        return;
+      }
+      setStatus(text.locating);
+      locateButton.disabled = true;
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          locateButton.disabled = false;
+          const { latitude: lat, longitude: lng, accuracy } = position.coords;
+          userPosition = { lat, lng };
+          nearest = stops
+            .map((stop) => ({ stop, distance: distanceMeters(userPosition!, stop) }))
+            .sort((a, b) => a.distance - b.distance)
+            .slice(0, 5);
+          if (!nearest.length || nearest[0].distance > 5000) {
+            nearest = [];
+            setStatus(text.locateFar);
+            if (resultsBox) resultsBox.hidden = true;
+            return;
+          }
+          setStatus("");
+          if (searchInput) searchInput.value = "";
+          showNearest();
+          mapApi?.showUser(lat, lng, accuracy, nearest.slice(0, 3).map((item) => item.stop));
+          resultsBox?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        },
+        () => {
+          locateButton.disabled = false;
+          setStatus(text.locateFailed);
+          searchInput?.focus();
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 }
+      );
+    });
+
+    // --- Map: all stops as light canvas dots, tracked stops in their status colour.
+    function cssVar(name: string, fallback: string): string {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+    }
+
+    async function initTool(): Promise<void> {
+      if (!mapEl) return;
+      const [leaflet, response] = await Promise.all([
+        import("leaflet"),
+        fetch(config.stopsUrl).catch(() => null)
+      ]);
+      if (!response?.ok) {
+        setStatus(text.stopsFailed);
+      } else {
+        const json: { stops: Stop[] } = await response.json();
+        stops = json.stops.map((stop) => {
+          const label = displayName(stop);
+          const key = normalizeSearchText(
+            [stop.name_bg ?? "", stop.name_bg ? romanizeBulgarian(stop.name_bg) : ""].join(" ")
+          );
+          return { ...stop, label, key };
+        });
+      }
+
       const L = leaflet.default;
-      const map = L.map(mapEl, { scrollWheelZoom: false });
+      const map = L.map(mapEl, { scrollWheelZoom: false, preferCanvas: true, zoomSnap: 0.5 });
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         attribution: "&copy; OpenStreetMap contributors"
       }).addTo(map);
-      const points: Array<[number, number]> = [];
-      for (const marker of config.markers) {
-        points.push([marker.lat, marker.lng]);
-        const label = `${marker.name} — ${marker.status}`;
-        const pin = L.marker([marker.lat, marker.lng], {
-          title: label,
-          alt: label,
-          icon: L.divIcon({
-            className: "",
-            html: `<span class="bs-map-marker" style="--bs-status:${esc(marker.color)}"></span>`,
-            iconSize: [20, 20],
-            iconAnchor: [10, 10]
-          })
+      const renderer = L.canvas({ tolerance: 10 });
+
+      const palette = () => ({
+        dot: cssVar("--brand", "#173f62"),
+        ring: cssVar("--surface", "#ffffff"),
+        user: cssVar("--data-sources", "#2f6fb0")
+      });
+      let colours = palette();
+      const radiusFor = (zoom: number) => (zoom >= 16 ? 7 : zoom >= 14 ? 5.5 : 4);
+
+      type Dot = { stop: IndexedStop; marker: CircleMarker; tracked?: Tracked };
+      const dots: Dot[] = [];
+      const ordered = [...stops].sort((a, b) => Number(Boolean(config.tracked[a.code])) - Number(Boolean(config.tracked[b.code])));
+      for (const stop of ordered) {
+        const tracked = config.tracked[stop.code];
+        const marker = L.circleMarker([stop.lat, stop.lng], {
+          renderer,
+          radius: tracked ? 9 : 4,
+          weight: tracked ? 3 : 1.5,
+          color: colours.ring,
+          fillColor: tracked ? cssVar(tracked.colorVar, colours.dot) : colours.dot,
+          fillOpacity: tracked ? 1 : 0.85
         }).addTo(map);
-        pin.bindTooltip(label, { direction: "top", offset: [0, -10] });
-        pin.on("click", () => {
-          const card = document.getElementById(marker.id);
-          if (!card) return;
-          card.scrollIntoView({ behavior: "smooth", block: "start" });
-          card.classList.remove("bs-card-flash");
-          void card.offsetWidth;
-          card.classList.add("bs-card-flash");
-        });
+        marker.bindTooltip(stopTitle(stop), { direction: "top", offset: [0, -6] });
+        marker.on("click", () => selectStop(stop));
+        dots.push({ stop, marker, tracked });
       }
-      map.fitBounds(points, { padding: [36, 36], maxZoom: 16 });
+
+      const selectedRing = L.circleMarker([0, 0], {
+        renderer,
+        radius: 15,
+        weight: 4,
+        color: colours.dot,
+        fill: false,
+        interactive: false
+      });
+      const userDot = L.circleMarker([0, 0], {
+        renderer,
+        radius: 8,
+        weight: 3,
+        color: colours.ring,
+        fillColor: colours.user,
+        fillOpacity: 1,
+        interactive: false
+      });
+      const userAccuracy = L.circle([0, 0], {
+        renderer,
+        radius: 1,
+        weight: 1,
+        color: colours.user,
+        fillColor: colours.user,
+        fillOpacity: 0.12,
+        interactive: false
+      });
+
+      const restyle = () => {
+        colours = palette();
+        const radius = radiusFor(map.getZoom());
+        for (const { marker, tracked } of dots) {
+          marker.setStyle({
+            color: colours.ring,
+            fillColor: tracked ? cssVar(tracked.colorVar, colours.dot) : colours.dot
+          });
+          if (!tracked) marker.setRadius(radius);
+        }
+        selectedRing.setStyle({ color: colours.dot });
+        userDot.setStyle({ color: colours.ring, fillColor: colours.user });
+        userAccuracy.setStyle({ color: colours.user, fillColor: colours.user });
+      };
+      map.on("zoomend", () => {
+        const radius = radiusFor(map.getZoom());
+        for (const { marker, tracked } of dots) if (!tracked) marker.setRadius(radius);
+      });
+      new MutationObserver(restyle).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"]
+      });
+      matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", restyle);
+
+      if (stops.length) {
+        map.fitBounds(
+          stops.map((stop) => [stop.lat, stop.lng] as [number, number]),
+          { padding: [12, 12] }
+        );
+      } else {
+        map.setView([42.1426, 24.7495], 13);
+      }
+
+      mapApi = {
+        focusStop(stop, zoom) {
+          if (!stop) {
+            selectedRing.remove();
+            return;
+          }
+          selectedRing.setLatLng([stop.lat, stop.lng]).addTo(map);
+          selectedRing.bringToFront();
+          if (zoom) map.setView([stop.lat, stop.lng], Math.max(map.getZoom(), 17));
+          else map.panTo([stop.lat, stop.lng]);
+        },
+        showUser(lat, lng, accuracy, nearby) {
+          userAccuracy.setLatLng([lat, lng]).setRadius(Math.min(accuracy, 500)).addTo(map);
+          userDot.setLatLng([lat, lng]).addTo(map);
+          userDot.bindTooltip(text.youAreHere, { direction: "top", offset: [0, -8] });
+          const bounds = L.latLngBounds([[lat, lng], ...nearby.map((stop) => [stop.lat, stop.lng] as [number, number])]);
+          map.fitBounds(bounds, { padding: [40, 40], maxZoom: 18 });
+        }
+      };
       mapEl.classList.add("is-ready");
     }
 
-    if (mapEl) {
-      if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            if (entries.some((entry) => entry.isIntersecting)) {
-              io.disconnect();
-              void initMap();
-            }
-          },
-          { rootMargin: "200px 0px" }
-        );
-        io.observe(mapEl);
-      } else {
-        void initMap();
-      }
-    }
+    void initTool();
   </script>
 
   <style>
@@ -557,6 +1230,415 @@ const dataHref = "/data/bus-stop-fixes.json";
       max-width: 64ch;
       color: var(--muted);
       font-size: 0.92rem;
+    }
+
+    /* ---- Report tool ---- */
+    .bs-tool-section {
+      padding-top: 8px;
+    }
+
+    .bs-tool {
+      display: grid;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--data-places);
+      border-radius: var(--r-md);
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+      padding: 16px;
+    }
+
+    .bs-tool-head h2 {
+      margin: 0 0 6px;
+    }
+
+    .bs-tool-head p {
+      margin: 0;
+      max-width: 62ch;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+
+    .bs-noscript {
+      margin: 0;
+    }
+
+    :global(html:not(.js)) [data-bs-tool] {
+      display: none;
+    }
+
+    .bs-tool-grid {
+      display: grid;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .bs-tool-map-col,
+    .bs-tool-side {
+      display: grid;
+      align-content: start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .bs-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .bs-locate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      flex: 0 0 auto;
+    }
+
+    .bs-locate[disabled] {
+      opacity: 0.7;
+      cursor: progress;
+    }
+
+    .bs-search {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .bs-search input {
+      width: 100%;
+      min-height: 48px;
+      box-sizing: border-box;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font: 1rem/1.3 var(--font-ui);
+      padding: 10px 12px;
+    }
+
+    .bs-search input:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent);
+      outline-offset: 1px;
+    }
+
+    .bs-tool-status {
+      margin: 0;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .bs-tool-status:empty {
+      display: none;
+    }
+
+    .bs-tool-map {
+      height: clamp(300px, 56vh, 560px);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      background: var(--surface-3);
+      overflow: hidden;
+    }
+
+    .bs-map-credit {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .bs-results-title,
+    .bs-problems legend,
+    .bs-details label {
+      margin: 0 0 8px;
+      padding: 0;
+      font-family: var(--font-ui);
+      font-weight: 780;
+    }
+
+    .bs-results-list {
+      display: grid;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bs-pick-hint {
+      margin: 0;
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--r-sm);
+      color: var(--muted);
+      padding: 14px;
+      line-height: 1.5;
+    }
+
+    .bs-pick-hint[hidden],
+    .bs-report[hidden],
+    .bs-results[hidden] {
+      display: none;
+    }
+
+    .bs-report {
+      display: grid;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--surface-2);
+      padding: 16px;
+      scroll-margin-top: 90px;
+    }
+
+    .bs-report-head {
+      display: grid;
+      gap: 4px;
+    }
+
+    .bs-report-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 760;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .bs-report-kicker span:empty {
+      display: none;
+    }
+
+    .bs-report h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 6vw, 1.8rem);
+      line-height: 1.1;
+      overflow-wrap: break-word;
+    }
+
+    .bs-report h3:focus {
+      outline: none;
+    }
+
+    .bs-report .bs-name-bg[hidden] {
+      display: none;
+    }
+
+    .bs-link-button {
+      justify-self: start;
+      min-height: 40px;
+      border: 0;
+      background: none;
+      color: var(--brand);
+      font: 700 0.9rem var(--font-ui);
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .bs-tracked-notice {
+      margin: 0;
+      border-left: 4px solid var(--bs-status);
+      border-radius: var(--r-sm);
+      background: color-mix(in srgb, var(--bs-status) 10%, var(--surface));
+      padding: 10px 12px;
+      line-height: 1.45;
+    }
+
+    .bs-tracked-notice[hidden] {
+      display: none;
+    }
+
+    .bs-tracked-notice .bs-dot {
+      margin-right: 4px;
+      vertical-align: 0.05em;
+    }
+
+    .bs-tracked-notice a {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .bs-problems {
+      margin: 0;
+      border: 0;
+      padding: 0;
+      min-width: 0;
+    }
+
+    .bs-problem-chips {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .bs-problem {
+      position: relative;
+      display: flex;
+    }
+
+    .bs-problem input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .bs-problem span {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      box-sizing: border-box;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.25;
+      padding: 8px 10px;
+    }
+
+    .bs-problem input:checked + span {
+      border-color: var(--data-places);
+      background: color-mix(in srgb, var(--data-places) 18%, var(--surface));
+    }
+
+    .bs-problem input:checked + span::before {
+      content: "✓";
+      font-weight: 900;
+    }
+
+    .bs-problem input:focus-visible + span {
+      outline: 3px solid color-mix(in srgb, var(--brand) 45%, transparent);
+      outline-offset: 2px;
+    }
+
+    .bs-details label {
+      display: block;
+    }
+
+    .bs-details textarea {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font: 1rem/1.45 var(--font-ui);
+      padding: 10px 12px;
+      resize: vertical;
+    }
+
+    .bs-details p {
+      margin: 6px 0 0;
+    }
+
+    .bs-report-error {
+      margin: 0;
+      color: var(--badge-bad-fg);
+      font-family: var(--font-ui);
+      font-weight: 760;
+    }
+
+    .bs-report-error[hidden] {
+      display: none;
+    }
+
+    .bs-send.is-waiting {
+      opacity: 0.72;
+    }
+
+    .bs-send-note,
+    .bs-send-alt {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .bs-send-alt a {
+      font-weight: 700;
+    }
+
+    .bs-send-alt a[hidden] {
+      display: none;
+    }
+
+    .bs-report .bs-draft textarea {
+      background: var(--surface);
+    }
+
+    /* ---- Tracked stops ---- */
+    .bs-section-head h2 {
+      margin: 0 0 8px;
+    }
+
+    .bs-section-head p {
+      margin: 0;
+      max-width: 64ch;
+      line-height: 1.5;
+    }
+
+    .bs-section-head .bs-district-note {
+      margin-top: 8px;
+    }
+
+    /* ---- Channels ---- */
+    .bs-channels h2 {
+      margin: 0 0 8px;
+    }
+
+    .bs-channels-lead {
+      margin: 0 0 16px;
+      max-width: 70ch;
+      line-height: 1.55;
+    }
+
+    .bs-channel-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bs-channel-list li {
+      display: grid;
+      gap: 4px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      padding: 12px 14px;
+    }
+
+    .bs-channel-list p {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .bs-channel-name {
+      font-family: var(--font-ui);
+      font-weight: 780;
+    }
+
+    .bs-channel-kind,
+    .bs-muted {
+      color: var(--muted);
+    }
+
+    .bs-channel-links a {
+      font-weight: 700;
     }
 
     .bs-summary {
@@ -633,18 +1715,14 @@ const dataHref = "/data/bus-stop-fixes.json";
       padding: 0;
     }
 
-    .bs-section {
-      padding-top: 28px;
-    }
-
-    .bs-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
+    .bs-section .bs-summary {
+      margin: 16px 0 20px;
     }
 
     .bs-cards {
       display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+      align-items: start;
       gap: 20px;
       min-width: 0;
     }
@@ -713,7 +1791,7 @@ const dataHref = "/data/bus-stop-fixes.json";
       text-transform: uppercase;
     }
 
-    .bs-card h2 {
+    .bs-card h3 {
       margin: 0;
       font-family: var(--font-display);
       font-size: clamp(1.5rem, 6vw, 1.9rem);
@@ -1014,24 +2092,6 @@ const dataHref = "/data/bus-stop-fixes.json";
       margin: 12px 0 4px;
     }
 
-    .bs-map-card {
-      margin: 0;
-      overflow: hidden;
-      border-radius: var(--r-md);
-      box-shadow: var(--shadow-card);
-    }
-
-    .bs-map {
-      height: clamp(260px, 70vw, 360px);
-      background: var(--surface-3);
-    }
-
-    .bs-map-card figcaption {
-      padding: 11px 14px;
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-    }
-
     .bs-how h2 {
       margin: 0 0 16px;
     }
@@ -1076,45 +2136,85 @@ const dataHref = "/data/bus-stop-fixes.json";
       }
     }
 
+    @media (min-width: 720px) {
+      .bs-tool {
+        padding: 22px;
+      }
+    }
+
     @media (min-width: 980px) {
-      .bs-layout {
-        grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+      .bs-tool-grid {
+        grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
         align-items: start;
       }
 
-      .bs-map-aside {
-        position: sticky;
-        top: 96px;
+      .bs-tool-map {
+        height: 560px;
       }
 
-      .bs-map {
-        height: 460px;
+      .bs-tool-side {
+        max-height: 640px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-right: 2px;
       }
     }
   </style>
 
   <style is:global>
-    /* Status marker injected through a Leaflet divIcon. */
-    .bs-map-marker {
-      position: relative;
-      display: block;
-      width: 18px;
-      height: 18px;
+    /* Result rows are built in the browser, so they need unscoped styles. */
+    .bs-results-list .bs-result {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: baseline;
+      gap: 2px 10px;
+      width: 100%;
+      min-height: 48px;
       box-sizing: border-box;
-      border: 3px solid var(--surface);
-      border-radius: 50%;
-      background: var(--bs-status, var(--brand));
-      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      padding: 8px 12px;
+      text-align: left;
       cursor: pointer;
     }
 
-    .bs-map-marker::after {
-      position: absolute;
-      inset: -14px;
-      content: "";
+    .bs-results-list .bs-result.is-tracked {
+      border-left-color: var(--bs-status);
     }
 
-    .bs-map .leaflet-control-zoom a {
+    .bs-results-list .bs-result:hover,
+    .bs-results-list .bs-result[aria-current="true"] {
+      border-color: var(--brand);
+    }
+
+    .bs-results-list .bs-result-no {
+      color: var(--muted);
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 760;
+      white-space: nowrap;
+    }
+
+    .bs-results-list .bs-result-name {
+      font-weight: 720;
+      overflow-wrap: anywhere;
+    }
+
+    .bs-results-list .bs-result-meta {
+      grid-column: 1 / -1;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .bs-results-list .bs-results-empty {
+      color: var(--muted);
+    }
+
+    .bs-tool-map .leaflet-control-zoom a {
       width: 44px;
       height: 44px;
       border-color: var(--line);

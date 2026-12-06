@@ -1,5 +1,7 @@
 import busStopFixesJson from "../../../../data/curated/bus-stop-fixes.json";
+import districtReportChannelsJson from "../../../../data/curated/district-report-channels.json";
 import { withTranslatedFields } from "../i18n/deTranslations";
+import { buildReportDraft, type ReportDraft } from "./busStopDraft";
 
 /**
  * "Спирки за оправяне": specific public-transport stops with a documented
@@ -94,6 +96,22 @@ export type BusStopFix = {
 };
 
 export const busStopFixes = withTranslatedFields(busStopFixesJson) as BusStopFix[];
+
+/** Where a resident writes about a stop: the district administration it stands in. */
+export type DistrictReportChannel = {
+  district_bg: string;
+  addressee_bg: string;
+  email: string;
+  email_source_url: string;
+  form_url: string | null;
+  checked_at: string;
+};
+
+export const districtReportChannels = districtReportChannelsJson as DistrictReportChannel[];
+
+export function channelForDistrict(district_bg: string): DistrictReportChannel | undefined {
+  return districtReportChannels.find((channel) => channel.district_bg === district_bg);
+}
 
 const statusRank = (status: StopStatus): number => STOP_STATUSES.indexOf(status);
 
@@ -216,37 +234,24 @@ export function documentingEvidence(record: BusStopFix): StopEvidence | undefine
 }
 
 /**
- * The text a resident copies into the official form. Always Bulgarian — it
- * goes to a Bulgarian administration whatever language the page is in — and
- * it never contains anything about the person sending it.
+ * The report for a tracked stop: the same Bulgarian text the report tool
+ * builds, plus the record's own wording of the problem, its request and the
+ * public link that documents it. It never contains anything about the person
+ * sending it.
  */
-export function reportDraft(record: BusStopFix): string {
+export function reportDraft(record: BusStopFix): ReportDraft {
   const { stop } = record;
   const evidence = documentingEvidence(record);
   const verified = currentCycle(record)[0];
-  const stopLine = `спирка № ${stop.code} „${stop.name_bg}“, ${stop.place_bg}`;
-  const lines = [
-    `Относно: Повредена спирка № ${stop.code} „${stop.name_bg}“ (${stop.place_bg})`,
-    "",
-    `До: ${record.channel.addressee_bg}`,
-    "",
-    "Здравейте,",
-    "",
-    `Сигнализирам за проблем на спирка на градския транспорт в район „${record.district_bg}“: ${stopLine}.`,
-    `Координати: ${stop.lat}, ${stop.lng} — ${osmNodeUrl(record)}`,
-    "",
-    `Проблем: ${record.issue_bg}`
-  ];
-  if (evidence?.url && verified) {
-    lines.push(`Проблемът е документиран публично на ${bulgarianDate(verified.date)}: ${evidence.url}`);
-  }
-  lines.push(
-    "",
-    `${record.request_bg} Ако въпросът не е във вашата компетентност, моля, препратете сигнала до ${record.authority.name_bg}.`,
-    "",
-    "Моля, уведомете ме за входящия номер на сигнала и за предприетите действия.",
-    "",
-    "С уважение,"
-  );
-  return lines.join("\n");
+  return buildReportDraft({
+    stop: { ...stop, district_bg: record.district_bg },
+    addressee_bg: record.channel.addressee_bg,
+    problems: [record.issue_bg],
+    evidenceLine:
+      evidence?.url && verified
+        ? `Проблемът е документиран публично на ${bulgarianDate(verified.date)}: ${evidence.url}`
+        : undefined,
+    request_bg: record.request_bg,
+    forwardTo_bg: record.authority.name_bg
+  });
 }
