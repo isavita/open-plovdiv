@@ -109,6 +109,8 @@ export type NeighbourhoodHistory = {
   route_ids: string[];
   getting_there_bg: string;
   getting_there_en: string;
+  /** Live timetables and official notices for the trip, shown under "Getting there". */
+  getting_there_links?: Array<{ label_bg: string; label_en: string; url: string }>;
   sources: Array<{ title: string; title_en: string; url: string; accessed_at: string }>;
   data_quality: string;
   updated_at: string;

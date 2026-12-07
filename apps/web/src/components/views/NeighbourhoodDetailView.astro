@@ -57,6 +57,10 @@ const tagline = localizedAny(neighbourhood, "tagline");
 const summary = localizedAny(neighbourhood, "summary");
 const nameOrigin = localizedAny(neighbourhood, "name_origin");
 const gettingThere = localizedAny(neighbourhood, "getting_there");
+const gettingThereLinks = (neighbourhood.getting_there_links ?? []).map((link) => ({
+  label: localizedAny(link, "label"),
+  url: link.url
+}));
 const coverageNote = localized(neighbourhood as unknown as Record<string, unknown>, "coverage_note");
 const why = localizedAny(neighbourhood, "why");
 const altNames = (neighbourhood.alt_names ?? []).map((entry) => ({
@@ -315,6 +319,15 @@ const structuredData = {
             <div class="nb-callout">
               <h3>{t.gettingThereTitle}</h3>
               <p>{gettingThere}</p>
+              {gettingThereLinks.length > 0 && (
+                <ul class="nb-trip-links">
+                  {gettingThereLinks.map((link) => (
+                    <li>
+                      <a href={link.url} target="_blank" rel="noreferrer">{link.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
 
@@ -836,6 +849,25 @@ const structuredData = {
 
     .nb-callout p {
       margin: 0;
+    }
+
+    .nb-trip-links {
+      display: grid;
+      gap: 2px;
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+    }
+
+    .nb-trip-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--brand);
+      font-weight: 700;
+      overflow-wrap: anywhere;
     }
 
     .nb-map-card {

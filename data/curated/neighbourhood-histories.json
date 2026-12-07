@@ -2301,8 +2301,30 @@
       "story-international-fair-modernity"
     ],
     "route_ids": [],
-    "getting_there_bg": "С влак до гара Филипово или с автобусите до автогара „Север“; пеша от панаира са около 25 минути на северозапад.",
-    "getting_there_en": "By train to Filipovo station or by bus to the Sever terminal; on foot it is about 25 minutes north-west of the fairgrounds.",
+    "getting_there_bg": "С влак до гара Филипово или с градските автобуси 12, 21 и 99 до спирки №57 и №72 при бившата автогара „Север“; пеша от панаира са около 25 минути на северозапад. Автогара „Север“ е закрита от 1 декември 2026 г., а междуградските ѝ линии са разпределени между автогарите „Родопи“ и „Юг“: преди пътуване проверете при превозвача откъде тръгва вашият автобус.",
+    "getting_there_en": "By train to Filipovo station, or by city buses 12, 21 and 99 to stops №57 and №72 beside the former Sever bus terminal; on foot it is about 25 minutes north-west of the fairgrounds. The Sever terminal closed on 1 December 2026 and its intercity routes were split between the Rodopi and Yug terminals: confirm your departure with the bus operator before you travel.",
+    "getting_there_links": [
+      {
+        "label_bg": "Заминаващи влакове от гара Филипово (БДЖ)",
+        "label_en": "Filipovo station departures (BDZ)",
+        "url": "https://live.bdz.bg/bg/filipovo/departures"
+      },
+      {
+        "label_bg": "Спирка №57 — пристигащи автобуси",
+        "label_en": "Stop №57 — live bus arrivals",
+        "url": "https://www.bus.plovdiv.truenorth.bg/spirka-57.html"
+      },
+      {
+        "label_bg": "Спирка №72 — пристигащи автобуси",
+        "label_en": "Stop №72 — live bus arrivals",
+        "url": "https://www.bus.plovdiv.truenorth.bg/spirka-72.html"
+      },
+      {
+        "label_bg": "Кои направления поеха автогарите „Родопи“ и „Юг“ (Община Пловдив)",
+        "label_en": "Which routes moved to the Rodopi and Yug terminals (Plovdiv Municipality)",
+        "url": "https://www.plovdiv.bg/avtogari-rodopi-i-yug-33-napravleniya/"
+      }
+    ],
     "sources": [
       {
         "title": "Уикипедия — Филипово (железопътна гара)",
@@ -2315,10 +2337,22 @@
         "title_en": "Wikipedia — Northern District, Plovdiv",
         "url": "https://bg.wikipedia.org/wiki/%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%B5%D0%BD_(%D1%80%D0%B0%D0%B9%D0%BE%D0%BD_%D0%BD%D0%B0_%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2)",
         "accessed_at": "2026-07-08"
+      },
+      {
+        "title": "Община Пловдив — Автогарите „Родопи“ и „Юг“ ще обслужват общо 33 автобусни направления",
+        "title_en": "Plovdiv Municipality — the Rodopi and Yug terminals take over 33 bus routes",
+        "url": "https://www.plovdiv.bg/avtogari-rodopi-i-yug-33-napravleniya/",
+        "accessed_at": "2026-12-07"
+      },
+      {
+        "title": "Пловдив Онлайн — Без автогара „Север“ от 1 декември",
+        "title_en": "Plovdiv Online — no Sever bus terminal from 1 December",
+        "url": "https://plovdiv-online.com/news/lica/bez-avtogara-sever-ot-1-dekemri/",
+        "accessed_at": "2026-12-07"
       }
     ],
     "data_quality": "editorial_neighbourhood_history",
-    "updated_at": "2026-07-14",
+    "updated_at": "2026-12-07",
     "why_bg": "Филипово е кварталът-възел: гарата от 1915 г. върза северния бряг към Бургас, Карлово и Панагюрище и превърна едно село в железничарски квартал. Историята му е историята на българската железница в мащаб една махала — включително автогарата „Север“, дошла през 1970 г. да я допълни.",
     "why_en": "Filipovo is the junction quarter: the 1915 station tied the north bank to Burgas, Karlovo and Panagyurishte and turned a village into a railway neighbourhood. Its story is Bulgarian railway history at mahala scale — including the Sever bus terminal that arrived in 1970 to complete it.",
     "fabric": [
@@ -2331,10 +2365,10 @@
       },
       {
         "kind": "institution",
-        "name_bg": "Автогара „Север“",
-        "name_en": "The Sever bus terminal",
-        "note_bg": "От 1970 г. — автобусната врата на северния град.",
-        "note_en": "Since 1970 — the north city's bus gate."
+        "name_bg": "Бивша автогара „Север“",
+        "name_en": "The former Sever bus terminal",
+        "note_bg": "Открита през 1970 г. и закрита от 1 декември 2026 г. Междуградските линии вече тръгват от автогарите „Родопи“ и „Юг“.",
+        "note_en": "Opened in 1970 and closed on 1 December 2026. Intercity routes now leave from the Rodopi and Yug terminals."
       },
       {
         "kind": "community",
