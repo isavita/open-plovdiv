@@ -16,7 +16,7 @@
   unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
 }
 @media (max-width: 760px) {
-  html:is([lang="bg"], [lang="uk"], [lang="ru"]):has(.food-intro, .sights-guide) {
+  html:is([lang="bg"], [lang="uk"], [lang="ru"]):has(.food-intro, .sights-guide, .trip-intro) {
     --font-serif: "Source Serif 4 Cyrillic", Georgia, "Times New Roman", serif;
   }
 }
@@ -214,7 +214,7 @@ body:has(.saved-guide[open]) { overflow: hidden; }
 .saved-guide :is(li, [data-saved-empty]) a { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 630; overflow-wrap: anywhere; }
 .saved-guide li a { flex: 1; }
 .saved-guide li svg { display: none; }
-.saved-guide li button svg, .saved-guide a.places .places, .saved-guide a.stories .stories, .saved-guide a.routes .routes, .saved-guide a.food .food { display: block; }
+.saved-guide li button svg, .saved-guide a.places .places, .saved-guide a.stories .stories, .saved-guide a.routes .routes, .saved-guide a.food .food, .saved-guide a.day-trips .day-trips { display: block; }
 .saved-map-toggle {
   width: 100%; min-height: 46px; padding: 10px 14px; margin-bottom: 12px;
   display: flex; align-items: center; gap: 10px; color: var(--brand-strong); background: var(--brand-soft);
@@ -810,6 +810,8 @@ html:not(.js) :is(.explorer-tools, .explorer-actions, .food-collections) { displ
 .sights-guide { padding-top: clamp(32px, 3.6vw, 54px); }
 .guide-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 20px; margin-bottom: 27px; }
 .guide-heading > div { min-width: 0; }
+.guide-related { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 24px; }
+.guide-related a { max-width: 100%; }
 .main .guide-heading h1 {
   margin-bottom: 0; font-size: clamp(2.45rem, 4vw, 3.9rem); max-width: none; text-wrap: balance;
   overflow-wrap: anywhere; hyphens: auto;
@@ -916,7 +918,9 @@ html:not(.js) :is(#places-load-more, .sight-actions button) { display: none; }
 @media (max-width: 640px) {
   .guide-heading { flex-wrap: wrap; margin-bottom: 18px; }
   .sights-guide { padding-top: 27px; }
-  .sights-guide .guide-heading > a { display: none; }
+  .guide-heading:has(.guide-related) { row-gap: 3px; margin-bottom: 12px; }
+  .guide-related { justify-content: flex-start; }
+  .guide-related a:first-child { display: none; }
   .main .guide-heading h1 { font-size: 2.12rem; }
   .sights-guide:where(:lang(bg), :lang(de)) .guide-heading h1 { font-size: clamp(1.72rem, 9vw, 2.12rem); }
   .sights-guide #places-route { width: 100%; min-width: 0; flex: 1; }

@@ -1,0 +1,13 @@
+---
+type Props = { id: string; alt: string; priority?: boolean; sizes?: string };
+const { id, alt, priority, sizes = "(max-width: 659px) 94vw, (max-width: 999px) 46vw, (max-width: 1300px) 31vw, 396px" } = Astro.props;
+const image = "/images/day-trips/" + id;
+---
+<picture>
+  <source media="(max-width: 480px)" type="image/avif" srcset={image + "-480.avif"} />
+  <source media="(max-width: 480px)" srcset={image + "-480.webp"} />
+  <source type="image/avif" srcset={image + "-480.avif 480w, " + image + "-960.avif 960w"} sizes={sizes} />
+  <img src={image + "-960.webp"} srcset={image + "-480.webp 480w, " + image + "-960.webp 960w"}
+    sizes={sizes} width="960" height="560" alt={alt} loading={priority ? "eager" : "lazy"}
+    fetchpriority={priority ? "high" : undefined} decoding="async" />
+</picture>

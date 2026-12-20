@@ -19,6 +19,7 @@ const urls = new Set();
 const groups = new Map();
 const files = new Map();
 const placeIds = JSON.parse(readFileSync("data/generated/history-knowledge/places.json", "utf8")).map((place) => place.id);
+const trips = JSON.parse(readFileSync("data/curated/day-trips.json", "utf8"));
 const englishPlaceNames = {
   "place-halm-na-osvoboditelite-q58079069": "Hill of the Liberators",
   "place-sveta-petka-stara-q12293078": "St Petka Stara Church",
@@ -54,7 +55,8 @@ const robots = readFileSync(resolve(root, "robots.txt"), "utf8");
 assert(robots.includes(`Sitemap: ${expectedOrigin}/sitemap.xml`), "robots.txt does not advertise the canonical sitemap");
 // Sample all locales and key page types for server-rendered metadata. Full
 // sitemap coverage above also checks every listed page exists in the build.
-for (const logicalPath of ["/", "/history", "/places", "/people", "/stories", "/routes"]) {
+const renderedPages = ["/", "/history", "/places", "/people", "/stories", "/routes", "/day-trips"];
+for (const logicalPath of renderedPages) {
   const defaultUrl = new URL(logicalPath, expectedOrigin).href;
   const alternates = JSON.parse(groups.get(defaultUrl) ?? "null");
   assert(alternates, `Missing sitemap group ${logicalPath}`);
@@ -73,6 +75,16 @@ for (const logicalPath of ["/", "/history", "/places", "/people", "/stories", "/
     }
     if (logicalPath === "/" && locale === "pt") {
       assert(html.includes("Descubra o que fazer em Plovdiv, Bulgária"), `Missing Portuguese homepage introduction: ${loc}`);
+    }
+    if (logicalPath === "/day-trips") {
+      const { document } = parseHTML(html);
+      for (const { id } of trips) {
+        const card = document.getElementById(id);
+        assert(card?.querySelector("h2")?.textContent.trim() && card.querySelector("h3 + p")?.textContent.trim(),
+          `Missing trip title or directions for ${id} on ${loc}`);
+        assert(document.querySelector(`a[data-trip-pin="${id}"][href="#${id}"]`), `Missing map link to ${id} on ${loc}`);
+        assert(card.querySelector("img")?.getAttribute("alt")?.trim(), `Missing trip photo description for ${id} on ${loc}`);
+      }
     }
     if (logicalPath === "/places") {
       const { document } = parseHTML(html);
@@ -108,4 +120,4 @@ if (existsSync(notFoundPath)) {
   const head = readFileSync(notFoundPath, "utf8").split("</head>")[0];
   assert(!head.includes('type="text/markdown"') && !head.includes('rel="describedby"'), "404 page must not advertise an unrelated Markdown alternate");
 }
-console.log(`SEO validation passed: ${urls.size} sitemap URLs, ${groups.size} reciprocal locale groups, and ${locales.length * 6} rendered pages.`);
+console.log(`SEO validation passed: ${urls.size} sitemap URLs, ${groups.size} reciprocal locale groups, and ${locales.length * renderedPages.length} rendered pages.`);

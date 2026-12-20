@@ -13,10 +13,20 @@ Bulgarian pages start at `/`. The other 14 languages use a prefix such as `/en` 
 | Find outdoor dining with meat-free dishes in the Old Town | `/en/food?collection=terrace&tag=meatFree&area=oldTown` |
 | Browse restaurants for families | `/en/food?collection=family` |
 | Share a restaurant | `/en/food#veggic` |
+| Find half-day trips by train | `/en/day-trips?time=half-day&transport=train` |
+| Open the narrow-gauge excursion | `/en/day-trips#velingrad` |
 | Browse street stories | `/en/stories?topic=streets` |
 | Open the historical map | `/en/history#landmarks` |
 
-Saving a place, walk, story or venue adds it to the current browser's list. The saved map displays sights and venues. To translate the list, the browser looks up paths in the public `/api/guide/<lang>.json` file. The site does not send the list to a service. See [privacy](privacy.md) for storage and location details.
+Saving a place, walk, story, venue or day trip adds it to the current browser's list. The saved map displays city sights and venues. Day trips have a separate regional map. To translate the list, the browser looks up paths in the public `/api/guide/<lang>.json` file. The site does not send the list to a service. See [privacy](privacy.md) for storage and location details.
+
+## Day trips
+
+- Keep [destinations](../data/curated/day-trips.json) in editorial order. Choose one practical way to get there and a half-day or full-day plan. Check the attraction, first stop, return journey and source links before updating `checked_at`. Keep prices, ratings and fixed departures out of the guide.
+- For rail trips, open both directions on [BDŽ](https://razpisanie.bdz.bg/en) and use the actual station slug. The return may require a change. Record the coordinates of the arrival station as `walk_from` when the next leg is on foot. Use `trainTaxi` for a taxi connection. A pair of nearby half-day trips can link to one another via `pair_with`.
+- Add a destination title, a detail to look for, directions and photo description in every language in [dayTrips.ts](../apps/web/src/i18n/dayTrips.ts). A shorter `pin` label can help on narrow screens. Keep station names easy to match to signs. Save a trip, switch languages and open a saved or paired destination hidden by a filter.
+- Pin locations use the destination coordinates. Adjust only the label centres in [DayTripMap.astro](../apps/web/src/components/DayTripMap.astro) to avoid collisions. Check the smallest phone layout in each language. [Terrain source and rendering notes](../apps/web/public/maps/README.md#regional-day-trip-map) explain how to regenerate the background.
+- Record the original Commons file, author, licence, links and capture year in the destination's `photo` field. Export local WebP and AVIF copies at 480 and 960 pixels wide, retaining aspect ratio and licence, under [images/day-trips](../apps/web/public/images/day-trips) as `<id>-<width>.<format>`. Check the crop in the guide and the homepage preview.
 
 ## Update a place or a meal
 

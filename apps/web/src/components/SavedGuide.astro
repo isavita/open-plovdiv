@@ -1,4 +1,5 @@
 ---
+import { dayTripText } from "@i18n/dayTrips";
 import GuideIcon from "./GuideIcon.astro";
 import { visitor } from "@i18n/visitor";
 import { ui, localizePath, type Lang } from "@i18n/utils";
@@ -23,6 +24,7 @@ const v = visitor[lang];
       <div class="actions">
         <a href={localizePath("/places", lang)}><GuideIcon name="pin" />{ui[lang].nav.places}</a>
         <a href={localizePath("/food", lang)}><GuideIcon name="food" />{v.food}</a>
+        <a href={localizePath("/day-trips", lang)}><GuideIcon name="outdoors" />{dayTripText[lang].nav}</a>
         <a href={localizePath("/routes", lang)}><GuideIcon name="route" />{v.walks}</a>
       </div>
     </div>
@@ -31,6 +33,7 @@ const v = visitor[lang];
       <li>
         <a>
           <GuideIcon name="pin" class="places" /><GuideIcon name="route" class="routes" />
+          <GuideIcon name="outdoors" class="day-trips" />
           <GuideIcon name="food" class="food" /><GuideIcon name="book" class="stories" />
           <span>{v.saved}</span>
         </a>

@@ -80,6 +80,10 @@ export function htmlToMarkdown(html, fallbackCanonical) {
     .forEach((node) => node.remove());
   // Empty-alt images are decorative, but retain nearby visible attribution.
   main.querySelectorAll('img[alt=""]').forEach((node) => node.remove());
+  // Replace the credit toggle's standalone "i" with a space so the date and
+  // photographer remain readable immediately after the image.
+  main.querySelectorAll("details.cover-credit:not(.has-label) > summary")
+    .forEach((node) => node.replaceWith(document.createTextNode(" ")));
   for (const node of main.querySelectorAll("a[href], img[src]")) {
     const attribute = node.localName === "a" ? "href" : "src";
     const value = node.getAttribute(attribute);

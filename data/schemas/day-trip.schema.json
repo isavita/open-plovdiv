@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://openplovdiv.example/schemas/day-trip.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "duration", "transport", "coordinates", "coordinate_source", "sources", "aliases", "photo", "checked_at"],
+  "properties": {
+    "id": { "$ref": "#/definitions/slug" },
+    "duration": { "enum": ["half-day", "full-day"] },
+    "transport": { "enum": ["train", "trainTaxi", "car", "bus"] },
+    "station": { "$ref": "#/definitions/slug" },
+    "pair_with": { "$ref": "#/definitions/slug" },
+    "coordinates": { "$ref": "#/definitions/point" },
+    "walk_from": { "$ref": "#/definitions/point" },
+    "coordinate_source": { "$ref": "#/definitions/link" },
+    "sources": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/definitions/link" } },
+    "aliases": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 2 } },
+    "photo": {
+      "type": "object", "additionalProperties": false,
+      "required": ["title", "credit", "page_url", "license", "license_url", "taken_year"],
+      "properties": {
+        "title": { "type": "string", "minLength": 3 },
+        "credit": { "type": "string", "minLength": 2 },
+        "page_url": { "type": "string", "format": "uri", "pattern": "^https://commons\\.wikimedia\\.org/wiki/File:" },
+        "license": { "type": "string", "pattern": "^CC (BY|BY-SA) [0-9.]+$|^CC0$|^Public domain$" },
+        "license_url": { "$ref": "#/definitions/link" },
+        "taken_year": { "type": "integer", "minimum": 1839 }
+      }
+    },
+    "checked_at": { "type": "string", "format": "date" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "transport": { "enum": ["train", "trainTaxi"] } } },
+      "then": { "required": ["station"] },
+      "else": { "not": { "required": ["station"] } }
+    },
+    {
+      "if": { "properties": { "transport": { "const": "train" } } },
+      "then": { "required": ["walk_from"] },
+      "else": { "not": { "required": ["walk_from"] } }
+    }
+  ],
+  "definitions": {
+    "point": {
+      "type": "object", "required": ["lat", "lng"], "additionalProperties": false,
+      "properties": {
+        "lat": { "type": "number", "minimum": 41, "maximum": 44 },
+        "lng": { "type": "number", "minimum": 22, "maximum": 29 }
+      }
+    },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "link": { "type": "string", "format": "uri", "pattern": "^https://" }
+  }
+}

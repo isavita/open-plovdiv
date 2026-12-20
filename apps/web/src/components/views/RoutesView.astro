@@ -9,6 +9,7 @@ import CoverCredit from "@components/CoverCredit.astro";
 import GuideIcon from "@components/GuideIcon.astro";
 import SaveButton from "@components/SaveButton.astro";
 import { visitor } from "@i18n/visitor";
+import { dayTripText } from "@i18n/dayTrips";
 import { historyKnowledgePlaces } from "@lib/data";
 import {
   formatKm,
@@ -92,7 +93,10 @@ const flags = { stepfree: t.toggleStepFree, family: t.toggleFamily, rainy: t.tog
         <h1>{t.indexTitle}</h1>
         <p class="lead">{t.indexIntro}</p>
       </div>
-      <a class="visitor-text-link" href={localizePath("/places", lang)}>{t.allPlaces} <LinkIcon /></a>
+      <div class="guide-related">
+        <a class="visitor-text-link" href={localizePath("/places", lang)}><GuideIcon name="pin" />{t.allPlaces} <LinkIcon /></a>
+        <a class="visitor-text-link" href={localizePath("/day-trips", lang)}><GuideIcon name="outdoors" />{dayTripText[lang].nav}<LinkIcon /></a>
+      </div>
     </header>
 
     <div class="walk-filters" id="route-filters" role="group" aria-label={t.filterTitle}>
@@ -351,7 +355,6 @@ const flags = { stepfree: t.toggleStepFree, family: t.toggleFamily, rainy: t.tog
     }
     @media (max-width: 760px) {
       .guide-heading { display: block; margin-bottom: 18px; }
-      .guide-heading > a { display: none; }
       .walk-filters { gap: 7px 14px; }
       .walk-filters .explorer-controls { flex: 1; min-width: 40%; }
       .walk-filters select { width: 100%; text-overflow: ellipsis; }

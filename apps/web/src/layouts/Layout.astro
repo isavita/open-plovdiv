@@ -1,6 +1,7 @@
 ---
 import "@fontsource-variable/source-sans-3/wght.css";
 import "@fontsource-variable/source-serif-4/wght.css";
+import { dayTripText } from "@i18n/dayTrips";
 import GuideIcon from "@components/GuideIcon.astro";
 import SavedGuide from "@components/SavedGuide.astro";
 import { visitor } from "@i18n/visitor";
@@ -69,7 +70,7 @@ const searchT = siteSearchUi[lang];
 const guide = visitor[lang];
 const cyrillic = ["bg", "uk", "ru"].includes(lang);
 // Prioritise the local alphabet and first photograph on directory pages.
-const cyrillicDirectory = cyrillic && ["/places", "/food"].includes(path);
+const cyrillicDirectory = cyrillic && ["/places", "/food", "/day-trips"].includes(path);
 const preloadHeadings = ["/history", "/people"].includes(path);
 
 const pageTitle = title ? `${title} · ${t.site.name}` : t.site.name;
@@ -165,6 +166,7 @@ const structuredDataJson = serializeJsonLd(
 );
 
 const footerHistory = [
+  { href: localizePath("/day-trips", lang), label: dayTripText[lang].nav, key: "day-trips" },
   { href: localizePath("/food", lang), label: guide.food, key: "food" },
   { href: localizePath("/history", lang), label: t.nav.history, key: "history" },
   { href: localizePath("/routes", lang), label: routesLabel, key: "routes" },
@@ -189,6 +191,7 @@ const footerAbout = [
 // Secondary destinations shown only inside the mobile menu, grouped so the
 // phone nav reaches every page without duplicating the 5 primary links.
 const menuExplore = [
+  { href: localizePath("/day-trips", lang), base: "/day-trips", label: dayTripText[lang].nav },
   { href: localizePath("/neighbourhoods", lang), base: "/neighbourhoods", label: neighbourhoodsLabel },
   { href: localizePath("/governance", lang), base: "/governance", label: governanceLabel },
   { href: localizePath("/mayors", lang), base: "/mayors", label: t.nav.mayors },
@@ -234,6 +237,7 @@ const chromeI18n = localeDetect
             more: visitor[code].more,
             foodShort: visitor[code].foodShort,
             nav: {
+              "day-trips": dayTripText[code].nav,
               food: visitor[code].food,
               history: l.nav.history,
               routes: routesLabels[code],

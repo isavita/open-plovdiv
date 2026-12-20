@@ -11,6 +11,7 @@ const PUBLIC_STATIC_PATHS = [
   "/overview",
   "/routes",
   "/food",
+  "/day-trips",
   "/neighbourhoods",
   "/governance",
   "/projects",

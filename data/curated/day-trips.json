@@ -1,0 +1,294 @@
+[
+  {
+    "id": "asens-fortress",
+    "duration": "half-day",
+    "transport": "trainTaxi",
+    "station": "asenovgrad",
+    "pair_with": "bachkovo",
+    "coordinates": {
+      "lat": 41.986466,
+      "lng": 24.872957
+    },
+    "coordinate_source": "https://freeplovdivtour.com/blog/asenova_krepost/",
+    "sources": [
+      "https://www.visitplovdiv.com/en/node/534",
+      "https://freeplovdivtour.com/blog/asenova_krepost/"
+    ],
+    "aliases": [
+      "Asenova krepost",
+      "Asenovgrad",
+      "Асеновград",
+      "Assen’s Fortress",
+      "Petrichka"
+    ],
+    "photo": {
+      "title": "Church of St. Bogoroditsa Petrichka (48900838516).jpg",
+      "credit": "David Stanley from Nanaimo, Canada",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Church_of_St._Bogoroditsa_Petrichka_(48900838516).jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "taken_year": 2019
+    },
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "bachkovo",
+    "duration": "half-day",
+    "transport": "bus",
+    "pair_with": "asens-fortress",
+    "coordinates": {
+      "lat": 41.942139,
+      "lng": 24.849394
+    },
+    "coordinate_source": "https://kilometri.bg/view/bachkovski-manastir",
+    "sources": [
+      "https://bachkovskimanastir.com/complex/panoramen-stenopis/",
+      "https://freeplovdivtour.com/blog/bachkovo_monastery/",
+      "https://visitplovdiv.com/en/node/9373"
+    ],
+    "aliases": [
+      "Bachkovski manastir",
+      "Bachkovo",
+      "Бачково",
+      "Родопи",
+      "Rodopi",
+      "Rhodopi"
+    ],
+    "photo": {
+      "title": "Bachkovo Monastery.jpg",
+      "credit": "Jocelyn Erskine-Kellie",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Bachkovo_Monastery.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "taken_year": 2024
+    },
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "hisarya",
+    "duration": "half-day",
+    "transport": "train",
+    "station": "hisar",
+    "walk_from": { "lat": 42.505285, "lng": 24.700712 },
+    "pair_with": "starosel",
+    "coordinates": {
+      "lat": 42.498832,
+      "lng": 24.705874
+    },
+    "coordinate_source": "https://visithisarya.com/en/places/kamilite-hisarya/",
+    "sources": [
+      "https://visithisarya.com/en/places/kamilite-hisarya/",
+      "https://visithisarya.com/bg/kakvo-da-vidim-v-hisarya/",
+      "https://visithisarya.com/en/places/jp-gara-hisarya/"
+    ],
+    "aliases": [
+      "Hisar",
+      "Hissarya",
+      "Hissar",
+      "Хисар",
+      "Kamilite",
+      "Diocletianopolis"
+    ],
+    "photo": {
+      "title": "SouthGate-Hisarya003.jpg",
+      "credit": "Gitanes232",
+      "page_url": "https://commons.wikimedia.org/wiki/File:SouthGate-Hisarya003.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "taken_year": 2022
+    },
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "wonderful-bridges",
+    "duration": "full-day",
+    "transport": "car",
+    "coordinates": {
+      "lat": 41.819662,
+      "lng": 24.581686
+    },
+    "coordinate_source": "https://www.chudnitemostove.bgsait.com/page4.html",
+    "sources": [
+      "https://visitplovdiv.com/en/node/539",
+      "https://www.chudnitemostove.bgsait.com/page4.html",
+      "https://visitchepelare.bg/bg/region-3/nashite-sela/selo-zabardo"
+    ],
+    "aliases": [
+      "Chudnite Mostove",
+      "Marvelous Bridges",
+      "Zabardo",
+      "Забърдо",
+      "Rhodope Mountains"
+    ],
+    "photo": {
+      "title": "Чудните мостове 01.JPG",
+      "credit": "Iliana Teneva",
+      "page_url": "https://commons.wikimedia.org/wiki/File:%D0%A7%D1%83%D0%B4%D0%BD%D0%B8%D1%82%D0%B5_%D0%BC%D0%BE%D1%81%D1%82%D0%BE%D0%B2%D0%B5_01.JPG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "taken_year": 2015
+    },
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "karlovo",
+    "duration": "full-day",
+    "transport": "train",
+    "station": "karlovo",
+    "walk_from": { "lat": 42.631909, "lng": 24.804808 },
+    "coordinates": {
+      "lat": 42.642662,
+      "lng": 24.802988
+    },
+    "coordinate_source": "https://oilaripi.com/page/atlas/details/863-muzej-vasil-levski-gr-karlovo",
+    "sources": [
+      "https://vlevskimuseum-bg.org/en/information-for-visitors/",
+      "https://www.starinnokarlovo.com/houses/buhalovhan",
+      "https://schedules.czech-transport.com/en/5?stop=KARLOVO_ST"
+    ],
+    "aliases": [
+      "Vasil Levski",
+      "Buhalov Han",
+      "Бухалов хан"
+    ],
+    "photo": {
+      "title": "Courtyard of Buhalov Han (Owl's Inn) - Karlovo - Bulgaria (41492175070).jpg",
+      "credit": "Adam Jones from Kelowna, BC, Canada",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Courtyard_of_Buhalov_Han_(Owl%27s_Inn)_-_Karlovo_-_Bulgaria_(41492175070).jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "taken_year": 2018
+    },
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "starosel",
+    "duration": "half-day",
+    "transport": "car",
+    "pair_with": "hisarya",
+    "coordinates": {
+      "lat": 42.511978,
+      "lng": 24.547068
+    },
+    "coordinate_source": "https://vici.org/vici/22223",
+    "sources": [
+      "https://www.visitplovdiv.com/en/node/543",
+      "https://hisarya.bg/za-obshtinata/selishta-v-obshtinata/selo-starosel/"
+    ],
+    "aliases": [
+      "Chetinyova Mogila",
+      "Chetinova",
+      "Хоризонт",
+      "Horizont",
+      "Horizon"
+    ],
+    "photo": {
+      "title": "Thracian tumulus \"Horizon\" near the village of Starosel, Bulgaria 006.jpg",
+      "credit": "Vislupus",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Thracian_tumulus_%22Horizon%22_near_the_village_of_Starosel,_Bulgaria_006.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "taken_year": 2021
+    },
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "velingrad",
+    "duration": "full-day",
+    "transport": "train",
+    "station": "velingrad-jug",
+    "walk_from": { "lat": 42.001849, "lng": 23.982008 },
+    "coordinates": {
+      "lat": 42.00079,
+      "lng": 23.98163
+    },
+    "coordinate_source": "https://www.rooms.bg/zabelejitelnost-ezeroto-kleptuza-velingrad.html",
+    "sources": [
+      "https://tic.velingrad.bg/?page_id=593",
+      "https://www.bdz.bg/en/a/brief-history-rhodope-narrow-gauge-railway",
+      "https://www.openstreetmap.org/node/542014608"
+    ],
+    "aliases": [
+      "Kleptuza",
+      "Клептуза",
+      "Velingrad-Jug",
+      "Velingrad Yug",
+      "Велинград Юг",
+      "теснолинейка",
+      "Septemvri",
+      "Rhodope railway"
+    ],
+    "photo": {
+      "title": "1965 Henschel DHG 1100 BB diesel-hydraulic locomotive, BDŽ Class 75.jpg",
+      "credit": "Oleg Yunakov",
+      "page_url": "https://commons.wikimedia.org/wiki/File:1965_Henschel_DHG_1100_BB_diesel-hydraulic_locomotive,_BD%C5%BD_Class_75.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "taken_year": 2026
+    },
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "koprivshtitsa",
+    "duration": "full-day",
+    "transport": "car",
+    "coordinates": {
+      "lat": 42.64019,
+      "lng": 24.35714
+    },
+    "coordinate_source": "https://kilometri.bg/view/kashta-muzei-oslekova-kashta-koprivshtitsa",
+    "sources": [
+      "https://koprivshtitsa-bg.com/bg/tourism/razhodki-po-kaldurumenite-ulitsi-na-koprivshtitsa.html",
+      "https://www.koprivshtitza.com/transportation.php",
+      "https://historyofbg.com/istoricheski-obiect/kalucheviqt-most/"
+    ],
+    "aliases": [
+      "Koprivštica",
+      "Koprivshtitza",
+      "Oslekov",
+      "Калъчев мост"
+    ],
+    "photo": {
+      "title": "Oslekov House 003.jpg",
+      "credit": "Vislupus",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Oslekov_House_003.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "taken_year": 2019
+    },
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "kazanlak",
+    "duration": "full-day",
+    "transport": "car",
+    "coordinates": {
+      "lat": 42.62531,
+      "lng": 25.39917
+    },
+    "coordinate_source": "https://www.100places.bg/bg/mesta/%D1%82%D1%80%D0%B0%D0%BA%D0%B8%D0%B9%D1%81%D0%BA%D0%B0-%D0%B3%D1%80%D0%BE%D0%B1%D0%BD%D0%B8%D1%86%D0%B0-uMyQrU04My92mHIHxfla",
+    "sources": [
+      "https://www.kazanlak.bg/trakiyska-grobnitsa",
+      "https://www.kazanlak.bg/premierat-na-balgariya-i-kmetat-na-kazanlak-zaedno-otkriha-noviya-muzey-na-rozata",
+      "https://whc.unesco.org/en/list/044"
+    ],
+    "aliases": [
+      "Kazanluk",
+      "Kazanlăk",
+      "Valley of the Roses",
+      "Rose Valley",
+      "Розова долина",
+      "Tyulbeto",
+      "Rose Museum"
+    ],
+    "photo": {
+      "title": "Thracian Tomb (48948077558).jpg",
+      "credit": "David Stanley from Nanaimo, Canada",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Thracian_Tomb_(48948077558).jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "taken_year": 2019
+    },
+    "checked_at": "2026-12-20"
+  }
+]

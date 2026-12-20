@@ -11,7 +11,7 @@ export function readBookmarks(value: string | null): Map<string, Bookmark> {
     if (!Array.isArray(items)) return result;
     for (const item of items) {
       if (typeof item?.path !== "string" || typeof item.title !== "string" || !item.title.trim()) continue;
-      if (!/^\/(?:(?:places|routes|stories)\/|food#)[a-z0-9-]+$/.test(item.path)) continue;
+      if (!/^\/(?:(?:places|routes|stories)\/|(?:food|day-trips)#)[a-z0-9-]+$/.test(item.path)) continue;
       result.set(item.path, { path: item.path, title: item.title, lang: String(item.lang ?? "") });
     }
   } catch {

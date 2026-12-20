@@ -10,6 +10,7 @@ import ExplorerActions from "@components/ExplorerActions.astro";
 import { field, localeForLang, localizePath, ui, type Lang } from "@i18n/utils";
 import { placeLabels } from "@i18n/discoveryLabels";
 import { visitor } from "@i18n/visitor";
+import { dayTripText } from "@i18n/dayTrips";
 import { romanizeBulgarian } from "@lib/bulgarianTransliteration";
 import { normalizeSearchText } from "@lib/searchCore";
 import { distanceMeters } from "@lib/geo";
@@ -275,7 +276,10 @@ const config = {
         <p class="guide-kicker"><GuideIcon name="pin" />{v.discover}</p>
         <h1 id="places-title">{labels.title}</h1>
       </div>
-      <a class="visitor-text-link" href={localizePath("/routes", lang)}><GuideIcon name="route" />{v.allWalks} <LinkIcon direction="right" /></a>
+      <div class="guide-related">
+        <a class="visitor-text-link" href={localizePath("/routes", lang)}><GuideIcon name="route" />{v.allWalks} <LinkIcon /></a>
+        <a class="visitor-text-link" href={localizePath("/day-trips", lang)}><GuideIcon name="outdoors" />{dayTripText[lang].nav}<LinkIcon /></a>
+      </div>
     </header>
     <div class="explorer-tools" id="places-results">
       <div class="explorer-controls">

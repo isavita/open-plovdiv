@@ -4,6 +4,9 @@ import { mediaAttribution } from "@lib/format";
 import { ptText } from "@i18n/ptUiTranslations";
 import { zhText } from "@i18n/zhUiTranslations";
 import GuideImage from "@components/GuideImage.astro";
+import DayTripImage from "@components/DayTripImage.astro";
+import { dayTripText } from "@i18n/dayTrips";
+import { dayTrips } from "@lib/dayTrips";
 import Layout from "@layouts/Layout.astro";
 import VisitorPractical from "@components/VisitorPractical.astro";
 import { ui, type Lang } from "@i18n/ui";
@@ -187,8 +190,12 @@ const stories = ["story-1928-earthquake", "story-maritsa-bridges", "story-railwa
     photo: historicalArchiveItems.find(item => item.id === story.hero.ref_id)!.media
   };
 });
+const trips = dayTripText[lang];
+const preview = dayTrips.find(trip => trip.id === "wonderful-bridges")!;
 const photoCredits = Array.from(new Map(
-  [...selections.flatMap(section => section.cards), ...routes, ...stories].map(card => [card.photo.url, { ...card.photo, label: card.title }])
+  [...selections.flatMap(section => section.cards), ...routes, ...stories,
+    { title: trips.trips[preview.id].title, photo: preview.photo }]
+    .map(card => [card.photo.page_url, { ...card.photo, label: card.title }])
 ).values());
 const path = (url: string) => localizePath(url, lang);
 ---
@@ -283,6 +290,13 @@ const path = (url: string) => localizePath(url, lang);
             </article>
           ))}
         </div>
+        <aside class="trip-preview" aria-labelledby="trips-title">
+          <div class="guide-cover">
+            <DayTripImage id={preview.id} sizes="(max-width: 600px) 96px, 185px" alt={trips.trips[preview.id].alt} />
+          </div>
+          <h2 id="trips-title"><a href={path("/day-trips")}>{trips.title}<LinkIcon /></a></h2>
+          <p>{trips.intro}</p>
+        </aside>
       </div>
     </section>
 
@@ -337,6 +351,30 @@ const path = (url: string) => localizePath(url, lang);
     </section>
   </div>
 </Layout>
+
+<style>
+  .trip-preview {
+    border-top: 1px solid var(--line);
+    padding-top: 28px; margin-top: 32px;
+    display: grid; grid-template-columns: min(25%, 185px) minmax(0, 1fr);
+    gap: 7px 25px; position: relative; align-items: center;
+  }
+  .trip-preview .guide-cover { grid-row: span 2; aspect-ratio: 1.64; }
+  .trip-preview h2 {
+    margin: 0; align-self: end; font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+    letter-spacing: -.03em; overflow-wrap: anywhere;
+  }
+  .trip-preview a { display: flex; gap: 14px; align-items: center; text-decoration: none; }
+  .trip-preview a::after { content: ""; position: absolute; inset: 12px 0 0; }
+  .trip-preview a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  .trip-preview p { margin: 0; max-width: 67ch; text-wrap: pretty; line-height: 1.45; align-self: start; }
+  @media (max-width: 600px) {
+    .trip-preview { grid-template-columns: min(27%, 96px) minmax(0, 1fr); gap: 12px 16px; }
+    .trip-preview .guide-cover { grid-row: auto; aspect-ratio: 1.18; }
+    .trip-preview h2 { align-self: center; font-size: 1.38rem; }
+    .trip-preview p { grid-column: 1 / -1; }
+  }
+</style>
 
 <script>
   import { setPressed } from "@lib/explorer";

@@ -75,6 +75,7 @@ function collectRecords() {
   const storyGalleries = readJson("data/curated/story-galleries.json");
   const stories = readJson("data/curated/story-longreads.json");
   const foodPhotos = readJson("apps/web/src/lib/foodPhotos.json");
+  const dayTrips = readJson("data/curated/day-trips.json");
   const communityPhotos = readJson("apps/web/src/lib/communityPhotos.json");
   const neighbourhoods = readJson("data/curated/neighbourhood-histories.json");
   const cityArchive = readJson("data/curated/city-archive.json");
@@ -124,6 +125,9 @@ function collectRecords() {
 
   for (const [id, photo] of Object.entries(foodPhotos)) {
     addMediaRecord(records, `food:${id}`, photo, path.join(root, "apps/web/public/images/food", `${id}-720.avif`));
+  }
+  for (const { id, photo } of dayTrips) {
+    addMediaRecord(records, `day-trip:${id}`, photo, path.join(root, "apps/web/public/images/day-trips", `${id}-960.webp`));
   }
 
   for (const neighbourhood of neighbourhoods) {

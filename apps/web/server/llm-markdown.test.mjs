@@ -36,6 +36,17 @@ describe("LLM Markdown page conversion", () => {
     expect(markdown).not.toMatch(/Site header|Site footer|Page navigation|secret script|ornament|hidden content/);
   });
 
+  it("keeps day trip credits readable without the icon or interactive filters", () => {
+    const trip = '<form><button>Half a day</button><button>Full day</button></form>' +
+      '<picture><img src="/church.jpg" alt="Church"></picture><details class="cover-credit"><summary>i</summary>' +
+      '<span>2019 · <a href="/photo">Photographer</a></span></details>' +
+      '<details class="cover-credit has-label"><summary>Example photo</summary><span>Credit</span></details>';
+    const { markdown } = htmlToMarkdown(html.replace("</main>", trip + "</main>"));
+    expect(markdown).toContain("![Church](https://example.org/church.jpg) 2019 · [Photographer](https://example.org/photo)");
+    expect(markdown).toContain("Example photo");
+    expect(markdown).not.toContain("Half a day");
+  });
+
   it("links to a same-origin Chinese alternate as Markdown", () => {
     const source = html.replace("</head>", '<link rel="alternate" hreflang="zh" href="https://example.org/zh/history/"></head>');
     expect(htmlToMarkdown(source).markdown).toContain("[Simplified Chinese (简体中文)](https://example.org/zh/history/index.md)");

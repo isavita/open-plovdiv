@@ -51,6 +51,16 @@ describe("universal site search", () => {
     expect(rankSiteSearch(bg.items, "Dzhumaya", 6).map(item => item.href)).toContain("/food#dzhumaya");
   });
 
+  it("finds day trips by name, local signage and landmarks", () => {
+    const index = buildSiteSearchIndex("en");
+    const best = (query: string) => rankSiteSearch(index.items, query, 1)[0]?.href;
+    expect(best("day trips")).toBe("/en/day-trips");
+    expect(best("Асенова крепост")).toBe("/en/day-trips#asens-fortress");
+    expect(best("Bachkovo")).toBe("/en/day-trips#bachkovo");
+    expect(best("Клептуза")).toBe("/en/day-trips#velingrad");
+    expect(best("Rose Museum")).toBe("/en/day-trips#kazanlak");
+  });
+
   it("finds family activities by the attraction and the station name", () => {
     const index = buildSiteSearchIndex("en");
     const top = (query: string) => rankSiteSearch(index.items, query, 5).map(item => item.href);

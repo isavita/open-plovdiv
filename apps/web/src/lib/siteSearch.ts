@@ -1,5 +1,7 @@
 import { placeLabels, storyLabels } from "../i18n/discoveryLabels";
 import { visitor } from "../i18n/visitor";
+import { dayTripText } from "../i18n/dayTrips";
+import { dayTrips, describeTrip } from "./dayTrips";
 import { dining } from "../i18n/dining";
 import { collectionTitle, describeFood, foodCollections, foodStops, foodTagLabel } from "./food";
 import { discoveryGroups } from "./placeDiscovery";
@@ -208,6 +210,8 @@ function buildPageItems(lang: Lang): SiteSearchItem[] {
     ["/", t.site.name, visitor[lang].intro, [t.nav.home, visitor[lang].guide]],
     ["/history", t.nav.history, t.history?.lead ?? fallback],
     ["/routes", routes.indexTitle, routes.indexLead],
+    ["/day-trips", dayTripText[lang].title, dayTripText[lang].intro,
+      [dayTripText[lang].nav, "excursions day trip еднодневни екскурзии около Пловдив"]],
     ["/food", visitor[lang].eat, visitor[lang].foodLead,
       [visitor[lang].food, visitor[lang].breakfast, visitor[lang].cafes, visitor[lang].meals,
        "храна кафе food eat coffee cafés cafe vegetarian vegan"]],
@@ -238,7 +242,8 @@ function buildPageItems(lang: Lang): SiteSearchItem[] {
         title: String(title),
         description: String(description),
         href: localizePath(path, lang),
-        titleAliases: path === "/food" ? [...dining[lang].queries, ...dining.en.queries, ...dining.bg.queries] : undefined,
+        titleAliases: path === "/food" ? [...dining[lang].queries, ...dining.en.queries, ...dining.bg.queries]
+          : path === "/day-trips" ? [dayTripText[lang].nav, dayTripText.en.nav, dayTripText.bg.nav] : undefined,
         aliases
       },
       lang
@@ -293,6 +298,22 @@ export function buildSiteSearchIndex(lang: Lang): SiteSearchIndex {
       aliases: entry.aliases
     }, lang);
     items.push({ ...item, typeLabel: visitor[lang].food });
+  }
+
+  for (const trip of dayTrips) {
+    const entry = describeTrip(trip, lang);
+    const item = makeItem({
+      id: "day-trip:" + entry.id,
+      kind: "place",
+      title: entry.title,
+      description: entry.see,
+      href: localizePath(entry.path, lang),
+      meta: entry.transportLabel,
+      titleAliases: [entry.sign, romanizeBulgarian(entry.sign), ...entry.aliases,
+        ...Object.values(dayTripText).map(text => text.trips[trip.id].title)],
+      aliases: [entry.travel, dayTripText[lang].nav, dayTripText.en.trips[trip.id].see]
+    }, lang);
+    items.push({ ...item, typeLabel: dayTripText[lang].nav });
   }
 
   for (const route of walkingRoutes) {

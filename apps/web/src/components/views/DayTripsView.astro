@@ -1,0 +1,307 @@
+---
+import Layout from "@layouts/Layout.astro";
+import GuideIcon from "@components/GuideIcon.astro";
+import DayTripImage from "@components/DayTripImage.astro";
+import DayTripMap from "@components/DayTripMap.astro";
+import CoverCredit from "@components/CoverCredit.astro";
+import SaveButton from "@components/SaveButton.astro";
+import LinkIcon from "@components/LinkIcon.astro";
+import { dayTripText } from "@i18n/dayTrips";
+import { visitor } from "@i18n/visitor";
+import { localizePath, localeForLang, ui, type Lang } from "@i18n/utils";
+import { dayTrips, describeTrip } from "@lib/dayTrips";
+import { routeDurationBandLabels, routeLabels } from "@lib/routeLabels";
+
+const { lang } = Astro.props as { lang: Lang };
+const text = dayTripText[lang];
+const v = visitor[lang];
+const durations = routeDurationBandLabels(lang);
+const locale = localeForLang(lang);
+const cap = (s: string) => s.slice(0, 1).toLocaleUpperCase(locale) + s.slice(1);
+const entries = dayTrips.map(trip => describeTrip(trip, lang));
+const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
+const photo = (id: string) => "/images/day-trips/" + id + "-960.webp";
+const structuredData = {
+  "@type": "ItemList",
+  name: text.title,
+  itemListOrder: "https://schema.org/ItemListUnordered",
+  itemListElement: entries.map((trip, i) => ({
+    "@type": "ListItem", position: i + 1,
+    item: {
+      "@type": "TouristDestination", name: trip.title, description: trip.see,
+      url: new URL(localizePath(trip.path, lang), Astro.site ?? Astro.url).href,
+      image: new URL(photo(trip.id), Astro.site ?? Astro.url).href,
+      geo: { "@type": "GeoCoordinates", latitude: trip.coordinates.lat, longitude: trip.coordinates.lng }
+    }
+  }))
+};
+---
+
+<Layout lang={lang} path="/day-trips" title={text.title} description={text.intro} loadJapaneseWebfont={false}
+  image={photo(entries[0].id)} imageAlt={entries[0].alt} structuredData={structuredData}>
+  <link slot="preload" rel="preload" href="/maps/day-trips-680.avif" as="image" type="image/avif"
+    media="(max-width: 520px)" fetchpriority="high" />
+  <div class="container day-trips">
+    <header class="trip-intro" id="trip-map">
+      <div>
+        <p class="guide-kicker"><GuideIcon name="outdoors" />{v.country} · {v.guide}</p>
+        <h1>{text.title}</h1>
+        <p class="trip-lead">{text.intro}</p>
+        <p class="trip-plan"><GuideIcon name="train" />{text.plan}</p>
+      </div>
+      <DayTripMap lang={lang} />
+    </header>
+
+    <form class="trip-tools" aria-label={v.filters}>
+      <div class="guide-chips" role="group" aria-label={routeLabels(lang).filterLength}>
+        <button type="button" data-length="" aria-pressed="true">{v.all}</button>
+        {(["half-day", "full-day"] as const).map(length => (
+          <button type="button" data-length={length} aria-pressed="false">{cap(durations[length])}</button>
+        ))}
+      </div>
+      <select id="trip-transport" aria-label={text.any}>
+        <option value="">{text.any}</option>
+        {(["train", "bus", "car"] as const).map(mode => <option value={mode}>{text[mode]}</option>)}
+      </select>
+      <span role="status" aria-live="polite" aria-atomic="true">
+        <span class="results-label">{v.results}</span>
+        <strong id="trip-count">{entries.length}</strong>
+        <span class="results-total" aria-hidden="true"> / {entries.length}</span>
+      </span>
+      <button id="trip-reset" class="explorer-reset" type="button" title={v.reset} aria-label={v.reset} hidden>
+        <span>{v.reset}</span><GuideIcon name="close" />
+      </button>
+    </form>
+
+    <p role="status" id="trip-empty" hidden>{text.empty}</p>
+    <div class="trip-grid">
+      {entries.map((entry, index) => (
+        <article class="trip" id={entry.id} tabindex="-1" data-duration={entry.duration} data-mode={entry.mode}
+          aria-labelledby={entry.id + "-title"}>
+          <div class="guide-cover">
+            <DayTripImage id={entry.id} alt={entry.alt} priority={index === 0} />
+            <SaveButton lang={lang} path={entry.path} title={entry.title} />
+            <CoverCredit lang={lang} photo={entry.photo} />
+          </div>
+          <div class="trip-meta">
+            <span><GuideIcon name="clock" />{cap(durations[entry.duration])}</span>
+            <span><GuideIcon name={entry.mode} />{entry.transportLabel}</span>
+          </div>
+          <h2 id={entry.id + "-title"}><a href={"#" + entry.id}>{entry.title}</a></h2>
+          {lang !== "bg" && entry.title !== entry.sign && <p class="trip-sign" lang="bg">{entry.sign}</p>}
+          <p class="trip-see">{entry.see}</p>
+          <section class="trip-travel">
+            <h3>{text.getting}</h3>
+            <p>{entry.travel}</p>
+            <div class="trip-actions">
+              {entry.timetable && (
+                <>
+                  <a href={entry.timetable.outbound} target="_blank" rel="noreferrer">{text.outbound}<LinkIcon direction="up-right" /></a>
+                  <a href={entry.timetable.inbound} target="_blank" rel="noreferrer">{text.returnTrain}<LinkIcon direction="up-right" /></a>
+                </>
+              )}
+              {entry.mode === "bus" && (
+                <a href="https://www.google.com/maps/search/?api=1&query=Rodopi+Bus+Station%2C+Plovdiv%2C+Bulgaria" target="_blank" rel="noreferrer">
+                  {text.busStation}<LinkIcon direction="up-right" />
+                </a>
+              )}
+              {entry.walk && (
+                <a href={entry.walk} target="_blank" rel="noreferrer"><GuideIcon name="directions" />{text.walk}</a>
+              )}
+              {entry.drive && (
+                <a href={entry.drive} target="_blank" rel="noreferrer"><GuideIcon name="directions" />{v.directions}</a>
+              )}
+              <a href={entry.map} target="_blank" rel="noreferrer"><GuideIcon name="pin" />{v.showMap}</a>
+            </div>
+          </section>
+          {entry.pair_with && (
+            <p class="trip-pair">{text.combine} <a href={"#" + entry.pair_with}>{text.trips[entry.pair_with].title}<LinkIcon /></a></p>
+          )}
+        </article>
+      ))}
+    </div>
+    <footer class="trip-footer">
+      <a class="visitor-text-link" href="#trip-map"><GuideIcon name="map" />{text.mapLabel}</a>
+      <details>
+        <summary>{ui[lang].footer.sources}</summary>
+        <ul>
+          {entries.map(entry => (
+            <li>
+              <strong>{entry.title}</strong>
+              {entry.sources.map((source, index) => (
+                <a href={source} rel="noreferrer" target="_blank">{index + 1}. {new URL(source).hostname.replace(/^www\./, "")}<LinkIcon direction="up-right" /></a>
+              ))}
+              <small>{v.verified} <time datetime={entry.checked_at}>{date.format(new Date(entry.checked_at))}</time></small>
+            </li>
+          ))}
+        </ul>
+        <p><a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noreferrer">Mapzen</a> · Copernicus EU-DEM © European Union · USGS (SRTM, GMTED2010) · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a></p>
+      </details>
+    </footer>
+  </div>
+
+  <script>
+    import { setPressed, updateQuery } from "@lib/explorer";
+    const tools = document.querySelector<HTMLElement>(".trip-tools")!;
+    const lengths = Array.from(tools.querySelectorAll<HTMLButtonElement>("[data-length]"));
+    const mode = tools.querySelector<HTMLSelectElement>("#trip-transport")!;
+    const reset = tools.querySelector<HTMLButtonElement>("#trip-reset")!;
+    const count = tools.querySelector<HTMLElement>("#trip-count")!;
+    const empty = document.querySelector<HTMLElement>("#trip-empty")!;
+    const cards = Array.from(document.querySelectorAll<HTMLElement>(".trip-grid > article"));
+    const pins = new Map(Array.from(document.querySelectorAll<HTMLElement>("[data-trip-pin]"), pin => [pin.dataset.tripPin, pin] as const));
+    let duration = "";
+
+    function display() {
+      for (const chip of lengths) setPressed(chip, chip.dataset.length === duration);
+      let visible = 0;
+      for (const card of cards) {
+        card.hidden = !!((duration && card.dataset.duration !== duration) || (mode.value && card.dataset.mode !== mode.value));
+        pins.get(card.id)?.toggleAttribute("data-filtered", card.hidden);
+        if (!card.hidden) visible++;
+      }
+      count.textContent = String(visible);
+      empty.hidden = visible > 0;
+      reset.hidden = !duration && !mode.value;
+    }
+
+    function filter() {
+      display();
+      updateQuery({ time: duration, transport: mode.value }, "");
+    }
+
+    // A map link, saved trip or pairing must reveal its target even if a
+    // previous filter would have excluded it. Preserve other query parameters.
+    function restore() {
+      const params = new URLSearchParams(location.search);
+      duration = lengths.find(chip => chip.dataset.length === params.get("time"))?.dataset.length ?? "";
+      mode.value = params.get("transport") ?? "";
+      if (mode.selectedIndex < 0) mode.value = "";
+      const target = cards.find(card => "#" + card.id === location.hash);
+      if (target) {
+        if (duration && duration !== target.dataset.duration) duration = "";
+        if (mode.value && mode.value !== target.dataset.mode) mode.value = "";
+        updateQuery({ time: duration, transport: mode.value });
+      }
+      display();
+      if (target) {
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: "start" });
+      }
+    }
+
+    for (const chip of lengths) chip.addEventListener("click", () => {
+      duration = chip.dataset.length!;
+      filter();
+    });
+    mode.addEventListener("change", filter);
+    reset.addEventListener("click", () => {
+      duration = mode.value = "";
+      filter();
+      lengths[0].focus({ preventScroll: true });
+    });
+    window.addEventListener("hashchange", restore);
+    window.addEventListener("pageshow", e => { if (e.persisted) restore(); });
+    restore();
+  </script>
+</Layout>
+
+<style>
+  .day-trips { padding-block: clamp(26px, 4vw, 52px) 64px; }
+  .trip-intro {
+    display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1fr);
+    align-items: center; gap: clamp(22px, 5vw, 72px);
+    scroll-margin-top: 104px;
+  }
+  .trip-intro h1 {
+    margin: 14px 0 18px; font-size: clamp(2.6rem, 4.75vw, 4.35rem);
+    line-height: 1.04; letter-spacing: -.045em;
+    font-weight: 610; color: var(--ink-deep); text-wrap: balance; overflow-wrap: anywhere;
+  }
+  .trip-intro p, .trip p { margin: 0; }
+  .trip-lead { font-size: clamp(1.1rem, 1.7vw, 1.31rem); line-height: 1.42; color: var(--ink-2); text-wrap: pretty; }
+  .trip-intro .trip-plan {
+    margin-top: 22px; display: flex; align-items: flex-start; gap: 10px;
+    max-width: 47ch; font-size: 1rem; color: var(--muted); line-height: 1.4;
+  }
+  .trip-plan :global(svg) { color: var(--brand); margin-top: 2px; }
+  .trip-tools {
+    margin-top: clamp(24px, 3.3vw, 46px); padding: 18px 0;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 15px; border-top: 1px solid var(--line);
+  }
+  :global(html:not(.js)) .trip-tools { display: none; }
+  .trip-tools [role="status"] { margin-left: auto; color: var(--muted); }
+  .results-total { display: none; }
+  .trip-tools strong { margin-left: 3px; font-weight: 700; color: var(--ink); }
+  .trip-tools .guide-chips { margin-bottom: 0; }
+  .trip-tools select {
+    min-height: 44px; padding: 8px 10px 8px 14px; font: 620 1rem/1.2 var(--font-ui);
+    color: var(--ink); border: 1px solid var(--line); border-radius: 12px; background-color: var(--surface); cursor: pointer;
+  }
+  .trip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 42px 26px; margin-top: 6px; }
+  .trip { min-width: 0; scroll-margin-top: 115px; overflow-wrap: anywhere; border-radius: 15px; }
+  .trip:target { outline: 2px solid var(--brand); outline-offset: 8px; }
+  .trip .guide-cover { aspect-ratio: 12 / 7; }
+  .trip:not(:first-child) .guide-cover { content-visibility: auto; }
+  .trip .guide-cover :global(.save-button) { position: absolute; right: 10px; top: 10px; }
+  .trip-meta, .trip-meta span, .trip-actions, .trip-actions a { display: flex; align-items: center; }
+  .trip-meta {
+    flex-wrap: wrap; gap: 4px 18px; color: var(--accent);
+    line-height: 1.26; margin-block: 16px 9px; font-size: .97rem; font-weight: 670;
+  }
+  .trip-meta span { gap: 6px; }
+  .trip-meta span + span { color: var(--brand); }
+  .trip h2 {
+    margin: 0; font: 630 clamp(1.43rem, 2.3vw, 1.78rem)/1.15 var(--font-serif);
+    letter-spacing: -.03em; text-wrap: balance;
+  }
+  .trip h2 a { color: var(--ink-deep); text-decoration: none; }
+  .trip h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .trip .trip-sign { font-size: .96rem; margin-top: 3px; color: var(--muted); }
+  .trip .trip-see { margin-block: 11px 17px; font-size: 1.06rem; line-height: 1.47; text-wrap: pretty; }
+  .trip-travel { border-top: 1px solid var(--line); padding-top: 15px; }
+  .trip-travel h3 { margin: 0 0 4px; font: 690 1.02rem/1.35 var(--font-ui); letter-spacing: 0; }
+  .trip-travel p { color: var(--ink-2); font-size: 1rem; line-height: 1.48; text-wrap: pretty; }
+  .trip-actions { margin-top: 9px; gap: 2px 15px; flex-wrap: wrap; }
+  .trip-actions a { min-height: 42px; font-size: .95rem; font-weight: 650; gap: 4px; }
+  .trip-actions a :global(.link-icon) { margin: 0; width: .96em; height: .96em; }
+  .trip .trip-pair { font-size: .94rem; line-height: 1.4; color: var(--muted); margin-top: 5px; }
+  .trip-pair a { font-weight: 650; }
+  .trip-pair a :global(.link-icon) { vertical-align: -.17em; margin-left: .2em; }
+  .trip-footer { display: flex; flex-direction: column; gap: 20px; margin-top: 40px; border-top: 1px solid var(--line); padding-top: 24px; }
+  .trip-footer summary { font-weight: 650; cursor: pointer; width: fit-content; min-height: 44px; }
+  .trip-footer ul { list-style: none; margin: 0; padding: 0; }
+  .trip-footer li { display: flex; gap: 6px 16px; align-items: baseline; flex-wrap: wrap; padding-block: 10px; }
+  .trip-footer small, .trip-footer p { color: var(--muted); font-size: .92rem; }
+  @media (max-width: 999px) {
+    .trip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 830px) {
+    .trip-intro { grid-template-columns: minmax(0, 1fr); gap: 19px; }
+    .trip-intro h1 { font-size: clamp(2.12rem, 7.8vw, 3rem); margin: 10px 0; }
+    .trip-intro .trip-plan { max-width: none; margin-top: 12px; }
+    .trip-intro :global(.trip-map) { width: min(100%, 620px); justify-self: center; }
+    .trip-grid { gap: 28px 22px; }
+    .trip { scroll-margin-top: 92px; }
+  }
+  @media (max-width: 659px) {
+    .trip-grid { grid-template-columns: minmax(0, 1fr); }
+    .trip h2 { font-size: 1.6rem; }
+    .trip-tools { margin-top: 18px; border: none; padding: 0 0 10px; gap: 10px; }
+    .trip-tools .guide-chips { width: 100%; gap: 6px; flex-wrap: nowrap; }
+    .trip-tools .guide-chips button { flex: auto; font-size: .94rem; white-space: normal; padding-inline: 7px; }
+    .trip-tools select { max-width: 100%; }
+    .trip-tools #trip-reset { width: 44px; min-height: 44px; justify-content: center; border-radius: 50%; background: var(--brand-soft); }
+    #trip-reset span { display: none; }
+    .results-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .results-total { display: inline; }
+    .trip + .trip { border-top: 1px solid var(--line); border-radius: 0; padding-top: 28px; }
+    .trip:target { outline: none; }
+    .trip:target h2 a { color: var(--brand); }
+    .trip:target .guide-cover { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--brand); }
+  }
+  @media print {
+    .trip-tools, .trip-footer > a { display: none; }
+    .trip { break-inside: avoid; }
+  }
+</style>

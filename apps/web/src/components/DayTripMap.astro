@@ -1,0 +1,118 @@
+---
+import { dayTripText } from "@i18n/dayTrips";
+import { localeForLang, type Lang } from "@i18n/utils";
+import { dayTrips, mapPosition } from "@lib/dayTrips";
+import { visitorGuide } from "@lib/visitorGuide";
+import { displayDistance } from "@lib/geo";
+import bounds from "@lib/dayTripBounds.json";
+
+const { lang } = Astro.props as { lang: Lang };
+const text = dayTripText[lang];
+// Label centres in percent. Only the labels move away from the actual pins.
+const labels: Record<string, [number, number]> = {
+  koprivshtitsa: [18.5, 16], karlovo: [50.5, 7], kazanlak: [86, 28],
+  starosel: [30, 34], hisarya: [65, 32], velingrad: [18, 60],
+  "asens-fortress": [81.5, 61], bachkovo: [76, 78.5], "wonderful-bridges": [25, 87]
+};
+const pins = dayTrips.map(({ id, coordinates }) => {
+  const { title, pin } = text.trips[id];
+  const [x, y] = labels[id];
+  return { id, title, label: pin ?? title, x, y, point: mapPosition(coordinates) };
+});
+const city = mapPosition({ lat: 42.147, lng: 24.75 });
+const widthKm = (bounds.east - bounds.west) * 111.32 * Math.cos((bounds.north + bounds.south) * Math.PI / 360);
+---
+<nav class="trip-map" aria-label={text.mapLabel}>
+  <picture>
+    <source media="(max-width: 520px)" type="image/avif" srcset="/maps/day-trips-680.avif" />
+    <source media="(max-width: 520px)" srcset="/maps/day-trips-680.webp" />
+    <img src="/maps/day-trips-680.webp" srcset="/maps/day-trips-680.webp 680w, /maps/day-trips-1360.webp 1360w"
+      sizes="(max-width: 830px) 94vw, (max-width: 1300px) 51vw, 670px" width="680" height="400"
+      alt="" decoding="async" fetchpriority="high" />
+  </picture>
+  <svg class="leader-lines" viewBox="0 0 680 400" aria-hidden="true" focusable="false">
+    {pins.map(({ x, y, point }) => (
+      <line x1={point.x * 6.8} y1={point.y * 4} x2={(x * .84 + point.x * .16) * 6.8} y2={(y * .84 + point.y * .16) * 4} />
+    ))}
+  </svg>
+  <span class="trip-city" style={`left:${city.x}%;top:${city.y}%`}>{visitorGuide(lang).city}</span>
+  {pins.map(({ id, label, x, y, point, title }) => (
+    <a class="trip-label" href={"#" + id} data-trip-pin={id} aria-label={title.includes(label) ? title : label + " · " + title}
+      style={`left:${x}%;top:${y}%`}>
+      <span class="trip-point" aria-hidden="true"
+        style={`left:calc(50% + ${(point.x - x).toFixed(3)}cqw);top:calc(50% + ${((point.y - y) / 1.7).toFixed(3)}cqw)`}></span>
+      <span class="trip-name">{label}</span>
+    </a>
+  ))}
+  <span class="scale" aria-hidden="true" style={`width:${2000 / widthKm}%`}>{displayDistance(20000, localeForLang(lang))}</span>
+  <svg class="north" viewBox="0 0 30 60" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M10 15V3h1.9l6.3 9V3H20v12h-1.9l-6.3-9v9Z" />
+    <path d="M15 21 28 56 15 48 2 56Z" fill="#fff8e5" stroke="currentColor" stroke-width="1.5" />
+    <path d="M15 21 28 56 15 48Z" />
+  </svg>
+</nav>
+
+<style>
+  .trip-map {
+    position: relative;
+    container-type: inline-size;
+    isolation: isolate;
+    aspect-ratio: 17 / 10;
+    background: #f8e7bf;
+    border-radius: var(--r-lg);
+    color: #173f3a;
+    font-family: var(--font-ui);
+    box-shadow: inset 0 0 0 1px #22352618;
+  }
+  .trip-map picture { border-radius: inherit; }
+  .trip-map img, .leader-lines {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    border-radius: inherit; pointer-events: none; z-index: -1;
+  }
+  .leader-lines { stroke: #22433ec9; stroke-width: 1.6; }
+  .trip-map a { color: inherit; text-decoration: none; }
+  .trip-label, .trip-point, .trip-city {
+    position: absolute; transform: translate(-50%, -50%); text-align: center;
+  }
+  .trip-label {
+    display: grid; place-items: center;
+    min-height: 28px; max-width: 34%;
+    font-size: clamp(.7rem, 3.15cqw, 1.02rem); font-weight: 680;
+    line-height: 1.12; letter-spacing: -.015em;
+    isolation: isolate; border-radius: 6px;
+    width: max-content; text-wrap: balance;
+  }
+  .trip-name {
+    min-width: 0; padding: .18em 1.25cqw; border-radius: 6px;
+    background: #fffaf0f2; box-shadow: 0 1px 3px #24393229;
+  }
+  .trip-label[data-trip-pin="koprivshtitsa"] { max-width: 31cqw; }
+  .trip-map a[data-filtered] .trip-name { background: #fffaf0a8; box-shadow: none; }
+  .trip-map a[data-filtered] .trip-point { background: #6b6b60; }
+  .trip-map a:is(:hover, :focus-visible) { color: white; z-index: 2; }
+  .trip-map a:is(:hover, :focus-visible) .trip-name { background: #104944; box-shadow: 0 0 0 2px #fff8ef; }
+  .trip-map a:focus-visible { outline: none; }
+  .trip-point, .trip-city::after {
+    width: clamp(6px, 1.75cqw, 11px); aspect-ratio: 1;
+    border-radius: 50%; background: #b23e1b; box-shadow: 0 0 0 1.5px #fffbea, 0 1px 4px #20322d8f;
+  }
+  .trip-city {
+    font: 670 clamp(.89rem, 4.15cqw, 1.6rem)/1.15 var(--font-serif);
+    letter-spacing: -.04em; transform: translate(-50%, -100%); white-space: nowrap;
+    padding-bottom: 2.5cqw; text-shadow: 0 1px 2px #fffdf1;
+  }
+  .trip-city::after {
+    content: ""; position: absolute; bottom: 0; left: 50%;
+    transform: translate(-50%, 50%); background: #104944;
+    width: 2.3cqw; box-shadow: 0 0 0 2px #fffaf0, 0 0 0 3px #104944;
+  }
+  .north { position: absolute; top: 31%; left: 4%; width: 4.3%; }
+  .scale {
+    position: absolute; bottom: 3.5%; right: 4%; border-bottom: 2px solid;
+    text-align: center; padding-bottom: 2px; white-space: nowrap;
+    font-size: clamp(.63rem, 2.7cqw, .85rem); font-weight: 700;
+  }
+  .scale::before, .scale::after { content: ""; position: absolute; bottom: 0; width: 2px; height: 4px; background: currentColor; }
+  .scale::before { left: 0; }
+  .scale::after { right: 0; }
+</style>
