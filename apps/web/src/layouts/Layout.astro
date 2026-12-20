@@ -68,9 +68,9 @@ const t = ui[lang];
 const searchT = siteSearchUi[lang];
 const guide = visitor[lang];
 const cyrillic = ["bg", "uk", "ru"].includes(lang);
-// On the sights list, prioritise the local alphabet and the first photograph.
-const cyrillicPlaces = cyrillic && path === "/places";
-const preloadHeadings = ["/history", "/people"].includes(path) || (cyrillic && path === "/food");
+// Prioritise the local alphabet and first photograph on directory pages.
+const cyrillicDirectory = cyrillic && ["/places", "/food"].includes(path);
+const preloadHeadings = ["/history", "/people"].includes(path);
 
 const pageTitle = title ? `${title} · ${t.site.name}` : t.site.name;
 const fullPageDescription = description ?? t.site.tagline;
@@ -267,9 +267,9 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <slot name="preload" />
-    {!cyrillicPlaces && <link rel="preload" as="font" type="font/woff2" href={latinTextFont} crossorigin="anonymous" />}
+    {!cyrillicDirectory && <link rel="preload" as="font" type="font/woff2" href={latinTextFont} crossorigin="anonymous" />}
     {cyrillic && <link rel="preload" as="font" type="font/woff2" href={cyrillicTextFont} crossorigin="anonymous" />}
-    {(preloadHeadings || cyrillicPlaces) && cyrillic && (
+    {(preloadHeadings || cyrillicDirectory) && cyrillic && (
       <link rel="preload" as="font" type="font/woff2" href={cyrillicHeadingFont} crossorigin="anonymous" />
     )}
     {preloadHeadings && !["zh", "ja", "el"].includes(lang) && (

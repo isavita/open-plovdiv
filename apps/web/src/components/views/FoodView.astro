@@ -1,20 +1,22 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import GuideIcon from "@components/GuideIcon.astro";
-import SaveButton from "@components/SaveButton.astro";
+import FoodCard from "@components/FoodCard.astro";
+import FoodCollections from "@components/FoodCollections.astro";
 import LinkIcon from "@components/LinkIcon.astro";
 import MapPanel from "@components/MapPanel.astro";
 import ExplorerActions from "@components/ExplorerActions.astro";
 import { visitorGuide } from "@lib/visitorGuide";
 import { visitor } from "@i18n/visitor";
+import { placeLabels } from "@i18n/discoveryLabels";
+import { dining } from "@i18n/dining";
 import { field, localeForLang, localizePath, ui, type Lang } from "@i18n/utils";
-import { foodStops, foodAreas, foodTags, describeFood, foodIcon } from "@lib/food";
-import { walkingDirections } from "@lib/geo";
+import { foodStops, foodAreas, foodTypes, describeFood, foodIcon, foodSearchText } from "@lib/food";
 import { historyKnowledgePlaces } from "@lib/data";
-import { normalizeSearchText } from "@lib/searchCore";
 
 const { lang } = Astro.props as { lang: Lang };
 const v = visitor[lang];
+const city = visitorGuide(lang).city;
 const locale = localeForLang(lang);
 const entries = foodStops.map(stop => describeFood(stop, lang));
 const formatDate = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
@@ -22,22 +24,28 @@ const origins = historyKnowledgePlaces.flatMap(place => place.coordinates ? [{
   id: place.id, lat: place.coordinates.lat, lng: place.coordinates.lng, name: field(place, "name", lang)
 }] : []);
 const path = (url: string) => localizePath(url, lang);
+function locationSource(url: string) {
+  const host = new URL(url).hostname.replace(/^www\./, "");
+  return host === "openstreetmap.org" ? "OpenStreetMap" : host;
+}
 const pins = entries.map(entry => ({
   ...entry.coordinates, id: entry.id, name: entry.title, subtitle: entry.address,
   href: "#" + entry.id, icon: foodIcon(entry.tags[0]), area: entry.area, tags: entry.tags,
-  search: normalizeSearchText([entry.title, entry.text, ...entry.aliases].join(" "))
+  search: foodSearchText(entry, city)
 }));
-const config = { locale, origins, pins };
+const config = { locale, origins, pins, batch: 12 };
 ---
 
-<Layout lang={lang} path="/food" title={v.eat + " · " + visitorGuide(lang).city} description={v.foodLead}
+<Layout lang={lang} path="/food" loadJapaneseWebfont={false} title={v.eat + " · " + city} description={v.foodLead}
   image="/images/plovdiv/table-1220.webp" imageAlt={v.food}>
+  <link slot="preload" rel="preload" as="image" type="image/avif"
+    href={"/images/food/" + entries[0].id + "-720.avif"} fetchpriority="high" />
   <link slot="preload" rel="preload" as="image" media="(max-width: 760px)" type="image/avif"
-    href="/images/plovdiv/table-mobile.avif" fetchpriority="high" />
+    href="/images/plovdiv/table-compact.avif" fetchpriority="high" />
   <header class="food-intro">
     <div class="container">
       <picture>
-        <source media="(max-width: 760px)" type="image/avif" srcset="/images/plovdiv/table-mobile.avif" />
+        <source media="(max-width: 760px)" type="image/avif" srcset="/images/plovdiv/table-compact.avif" />
         <img src="/images/plovdiv/table-800.webp" srcset="/images/plovdiv/table-800.webp 800w, /images/plovdiv/table-1220.webp 1220w, /images/plovdiv/table-1660.webp 1660w" sizes="(max-width: 640px) 330px, 780px" width="800" height="320" decoding="async" alt="" fetchpriority="high" />
       </picture>
       <div>
@@ -49,6 +57,7 @@ const config = { locale, origins, pins };
   </header>
   <section class="container explorer food-guide" id="food-guide" aria-label={v.eat}>
     <div class="explorer-tools">
+      <FoodCollections lang={lang} />
       <div class="explorer-controls">
         <label class="explorer-search">
           <GuideIcon name="search" />
@@ -58,62 +67,50 @@ const config = { locale, origins, pins };
           <option value="">{v.allAreas}</option>
           {foodAreas.map(area => <option value={area}>{v[area]}</option>)}
         </select>
+        <select id="food-type" aria-label={v.food}>
+          <option value="">{v.food}</option>
+          {foodTypes.map(tag => <option value={tag}>{v[tag]}</option>)}
+        </select>
         <ExplorerActions lang={lang} id="food-map" />
       </div>
-      <div class="guide-chips" role="group" aria-label={v.food}>
-        <button type="button" data-tag="" aria-pressed="true">{v.all}</button>
-        {foodTags.map(tag => <button type="button" data-tag={tag} aria-pressed="false">{v[tag]}</button>)}
+      <div class="food-options">
+        <div class="guide-chips" role="group" aria-label={v.food}>
+          <button type="button" data-tag="" aria-pressed="true">{v.all}</button>
+          {foodTypes.map(tag => <button type="button" data-tag={tag} aria-pressed="false">{v[tag]}</button>)}
+        </div>
+        <div class="explorer-info">
+          <span role="status">{v.results} <strong id="food-count">{entries.length}</strong></span>
+          <span id="food-origin" hidden>{v.from} <a>{v.details}</a></span>
+          <span data-location-status role="status"></span>
+          <span data-straight hidden>{v.straight}</span>
+          <button type="button" class="explorer-reset" id="food-reset" hidden><GuideIcon name="close" />{v.reset}</button>
+        </div>
       </div>
-    </div>
-
-    <div class="explorer-info">
-      <span role="status">{v.results} <strong id="food-count">{entries.length}</strong></span>
-      <span id="food-origin" hidden>{v.from} <a>{v.details}</a></span>
-      <span data-location-status role="status"></span>
-      <span data-straight hidden>{v.straight}</span>
-      <button type="button" class="explorer-reset" id="food-reset" hidden><GuideIcon name="close" />{v.reset}</button>
     </div>
 
     <div class="explorer-body">
       <MapPanel lang={lang} id="food-map" title={v.food} />
-      <div class="food-cards" id="food-list">
-        {entries.map(entry => (
-          <article id={entry.id} class="food-card" tabindex="-1">
-            <header>
-              <span class:list={["food-icon", "food-icon-" + foodIcon(entry.tags[0])]}><GuideIcon name={foodIcon(entry.tags[0])} /></span>
-              <div>
-                <small>{entry.areaLabel}</small>
-                <h2><a href={`#${entry.id}`}>{entry.title}</a></h2>
-              </div>
-              <SaveButton lang={lang} path={entry.path} title={entry.title} />
-            </header>
-            <div class="food-location">
-              <button type="button" data-show-on-map={entry.id} title={v.showMap} aria-label={`${v.showMap} · ${entry.address}`}>
-                <GuideIcon name="pin" />{entry.address}
-              </button>
-              <span class="guide-fallback">{entry.address}</span>
-              <strong data-distance hidden></strong>
-            </div>
-            {lang !== "bg" && <span class="food-cyrillic" lang="bg">{entry.name_bg !== entry.title && entry.name_bg + " · "}{entry.address_bg}</span>}
-            <p>{entry.text}</p>
-            <div class="food-card-actions">
-              <a href={walkingDirections(entry.coordinates)} class="food-directions" target="_blank" rel="noreferrer"><GuideIcon name="directions" />{v.directions}</a>
-              <a href={entry.menu_url ?? entry.source_url} target="_blank" rel="noreferrer">{entry.menu_url ? v.menu : v.details}<LinkIcon direction="up-right" /></a>
-            </div>
-          </article>
-        ))}
+      <div class="food-results">
+        <div class="food-cards" id="food-list">
+          {entries.map((entry, index) => (
+            <FoodCard lang={lang} entry={entry} priority={index === 0} deferred={index >= config.batch} />
+          ))}
+        </div>
         <p class="explorer-empty" id="food-empty" hidden>{v.noResults}</p>
+        <button type="button" id="food-load-more" class="guide-action outline" aria-controls="food-list" hidden>
+          {placeLabels[lang].loadMore} <span></span><GuideIcon name="down" />
+        </button>
       </div>
     </div>
     <div class="explorer-notes">
-      <p>{v.foodNote}</p>
+      <p>{v.foodNote} {dining[lang].exampleNote}</p>
       <details>
         <summary>{ui[lang].footer.sources}</summary>
         <ul>
           {entries.map(entry => (
             <li>
               <a href={entry.source_url} target="_blank" rel="noreferrer">{entry.title}</a>
-              {entry.source_url !== entry.coordinate_source && <> · <a href={entry.coordinate_source} target="_blank" rel="noreferrer">OpenStreetMap</a></>}
+              {entry.source_url !== entry.coordinate_source && <> · <a href={entry.coordinate_source} target="_blank" rel="noreferrer">{locationSource(entry.coordinate_source)}</a></>}
               {` · ${v.verified} ${formatDate.format(new Date(entry.checked_at))}`}
             </li>
           ))}
@@ -129,3 +126,21 @@ const config = { locale, origins, pins };
     initFoodGuide();
   </script>
 </Layout>
+
+<style is:global>
+  /* Use the preloaded Cyrillic subset. Occasional Latin names can use a
+     system serif without competing with the first photo on mobile. */
+  @font-face {
+    font-family: "Source Serif 4 Cyrillic";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 900;
+    src: url("@fontsource-variable/source-serif-4/files/source-serif-4-cyrillic-wght-normal.woff2") format("woff2");
+    unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+  }
+  @media (max-width: 760px) {
+    html:is([lang="bg"], [lang="uk"], [lang="ru"]):has(.food-intro) {
+      --font-serif: "Source Serif 4 Cyrillic", Georgia, "Times New Roman", serif;
+    }
+  }
+</style>

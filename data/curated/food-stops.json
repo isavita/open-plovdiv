@@ -8,7 +8,8 @@
     "area": "kapana",
     "tags": [
       "localFood",
-      "meals"
+      "meals",
+      "evening"
     ],
     "coordinates": {
       "lat": 42.149135,
@@ -16,6 +17,255 @@
     },
     "coordinate_source": "https://www.openstreetmap.org/node/4935544323",
     "source_url": "https://seeninplovdiv.com/restoranti/pavazh-restorant-kapana/",
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "mekitsa",
+    "name_bg": "Мекица и Кафе",
+    "name_en": "Mekitsa & Coffee",
+    "address_bg": "ул. Княз Александър I 1",
+    "address_latin": "1 Knyaz Aleksandar I",
+    "area": "centre",
+    "tags": [
+      "breakfast",
+      "localFood",
+      "quick",
+      "cafes"
+    ],
+    "coordinates": {
+      "lat": 42.1473153,
+      "lng": 24.7482507
+    },
+    "coordinate_source": "https://www.openstreetmap.org/node/10915496566",
+    "source_url": "https://www.mekitsa-plovdiv.com/",
+    "menu_url": "https://www.mekitsa-plovdiv.com/en/menu",
+    "menu_locales": {
+      "bg": "https://www.mekitsa-plovdiv.com/menu"
+    },
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "rahat-tepe",
+    "name_bg": "Рахат тепе",
+    "name_en": "Rahat Tepe",
+    "address_bg": "ул. Д-р Стоян Чомаков 18",
+    "address_latin": "18 Dr Stoyan Chomakov",
+    "area": "oldTown",
+    "tags": [
+      "meals",
+      "localFood",
+      "meatFree",
+      "terrace",
+      "evening"
+    ],
+    "coordinates": {
+      "lat": 42.1509134,
+      "lng": 24.7530209
+    },
+    "coordinate_source": "https://www.openstreetmap.org/node/13857121974",
+    "source_url": "https://menu.rahattepe.com/en/contact",
+    "menu_url": "https://menu.rahattepe.com/en",
+    "menu_locales": {
+      "bg": "https://menu.rahattepe.com/"
+    },
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "turtles",
+    "name_bg": "Turtles",
+    "name_en": "Turtles",
+    "address_bg": "бул. Васил Априлов 104",
+    "address_latin": "104 Vasil Aprilov Blvd",
+    "area": "west",
+    "tags": [
+      "breakfast",
+      "cafes",
+      "meatFree"
+    ],
+    "coordinates": {
+      "lat": 42.1484381,
+      "lng": 24.7317967
+    },
+    "coordinate_source": "https://turtles-specialty.com/",
+    "source_url": "https://turtles-specialty.com/",
+    "menu_url": "https://turtles-specialty.com/menu",
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "central-park",
+    "name_bg": "Сентрал парк – Младежки хълм",
+    "name_en": "Central Park · Youth Hill",
+    "address_bg": "парк Младежки хълм",
+    "address_latin": "Youth Hill Park",
+    "area": "west",
+    "tags": [
+      "meals",
+      "family",
+      "terrace",
+      "meatFree",
+      "localFood"
+    ],
+    "coordinates": {
+      "lat": 42.1340037,
+      "lng": 24.7280632
+    },
+    "coordinate_source": "https://www.openstreetmap.org/way/495022444",
+    "source_url": "https://www.centralpark-bg.com/central-park-youth-hill",
+    "menu_url": "https://www.centralpark-bg.com/central-park-youth-hill",
+    "menu_locales": {
+      "bg": "https://www.centralpark-bg.com/mladejki-hulm"
+    },
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "dzhumaya",
+    "name_bg": "Сладкарница Джумая",
+    "name_en": "Dzhumaya",
+    "address_bg": "ул. Железарска 2",
+    "address_latin": "2 Zhelezarska",
+    "area": "centre",
+    "tags": [
+      "cafes"
+    ],
+    "coordinates": {
+      "lat": 42.1480415,
+      "lng": 24.7481102
+    },
+    "coordinate_source": "https://www.openstreetmap.org/node/3820379307",
+    "source_url": "https://visitplovdiv.com/en/node/3052",
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "xix-vek",
+    "name_bg": "Ресторант-градина XIX век",
+    "name_en": "XIX Vek",
+    "address_bg": "ул. Цар Калоян 1",
+    "address_latin": "1 Tsar Kaloyan",
+    "area": "centre",
+    "tags": [
+      "localFood",
+      "meals",
+      "terrace"
+    ],
+    "coordinates": {
+      "lat": 42.1498522,
+      "lng": 24.741611
+    },
+    "coordinate_source": "https://www.openstreetmap.org/node/5856868304",
+    "source_url": "https://www.bg-guide.org/bg/uslugi/pregled/restorant-19-ti-vek",
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "veggic",
+    "name_bg": "Veggic",
+    "name_en": "Veggic",
+    "address_bg": "ул. Златарска 9",
+    "address_latin": "9 Zlatarska",
+    "area": "kapana",
+    "tags": [
+      "meatFree",
+      "meals"
+    ],
+    "coordinates": {
+      "lat": 42.1491812,
+      "lng": 24.7488049
+    },
+    "coordinate_source": "https://www.openstreetmap.org/node/6431502785",
+    "source_url": "https://www.veggic.bg/",
+    "menu_url": "https://menu.veggic.bg/en/",
+    "menu_locales": {
+      "bg": "https://menu.veggic.bg/"
+    },
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "philippopolis",
+    "name_bg": "Филипополис",
+    "name_en": "Philippopolis",
+    "address_bg": "ул. Съборна 29",
+    "address_latin": "29 Saborna",
+    "area": "oldTown",
+    "tags": [
+      "meals",
+      "terrace",
+      "evening",
+      "meatFree"
+    ],
+    "coordinates": {
+      "lat": 42.1482548,
+      "lng": 24.7504004
+    },
+    "coordinate_source": "https://www.openstreetmap.org/node/4815230652",
+    "source_url": "https://www.philippopolis.com/en",
+    "menu_url": "https://www.philippopolis.com/en/menu",
+    "menu_locales": {
+      "bg": "https://www.philippopolis.com/menu"
+    },
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "friks",
+    "name_bg": "Пивоварница FRIK&S",
+    "name_en": "FRIK&S Brewery",
+    "address_bg": "бул. Източен 69",
+    "address_latin": "69 Iztochen Blvd",
+    "area": "east",
+    "tags": [
+      "drinks",
+      "meals",
+      "evening"
+    ],
+    "coordinates": {
+      "lat": 42.1437081,
+      "lng": 24.7627194
+    },
+    "coordinate_source": "https://www.openstreetmap.org/node/6594378685",
+    "source_url": "https://pivovarnitza.com/",
+    "menu_url": "https://pivovarnitza.com/en/11-Menu",
+    "menu_locales": {
+      "bg": "https://pivovarnitza.com/bg/11-%D0%9C%D0%B5%D0%BD%D1%8E"
+    },
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "crosta",
+    "name_bg": "Кроста",
+    "name_en": "CROSTA",
+    "address_bg": "ул. Ген. Данаил Николаев 83",
+    "address_latin": "83 Gen. Danail Nikolaev",
+    "area": "west",
+    "tags": [
+      "quick",
+      "meatFree"
+    ],
+    "coordinates": {
+      "lat": 42.146169,
+      "lng": 24.7323666
+    },
+    "coordinate_source": "https://www.openstreetmap.org/node/6926372687",
+    "source_url": "https://crosta.bg/",
+    "menu_url": "https://crosta.bg/",
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "ribarnika",
+    "name_bg": "Рибарника",
+    "name_en": "Ribarnika",
+    "address_bg": "ул. Цар Симеон 158",
+    "address_latin": "158 Tsar Simeon",
+    "area": "east",
+    "tags": [
+      "meals",
+      "family",
+      "terrace"
+    ],
+    "coordinates": {
+      "lat": 42.1261327,
+      "lng": 24.7912744
+    },
+    "coordinate_source": "https://www.openstreetmap.org/node/6293188340",
+    "source_url": "https://ribarnikabg.com/",
+    "menu_url": "https://ribarnikabg.com/porachka",
     "checked_at": "2026-12-20"
   },
   {
@@ -40,65 +290,6 @@
     "checked_at": "2026-12-20"
   },
   {
-    "id": "rahat-tepe",
-    "name_bg": "Рахат тепе",
-    "name_en": "Rahat Tepe",
-    "address_bg": "ул. Д-р Стоян Чомаков 18",
-    "address_latin": "18 Dr Stoyan Chomakov",
-    "area": "oldTown",
-    "tags": [
-      "meals",
-      "localFood",
-      "meatFree"
-    ],
-    "coordinates": {
-      "lat": 42.1509134,
-      "lng": 24.7530209
-    },
-    "coordinate_source": "https://www.openstreetmap.org/node/13857121974",
-    "source_url": "https://menu.rahattepe.com/en/contact",
-    "menu_url": "https://menu.rahattepe.com/en",
-    "checked_at": "2026-12-20"
-  },
-  {
-    "id": "dzhumaya",
-    "name_bg": "Сладкарница Джумая",
-    "name_en": "Dzhumaya",
-    "address_bg": "ул. Железарска 2",
-    "address_latin": "2 Zhelezarska",
-    "area": "centre",
-    "tags": [
-      "cafes"
-    ],
-    "coordinates": {
-      "lat": 42.1480415,
-      "lng": 24.7481102
-    },
-    "coordinate_source": "https://www.openstreetmap.org/node/3820379307",
-    "source_url": "https://visitplovdiv.com/en/node/3052",
-    "checked_at": "2026-12-20"
-  },
-  {
-    "id": "veggic",
-    "name_bg": "Veggic",
-    "name_en": "Veggic",
-    "address_bg": "ул. Златарска 9",
-    "address_latin": "9 Zlatarska",
-    "area": "kapana",
-    "tags": [
-      "meatFree",
-      "meals"
-    ],
-    "coordinates": {
-      "lat": 42.1491812,
-      "lng": 24.7488049
-    },
-    "coordinate_source": "https://www.openstreetmap.org/node/6431502785",
-    "source_url": "https://www.veggic.bg/",
-    "menu_url": "https://menu.veggic.bg/en/",
-    "checked_at": "2026-12-20"
-  },
-  {
     "id": "utro",
     "name_bg": "UTRŌ",
     "name_en": "UTRŌ",
@@ -116,7 +307,10 @@
     },
     "coordinate_source": "https://www.openstreetmap.org/node/11888281378",
     "source_url": "https://utrobrunch.com/contact",
-    "menu_url": "https://utrobrunch.com/menu",
+    "menu_url": "https://utrobrunch.com/en/menu",
+    "menu_locales": {
+      "bg": "https://utrobrunch.com/menu"
+    },
     "checked_at": "2026-12-20"
   },
   {
@@ -148,15 +342,16 @@
     "area": "centre",
     "tags": [
       "meals",
-      "localFood"
+      "localFood",
+      "terrace",
+      "evening"
     ],
     "coordinates": {
       "lat": 42.1469392,
       "lng": 24.7488111
     },
     "coordinate_source": "https://www.openstreetmap.org/node/4680640354",
-    "source_url": "https://smokini.bg/en",
-    "menu_url": "https://smokini.bg/en/menu",
+    "source_url": "https://visitplovdiv.com/bg/node/5608",
     "checked_at": "2026-12-20"
   },
   {
@@ -186,7 +381,8 @@
     "address_latin": "1 MacGahan",
     "area": "oldTown",
     "tags": [
-      "drinks"
+      "drinks",
+      "evening"
     ],
     "coordinates": {
       "lat": 42.1474781,
@@ -204,7 +400,8 @@
     "address_latin": "18 Yasna Polyana",
     "area": "canal",
     "tags": [
-      "meals"
+      "meals",
+      "terrace"
     ],
     "coordinates": {
       "lat": 42.1461144,
@@ -212,6 +409,7 @@
     },
     "coordinate_source": "https://www.openstreetmap.org/node/1759619425",
     "source_url": "https://www.grebeca.com/",
+    "menu_url": "https://www.grebeca.com/menus",
     "checked_at": "2026-12-20"
   },
   {
@@ -243,7 +441,8 @@
     "tags": [
       "meals",
       "meatFree",
-      "drinks"
+      "drinks",
+      "evening"
     ],
     "coordinates": {
       "lat": 42.1488518,
@@ -262,7 +461,8 @@
     "address_latin": "14 Hristo Dyukmedzhiev",
     "area": "kapana",
     "tags": [
-      "drinks"
+      "drinks",
+      "evening"
     ],
     "coordinates": {
       "lat": 42.1492354,
@@ -290,6 +490,9 @@
     "coordinate_source": "https://www.openstreetmap.org/node/2964246666",
     "source_url": "https://bbq1.brothersbg.com/",
     "menu_url": "https://bbq1.brothersbg.com/en",
+    "menu_locales": {
+      "bg": "https://bbq1.brothersbg.com/"
+    },
     "checked_at": "2026-12-20"
   },
   {
@@ -301,7 +504,9 @@
     "area": "south",
     "tags": [
       "localFood",
-      "meals"
+      "meals",
+      "terrace",
+      "family"
     ],
     "coordinates": {
       "lat": 42.1221957,
@@ -340,7 +545,8 @@
     "address_latin": "28 Mladezhka",
     "area": "west",
     "tags": [
-      "meals"
+      "meals",
+      "terrace"
     ],
     "coordinates": {
       "lat": 42.1499904,
@@ -359,7 +565,8 @@
     "address_latin": "140 Bulgaria Blvd",
     "area": "north",
     "tags": [
-      "meals"
+      "meals",
+      "family"
     ],
     "coordinates": {
       "lat": 42.1596716,
@@ -384,7 +591,7 @@
       "lng": 24.7129181
     },
     "coordinate_source": "https://www.openstreetmap.org/node/10138286020",
-    "source_url": "https://hliab.com/",
+    "source_url": "https://hliab.com/%D0%BA%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D0%B8/",
     "checked_at": "2026-12-20"
   },
   {
@@ -396,7 +603,8 @@
     "area": "east",
     "tags": [
       "drinks",
-      "meals"
+      "meals",
+      "evening"
     ],
     "coordinates": {
       "lat": 42.1417301,
@@ -404,7 +612,10 @@
     },
     "coordinate_source": "https://www.openstreetmap.org/way/304384582",
     "source_url": "https://jagerhof.bg/hausbrauerei/contacts/",
-    "menu_url": "https://jagerhof.bg/hausbrauerei/menu/",
+    "menu_url": "https://menu.jagerhof.bg/en",
+    "menu_locales": {
+      "bg": "https://menu.jagerhof.bg/"
+    },
     "checked_at": "2026-12-20"
   },
   {
@@ -415,7 +626,8 @@
     "address_latin": "50 Kapitan Raycho, floor 3",
     "area": "centre",
     "tags": [
-      "meals"
+      "meals",
+      "evening"
     ],
     "coordinates": {
       "lat": 42.1416951,
@@ -424,6 +636,9 @@
     "coordinate_source": "https://www.openstreetmap.org/node/10610787947",
     "source_url": "https://bistroblyan.com/en/visit/",
     "menu_url": "https://bistroblyan.com/en/menu/",
+    "menu_locales": {
+      "bg": "https://bistroblyan.com/menu/"
+    },
     "checked_at": "2026-12-20"
   },
   {
@@ -434,7 +649,9 @@
     "address_latin": "1A Vechernitsa",
     "area": "west",
     "tags": [
-      "meals"
+      "meals",
+      "family",
+      "terrace"
     ],
     "coordinates": {
       "lat": 42.1308732,
@@ -453,7 +670,8 @@
     "address_latin": "2B Mendeleev Blvd",
     "area": "east",
     "tags": [
-      "meals"
+      "meals",
+      "terrace"
     ],
     "coordinates": {
       "lat": 42.1297345,
@@ -461,6 +679,10 @@
     },
     "coordinate_source": "https://www.openstreetmap.org/node/1381604865",
     "source_url": "https://happy.bg/restaurants/3/happy-lendmark-plovdiv",
+    "menu_url": "https://happy.bg/en/restaurants/view/3",
+    "menu_locales": {
+      "bg": "https://happy.bg/restaurants/view/3"
+    },
     "checked_at": "2026-12-20"
   },
   {
@@ -472,7 +694,8 @@
     "area": "centre",
     "tags": [
       "meals",
-      "meatFree"
+      "meatFree",
+      "evening"
     ],
     "coordinates": {
       "lat": 42.150463,
@@ -518,6 +741,338 @@
     "coordinate_source": "https://www.openstreetmap.org/node/13301667988",
     "source_url": "https://mrsmokeys.com/",
     "menu_url": "https://mrsmokeys.com/menu/",
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "djoana",
+    "name_bg": "Джоана",
+    "name_en": "Djoana",
+    "address_bg": "бул. Дунав и ул. Победа",
+    "address_latin": "Dunav Blvd & Pobeda St",
+    "area": "north",
+    "tags": [
+      "localFood",
+      "meals",
+      "terrace"
+    ],
+    "coordinates": {
+      "lat": 42.1620717,
+      "lng": 24.7378323
+    },
+    "coordinate_source": "https://www.openstreetmap.org/node/2031665884",
+    "source_url": "https://djoana.com/contacts",
+    "menu_url": "https://djoana.com/menu",
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "takin-ova",
+    "name_bg": "Takin’ Ova",
+    "name_en": "Takin’ Ova",
+    "address_bg": "ул. Петко Р. Славейков 25",
+    "address_latin": "25 Petko R. Slaveykov",
+    "area": "oldTown",
+    "tags": [
+      "cafes"
+    ],
+    "coordinates": {
+      "lat": 42.1493707,
+      "lng": 24.7544174
+    },
+    "coordinate_source": "https://www.openstreetmap.org/node/13270305301",
+    "source_url": "https://www.oink.bg/biz/takin_ova",
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "kasapi",
+    "name_bg": "Касапи",
+    "name_en": "Kasapi",
+    "address_bg": "бул. Коматевско шосе 141",
+    "address_latin": "141 Komatevsko Shose",
+    "area": "south",
+    "tags": [
+      "meals",
+      "family",
+      "terrace",
+      "evening"
+    ],
+    "coordinates": {
+      "lat": 42.099627,
+      "lng": 24.7022722
+    },
+    "coordinate_source": "https://www.kasapi.bg/en/about",
+    "source_url": "https://www.kasapi.bg/en/about",
+    "menu_url": "https://www.kasapi.bg/en/main-menu",
+    "menu_locales": {
+      "bg": "https://www.kasapi.bg/main-menu"
+    },
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "malkata-maritsa",
+    "name_bg": "Малката Марица",
+    "name_en": "Malkata Maritsa",
+    "address_bg": "бул. Цар Борис III Обединител 37А",
+    "address_latin": "37A Tsar Boris III Obedinitel Blvd",
+    "area": "north",
+    "tags": [
+      "meals",
+      "evening",
+      "meatFree"
+    ],
+    "coordinates": {
+      "lat": 42.1556481,
+      "lng": 24.7498074
+    },
+    "coordinate_source": "https://www.openstreetmap.org/node/3808366102",
+    "source_url": "https://www.visitplovdiv.com/bg/node/5920",
+    "menu_url": "https://menu.malkatamaritsa.com/",
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "kava",
+    "name_bg": "KAVA",
+    "name_en": "KAVA",
+    "address_bg": "бул. Цар Борис III Обединител 97",
+    "address_latin": "97 Tsar Boris III Obedinitel Blvd",
+    "area": "centre",
+    "tags": [
+      "cafes",
+      "quick",
+      "breakfast"
+    ],
+    "coordinates": {
+      "lat": 42.1438749,
+      "lng": 24.7515814
+    },
+    "coordinate_source": "https://www.kava.bg/",
+    "source_url": "https://www.kava.bg/language/us/",
+    "menu_url": "https://www.kava.bg/language/us/menu/",
+    "menu_locales": {
+      "bg": "https://www.kava.bg/language/bg/menu/",
+      "de": "https://www.kava.bg/language/de/menu/",
+      "fr": "https://www.kava.bg/language/fr/menu/",
+      "it": "https://www.kava.bg/language/it/menu/",
+      "tr": "https://www.kava.bg/language/tr/menu/",
+      "es": "https://www.kava.bg/language/es/menu/",
+      "el": "https://www.kava.bg/language/el/menu/",
+      "uk": "https://www.kava.bg/language/uk/menu/",
+      "ru": "https://www.kava.bg/language/ru/menu/"
+    },
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "pasa",
+    "name_bg": "Паша",
+    "name_en": "Paşa",
+    "address_bg": "ул. Златарска 8",
+    "address_latin": "8 Zlatarska",
+    "area": "kapana",
+    "tags": [
+      "meals",
+      "meatFree"
+    ],
+    "coordinates": {
+      "lat": 42.1486605,
+      "lng": 24.7486466
+    },
+    "coordinate_source": "https://pasa.bg/kontakti/",
+    "source_url": "https://pasa.bg/kontakti/",
+    "menu_url": "https://pasa.bg/",
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "mykonos",
+    "name_bg": "Миконос",
+    "name_en": "Mykonos",
+    "address_bg": "бул. 6-ти септември 1А",
+    "address_latin": "1A 6-ti Septemvri Blvd",
+    "area": "canal",
+    "tags": [
+      "meals",
+      "evening"
+    ],
+    "coordinates": {
+      "lat": 42.1460804,
+      "lng": 24.7208583
+    },
+    "coordinate_source": "https://www.openstreetmap.org/node/6594581797",
+    "source_url": "https://mykonos.bg/plovdiv/",
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "fani",
+    "name_bg": "Фън-И",
+    "name_en": "Fan-I",
+    "address_bg": "ул. Иван Вазов 94А",
+    "address_latin": "94A Ivan Vazov",
+    "area": "centre",
+    "tags": [
+      "meals"
+    ],
+    "coordinates": {
+      "lat": 42.1355613,
+      "lng": 24.741392
+    },
+    "coordinate_source": "https://www.openstreetmap.org/node/9702986295",
+    "source_url": "https://seeninplovdiv.com/restoranti/fan-i/",
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "mandjare",
+    "name_bg": "Манджаре",
+    "name_en": "Mandjare",
+    "address_bg": "ул. Янко Сакъзов 4",
+    "address_latin": "4 Yanko Sakazov",
+    "area": "west",
+    "tags": [
+      "quick",
+      "localFood",
+      "meals"
+    ],
+    "coordinates": {
+      "lat": 42.1513136,
+      "lng": 24.7399311
+    },
+    "coordinate_source": "https://www.openstreetmap.org/node/13507011971",
+    "source_url": "https://www.mandjare.com/",
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "niko",
+    "name_bg": "Нико Премиум",
+    "name_en": "NIKO Premium",
+    "address_bg": "бул. България 37",
+    "address_latin": "37 Bulgaria Blvd",
+    "area": "north",
+    "tags": [
+      "cafes"
+    ],
+    "coordinates": {
+      "lat": 42.1583933,
+      "lng": 24.7423865
+    },
+    "coordinate_source": "https://www.openstreetmap.org/node/4208763090",
+    "source_url": "https://tortiniko.com/locations",
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "sando",
+    "name_bg": "При Сандо",
+    "name_en": "Pri Sando",
+    "address_bg": "ул. Петко Д. Петков 67",
+    "address_latin": "67 Petko D. Petkov",
+    "area": "centre",
+    "tags": [
+      "localFood",
+      "meals"
+    ],
+    "coordinates": {
+      "lat": 42.1373935,
+      "lng": 24.7563464
+    },
+    "coordinate_source": "https://www.openstreetmap.org/node/2385136287",
+    "source_url": "https://www.onlineconsult.bg/restoranti/restorant-pri-sando",
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "cork-fork",
+    "name_bg": "Корк и Форк",
+    "name_en": "Cork & Fork",
+    "address_bg": "ул. Княз Александър I 41, ет. −1",
+    "address_latin": "41 Knyaz Aleksandar I · −1",
+    "area": "centre",
+    "tags": [
+      "drinks",
+      "evening"
+    ],
+    "coordinates": {
+      "lat": 42.1442033,
+      "lng": 24.7496646
+    },
+    "coordinate_source": "https://atlashouse.bg/wine-bar/en/contacts-en/",
+    "source_url": "https://atlashouse.bg/wine-bar/en/wine-tastings/",
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "mikona",
+    "name_bg": "Микона",
+    "name_en": "Mikona",
+    "address_bg": "ул. Преспа 7",
+    "address_latin": "7 Prespa",
+    "area": "east",
+    "tags": [
+      "meals"
+    ],
+    "coordinates": {
+      "lat": 42.1519789,
+      "lng": 24.7928537
+    },
+    "coordinate_source": "https://www.openstreetmap.org/way/1224870730",
+    "source_url": "https://www.bg-guide.org/bg/uslugi/pregled/restorant-mikona",
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "el-greco",
+    "name_bg": "Ел Греко",
+    "name_en": "El Greco",
+    "address_bg": "ул. Антим I 7",
+    "address_latin": "7 Antim I",
+    "area": "centre",
+    "tags": [
+      "breakfast",
+      "cafes",
+      "quick"
+    ],
+    "coordinates": {
+      "lat": 42.1478373,
+      "lng": 24.7470317
+    },
+    "coordinate_source": "https://www.openstreetmap.org/node/13245891601",
+    "source_url": "https://elgreco.bg/",
+    "menu_url": "https://elgreco.bg/nasheto-menu/",
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "avocado",
+    "name_bg": "Авокадо",
+    "name_en": "Avocado",
+    "address_bg": "бул. България 125А",
+    "address_latin": "125A Bulgaria Blvd",
+    "area": "north",
+    "tags": [
+      "meals",
+      "terrace",
+      "meatFree"
+    ],
+    "coordinates": {
+      "lat": 42.1543028,
+      "lng": 24.7131575
+    },
+    "coordinate_source": "https://www.openstreetmap.org/way/495144853",
+    "source_url": "https://avocado-bg.com/",
+    "menu_url": "https://avocado-bg.com/menu",
+    "checked_at": "2026-12-20"
+  },
+  {
+    "id": "alliance",
+    "name_bg": "Алианс Бюфет и Градина",
+    "name_en": "Alliance Buffet & Garden",
+    "address_bg": "бул. Коматевско шосе 81",
+    "address_latin": "81 Komatevsko Shose",
+    "area": "south",
+    "tags": [
+      "breakfast",
+      "meals",
+      "terrace",
+      "family"
+    ],
+    "coordinates": {
+      "lat": 42.110442,
+      "lng": 24.709389
+    },
+    "coordinate_source": "https://www.glamping-alliance.com/index.php/lang.bg/step.contacts",
+    "source_url": "https://alliancebuffetgarden.bg/",
+    "menu_url": "https://alliancebuffetgarden.bg/#stations",
     "checked_at": "2026-12-20"
   }
 ]

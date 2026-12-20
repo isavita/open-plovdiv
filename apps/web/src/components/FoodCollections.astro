@@ -1,0 +1,81 @@
+---
+import { dining } from "@i18n/dining";
+import { localizePath, type Lang } from "@i18n/utils";
+import { collectionTitle, foodCollections } from "@lib/food";
+import GuideIcon from "./GuideIcon.astro";
+
+const { lang, links = false } = Astro.props as { lang: Lang; links?: boolean };
+const icons = {
+  localFood: "pot", breakfast: "coffee", terrace: "terrace",
+  family: "family", evening: "wine", quick: "sandwich"
+} as const;
+---
+<div class="food-collections" role="group" aria-label={dining[lang].occasions}>
+  {foodCollections.map(key => links ? (
+    <a href={localizePath("/food?collection=" + key, lang)}>
+      <GuideIcon name={icons[key]} />{collectionTitle(key, lang)}
+    </a>
+  ) : (
+    <button type="button" data-collection={key} aria-pressed="false" aria-controls="food-list">
+      <GuideIcon name={icons[key]} />{collectionTitle(key, lang)}
+    </button>
+  ))}
+</div>
+
+<style>
+  .food-collections {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .food-collections:has(> a) { margin: 14px 0 0; }
+  .food-collections :is(button, a) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 12px 9px;
+    min-height: 65px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    cursor: pointer;
+    font: 630 .98rem/1.22 var(--font-ui);
+    text-align: start;
+    text-decoration: none;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    transition: background-color .16s ease, border-color .16s ease;
+  }
+  .food-collections :global(svg) {
+    width: 1.65rem;
+    height: 1.65rem;
+    flex: none;
+    color: var(--accent);
+  }
+  .food-collections :nth-child(2) :global(svg), .food-collections :nth-child(6) :global(svg) { color: var(--gold); }
+  .food-collections :nth-child(3) :global(svg), .food-collections :nth-child(4) :global(svg) { color: var(--brand); }
+  .food-collections :is(button, a):hover { border-color: var(--brand); background: var(--brand-soft); }
+  .food-collections button[aria-pressed="true"] {
+    background: var(--brand);
+    color: var(--brand-ink);
+    border-color: var(--brand);
+  }
+  .food-collections button[aria-pressed="true"] :global(svg) { color: inherit; }
+  @media (max-width: 1000px) {
+    .food-collections { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+    .food-collections :is(button, a) { min-height: 50px; padding: 8px; }
+  }
+  @media (max-width: 620px) {
+    .food-collections :is(button, a) { flex-direction: column; gap: 4px; font-size: .87rem; text-align: center; padding: 8px 4px; }
+    .food-collections :global(svg) { width: 1.3rem; height: 1.3rem; }
+  }
+  @media (max-width: 355px) {
+    .food-collections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .food-collections :is(button, a) { flex-direction: row; text-align: start; padding: 6px; }
+  }
+</style>

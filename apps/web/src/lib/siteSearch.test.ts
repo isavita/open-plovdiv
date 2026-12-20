@@ -45,6 +45,8 @@ describe("universal site search", () => {
     expect(rankSiteSearch(index.items, "restaurants", 5).map(item => item.href)).toContain("/en/food");
     expect(rankSiteSearch(index.items, "Паваж", 1)[0].href).toBe("/en/food#pavaj");
     expect(rankSiteSearch(index.items, "Zlatarska 9", 4).map(item => item.href)).toContain("/en/food#veggic");
+    expect(rankSiteSearch(index.items, "Slow mornings", 1)[0].href).toBe("/en/food?collection=breakfast");
+    expect(rankSiteSearch(index.items, "restaurants with kids", 1)[0].href).toBe("/en/food?collection=family");
     const bg = buildSiteSearchIndex("bg");
     expect(rankSiteSearch(bg.items, "Dzhumaya", 6).map(item => item.href)).toContain("/food#dzhumaya");
   });

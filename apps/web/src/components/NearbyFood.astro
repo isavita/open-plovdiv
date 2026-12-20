@@ -29,7 +29,7 @@ const nearby = place.coordinates && "https://www.google.com/maps/search/?api=1&q
               <li>
                 <a href={guideUrl + "#" + stop.id}>
                   <span class="food-stop-icon"><GuideIcon name={foodIcon(stop.tags[0])} /></span>
-                  <span><strong>{food.title}</strong><small>{food.tagLabels[0]}</small></span>
+                  <span><strong>{food.title}</strong><small>{food.tagLabels[0]}{stop.tags[0] === "drinks" && stop.tags.includes("meals") && " · " + v.meals}</small></span>
                   <small>{displayDistance(metres, locale)}</small>
                 </a>
               </li>

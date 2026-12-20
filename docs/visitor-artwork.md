@@ -8,7 +8,7 @@ The delivery files are in [apps/web/public/images/plovdiv](../apps/web/public/im
 | --- | --- | --- |
 | [Day panorama](../apps/web/public/images/plovdiv/panorama-2040.webp) | 1080, 1520, 2040 | [panorama-mobile.avif](../apps/web/public/images/plovdiv/panorama-mobile.avif) |
 | [Twilight panorama](../apps/web/public/images/plovdiv/night-2040.webp) | 1080, 1520, 2040 | [night-mobile.avif](../apps/web/public/images/plovdiv/night-mobile.avif) |
-| [Food guide](../apps/web/public/images/plovdiv/table-1660.webp) | 800, 1220, 1660 | [table-mobile.avif](../apps/web/public/images/plovdiv/table-mobile.avif) |
+| [Food guide](../apps/web/public/images/plovdiv/table-1660.webp) | 800, 1220, 1660 | [Home preview](../apps/web/public/images/plovdiv/table-mobile.avif), [food guide header](../apps/web/public/images/plovdiv/table-compact.avif) |
 
 ## Day panorama
 

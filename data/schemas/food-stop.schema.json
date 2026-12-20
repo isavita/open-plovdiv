@@ -15,7 +15,7 @@
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "items": { "enum": ["breakfast", "cafes", "localFood", "meals", "meatFree", "quick", "drinks"] }
+      "items": { "enum": ["breakfast", "cafes", "localFood", "meals", "meatFree", "quick", "drinks", "terrace", "family", "evening"] }
     },
     "coordinates": {
       "type": "object",
@@ -29,8 +29,15 @@
     "coordinate_source": { "$ref": "#/definitions/link" },
     "source_url": { "$ref": "#/definitions/link" },
     "menu_url": { "$ref": "#/definitions/link" },
+    "menu_locales": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "enum": ["bg", "en", "de", "fr", "it", "tr", "es", "el", "ja", "zh", "tl", "uk", "ru", "pl", "pt"] },
+      "additionalProperties": { "$ref": "#/definitions/link" }
+    },
     "checked_at": { "type": "string", "format": "date" }
   },
+  "dependencies": { "menu_locales": ["menu_url"] },
   "definitions": {
     "link": { "type": "string", "format": "uri", "pattern": "^https://" }
   }

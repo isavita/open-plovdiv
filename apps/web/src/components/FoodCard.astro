@@ -1,0 +1,46 @@
+---
+import { dining } from "@i18n/dining";
+import type { Lang } from "@i18n/ui";
+import { visitor } from "@i18n/visitor";
+import { foodIcon, type describeFood } from "@lib/food";
+import photos from "@lib/foodPhotos.json";
+import { walkingDirections } from "@lib/geo";
+import CoverCredit from "./CoverCredit.astro";
+import GuideIcon from "./GuideIcon.astro";
+import LinkIcon from "./LinkIcon.astro";
+import SaveButton from "./SaveButton.astro";
+
+type Props = { lang: Lang; entry: ReturnType<typeof describeFood>; priority: boolean; deferred: boolean };
+const { lang, entry, priority, deferred } = Astro.props;
+const v = visitor[lang];
+const photo = photos[entry.id as keyof typeof photos];
+const src = "/images/food/" + entry.id;
+---
+<article id={entry.id} class="food-card" tabindex="-1" data-deferred={deferred || undefined}>
+  <div class="food-photo">
+    <picture>
+      <source type="image/avif" srcset={src + "-720.avif"} />
+      <img src={src + "-400.webp"} width="400" height="225" alt="" decoding="async"
+        loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : "low"} />
+    </picture>
+    <CoverCredit lang={lang} photo={photo} label={dining[lang].example} edit={dining[lang].edit} />
+  </div>
+  <SaveButton lang={lang} path={entry.path} title={entry.title} />
+  <header>
+    <small><GuideIcon name={foodIcon(entry.tags[0])} />{entry.areaLabel} · {entry.tagLabels[0]}</small>
+    <h2><a href={"#" + entry.id}>{entry.title}</a></h2>
+  </header>
+  <p>{entry.text}</p>
+  <div class="food-location">
+    <button type="button" data-show-on-map={entry.id} title={v.showMap} aria-label={v.showMap + " · " + entry.address}>
+      <GuideIcon name="pin" />{entry.address}
+    </button>
+    <span class="guide-fallback">{entry.address}</span>
+    <strong data-distance hidden></strong>
+  </div>
+  {lang !== "bg" && <span class="food-cyrillic" lang="bg">{entry.name_bg !== entry.title && entry.name_bg + " · "}{entry.address_bg}</span>}
+  <div class="food-card-actions">
+    <a href={walkingDirections(entry.coordinates)} class="food-directions" target="_blank" rel="noreferrer"><GuideIcon name="directions" />{v.directions}</a>
+    <a href={entry.menu_url ?? entry.source_url} target="_blank" rel="noreferrer">{entry.menu_url ? v.menu : v.details}<LinkIcon direction="up-right" /></a>
+  </div>
+</article>

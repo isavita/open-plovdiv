@@ -1,6 +1,7 @@
 import { placeLabels, storyLabels } from "../i18n/discoveryLabels";
 import { visitor } from "../i18n/visitor";
-import { foodStops, describeFood } from "./food";
+import { dining } from "../i18n/dining";
+import { collectionTitle, describeFood, foodCollections, foodStops, foodTagLabel } from "./food";
 import { discoveryGroups } from "./placeDiscovery";
 import { sightSearchTerms } from "./visitorSights";
 import { romanizeBulgarian } from "./bulgarianTransliteration";
@@ -197,26 +198,6 @@ function makeItem(input: SearchItemInput, lang: Lang): SiteSearchItem {
   };
 }
 
-// Visitors often type a question or a business category instead of the
-// short verb in the navigation. Keep these as search terms, not UI copy.
-const diningQueries: Record<Lang, string[]> = {
-  bg: ["ресторанти", "къде да хапнем", "къде да ядем", "заведения"],
-  en: ["restaurants", "where to eat", "where can I eat", "dining"],
-  de: ["Restaurants", "wo kann man essen", "Essen gehen"],
-  fr: ["restaurants", "où manger", "où déjeuner"],
-  it: ["ristoranti", "dove mangiare"],
-  tr: ["restoranlar", "lokantalar", "nerede yemek yenir"],
-  es: ["restaurantes", "dónde comer"],
-  el: ["εστιατόρια", "πού να φάμε", "ταβέρνες"],
-  ja: ["レストラン", "食事", "どこで食べる", "グルメ"],
-  zh: ["餐厅", "餐馆", "美食", "在哪里吃饭", "去哪吃"],
-  tl: ["mga restawran", "saan kakain", "kainan"],
-  uk: ["ресторани", "де поїсти", "заклади харчування"],
-  ru: ["рестораны", "где поесть", "где пообедать"],
-  pl: ["restauracje", "gdzie zjeść"],
-  pt: ["restaurantes", "onde comer"]
-};
-
 function buildPageItems(lang: Lang): SiteSearchItem[] {
   const t = ui[lang] as unknown as Record<string, any>;
   const routes = routeLabels(lang);
@@ -257,7 +238,7 @@ function buildPageItems(lang: Lang): SiteSearchItem[] {
         title: String(title),
         description: String(description),
         href: localizePath(path, lang),
-        titleAliases: path === "/food" ? [...diningQueries[lang], ...diningQueries.en, ...diningQueries.bg] : undefined,
+        titleAliases: path === "/food" ? [...dining[lang].queries, ...dining.en.queries, ...dining.bg.queries] : undefined,
         aliases
       },
       lang
@@ -284,10 +265,25 @@ export function buildSiteSearchIndex(lang: Lang): SiteSearchIndex {
     aliases: ["family families children kids деца семейство семейства"]
   }, lang));
 
-  for (const stop of foodStops) {
-    const entry = describeFood(stop, lang);
+  const food = foodStops.map(stop => describeFood(stop, lang));
+  for (const tag of foodCollections) {
+    const names = food.filter(entry => entry.tags.includes(tag)).map(entry => entry.title);
+    items.push(makeItem({
+      id: "page:food-" + tag,
+      kind: "page",
+      title: visitor[lang].food + " · " + collectionTitle(tag, lang),
+      description: names.slice(0, 3).join(" · "),
+      href: localizePath("/food?collection=" + tag, lang),
+      aliases: ([lang, "en", "bg"] as const).flatMap(language => [
+        collectionTitle(tag, language), foodTagLabel(tag, language), dining[language].terms[tag],
+        ...(tag === "family" ? [dining[language].terms.meals] : [])
+      ])
+    }, lang));
+  }
+
+  for (const entry of food) {
     const item = makeItem({
-      id: `food:${stop.id}`,
+      id: `food:${entry.id}`,
       kind: "place",
       title: entry.title,
       description: entry.text,

@@ -13,6 +13,7 @@ import { historicalArchiveItems, historyKnowledgePlaces, storyLongreads } from "
 import { discoveryKeys, discoveryGroups } from "@lib/placeDiscovery";
 import { sightIntro } from "@lib/visitorSights";
 import GuideIcon from "@components/GuideIcon.astro";
+import FoodCollections from "@components/FoodCollections.astro";
 import SaveButton from "@components/SaveButton.astro";
 import { visitor } from "@i18n/visitor";
 import { walkingRoutes, routeGeometry, formatKm } from "@lib/routes";
@@ -297,6 +298,7 @@ const path = (url: string) => localizePath(url, lang);
           <a class="guide-action" href={path("/food")}><GuideIcon name="food" />{v.food}<LinkIcon direction="right" /></a>
         </div>
       </div>
+      <FoodCollections lang={lang} links />
     </section>
 
     <section class="section visitor-history" id="city-stories" aria-labelledby="city-stories-title">
