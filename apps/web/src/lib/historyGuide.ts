@@ -11,7 +11,7 @@ import {
 import { knownHistoryLabel, mediaAttribution, sourceTitle } from "./format";
 import { placeImageUrl } from "./commons";
 import { walkingDirections } from "./geo";
-import { sightIntro } from "./visitorSights";
+import { sightIntro, sightPhotoContext } from "./visitorSights";
 
 const sources = new Map(historyKnowledgeSources.map(source => [source.id, source]));
 const places = new Map(historyKnowledgePlaces.map(place => [place.id, place]));
@@ -24,9 +24,10 @@ function sourceFor(id: string, lang: Lang) {
   if (source) return { url: source.url, title: sourceTitle(field(source, "title", lang), lang) };
 }
 
-function photograph(media: Pick<ArchiveMedia, "url" | "page_url" | "credit" | "license" | "license_url">, lang: Lang) {
+function photograph(media: Pick<ArchiveMedia, "url" | "page_url" | "credit" | "license" | "license_url" | "taken_year">, lang: Lang) {
   return {
     url: placeImageUrl(media.url, 960),
+    context: sightPhotoContext(media, lang) || undefined,
     page: media.page_url,
     credit: mediaAttribution(media.credit, lang),
     license: mediaAttribution(media.license, lang),

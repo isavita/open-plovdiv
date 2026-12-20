@@ -5,6 +5,22 @@
   font-weight: 400;
   letter-spacing: -.035em;
 }
+/* Use the preloaded Cyrillic subset. Occasional Latin names can use a
+   system serif without competing with the first photo on mobile. */
+@font-face {
+  font-family: "Source Serif 4 Cyrillic";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url("@fontsource-variable/source-serif-4/files/source-serif-4-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@media (max-width: 760px) {
+  html:is([lang="bg"], [lang="uk"], [lang="ru"]):has(.food-intro, .sights-guide) {
+    --font-serif: "Source Serif 4 Cyrillic", Georgia, "Times New Roman", serif;
+  }
+}
+
 /* History keeps its primary story in view and its research tools one tap away. */
 .main:has(> .history-hero, > .people-hero) {
   --font-display: var(--font-ui);
@@ -678,11 +694,11 @@ html:not(.js) :is(.explorer-tools, .explorer-actions, .food-collections) { displ
 .food-photo picture, .food-photo img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
 .food-card .save-button { position: absolute; top: 10px; right: 10px; }
 .food-photo .cover-credit { left: 9px; right: auto; max-width: calc(100% - 18px); }
-.food-photo .cover-credit:not([open]) summary {
+.cover-credit.has-label:not([open]) summary {
   padding: 5px 10px; width: auto; height: auto; min-height: 30px;
   font: 560 .81rem/1.15 var(--font-ui); background: #112e30df; border-radius: 8px;
 }
-.food-photo .cover-credit:not([open]) summary:hover { text-decoration: underline; }
+.cover-credit.has-label:not([open]) summary:hover { text-decoration: underline; }
 .food-photo .cover-credit[open] { line-height: 1.3; }
 .food-card small {
   display: flex; align-items: center; gap: 6px;
@@ -825,6 +841,7 @@ html:not(.js) :is(.explorer-tools, .explorer-actions, .food-collections) { displ
   overflow-wrap: anywhere;
 }
 .sight-card .guide-cover { aspect-ratio: 1.4; }
+.sight-card:not(:first-child) .guide-cover { content-visibility: auto; }
 .sight-card .guide-cover > a { display: block; height: 100%; }
 .sight-card .guide-cover > a:hover img { transform: scale(1.04); }
 .sight-card > .save-button { position: absolute; z-index: 1; top: 10px; right: 10px; }
@@ -941,7 +958,7 @@ html:not(.js) :is(#places-load-more, .sight-actions button) { display: none; }
 .visit-links { display: flex; gap: 4px 22px; flex-wrap: wrap; margin-top: 18px; }
 .visit-links a { min-height: 33px; }
 .visit-links .guide-icon { color: var(--accent); }
-.place-detail-media img { width: 100%; height: auto; aspect-ratio: 1.36; border-radius: 20px; display: block; }
+.place-detail-media img { border-radius: 20px; }
 .place-detail-media figcaption { font-size: .8rem; overflow-wrap: anywhere; }
 .place-detail-media figcaption a { display: inline; color: inherit; }
 .place-detail-hero + .section { padding-block: clamp(28px, 3.6vw, 48px) 70px; }
@@ -986,7 +1003,6 @@ html:not(.js) :is(#places-load-more, .sight-actions button) { display: none; }
 }
 @media (max-width: 980px) {
   .place-detail-grid, .place-detail-layout { grid-template-columns: minmax(0, 1fr); }
-  .place-detail-media img { aspect-ratio: 16 / 9; }
   .sight-intro .guide-back { margin-bottom: 17px; }
 }
 @media (max-width: 600px) {
@@ -999,7 +1015,7 @@ html:not(.js) :is(#places-load-more, .sight-actions button) { display: none; }
   .sight-intro .save-inline span { display: none; }
   .visit-links { margin-top: 13px; }
   .visit-links a { font-size: .9rem; }
-  .place-detail-media img { aspect-ratio: 1.44; border-radius: 15px; }
+  .place-detail-media img { border-radius: 15px; }
   .place-detail-media figcaption { font-size: .75rem; }
   .place-history-highlights { grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr)); }
 }
@@ -1085,7 +1101,8 @@ html:not(.js) :is(#places-load-more, .sight-actions button) { display: none; }
 figure[data-viewable] { display: grid; grid-template-columns: minmax(0, 1fr); position: relative; }
 figure[data-viewable] > :is(picture, img) { grid-area: 1 / 1; }
 figure[data-viewable] > figcaption { grid-area: 2 / 1; }
-.picture-open { position: absolute; inset: 0; grid-area: 1 / 1; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; font: inherit; }
+/* Keep the zoom target inside the photo so visitors can follow the links below it. */
+.picture-open { position: absolute; inset: 0; grid-area: 1 / 1 / 2 / 2; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; font: inherit; }
 .picture-open span, .picture-toolbar button {
   display: grid; place-items: center; width: 42px; height: 42px; flex: none;
   border: none; border-radius: 50%; background: #0e2628cc; color: white;

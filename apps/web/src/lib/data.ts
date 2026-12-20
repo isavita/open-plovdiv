@@ -402,6 +402,9 @@ export type KnowledgePlace = {
   media: Array<{
     type: "image";
     title: string;
+    taken_year?: number;
+    caption_bg?: string;
+    caption_en?: string;
     url: string;
     page_url: string;
     credit: string;
@@ -532,6 +535,7 @@ export type KnowledgeSource = {
 
 export type ArchiveMedia = {
   type: "image";
+  taken_year?: number;
   title: string;
   url: string;
   page_url: string;
@@ -722,6 +726,7 @@ export type StoryLongread = {
   hero: {
     kind: "archive_item" | "then_now_pair" | "place_media";
     ref_id: string;
+    media_index?: number;
     caption_bg: string;
     caption_en: string;
   };

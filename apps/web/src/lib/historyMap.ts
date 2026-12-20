@@ -35,10 +35,11 @@ function image(record: Stop) {
   const { media } = record;
   const figure = node("figure", "", "landmark-media detail-media");
   const photo = node("img");
-  photo.alt = "name" in record ? record.name : record.title;
+  photo.alt = ["name" in record ? record.name : record.title, media.context].filter(Boolean).join(" · ");
   photo.src = media.url;
   photo.loading = "lazy";
   const caption = node("figcaption");
+  if (media.context) caption.append(media.context, " · ");
   caption.append(link(media.credit, media.page), " · ", link(media.license, media.licenseUrl));
   figure.append(photo, caption);
   return figure;

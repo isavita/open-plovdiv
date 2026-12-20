@@ -144,6 +144,7 @@
       ],
       "properties": {
         "type": { "type": "string", "enum": ["image"] },
+        "taken_year": { "type": "integer", "minimum": 1800, "maximum": 2100 },
         "title": { "type": "string", "minLength": 3 },
         "url": { "type": "string", "format": "uri" },
         "page_url": { "type": "string", "format": "uri" },

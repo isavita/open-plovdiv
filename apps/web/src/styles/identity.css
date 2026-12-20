@@ -1702,7 +1702,7 @@ small {
 .field select,
 .field textarea,
 .route-picker select,
-input:not([type="checkbox"]):not([type="radio"]),
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 select,
 textarea {
   min-height: 48px;

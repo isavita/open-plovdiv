@@ -6,14 +6,16 @@ import NearbyFood from "@components/NearbyFood.astro";
 import SaveButton from "@components/SaveButton.astro";
 import { visitor } from "@i18n/visitor";
 import { sightTips } from "@i18n/sightTips";
-import { visitorInformation } from "@lib/visitorSights";
+import { sightPhotoContext, visitorInformation } from "@lib/visitorSights";
 import { distanceMeters, displayDistance, walkingDirections } from "@lib/geo";
 import LinkIcon from "@components/LinkIcon.astro";
 import { mediaAttribution } from "@lib/format";
+import PhotoComparison from "@components/PhotoComparison.astro";
 import GuideImage from "@components/GuideImage.astro";
 import PictureViewer from "@components/PictureViewer.astro";
 import Layout from "@layouts/Layout.astro";
 import { placeImageUrl } from "@lib/commons";
+import { photoDimensions } from "@lib/server/photoDimensions";
 import { field, localeForLang, localizePath, ui, type Lang } from "@i18n/utils";
 import { knownHistoryLabel, sourceTitle } from "@lib/format";
 import { editorialReviewStatusLabel, pendingEditorialReviewNote } from "@lib/editorial";
@@ -1894,6 +1896,11 @@ const archiveItems = historicalArchiveItems
   .filter((item) => item.place_id === place.id)
   .sort((a, b) => a.date_year - b.date_year || a.id.localeCompare(b.id));
 const pairs = publicThenNowPairs(thenNowPairs.filter((pair) => pair.place_id === place.id))
+  .map(pair => {
+    const item = archiveItems.find(item => item.id === pair.historical_archive_item_id);
+    const thenDate = item && (localized(item, "date_display") || item.date_year);
+    return { ...pair, thenDate };
+  })
   .sort((a, b) => localized(a, "title").localeCompare(localized(b, "title"), locale));
 const editorialReviewLabel = editorialReviewStatusLabel(lang);
 const directEvents = place.event_ids.map((eventId) => eventById.get(eventId)).filter(Boolean);
@@ -1970,6 +1977,9 @@ const nearbyPlaces = place.coordinates
 
 const facts = placeFacts(place);
 const image = place.media[0];
+const dimensions = image && await photoDimensions(image.url);
+const photoContext = image && sightPhotoContext(image, lang);
+const imageAlt = [localized(place, "name"), photoContext].filter(Boolean).join(" · ");
 const sourceRecords = place.source_ids.map((sourceId) => sourceById.get(sourceId)).filter(Boolean);
 const wikidataRecord = placeWikidataEnrichment[place.id] ?? null;
 // Chinese falls back to English when Wikidata has no Chinese description.
@@ -2043,7 +2053,7 @@ const mapHref = place.coordinates
 ---
 
 <Layout lang={lang} path={`/places/${place.id}`} title={localized(place, "name")}
-  image={image && placeImageUrl(image.url, 1200)} imageAlt={localized(place, "name")} description={placeSeoDescription(
+  image={image && placeImageUrl(image.url, 1200)} imageAlt={imageAlt} description={placeSeoDescription(
   localized(place, "name"),
   localized(place, "summary"),
   historyKnowledgePlaces.some((other) => other.id !== place.id && localized(other, "summary") === localized(place, "summary")),
@@ -2076,10 +2086,12 @@ const mapHref = place.coordinates
           </div>
         </div>
         {image && (
-          <figure class="place-detail-media" data-viewable>
-            <GuideImage url={image.url} alt={localized(place, "name")} sizes="(max-width: 760px) 100vw, 50vw"
-              width={960} height={600} priority />
+          <figure class="place-detail-media" data-viewable
+            style={dimensions && `--photo-ratio: ${dimensions.width / dimensions.height}`}>
+            <GuideImage url={image.url} alt={imageAlt} sizes="(max-width: 760px) 100vw, 50vw"
+              width={dimensions?.width} height={dimensions?.height} priority detail />
             <figcaption>
+              {photoContext && <>{photoContext} · </>}
               <a href={image.page_url} target="_blank" rel="noreferrer">{mediaAttribution(image.credit, lang)}</a> ·
               <a href={image.license_url} target="_blank" rel="noreferrer">{mediaAttribution(image.license, lang)}</a>
             </figcaption>
@@ -2097,7 +2109,7 @@ const mapHref = place.coordinates
             {placeHistory ? (
               <div class="place-story-prose">
                 <div class="place-history">
-                  {historyLede && <p class="place-history-lede" data-reveal>{historyLede}</p>}
+                  {historyLede && historyLede !== (tip || localized(place, "summary")) && <p class="place-history-lede" data-reveal>{historyLede}</p>}
                   {historyHighlights.length > 0 && (
                     <dl class="place-history-highlights" data-reveal-stagger>
                       {historyHighlights.map((highlight) => (
@@ -2139,29 +2151,7 @@ const mapHref = place.coordinates
               <div class="then-now-grid">
                 {pairs.map((pair) => (
                   <article class="then-now-card" data-place-then-now>
-                    <div class="compare-frame" style="--split:50%">
-                      <img
-                        class="compare-now"
-                        src={placeImageUrl(pair.now_media.url, 960)}
-                        alt={`${labels.nowLabel}: ${localized(pair, "title")}`}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <div class="compare-then" aria-hidden="true">
-                        <img src={placeImageUrl(pair.then_media.url, 960)} alt="" loading="lazy" decoding="async" />
-                      </div>
-                      <span class="compare-label compare-label-then">{labels.thenLabel}</span>
-                      <span class="compare-label compare-label-now">{labels.nowLabel}</span>
-                      <input
-                        class="compare-range"
-                        data-compare-range
-                        type="range"
-                        min="0"
-                        max="100"
-                        value="50"
-                        aria-label={localized(pair, "title")}
-                      />
-                    </div>
+                    <PhotoComparison pair={pair} title={localized(pair, "title")} thenDate={pair.thenDate} labels={labels} />
                     <h3>{localized(pair, "title")}</h3>
                     <p>{localized(pair, "caption")}</p>
                     {pendingEditorialReviewNote(pair.editorial, lang) && (
@@ -2173,7 +2163,7 @@ const mapHref = place.coordinates
                         <dd>{matchQualityLabel(pair.match_quality)}</dd>
                       </div>
                       <div>
-                        <dt>{labels.thenLabel}</dt>
+                        <dt>{[labels.thenLabel, pair.thenDate].filter(Boolean).join(" · ")}</dt>
                         <dd>
                           <span>{labels.mediaCredit}: {mediaAttribution(pair.then_media.credit, lang)}</span>
                           <a href={pair.then_media.page_url} target="_blank" rel="noreferrer">{labels.mediaFile}</a>
@@ -2182,7 +2172,7 @@ const mapHref = place.coordinates
                         </dd>
                       </div>
                       <div>
-                        <dt>{labels.nowLabel}</dt>
+                        <dt>{[labels.nowLabel, pair.now_media.taken_year].filter(Boolean).join(" · ")}</dt>
                         <dd>
                           <span>{labels.mediaCredit}: {mediaAttribution(pair.now_media.credit, lang)}</span>
                           <a href={pair.now_media.page_url} target="_blank" rel="noreferrer">{labels.mediaFile}</a>
@@ -2480,42 +2470,4 @@ const mapHref = place.coordinates
   </article>
 
   <PictureViewer lang={lang} />
-  <script>
-    document.querySelectorAll<HTMLInputElement>("[data-compare-range]").forEach((range) => {
-      const frame = range.closest<HTMLElement>(".compare-frame");
-      const update = () => frame?.style.setProperty("--split", `${range.value}%`);
-      const setValue = (value: number) => {
-        range.value = String(Math.min(100, Math.max(0, Math.round(value))));
-        update();
-      };
-      const setFromPointer = (event: PointerEvent | MouseEvent) => {
-        const rect = range.getBoundingClientRect();
-        if (!rect.width) return;
-        setValue(((event.clientX - rect.left) / rect.width) * 100);
-        range.focus();
-      };
-      range.addEventListener("input", update);
-      range.addEventListener("change", update);
-      range.addEventListener("pointerdown", setFromPointer);
-      range.addEventListener("click", setFromPointer);
-      range.addEventListener("keydown", (event) => {
-        const current = Number(range.value);
-        const step = event.shiftKey ? 10 : 1;
-        if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
-          event.preventDefault();
-          setValue(current - step);
-        } else if (event.key === "ArrowRight" || event.key === "ArrowUp") {
-          event.preventDefault();
-          setValue(current + step);
-        } else if (event.key === "Home") {
-          event.preventDefault();
-          setValue(0);
-        } else if (event.key === "End") {
-          event.preventDefault();
-          setValue(100);
-        }
-      });
-      update();
-    });
-  </script>
 </Layout>

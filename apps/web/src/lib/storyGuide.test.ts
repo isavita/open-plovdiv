@@ -5,10 +5,35 @@ import { sightTips } from "../i18n/sightTips";
 import { placeImageUrl } from "./commons";
 import { historyKnowledgePlaces, storyLongreads } from "./data";
 import { routeStopPlaceIds } from "./routes";
-import { storyCover, storyTopics, storyVisit } from "./storyGuide";
+import { storyCover, storySectionPhotos, storyTopics, storyVisit } from "./storyGuide";
 import { sightIntro, visitorInformation } from "./visitorSights";
 
 describe("reading and visiting Plovdiv", () => {
+  it("keeps the dated hill view and the stadium opening tied to their subjects", () => {
+    const hills = storyLongreads.find(story => story.id === "story-deep-time-seven-hills")!;
+    const nebet = storyVisit(hills.id).place!;
+    const view = storyCover(hills, "en")!;
+    expect(view.caption).toContain("2012");
+    expect(nebet.media.find(photo => photo.url === view.url)?.taken_year).toBe(2012);
+    expect(nebet.media[0].taken_year).toBeGreaterThan(2012);
+    const roman = storyLongreads.find(story => story.id === "story-roman-philippopolis")!;
+    const stadium = historyKnowledgePlaces.find(place => place.id === "place-ancient-stadium")!;
+    expect(stadium.media.map(photo => photo.url)).toContain(storyCover(roman, "en")?.url);
+  });
+
+  it("shows each photograph only once in a story, including its cover and galleries", () => {
+    for (const story of storyLongreads) {
+      const cover = storyCover(story, "en")!;
+      const images = [cover.url];
+      for (const section of story.sections) {
+        const { media, gallery } = storySectionPhotos(section, cover.url);
+        if (media) images.push(media.url);
+        images.push(...gallery.map(photo => photo.url));
+      }
+      expect(new Set(images).size, story.id).toBe(images.length);
+    }
+  });
+
   it("links each story to a real place, and only to walks that actually stop there", () => {
     const topics = new Set<string>();
     for (const story of storyLongreads) {

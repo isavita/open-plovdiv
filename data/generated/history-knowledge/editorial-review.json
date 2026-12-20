@@ -38321,6 +38321,19 @@
           "claim_en": "Coordinates for Nebet Tepe."
         },
         {
+          "source_id": "source-wikimedia-commons-view-from-nebet-tepe-54118748660-jpg",
+          "title_bg": "Wikimedia Commons — View from Nebet Tepe (54118748660).jpg",
+          "title_en": "Wikimedia Commons — View from Nebet Tepe (54118748660).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:View_from_Nebet_Tepe_(54118748660).jpg",
+          "accessed_at": "2026-12-20",
+          "license_status": "open_license",
+          "license_label": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "evidence_type": "media_reference",
+          "claim_bg": "Медия и лиценз за Небет тепе: View from Nebet Tepe (54118748660).jpg.",
+          "claim_en": "Media and license for Nebet Tepe: View from Nebet Tepe (54118748660).jpg."
+        },
+        {
           "source_id": "source-wikimedia-commons-view-from-nebet-hill-plovdiv-bulgaria-jpg",
           "title_bg": "Wikimedia Commons — View from Nebet hill, Plovdiv, Bulgaria.jpg",
           "title_en": "Wikimedia Commons — View from Nebet hill, Plovdiv, Bulgaria.jpg",
@@ -38337,17 +38350,19 @@
       "source_ids": [
         "source-wikipedia-nebet-tepe",
         "source-wikidata-nebet-tepe-coordinates",
+        "source-wikimedia-commons-view-from-nebet-tepe-54118748660-jpg",
         "source-wikimedia-commons-view-from-nebet-hill-plovdiv-bulgaria-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Nebet_Tepe",
         "https://www.wikidata.org/wiki/Q12288006",
+        "https://commons.wikimedia.org/wiki/File:View_from_Nebet_Tepe_(54118748660).jpg",
         "https://commons.wikimedia.org/wiki/File:View_from_Nebet_hill%2C_Plovdiv%2C_Bulgaria.jpg"
       ],
       "license_statuses": [
         "open_license"
       ],
-      "source_count": 3,
+      "source_count": 4,
       "has_license_or_reuse_status": true,
       "blockers": [
         "needs_independent_editorial_signoff"
@@ -38399,33 +38414,48 @@
           "claim_en": "Coordinates for Ancient Theatre."
         },
         {
-          "source_id": "source-wikimedia-commons-antique-theater-plovdiv-jpg",
-          "title_bg": "Wikimedia Commons — Antique-theater-plovdiv.jpg",
-          "title_en": "Wikimedia Commons — Antique-theater-plovdiv.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Antique-theater-plovdiv.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-ancien-theatre-of-philippopolis-jpg",
+          "title_bg": "Wikimedia Commons — Ancien theatre of philippopolis.jpg",
+          "title_en": "Wikimedia Commons — Ancien theatre of philippopolis.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ancien_theatre_of_philippopolis.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Античен театър: Antique-theater-plovdiv.jpg.",
-          "claim_en": "Media and license for Ancient Theatre: Antique-theater-plovdiv.jpg."
+          "claim_bg": "Медия и лиценз за Античен театър: Ancien theatre of philippopolis.jpg.",
+          "claim_en": "Media and license for Ancient Theatre: Ancien theatre of philippopolis.jpg."
+        },
+        {
+          "source_id": "source-wikimedia-commons-theatre-romain-de-plovdiv-jpg",
+          "title_bg": "Wikimedia Commons — Théâtre romain de Plovdiv.jpg",
+          "title_en": "Wikimedia Commons — Théâtre romain de Plovdiv.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_romain_de_Plovdiv.jpg",
+          "accessed_at": "2026-12-20",
+          "license_status": "open_license",
+          "license_label": "CC0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "evidence_type": "media_reference",
+          "claim_bg": "Медия и лиценз за Античен театър: Théâtre romain de Plovdiv.jpg.",
+          "claim_en": "Media and license for Ancient Theatre: Théâtre romain de Plovdiv.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-plovdiv",
         "source-wikidata-ancient-theatre-coordinates",
-        "source-wikimedia-commons-antique-theater-plovdiv-jpg"
+        "source-wikimedia-commons-ancien-theatre-of-philippopolis-jpg",
+        "source-wikimedia-commons-theatre-romain-de-plovdiv-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Plovdiv",
         "https://www.wikidata.org/wiki/Q1363208",
-        "https://commons.wikimedia.org/wiki/File:Antique-theater-plovdiv.jpg"
+        "https://commons.wikimedia.org/wiki/File:Ancien_theatre_of_philippopolis.jpg",
+        "https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_romain_de_Plovdiv.jpg"
       ],
       "license_statuses": [
         "open_license"
       ],
-      "source_count": 3,
+      "source_count": 4,
       "has_license_or_reuse_status": true,
       "blockers": [
         "needs_independent_editorial_signoff"
@@ -38477,33 +38507,48 @@
           "claim_en": "Coordinates for Ancient Stadium."
         },
         {
-          "source_id": "source-wikimedia-commons-stadio-romano-jpg",
-          "title_bg": "Wikimedia Commons — Stadio romano.jpg",
-          "title_en": "Wikimedia Commons — Stadio romano.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Stadio_romano.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-20190523-bulgaria-6597-plovdiv-srgb-48656345186-jpg",
+          "title_bg": "Wikimedia Commons — 20190523 Bulgaria 6597 Plovdiv sRGB (48656345186).jpg",
+          "title_en": "Wikimedia Commons — 20190523 Bulgaria 6597 Plovdiv sRGB (48656345186).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:20190523_Bulgaria_6597_Plovdiv_sRGB_(48656345186).jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license_label": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Античен стадион: Stadio romano.jpg.",
-          "claim_en": "Media and license for Ancient Stadium: Stadio romano.jpg."
+          "claim_bg": "Медия и лиценз за Античен стадион: 20190523 Bulgaria 6597 Plovdiv sRGB (48656345186).jpg.",
+          "claim_en": "Media and license for Ancient Stadium: 20190523 Bulgaria 6597 Plovdiv sRGB (48656345186).jpg."
+        },
+        {
+          "source_id": "source-wikimedia-commons-ancient-stadium-philippopolis-1-jpg",
+          "title_bg": "Wikimedia Commons — Ancient Stadium, Philippopolis 1.jpg",
+          "title_en": "Wikimedia Commons — Ancient Stadium, Philippopolis 1.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ancient_Stadium,_Philippopolis_1.jpg",
+          "accessed_at": "2026-12-20",
+          "license_status": "open_license",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "evidence_type": "media_reference",
+          "claim_bg": "Медия и лиценз за Античен стадион: Ancient Stadium, Philippopolis 1.jpg.",
+          "claim_en": "Media and license for Ancient Stadium: Ancient Stadium, Philippopolis 1.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-plovdiv",
         "source-wikidata-ancient-stadium-coordinates",
-        "source-wikimedia-commons-stadio-romano-jpg"
+        "source-wikimedia-commons-20190523-bulgaria-6597-plovdiv-srgb-48656345186-jpg",
+        "source-wikimedia-commons-ancient-stadium-philippopolis-1-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Plovdiv",
         "https://www.wikidata.org/wiki/Q7205170",
-        "https://commons.wikimedia.org/wiki/File:Stadio_romano.jpg"
+        "https://commons.wikimedia.org/wiki/File:20190523_Bulgaria_6597_Plovdiv_sRGB_(48656345186).jpg",
+        "https://commons.wikimedia.org/wiki/File:Ancient_Stadium,_Philippopolis_1.jpg"
       ],
       "license_statuses": [
         "open_license"
       ],
-      "source_count": 3,
+      "source_count": 4,
       "has_license_or_reuse_status": true,
       "blockers": [
         "needs_independent_editorial_signoff"
@@ -38555,33 +38600,48 @@
           "claim_en": "Coordinates for Dzhumaya Mosque."
         },
         {
-          "source_id": "source-wikimedia-commons-dzhumayata-jpg",
-          "title_bg": "Wikimedia Commons — Dzhumayata.jpg",
-          "title_en": "Wikimedia Commons — Dzhumayata.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Dzhumayata.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-cuma-camii-mosque-a-plovdiv-construit-par-murat-hudavendiga-13",
+          "title_bg": "Wikimedia Commons — Cuma camii (Mosqué à Plovdiv construit par Murat Hudavendiga 1364-1369).jpg",
+          "title_en": "Wikimedia Commons — Cuma camii (Mosqué à Plovdiv construit par Murat Hudavendiga 1364-1369).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Cuma_camii_(Mosqu%C3%A9_%C3%A0_Plovdiv_construit_par_Murat_Hudavendiga_1364-1369).jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Джумая джамия: Dzhumayata.jpg.",
-          "claim_en": "Media and license for Dzhumaya Mosque: Dzhumayata.jpg."
+          "claim_bg": "Медия и лиценз за Джумая джамия: Cuma camii (Mosqué à Plovdiv construit par Murat Hudavendiga 1364-1369).jpg.",
+          "claim_en": "Media and license for Dzhumaya Mosque: Cuma camii (Mosqué à Plovdiv construit par Murat Hudavendiga 1364-1369).jpg."
+        },
+        {
+          "source_id": "source-wikimedia-commons-plovdiv-feb-2020-17-07-36-677000-jpeg",
+          "title_bg": "Wikimedia Commons — Plovdiv Feb 2020 17 07 36 677000.jpeg",
+          "title_en": "Wikimedia Commons — Plovdiv Feb 2020 17 07 36 677000.jpeg",
+          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_36_677000.jpeg",
+          "accessed_at": "2026-12-20",
+          "license_status": "open_license",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "evidence_type": "media_reference",
+          "claim_bg": "Медия и лиценз за Джумая джамия: Plovdiv Feb 2020 17 07 36 677000.jpeg.",
+          "claim_en": "Media and license for Dzhumaya Mosque: Plovdiv Feb 2020 17 07 36 677000.jpeg."
         }
       ],
       "source_ids": [
         "source-wikipedia-dzhumaya-mosque",
         "source-wikidata-dzhumaya-mosque-coordinates",
-        "source-wikimedia-commons-dzhumayata-jpg"
+        "source-wikimedia-commons-cuma-camii-mosque-a-plovdiv-construit-par-murat-hudavendiga-13",
+        "source-wikimedia-commons-plovdiv-feb-2020-17-07-36-677000-jpeg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Dzhumaya_Mosque",
         "https://www.wikidata.org/wiki/Q3409197",
-        "https://commons.wikimedia.org/wiki/File:Dzhumayata.jpg"
+        "https://commons.wikimedia.org/wiki/File:Cuma_camii_(Mosqu%C3%A9_%C3%A0_Plovdiv_construit_par_Murat_Hudavendiga_1364-1369).jpg",
+        "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_36_677000.jpeg"
       ],
       "license_statuses": [
         "open_license"
       ],
-      "source_count": 3,
+      "source_count": 4,
       "has_license_or_reuse_status": true,
       "blockers": [
         "needs_independent_editorial_signoff"
@@ -38633,28 +38693,28 @@
           "claim_en": "Coordinates for The Old Town (Old Plovdiv)."
         },
         {
-          "source_id": "source-wikimedia-commons-renovated-house-in-plovdiv-old-town-jpg",
-          "title_bg": "Wikimedia Commons — Renovated house in plovdiv old town.jpg",
-          "title_en": "Wikimedia Commons — Renovated house in plovdiv old town.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Renovated_house_in_plovdiv_old_town.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-plovdiv-old-town-54104573884-jpg",
+          "title_bg": "Wikimedia Commons — Plovdiv Old Town (54104573884).jpg",
+          "title_en": "Wikimedia Commons — Plovdiv Old Town (54104573884).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Old_Town_(54104573884).jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY 2.0",
-          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "license_label": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Старият град (Старинен Пловдив): Renovated house in plovdiv old town.jpg.",
-          "claim_en": "Media and license for The Old Town (Old Plovdiv): Renovated house in plovdiv old town.jpg."
+          "claim_bg": "Медия и лиценз за Старият град (Старинен Пловдив): Plovdiv Old Town (54104573884).jpg.",
+          "claim_en": "Media and license for The Old Town (Old Plovdiv): Plovdiv Old Town (54104573884).jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-old-town-plovdiv",
         "source-wikidata-the-old-town-old-plovdiv-coordinates",
-        "source-wikimedia-commons-renovated-house-in-plovdiv-old-town-jpg"
+        "source-wikimedia-commons-plovdiv-old-town-54104573884-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Old_Town_(Plovdiv)",
         "https://www.wikidata.org/wiki/Q12295057",
-        "https://commons.wikimedia.org/wiki/File:Renovated_house_in_plovdiv_old_town.jpg"
+        "https://commons.wikimedia.org/wiki/File:Plovdiv_Old_Town_(54104573884).jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -38789,28 +38849,28 @@
           "claim_en": "Coordinates for Plovdiv."
         },
         {
-          "source_id": "source-wikimedia-commons-plovdiv-view-jpg",
-          "title_bg": "Wikimedia Commons — Plovdiv view.jpg",
-          "title_en": "Wikimedia Commons — Plovdiv view.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_view.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-stariyat-plovdiv-stariya-grad-vazdushna-fotografiya-ot-foton-e",
+          "title_bg": "Wikimedia Commons — Старият Пловдив ( стария град ) въздушна фотография от Фотон.ею.jpg",
+          "title_en": "Wikimedia Commons — Старият Пловдив ( стария град ) въздушна фотография от Фотон.ею.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D1%82%D0%B0%D1%80%D0%B8%D1%8F%D1%82_%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2_(_%D1%81%D1%82%D0%B0%D1%80%D0%B8%D1%8F_%D0%B3%D1%80%D0%B0%D0%B4_)_%D0%B2%D1%8A%D0%B7%D0%B4%D1%83%D1%88%D0%BD%D0%B0_%D1%84%D0%BE%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BE%D1%82_%D0%A4%D0%BE%D1%82%D0%BE%D0%BD.%D0%B5%D1%8E.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 2.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Пловдив: Plovdiv view.jpg.",
-          "claim_en": "Media and license for Plovdiv: Plovdiv view.jpg."
+          "claim_bg": "Медия и лиценз за Пловдив: Старият Пловдив ( стария град ) въздушна фотография от Фотон.ею.jpg.",
+          "claim_en": "Media and license for Plovdiv: Старият Пловдив ( стария град ) въздушна фотография от Фотон.ею.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-plovdiv",
         "source-wikidata-plovdiv-q459",
-        "source-wikimedia-commons-plovdiv-view-jpg"
+        "source-wikimedia-commons-stariyat-plovdiv-stariya-grad-vazdushna-fotografiya-ot-foton-e"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Plovdiv",
         "https://www.wikidata.org/wiki/Q459",
-        "https://commons.wikimedia.org/wiki/File:Plovdiv_view.jpg"
+        "https://commons.wikimedia.org/wiki/File:%D0%A1%D1%82%D0%B0%D1%80%D0%B8%D1%8F%D1%82_%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2_(_%D1%81%D1%82%D0%B0%D1%80%D0%B8%D1%8F_%D0%B3%D1%80%D0%B0%D0%B4_)_%D0%B2%D1%8A%D0%B7%D0%B4%D1%83%D1%88%D0%BD%D0%B0_%D1%84%D0%BE%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BE%D1%82_%D0%A4%D0%BE%D1%82%D0%BE%D0%BD.%D0%B5%D1%8E.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -38867,28 +38927,28 @@
           "claim_en": "Coordinates for Forum of Philippopolis."
         },
         {
-          "source_id": "source-wikimedia-commons-file-bulgaria-0813-roman-odeon-7432946560-jpg",
-          "title_bg": "Wikimedia Commons — File:Bulgaria-0813 - Roman Odeon (7432946560).jpg",
-          "title_en": "Wikimedia Commons — File:Bulgaria-0813 - Roman Odeon (7432946560).jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Bulgaria-0813_-_Roman_Odeon_(7432946560).jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-ancientforum-plovdiv005-jpg",
+          "title_bg": "Wikimedia Commons — AncientForum-Plovdiv005.jpg",
+          "title_en": "Wikimedia Commons — AncientForum-Plovdiv005.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:AncientForum-Plovdiv005.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 2.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Форум на Филипопол: File:Bulgaria-0813 - Roman Odeon (7432946560).jpg.",
-          "claim_en": "Media and license for Forum of Philippopolis: File:Bulgaria-0813 - Roman Odeon (7432946560).jpg."
+          "claim_bg": "Медия и лиценз за Форум на Филипопол: AncientForum-Plovdiv005.jpg.",
+          "claim_en": "Media and license for Forum of Philippopolis: AncientForum-Plovdiv005.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-roman-forum-of-philippopolis",
         "source-wikidata-forum-of-philippopolis-q26180562",
-        "source-wikimedia-commons-file-bulgaria-0813-roman-odeon-7432946560-jpg"
+        "source-wikimedia-commons-ancientforum-plovdiv005-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Roman_forum_of_Philippopolis",
         "https://www.wikidata.org/wiki/Q26180562",
-        "https://commons.wikimedia.org/wiki/File:Bulgaria-0813_-_Roman_Odeon_(7432946560).jpg"
+        "https://commons.wikimedia.org/wiki/File:AncientForum-Plovdiv005.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -38945,28 +39005,28 @@
           "claim_en": "Coordinates for Hisar Kapia."
         },
         {
-          "source_id": "source-wikimedia-commons-file-pli-hisarkapija001-jpg",
-          "title_bg": "Wikimedia Commons — File:PLI-HisarKapija001.jpg",
-          "title_en": "Wikimedia Commons — File:PLI-HisarKapija001.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:PLI-HisarKapija001.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-plovdiv-bulgaria-old-town-hisar-kapia-gate-jpg",
+          "title_bg": "Wikimedia Commons — Plovdiv, Bulgaria--Old Town Hisar Kapia Gate.jpg",
+          "title_en": "Wikimedia Commons — Plovdiv, Bulgaria--Old Town Hisar Kapia Gate.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv,_Bulgaria--Old_Town_Hisar_Kapia_Gate.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "CC BY-SA 4.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Хисар капия: File:PLI-HisarKapija001.jpg.",
-          "claim_en": "Media and license for Hisar Kapia: File:PLI-HisarKapija001.jpg."
+          "claim_bg": "Медия и лиценз за Хисар капия: Plovdiv, Bulgaria--Old Town Hisar Kapia Gate.jpg.",
+          "claim_en": "Media and license for Hisar Kapia: Plovdiv, Bulgaria--Old Town Hisar Kapia Gate.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-hisar-kapia",
         "source-wikidata-hisar-kapia-q12298081",
-        "source-wikimedia-commons-file-pli-hisarkapija001-jpg"
+        "source-wikimedia-commons-plovdiv-bulgaria-old-town-hisar-kapia-gate-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Hisar_Kapia",
         "https://www.wikidata.org/wiki/Q12298081",
-        "https://commons.wikimedia.org/wiki/File:PLI-HisarKapija001.jpg"
+        "https://commons.wikimedia.org/wiki/File:Plovdiv,_Bulgaria--Old_Town_Hisar_Kapia_Gate.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -39101,28 +39161,28 @@
           "claim_en": "Coordinates for Church of the Holy Mother of God."
         },
         {
-          "source_id": "source-wikimedia-commons-file-st-bogoroditza-plovdiv-jpg",
-          "title_bg": "Wikimedia Commons — File:St. Bogoroditza plovdiv.jpg",
-          "title_en": "Wikimedia Commons — File:St. Bogoroditza plovdiv.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:St._Bogoroditza_plovdiv.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-plovdiv-feb-2020-17-08-04-175000-jpeg",
+          "title_bg": "Wikimedia Commons — Plovdiv Feb 2020 17 08 04 175000.jpeg",
+          "title_en": "Wikimedia Commons — Plovdiv Feb 2020 17 08 04 175000.jpeg",
+          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_08_04_175000.jpeg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "Public domain",
-          "license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Църква „Успение Богородично“: File:St. Bogoroditza plovdiv.jpg.",
-          "claim_en": "Media and license for Church of the Holy Mother of God: File:St. Bogoroditza plovdiv.jpg."
+          "claim_bg": "Медия и лиценз за Църква „Успение Богородично“: Plovdiv Feb 2020 17 08 04 175000.jpeg.",
+          "claim_en": "Media and license for Church of the Holy Mother of God: Plovdiv Feb 2020 17 08 04 175000.jpeg."
         }
       ],
       "source_ids": [
         "source-wikipedia-church-of-the-holy-mother-of-god-plovdiv",
         "source-wikidata-church-of-the-holy-mother-of-god-q966311",
-        "source-wikimedia-commons-file-st-bogoroditza-plovdiv-jpg"
+        "source-wikimedia-commons-plovdiv-feb-2020-17-08-04-175000-jpeg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Church_of_the_Holy_Mother_of_God,_Plovdiv",
         "https://www.wikidata.org/wiki/Q966311",
-        "https://commons.wikimedia.org/wiki/File:St._Bogoroditza_plovdiv.jpg"
+        "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_08_04_175000.jpeg"
       ],
       "license_statuses": [
         "open_license"
@@ -39229,26 +39289,26 @@
           "claim_en": "Description and historical context for Lamartine House."
         },
         {
-          "source_id": "source-wikimedia-commons-file-old-town3-jpg",
-          "title_bg": "Wikimedia Commons — File:Old town3.jpg",
-          "title_en": "Wikimedia Commons — File:Old town3.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Old_town3.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-20190523-bulgaria-6621-plovdiv-srgb-48656481542-jpg",
+          "title_bg": "Wikimedia Commons — 20190523 Bulgaria 6621 Plovdiv sRGB (48656481542).jpg",
+          "title_en": "Wikimedia Commons — 20190523 Bulgaria 6621 Plovdiv sRGB (48656481542).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:20190523_Bulgaria_6621_Plovdiv_sRGB_(48656481542).jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY 2.0",
-          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "license_label": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Ламартинова къща: File:Old town3.jpg.",
-          "claim_en": "Media and license for Lamartine House: File:Old town3.jpg."
+          "claim_bg": "Медия и лиценз за Ламартинова къща: 20190523 Bulgaria 6621 Plovdiv sRGB (48656481542).jpg.",
+          "claim_en": "Media and license for Lamartine House: 20190523 Bulgaria 6621 Plovdiv sRGB (48656481542).jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-lamartine-house-q12284656",
-        "source-wikimedia-commons-file-old-town3-jpg"
+        "source-wikimedia-commons-20190523-bulgaria-6621-plovdiv-srgb-48656481542-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q12284656",
-        "https://commons.wikimedia.org/wiki/File:Old_town3.jpg"
+        "https://commons.wikimedia.org/wiki/File:20190523_Bulgaria_6621_Plovdiv_sRGB_(48656481542).jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -39355,26 +39415,26 @@
           "claim_en": "Description and historical context for Hadzhi Dragan Kaloferetsa House."
         },
         {
-          "source_id": "source-wikimedia-commons-hadzhidragankaloferetsahouse-plovdiv001-jpg",
-          "title_bg": "Wikimedia Commons — HadzhiDraganKaloferetsaHouse-Plovdiv001.jpg",
-          "title_en": "Wikimedia Commons — HadzhiDraganKaloferetsaHouse-Plovdiv001.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:HadzhiDraganKaloferetsaHouse-Plovdiv001.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-hadzhidragankaloferetsahouse-plovdiv005-jpg",
+          "title_bg": "Wikimedia Commons — HadzhiDraganKaloferetsaHouse-Plovdiv005.jpg",
+          "title_en": "Wikimedia Commons — HadzhiDraganKaloferetsaHouse-Plovdiv005.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:HadzhiDraganKaloferetsaHouse-Plovdiv005.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "CC BY-SA 4.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Къща на хаджи Драган Калофереца: HadzhiDraganKaloferetsaHouse-Plovdiv001.jpg.",
-          "claim_en": "Media and license for Hadzhi Dragan Kaloferetsa House: HadzhiDraganKaloferetsaHouse-Plovdiv001.jpg."
+          "claim_bg": "Медия и лиценз за Къща на хаджи Драган Калофереца: HadzhiDraganKaloferetsaHouse-Plovdiv005.jpg.",
+          "claim_en": "Media and license for Hadzhi Dragan Kaloferetsa House: HadzhiDraganKaloferetsaHouse-Plovdiv005.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-hadzhi-dragan-kaloferetsa-house-q108602080",
-        "source-wikimedia-commons-hadzhidragankaloferetsahouse-plovdiv001-jpg"
+        "source-wikimedia-commons-hadzhidragankaloferetsahouse-plovdiv005-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q108602080",
-        "https://commons.wikimedia.org/wiki/File:HadzhiDraganKaloferetsaHouse-Plovdiv001.jpg"
+        "https://commons.wikimedia.org/wiki/File:HadzhiDraganKaloferetsaHouse-Plovdiv005.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -39839,28 +39899,28 @@
           "claim_en": "Coordinates for Bishop's Basilica of Philippopolis."
         },
         {
-          "source_id": "source-wikimedia-commons-bazilika-golyama2-jpg",
-          "title_bg": "Wikimedia Commons — Bazilika golyama2.jpg",
-          "title_en": "Wikimedia Commons — Bazilika golyama2.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Bazilika_golyama2.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-greatbasilica-plovdiv011-jpg",
+          "title_bg": "Wikimedia Commons — GreatBasilica-Plovdiv011.jpg",
+          "title_en": "Wikimedia Commons — GreatBasilica-Plovdiv011.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:GreatBasilica-Plovdiv011.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY 3.0",
-          "license_url": "https://creativecommons.org/licenses/by/3.0",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Епископска базилика на Филипопол: Bazilika golyama2.jpg.",
-          "claim_en": "Media and license for Bishop's Basilica of Philippopolis: Bazilika golyama2.jpg."
+          "claim_bg": "Медия и лиценз за Епископска базилика на Филипопол: GreatBasilica-Plovdiv011.jpg.",
+          "claim_en": "Media and license for Bishop's Basilica of Philippopolis: GreatBasilica-Plovdiv011.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-bishop-s-basilica-of-philippopolis",
         "source-wikidata-bishop-s-basilica-of-philippopolis-coordinates",
-        "source-wikimedia-commons-bazilika-golyama2-jpg"
+        "source-wikimedia-commons-greatbasilica-plovdiv011-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Great_Basilica,_Plovdiv",
         "https://www.wikidata.org/wiki/Q20500169",
-        "https://commons.wikimedia.org/wiki/File:Bazilika_golyama2.jpg"
+        "https://commons.wikimedia.org/wiki/File:GreatBasilica-Plovdiv011.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -39996,28 +40056,28 @@
           "claim_en": "Coordinates for Church of St Constantine and Helena."
         },
         {
-          "source_id": "source-wikimedia-commons-sv-sv-konstantin-i-elena-plovdiv-jpg",
-          "title_bg": "Wikimedia Commons — Св.Св.Константин и Елена Пловдив.JPG",
-          "title_en": "Wikimedia Commons — Св.Св.Константин и Елена Пловдив.JPG",
-          "url": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B2.%D0%A1%D0%B2.%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD_%D0%B8_%D0%95%D0%BB%D0%B5%D0%BD%D0%B0_%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2.JPG",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-plovdiv-2020-08-svsvkonstantinelena03-jpg",
+          "title_bg": "Wikimedia Commons — Plovdiv-2020-08-SvSvKonstantinElena03.jpg",
+          "title_en": "Wikimedia Commons — Plovdiv-2020-08-SvSvKonstantinElena03.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv-2020-08-SvSvKonstantinElena03.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Свети Константин и Елена: Св.Св.Константин и Елена Пловдив.JPG.",
-          "claim_en": "Media and license for Church of St Constantine and Helena: Св.Св.Константин и Елена Пловдив.JPG."
+          "claim_bg": "Медия и лиценз за Свети Константин и Елена: Plovdiv-2020-08-SvSvKonstantinElena03.jpg.",
+          "claim_en": "Media and license for Church of St Constantine and Helena: Plovdiv-2020-08-SvSvKonstantinElena03.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-church-of-st-constantine-and-helena",
         "source-wikidata-church-of-st-constantine-and-helena-coordinates",
-        "source-wikimedia-commons-sv-sv-konstantin-i-elena-plovdiv-jpg"
+        "source-wikimedia-commons-plovdiv-2020-08-svsvkonstantinelena03-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Church_of_Sts._Constantine_and_Helena_(Plovdiv)",
         "https://www.wikidata.org/wiki/Q5117391",
-        "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B2.%D0%A1%D0%B2.%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD_%D0%B8_%D0%95%D0%BB%D0%B5%D0%BD%D0%B0_%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2.JPG"
+        "https://commons.wikimedia.org/wiki/File:Plovdiv-2020-08-SvSvKonstantinElena03.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -40074,28 +40134,28 @@
           "claim_en": "Coordinates for Dzhendem tepe."
         },
         {
-          "source_id": "source-wikimedia-commons-dzhendem-jpg",
-          "title_bg": "Wikimedia Commons — Dzhendem.jpg",
-          "title_en": "Wikimedia Commons — Dzhendem.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Dzhendem.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-view-from-bunardzhik-hill-in-plovdiv-2-jpg",
+          "title_bg": "Wikimedia Commons — View from Bunardzhik Hill in Plovdiv 2.jpg",
+          "title_en": "Wikimedia Commons — View from Bunardzhik Hill in Plovdiv 2.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:View_from_Bunardzhik_Hill_in_Plovdiv_2.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 2.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "license_label": "Public domain",
+          "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Джендем тепе: Dzhendem.jpg.",
-          "claim_en": "Media and license for Dzhendem tepe: Dzhendem.jpg."
+          "claim_bg": "Медия и лиценз за Джендем тепе: View from Bunardzhik Hill in Plovdiv 2.jpg.",
+          "claim_en": "Media and license for Dzhendem tepe: View from Bunardzhik Hill in Plovdiv 2.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-dzhendem-tepe",
         "source-wikidata-dzhendem-tepe-coordinates",
-        "source-wikimedia-commons-dzhendem-jpg"
+        "source-wikimedia-commons-view-from-bunardzhik-hill-in-plovdiv-2-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Dzhendem_tepe",
         "https://www.wikidata.org/wiki/Q5319673",
-        "https://commons.wikimedia.org/wiki/File:Dzhendem.jpg"
+        "https://commons.wikimedia.org/wiki/File:View_from_Bunardzhik_Hill_in_Plovdiv_2.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -40152,28 +40212,28 @@
           "claim_en": "Coordinates for Eastern gate of Philippopolis."
         },
         {
-          "source_id": "source-wikimedia-commons-east-gate38-jpg",
-          "title_bg": "Wikimedia Commons — East gate38.jpg",
-          "title_en": "Wikimedia Commons — East gate38.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:East_gate38.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-pli-iztochnaporta002-jpg",
+          "title_bg": "Wikimedia Commons — PLI-IztochnaPorta002.jpg",
+          "title_en": "Wikimedia Commons — PLI-IztochnaPorta002.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:PLI-IztochnaPorta002.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "CC BY-SA 4.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Източна порта на Филипопол: East gate38.jpg.",
-          "claim_en": "Media and license for Eastern gate of Philippopolis: East gate38.jpg."
+          "claim_bg": "Медия и лиценз за Източна порта на Филипопол: PLI-IztochnaPorta002.jpg.",
+          "claim_en": "Media and license for Eastern gate of Philippopolis: PLI-IztochnaPorta002.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-eastern-gate-of-philippopolis",
         "source-wikidata-eastern-gate-of-philippopolis-coordinates",
-        "source-wikimedia-commons-east-gate38-jpg"
+        "source-wikimedia-commons-pli-iztochnaporta002-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Eastern_gate_of_Philippopolis",
         "https://www.wikidata.org/wiki/Q20500154",
-        "https://commons.wikimedia.org/wiki/File:East_gate38.jpg"
+        "https://commons.wikimedia.org/wiki/File:PLI-IztochnaPorta002.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -40308,28 +40368,28 @@
           "claim_en": "Coordinates for Hristo Botev Stadium."
         },
         {
-          "source_id": "source-wikimedia-commons-hristo-botev-stadium-plovdiv-tb-jpg",
-          "title_bg": "Wikimedia Commons — Hristo Botev Stadium Plovdiv TB.JPG",
-          "title_en": "Wikimedia Commons — Hristo Botev Stadium Plovdiv TB.JPG",
-          "url": "https://commons.wikimedia.org/wiki/File:Hristo_Botev_Stadium_Plovdiv_TB.JPG",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-stadium-hristo-botev-jpg",
+          "title_bg": "Wikimedia Commons — Stadium Hristo Botev.jpg",
+          "title_en": "Wikimedia Commons — Stadium Hristo Botev.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Stadium_Hristo_Botev.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "CC BY-SA 4.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Христо Ботев: Hristo Botev Stadium Plovdiv TB.JPG.",
-          "claim_en": "Media and license for Hristo Botev Stadium: Hristo Botev Stadium Plovdiv TB.JPG."
+          "claim_bg": "Медия и лиценз за Христо Ботев: Stadium Hristo Botev.jpg.",
+          "claim_en": "Media and license for Hristo Botev Stadium: Stadium Hristo Botev.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-hristo-botev-stadium",
         "source-wikidata-hristo-botev-stadium-coordinates",
-        "source-wikimedia-commons-hristo-botev-stadium-plovdiv-tb-jpg"
+        "source-wikimedia-commons-stadium-hristo-botev-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Stadion_Hristo_Botev_(Plovdiv)",
         "https://www.wikidata.org/wiki/Q849662",
-        "https://commons.wikimedia.org/wiki/File:Hristo_Botev_Stadium_Plovdiv_TB.JPG"
+        "https://commons.wikimedia.org/wiki/File:Stadium_Hristo_Botev.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -40386,28 +40446,28 @@
           "claim_en": "Coordinates for Humanitarian High School \"Saints Cyril and Methodius\" Plovdiv."
         },
         {
-          "source_id": "source-wikimedia-commons-basa-1735k-1-345-1-post-card-from-plovdiv-1900-jpg",
-          "title_bg": "Wikimedia Commons — BASA-1735K-1-345-1-Post card from Plovdiv, 1900.jpg",
-          "title_en": "Wikimedia Commons — BASA-1735K-1-345-1-Post card from Plovdiv, 1900.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:BASA-1735K-1-345-1-Post_card_from_Plovdiv%2C_1900.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-stscyrilandmethodiusschool-plovdiv02-jpg",
+          "title_bg": "Wikimedia Commons — StsCyrilandMethodiusSchool-Plovdiv02.jpg",
+          "title_en": "Wikimedia Commons — StsCyrilandMethodiusSchool-Plovdiv02.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:StsCyrilandMethodiusSchool-Plovdiv02.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "Public domain",
-          "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Хуманитарна гимназия \"Св. Св. Кирил и Методий\" Пловдив: BASA-1735K-1-345-1-Post card from Plovdiv, 1900.jpg.",
-          "claim_en": "Media and license for Humanitarian High School \"Saints Cyril and Methodius\" Plovdiv: BASA-1735K-1-345-1-Post card from Plovdiv, 1900.jpg."
+          "claim_bg": "Медия и лиценз за Хуманитарна гимназия \"Св. Св. Кирил и Методий\" Пловдив: StsCyrilandMethodiusSchool-Plovdiv02.jpg.",
+          "claim_en": "Media and license for Humanitarian High School \"Saints Cyril and Methodius\" Plovdiv: StsCyrilandMethodiusSchool-Plovdiv02.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-humanitarian-high-school-saints-cyril-and-methodius-plovdiv",
         "source-wikidata-humanitarian-high-school-saints-cyril-and-methodius-plovdiv-coordinates",
-        "source-wikimedia-commons-basa-1735k-1-345-1-post-card-from-plovdiv-1900-jpg"
+        "source-wikimedia-commons-stscyrilandmethodiusschool-plovdiv02-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Sts._Cyril_and_Methodius_High_School_of_Humanities,_Plovdiv",
         "https://www.wikidata.org/wiki/Q12290859",
-        "https://commons.wikimedia.org/wiki/File:BASA-1735K-1-345-1-Post_card_from_Plovdiv%2C_1900.jpg"
+        "https://commons.wikimedia.org/wiki/File:StsCyrilandMethodiusSchool-Plovdiv02.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -40734,8 +40794,8 @@
       "id": "place-lokomotiv-stadium-q3623331",
       "collection": "places",
       "role": "primary_entity",
-      "title_bg": "Локомотив",
-      "title_en": "Lokomotiv Stadium",
+      "title_bg": "Стадион „Христо Бонев“ (Локомотив)",
+      "title_en": "Hristo Bonev Stadium (Lokomotiv)",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -40759,8 +40819,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "public_source",
-          "claim_bg": "Описание и исторически контекст за Локомотив.",
-          "claim_en": "Description and historical context for Lokomotiv Stadium."
+          "claim_bg": "Описание и исторически контекст за Стадион „Христо Бонев“ (Локомотив).",
+          "claim_en": "Description and historical context for Hristo Bonev Stadium (Lokomotiv)."
         },
         {
           "source_id": "source-wikidata-lokomotiv-stadium-coordinates",
@@ -40772,32 +40832,32 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "map_reference",
-          "claim_bg": "Координати за Локомотив.",
-          "claim_en": "Coordinates for Lokomotiv Stadium."
+          "claim_bg": "Координати за Стадион „Христо Бонев“ (Локомотив).",
+          "claim_en": "Coordinates for Hristo Bonev Stadium (Lokomotiv)."
         },
         {
-          "source_id": "source-wikimedia-commons-dsc01891a-jpg",
-          "title_bg": "Wikimedia Commons — Dsc01891a.jpg",
-          "title_en": "Wikimedia Commons — Dsc01891a.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Dsc01891a.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-lokomotiv-stadium-2022-jpg",
+          "title_bg": "Wikimedia Commons — Lokomotiv Stadium 2022.jpg",
+          "title_en": "Wikimedia Commons — Lokomotiv Stadium 2022.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Lokomotiv_Stadium_2022.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Локомотив: Dsc01891a.jpg.",
-          "claim_en": "Media and license for Lokomotiv Stadium: Dsc01891a.jpg."
+          "claim_bg": "Медия и лиценз за Стадион „Христо Бонев“ (Локомотив): Lokomotiv Stadium 2022.jpg.",
+          "claim_en": "Media and license for Hristo Bonev Stadium (Lokomotiv): Lokomotiv Stadium 2022.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-lokomotiv-stadium",
         "source-wikidata-lokomotiv-stadium-coordinates",
-        "source-wikimedia-commons-dsc01891a-jpg"
+        "source-wikimedia-commons-lokomotiv-stadium-2022-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Stadion_Lokomotiv_(Plovdiv)",
         "https://www.wikidata.org/wiki/Q3623331",
-        "https://commons.wikimedia.org/wiki/File:Dsc01891a.jpg"
+        "https://commons.wikimedia.org/wiki/File:Lokomotiv_Stadium_2022.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -40812,8 +40872,8 @@
       "id": "place-maritsa-hotel-q6765912",
       "collection": "places",
       "role": "primary_entity",
-      "title_bg": "Марица",
-      "title_en": "Maritsa Hotel",
+      "title_bg": "Бивш хотел „Марица“",
+      "title_en": "Former Hotel Maritsa",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -40837,8 +40897,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "public_source",
-          "claim_bg": "Описание и исторически контекст за Марица.",
-          "claim_en": "Description and historical context for Maritsa Hotel."
+          "claim_bg": "Описание и исторически контекст за Бивш хотел „Марица“.",
+          "claim_en": "Description and historical context for Former Hotel Maritsa."
         },
         {
           "source_id": "source-wikidata-maritsa-hotel-coordinates",
@@ -40850,32 +40910,32 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "map_reference",
-          "claim_bg": "Координати за Марица.",
-          "claim_en": "Coordinates for Maritsa Hotel."
+          "claim_bg": "Координати за Бивш хотел „Марица“.",
+          "claim_en": "Coordinates for Former Hotel Maritsa."
         },
         {
-          "source_id": "source-wikimedia-commons-maritza-hotel-in-plovdiv-jpg",
-          "title_bg": "Wikimedia Commons — Maritza Hotel in Plovdiv.JPG",
-          "title_en": "Wikimedia Commons — Maritza Hotel in Plovdiv.JPG",
-          "url": "https://commons.wikimedia.org/wiki/File:Maritza_Hotel_in_Plovdiv.JPG",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-maritza-hotel-plovdiv-jpg",
+          "title_bg": "Wikimedia Commons — Maritza Hotel, Plovdiv.jpg",
+          "title_en": "Wikimedia Commons — Maritza Hotel, Plovdiv.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Maritza_Hotel,_Plovdiv.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license_label": "Public domain",
+          "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Марица: Maritza Hotel in Plovdiv.JPG.",
-          "claim_en": "Media and license for Maritsa Hotel: Maritza Hotel in Plovdiv.JPG."
+          "claim_bg": "Медия и лиценз за Бивш хотел „Марица“: Maritza Hotel, Plovdiv.jpg.",
+          "claim_en": "Media and license for Former Hotel Maritsa: Maritza Hotel, Plovdiv.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-maritsa-hotel",
         "source-wikidata-maritsa-hotel-coordinates",
-        "source-wikimedia-commons-maritza-hotel-in-plovdiv-jpg"
+        "source-wikimedia-commons-maritza-hotel-plovdiv-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Maritsa_Hotel",
         "https://www.wikidata.org/wiki/Q6765912",
-        "https://commons.wikimedia.org/wiki/File:Maritza_Hotel_in_Plovdiv.JPG"
+        "https://commons.wikimedia.org/wiki/File:Maritza_Hotel,_Plovdiv.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -41061,8 +41121,8 @@
       "id": "place-novotel-plovdiv-q7065087",
       "collection": "places",
       "role": "primary_entity",
-      "title_bg": "Новотел „Пловдив“",
-      "title_en": "Novotel Plovdiv",
+      "title_bg": "Гранд Хотел Пловдив (бивш Новотел)",
+      "title_en": "Grand Hotel Plovdiv (formerly Novotel)",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -41086,8 +41146,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "public_source",
-          "claim_bg": "Описание и исторически контекст за Новотел „Пловдив“.",
-          "claim_en": "Description and historical context for Novotel Plovdiv."
+          "claim_bg": "Описание и исторически контекст за Гранд Хотел Пловдив (бивш Новотел).",
+          "claim_en": "Description and historical context for Grand Hotel Plovdiv (formerly Novotel)."
         },
         {
           "source_id": "source-wikidata-novotel-plovdiv-coordinates",
@@ -41099,32 +41159,32 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "map_reference",
-          "claim_bg": "Координати за Новотел „Пловдив“.",
-          "claim_en": "Coordinates for Novotel Plovdiv."
+          "claim_bg": "Координати за Гранд Хотел Пловдив (бивш Новотел).",
+          "claim_en": "Coordinates for Grand Hotel Plovdiv (formerly Novotel)."
         },
         {
-          "source_id": "source-wikimedia-commons-novotel-plovdiv-1-jpg",
-          "title_bg": "Wikimedia Commons — Novotel Plovdiv 1.jpg",
-          "title_en": "Wikimedia Commons — Novotel Plovdiv 1.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Novotel_Plovdiv_1.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-grand-hotel-plovdivs2-img-5915-jpg",
+          "title_bg": "Wikimedia Commons — Grand Hotel Plovdivs2 IMG 5915.jpg",
+          "title_en": "Wikimedia Commons — Grand Hotel Plovdivs2 IMG 5915.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Grand_Hotel_Plovdivs2_IMG_5915.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Новотел „Пловдив“: Novotel Plovdiv 1.jpg.",
-          "claim_en": "Media and license for Novotel Plovdiv: Novotel Plovdiv 1.jpg."
+          "claim_bg": "Медия и лиценз за Гранд Хотел Пловдив (бивш Новотел): Grand Hotel Plovdivs2 IMG 5915.jpg.",
+          "claim_en": "Media and license for Grand Hotel Plovdiv (formerly Novotel): Grand Hotel Plovdivs2 IMG 5915.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-novotel-plovdiv",
         "source-wikidata-novotel-plovdiv-coordinates",
-        "source-wikimedia-commons-novotel-plovdiv-1-jpg"
+        "source-wikimedia-commons-grand-hotel-plovdivs2-img-5915-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Grand_Hotel_Plovdiv",
         "https://www.wikidata.org/wiki/Q7065087",
-        "https://commons.wikimedia.org/wiki/File:Novotel_Plovdiv_1.jpg"
+        "https://commons.wikimedia.org/wiki/File:Grand_Hotel_Plovdivs2_IMG_5915.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -41181,28 +41241,28 @@
           "claim_en": "Coordinates for Odeon of Philippopolis."
         },
         {
-          "source_id": "source-wikimedia-commons-bulgaria-bulgaria-0812-roman-odeon-7432938030-jpg",
-          "title_bg": "Wikimedia Commons — Bulgaria Bulgaria-0812 - Roman Odeon (7432938030).jpg",
-          "title_en": "Wikimedia Commons — Bulgaria Bulgaria-0812 - Roman Odeon (7432938030).jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Bulgaria_Bulgaria-0812_-_Roman_Odeon_(7432938030).jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-ancientromanodeon-plovdiv004-jpg",
+          "title_bg": "Wikimedia Commons — AncientRomanOdeon-Plovdiv004.jpg",
+          "title_en": "Wikimedia Commons — AncientRomanOdeon-Plovdiv004.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:AncientRomanOdeon-Plovdiv004.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 2.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Античен одеон (Пловдив): Bulgaria Bulgaria-0812 - Roman Odeon (7432938030).jpg.",
-          "claim_en": "Media and license for Odeon of Philippopolis: Bulgaria Bulgaria-0812 - Roman Odeon (7432938030).jpg."
+          "claim_bg": "Медия и лиценз за Античен одеон (Пловдив): AncientRomanOdeon-Plovdiv004.jpg.",
+          "claim_en": "Media and license for Odeon of Philippopolis: AncientRomanOdeon-Plovdiv004.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-odeon-of-philippopolis",
         "source-wikidata-odeon-of-philippopolis-coordinates",
-        "source-wikimedia-commons-bulgaria-bulgaria-0812-roman-odeon-7432938030-jpg"
+        "source-wikimedia-commons-ancientromanodeon-plovdiv004-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Odeon_of_Philippopolis",
         "https://www.wikidata.org/wiki/Q26046109",
-        "https://commons.wikimedia.org/wiki/File:Bulgaria_Bulgaria-0812_-_Roman_Odeon_(7432938030).jpg"
+        "https://commons.wikimedia.org/wiki/File:AncientRomanOdeon-Plovdiv004.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -41337,6 +41397,19 @@
           "claim_en": "Coordinates for Plovdiv Central railway station."
         },
         {
+          "source_id": "source-wikimedia-commons-plovdiv-central-train-station3-jpg",
+          "title_bg": "Wikimedia Commons — Plovdiv Central train station3.jpg",
+          "title_en": "Wikimedia Commons — Plovdiv Central train station3.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Central_train_station3.jpg",
+          "accessed_at": "2026-12-20",
+          "license_status": "open_license",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "evidence_type": "media_reference",
+          "claim_bg": "Медия и лиценз за Централна гара Пловдив: Plovdiv Central train station3.jpg.",
+          "claim_en": "Media and license for Plovdiv Central railway station: Plovdiv Central train station3.jpg."
+        },
+        {
           "source_id": "source-wikimedia-commons-plovdiv-central-railway-station-platform-side-2007-jpg",
           "title_bg": "Wikimedia Commons — Plovdiv Central railway station platform side, 2007.JPG",
           "title_en": "Wikimedia Commons — Plovdiv Central railway station platform side, 2007.JPG",
@@ -41353,17 +41426,19 @@
       "source_ids": [
         "source-wikipedia-plovdiv-central-railway-station",
         "source-wikidata-plovdiv-central-railway-station-coordinates",
+        "source-wikimedia-commons-plovdiv-central-train-station3-jpg",
         "source-wikimedia-commons-plovdiv-central-railway-station-platform-side-2007-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Plovdiv_Central_railway_station",
         "https://www.wikidata.org/wiki/Q7205164",
+        "https://commons.wikimedia.org/wiki/File:Plovdiv_Central_train_station3.jpg",
         "https://commons.wikimedia.org/wiki/File:Plovdiv_Central_railway_station_platform_side%2C_2007.JPG"
       ],
       "license_statuses": [
         "open_license"
       ],
-      "source_count": 3,
+      "source_count": 4,
       "has_license_or_reuse_status": true,
       "blockers": [
         "needs_independent_editorial_signoff"
@@ -41493,28 +41568,28 @@
           "claim_en": "Coordinates for Plovdiv Regional Ethnographic Museum."
         },
         {
-          "source_id": "source-wikimedia-commons-regional-ethnographic-museum-plovdiv-jpg",
-          "title_bg": "Wikimedia Commons — Regional Ethnographic Museum, Plovdiv.jpg",
-          "title_en": "Wikimedia Commons — Regional Ethnographic Museum, Plovdiv.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Regional_Ethnographic_Museum%2C_Plovdiv.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-ethnographicmuseum-plovdiv024-jpg",
+          "title_bg": "Wikimedia Commons — EthnographicMuseum-Plovdiv024.jpg",
+          "title_en": "Wikimedia Commons — EthnographicMuseum-Plovdiv024.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:EthnographicMuseum-Plovdiv024.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY 2.0",
-          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Регионален етнографски музей: Regional Ethnographic Museum, Plovdiv.jpg.",
-          "claim_en": "Media and license for Plovdiv Regional Ethnographic Museum: Regional Ethnographic Museum, Plovdiv.jpg."
+          "claim_bg": "Медия и лиценз за Регионален етнографски музей: EthnographicMuseum-Plovdiv024.jpg.",
+          "claim_en": "Media and license for Plovdiv Regional Ethnographic Museum: EthnographicMuseum-Plovdiv024.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-plovdiv-regional-ethnographic-museum",
         "source-wikidata-plovdiv-regional-ethnographic-museum-coordinates",
-        "source-wikimedia-commons-regional-ethnographic-museum-plovdiv-jpg"
+        "source-wikimedia-commons-ethnographicmuseum-plovdiv024-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Plovdiv_Regional_Ethnographic_Museum",
         "https://www.wikidata.org/wiki/Q876619",
-        "https://commons.wikimedia.org/wiki/File:Regional_Ethnographic_Museum%2C_Plovdiv.jpg"
+        "https://commons.wikimedia.org/wiki/File:EthnographicMuseum-Plovdiv024.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -41571,28 +41646,28 @@
           "claim_en": "Coordinates for Plovdiv Regional History Museum."
         },
         {
-          "source_id": "source-wikimedia-commons-plovdiv-regional-history-museum-jpg",
-          "title_bg": "Wikimedia Commons — Plovdiv-Regional-history-museum.jpg",
-          "title_en": "Wikimedia Commons — Plovdiv-Regional-history-museum.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv-Regional-history-museum.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-georgiadi-house-48906423891-jpg",
+          "title_bg": "Wikimedia Commons — Georgiadi House (48906423891).jpg",
+          "title_en": "Wikimedia Commons — Georgiadi House (48906423891).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Georgiadi_House_(48906423891).jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license_label": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Регионален исторически музей, Пловдив: Plovdiv-Regional-history-museum.jpg.",
-          "claim_en": "Media and license for Plovdiv Regional History Museum: Plovdiv-Regional-history-museum.jpg."
+          "claim_bg": "Медия и лиценз за Регионален исторически музей, Пловдив: Georgiadi House (48906423891).jpg.",
+          "claim_en": "Media and license for Plovdiv Regional History Museum: Georgiadi House (48906423891).jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-plovdiv-regional-history-museum",
         "source-wikidata-plovdiv-regional-history-museum-coordinates",
-        "source-wikimedia-commons-plovdiv-regional-history-museum-jpg"
+        "source-wikimedia-commons-georgiadi-house-48906423891-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Plovdiv_Regional_Historical_Museum",
         "https://www.wikidata.org/wiki/Q1501330",
-        "https://commons.wikimedia.org/wiki/File:Plovdiv-Regional-history-museum.jpg"
+        "https://commons.wikimedia.org/wiki/File:Georgiadi_House_(48906423891).jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -41727,28 +41802,28 @@
           "claim_en": "Coordinates for Plovdiv University."
         },
         {
-          "source_id": "source-wikimedia-commons-plovdiv-university-plovdiv-bulgaria-jpg",
-          "title_bg": "Wikimedia Commons — Plovdiv University, Plovdiv, Bulgaria.jpg",
-          "title_en": "Wikimedia Commons — Plovdiv University, Plovdiv, Bulgaria.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_University%2C_Plovdiv%2C_Bulgaria.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-university-of-plovdiv-plovdiv-jpg",
+          "title_bg": "Wikimedia Commons — University of Plovdiv, Plovdiv.jpg",
+          "title_en": "Wikimedia Commons — University of Plovdiv, Plovdiv.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:University_of_Plovdiv,_Plovdiv.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license_label": "Public domain",
+          "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Пловдивски университет: Plovdiv University, Plovdiv, Bulgaria.jpg.",
-          "claim_en": "Media and license for Plovdiv University: Plovdiv University, Plovdiv, Bulgaria.jpg."
+          "claim_bg": "Медия и лиценз за Пловдивски университет: University of Plovdiv, Plovdiv.jpg.",
+          "claim_en": "Media and license for Plovdiv University: University of Plovdiv, Plovdiv.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-plovdiv-university",
         "source-wikidata-plovdiv-university-coordinates",
-        "source-wikimedia-commons-plovdiv-university-plovdiv-bulgaria-jpg"
+        "source-wikimedia-commons-university-of-plovdiv-plovdiv-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Plovdiv_University_%22Paisii_Hilendarski%22",
         "https://www.wikidata.org/wiki/Q7205171",
-        "https://commons.wikimedia.org/wiki/File:Plovdiv_University%2C_Plovdiv%2C_Bulgaria.jpg"
+        "https://commons.wikimedia.org/wiki/File:University_of_Plovdiv,_Plovdiv.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -41805,28 +41880,28 @@
           "claim_en": "Coordinates for Small Basilica."
         },
         {
-          "source_id": "source-wikimedia-commons-small-basilica-jpg",
-          "title_bg": "Wikimedia Commons — Small basilica.jpg",
-          "title_en": "Wikimedia Commons — Small basilica.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Small_basilica.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-smallbasilica-plovdiv001-jpg",
+          "title_bg": "Wikimedia Commons — SmallBasilica-Plovdiv001.jpg",
+          "title_en": "Wikimedia Commons — SmallBasilica-Plovdiv001.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:SmallBasilica-Plovdiv001.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Малка базилика: Small basilica.jpg.",
-          "claim_en": "Media and license for Small Basilica: Small basilica.jpg."
+          "claim_bg": "Медия и лиценз за Малка базилика: SmallBasilica-Plovdiv001.jpg.",
+          "claim_en": "Media and license for Small Basilica: SmallBasilica-Plovdiv001.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-small-basilica",
         "source-wikidata-small-basilica-coordinates",
-        "source-wikimedia-commons-small-basilica-jpg"
+        "source-wikimedia-commons-smallbasilica-plovdiv001-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Small_Basilica,_Plovdiv",
         "https://www.wikidata.org/wiki/Q16744679",
-        "https://commons.wikimedia.org/wiki/File:Small_basilica.jpg"
+        "https://commons.wikimedia.org/wiki/File:SmallBasilica-Plovdiv001.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -41883,28 +41958,28 @@
           "claim_en": "Coordinates for Southern district."
         },
         {
-          "source_id": "source-wikimedia-commons-olovnata-jpg",
-          "title_bg": "Wikimedia Commons — Olovnata.jpg",
-          "title_en": "Wikimedia Commons — Olovnata.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Olovnata.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-view-to-district-south-in-plovdiv-1-jpg",
+          "title_bg": "Wikimedia Commons — View to District South in Plovdiv 1.jpg",
+          "title_en": "Wikimedia Commons — View to District South in Plovdiv 1.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:View_to_District_South_in_Plovdiv_1.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "Public domain",
           "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Южен (район на Пловдив): Olovnata.jpg.",
-          "claim_en": "Media and license for Southern district: Olovnata.jpg."
+          "claim_bg": "Медия и лиценз за Южен (район на Пловдив): View to District South in Plovdiv 1.jpg.",
+          "claim_en": "Media and license for Southern district: View to District South in Plovdiv 1.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-southern-district",
         "source-wikidata-southern-district-coordinates",
-        "source-wikimedia-commons-olovnata-jpg"
+        "source-wikimedia-commons-view-to-district-south-in-plovdiv-1-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Southern_district,_Plovdiv",
         "https://www.wikidata.org/wiki/Q7570666",
-        "https://commons.wikimedia.org/wiki/File:Olovnata.jpg"
+        "https://commons.wikimedia.org/wiki/File:View_to_District_South_in_Plovdiv_1.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -41961,28 +42036,28 @@
           "claim_en": "Coordinates for Synagogue of Philippopolis."
         },
         {
-          "source_id": "source-wikimedia-commons-synagogue-png",
-          "title_bg": "Wikimedia Commons — Synagogue.png",
-          "title_en": "Wikimedia Commons — Synagogue.png",
-          "url": "https://commons.wikimedia.org/wiki/File:Synagogue.png",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-synagogue2-jpg",
+          "title_bg": "Wikimedia Commons — Synagogue2.jpg",
+          "title_en": "Wikimedia Commons — Synagogue2.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Synagogue2.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "CC BY-SA 4.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Антична синагога: Synagogue.png.",
-          "claim_en": "Media and license for Synagogue of Philippopolis: Synagogue.png."
+          "claim_bg": "Медия и лиценз за Антична синагога: Synagogue2.jpg.",
+          "claim_en": "Media and license for Synagogue of Philippopolis: Synagogue2.jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-synagogue-of-philippopolis",
         "source-wikidata-synagogue-of-philippopolis-coordinates",
-        "source-wikimedia-commons-synagogue-png"
+        "source-wikimedia-commons-synagogue2-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Synagogue_of_Philippopolis",
         "https://www.wikidata.org/wiki/Q20499146",
-        "https://commons.wikimedia.org/wiki/File:Synagogue.png"
+        "https://commons.wikimedia.org/wiki/File:Synagogue2.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -42195,28 +42270,28 @@
           "claim_en": "Coordinates for Central district."
         },
         {
-          "source_id": "source-wikimedia-commons-plovdiv-main-street-imagesfrombulgaria-jpg",
-          "title_bg": "Wikimedia Commons — Plovdiv-main-street-imagesfrombulgaria.JPG",
-          "title_en": "Wikimedia Commons — Plovdiv-main-street-imagesfrombulgaria.JPG",
-          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv-main-street-imagesfrombulgaria.JPG",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-20190523-bulgaria-6605-plovdiv-srgb-48656338781-jpg",
+          "title_bg": "Wikimedia Commons — 20190523 Bulgaria 6605 Plovdiv sRGB (48656338781).jpg",
+          "title_en": "Wikimedia Commons — 20190523 Bulgaria 6605 Plovdiv sRGB (48656338781).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:20190523_Bulgaria_6605_Plovdiv_sRGB_(48656338781).jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY 2.5",
-          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "license_label": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Централен: Plovdiv-main-street-imagesfrombulgaria.JPG.",
-          "claim_en": "Media and license for Central district: Plovdiv-main-street-imagesfrombulgaria.JPG."
+          "claim_bg": "Медия и лиценз за Централен: 20190523 Bulgaria 6605 Plovdiv sRGB (48656338781).jpg.",
+          "claim_en": "Media and license for Central district: 20190523 Bulgaria 6605 Plovdiv sRGB (48656338781).jpg."
         }
       ],
       "source_ids": [
         "source-wikipedia-central-district",
         "source-wikidata-central-district-coordinates",
-        "source-wikimedia-commons-plovdiv-main-street-imagesfrombulgaria-jpg"
+        "source-wikimedia-commons-20190523-bulgaria-6605-plovdiv-srgb-48656338781-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Central_district,_Plovdiv",
         "https://www.wikidata.org/wiki/Q5062096",
-        "https://commons.wikimedia.org/wiki/File:Plovdiv-main-street-imagesfrombulgaria.JPG"
+        "https://commons.wikimedia.org/wiki/File:20190523_Bulgaria_6605_Plovdiv_sRGB_(48656338781).jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -42605,26 +42680,26 @@
           "claim_en": "Description and historical context for Klianti House."
         },
         {
-          "source_id": "source-wikimedia-commons-klianti-jpg",
-          "title_bg": "Wikimedia Commons — Klianti.jpg",
-          "title_en": "Wikimedia Commons — Klianti.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Klianti.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-plovdiv-klianti-house-jpg",
+          "title_bg": "Wikimedia Commons — Plovdiv Klianti house.jpg",
+          "title_en": "Wikimedia Commons — Plovdiv Klianti house.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Klianti_house.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license_label": "CC0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Къща Клианти: Klianti.jpg.",
-          "claim_en": "Media and license for Klianti House: Klianti.jpg."
+          "claim_bg": "Медия и лиценз за Къща Клианти: Plovdiv Klianti house.jpg.",
+          "claim_en": "Media and license for Klianti House: Plovdiv Klianti house.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-klianti-house",
-        "source-wikimedia-commons-klianti-jpg"
+        "source-wikimedia-commons-plovdiv-klianti-house-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q50073497",
-        "https://commons.wikimedia.org/wiki/File:Klianti.jpg"
+        "https://commons.wikimedia.org/wiki/File:Plovdiv_Klianti_house.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -43172,26 +43247,26 @@
           "claim_en": "Description and historical context for Veren Stambolyan House, Plovdiv."
         },
         {
-          "source_id": "source-wikimedia-commons-plovdiv-2020-08-kashtanaverenstambolyan04-jpg",
-          "title_bg": "Wikimedia Commons — Plovdiv-2020-08-KashtaNaVerenStambolyan04.jpg",
-          "title_en": "Wikimedia Commons — Plovdiv-2020-08-KashtaNaVerenStambolyan04.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv-2020-08-KashtaNaVerenStambolyan04.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-plovdiv-stambolyan-house-01-jpg",
+          "title_bg": "Wikimedia Commons — Plovdiv Stambolyan house 01.jpg",
+          "title_en": "Wikimedia Commons — Plovdiv Stambolyan house 01.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Stambolyan_house_01.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 4.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "license_label": "CC0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Къща на Верен Стамболян: Plovdiv-2020-08-KashtaNaVerenStambolyan04.jpg.",
-          "claim_en": "Media and license for Veren Stambolyan House, Plovdiv: Plovdiv-2020-08-KashtaNaVerenStambolyan04.jpg."
+          "claim_bg": "Медия и лиценз за Къща на Верен Стамболян: Plovdiv Stambolyan house 01.jpg.",
+          "claim_en": "Media and license for Veren Stambolyan House, Plovdiv: Plovdiv Stambolyan house 01.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-veren-stambolyan-house-plovdiv",
-        "source-wikimedia-commons-plovdiv-2020-08-kashtanaverenstambolyan04-jpg"
+        "source-wikimedia-commons-plovdiv-stambolyan-house-01-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q105552912",
-        "https://commons.wikimedia.org/wiki/File:Plovdiv-2020-08-KashtaNaVerenStambolyan04.jpg"
+        "https://commons.wikimedia.org/wiki/File:Plovdiv_Stambolyan_house_01.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -44382,28 +44457,28 @@
           "claim_en": "Coordinates for House of Nikola Nedkovich."
         },
         {
-          "source_id": "source-wikimedia-commons-casa-nedkovich-1-5640619087-jpg",
-          "title_bg": "Wikimedia Commons — Casa Nedkovich - 1 (5640619087).jpg",
-          "title_en": "Wikimedia Commons — Casa Nedkovich - 1 (5640619087).jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Casa_Nedkovich_-_1_(5640619087).jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-plovdiv-nedkovich-house-01-jpg",
+          "title_bg": "Wikimedia Commons — Plovdiv Nedkovich house 01.jpg",
+          "title_en": "Wikimedia Commons — Plovdiv Nedkovich house 01.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Nedkovich_house_01.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 2.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "license_label": "CC0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Къща на Никола Недкович: Casa Nedkovich - 1 (5640619087).jpg.",
-          "claim_en": "Media and license for House of Nikola Nedkovich: Casa Nedkovich - 1 (5640619087).jpg."
+          "claim_bg": "Медия и лиценз за Къща на Никола Недкович: Plovdiv Nedkovich house 01.jpg.",
+          "claim_en": "Media and license for House of Nikola Nedkovich: Plovdiv Nedkovich house 01.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-house-of-nikola-nedkovich",
         "source-openstreetmap-kashta-nedkovich",
-        "source-wikimedia-commons-casa-nedkovich-1-5640619087-jpg"
+        "source-wikimedia-commons-plovdiv-nedkovich-house-01-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q29961368",
         "https://www.openstreetmap.org/way/205197320",
-        "https://commons.wikimedia.org/wiki/File:Casa_Nedkovich_-_1_(5640619087).jpg"
+        "https://commons.wikimedia.org/wiki/File:Plovdiv_Nedkovich_house_01.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -44460,28 +44535,28 @@
           "claim_en": "Coordinates for Şahabettin İmaret Mosque."
         },
         {
-          "source_id": "source-wikimedia-commons-imaret-mosque-plovdiv-jpg",
-          "title_bg": "Wikimedia Commons — Imaret-Mosque-Plovdiv.jpg",
-          "title_en": "Wikimedia Commons — Imaret-Mosque-Plovdiv.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Imaret-Mosque-Plovdiv.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-sahabettin-imaret-mosque-jpg",
+          "title_bg": "Wikimedia Commons — Şahabettin İmaret Mosque.jpg",
+          "title_en": "Wikimedia Commons — Şahabettin İmaret Mosque.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%C5%9Eahabettin_%C4%B0maret_Mosque.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY 2.0",
-          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Шахбединова Имарет джамия: Imaret-Mosque-Plovdiv.jpg.",
-          "claim_en": "Media and license for Şahabettin İmaret Mosque: Imaret-Mosque-Plovdiv.jpg."
+          "claim_bg": "Медия и лиценз за Шахбединова Имарет джамия: Şahabettin İmaret Mosque.jpg.",
+          "claim_en": "Media and license for Şahabettin İmaret Mosque: Şahabettin İmaret Mosque.jpg."
         }
       ],
       "source_ids": [
         "source-u-s-commission-muslim-historic-sites-in-bulgaria",
         "source-wikidata-sahabettin-imaret-mosque-coordinates",
-        "source-wikimedia-commons-imaret-mosque-plovdiv-jpg"
+        "source-wikimedia-commons-sahabettin-imaret-mosque-jpg"
       ],
       "source_urls": [
         "https://www.heritageabroad.gov/wp-content/uploads/2022/10/Muslim_Historic_Sites_in_Bulgaria_FINAL_Web-3.11.10.pdf",
         "https://www.wikidata.org/wiki/Q3409168",
-        "https://commons.wikimedia.org/wiki/File:Imaret-Mosque-Plovdiv.jpg"
+        "https://commons.wikimedia.org/wiki/File:%C5%9Eahabettin_%C4%B0maret_Mosque.jpg"
       ],
       "license_statuses": [
         "public_reference_terms_unverified",
@@ -44904,26 +44979,26 @@
           "claim_en": "Description and historical context for Our Lady of Lourdes Church."
         },
         {
-          "source_id": "source-wikimedia-commons-tsarkva1-jpg",
-          "title_bg": "Wikimedia Commons — Църква1.jpg",
-          "title_en": "Wikimedia Commons — Църква1.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:%D0%A6%D1%8A%D1%80%D0%BA%D0%B2%D0%B01.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-ourladyoflourdeschurch-plovdiv02-jpg",
+          "title_bg": "Wikimedia Commons — OurLadyOfLourdesChurch-Plovdiv02.jpg",
+          "title_en": "Wikimedia Commons — OurLadyOfLourdesChurch-Plovdiv02.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:OurLadyOfLourdesChurch-Plovdiv02.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "Public domain",
-          "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Дева Мария Лурдска: Църква1.jpg.",
-          "claim_en": "Media and license for Our Lady of Lourdes Church: Църква1.jpg."
+          "claim_bg": "Медия и лиценз за Дева Мария Лурдска: OurLadyOfLourdesChurch-Plovdiv02.jpg.",
+          "claim_en": "Media and license for Our Lady of Lourdes Church: OurLadyOfLourdesChurch-Plovdiv02.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-our-lady-of-lourdes-church",
-        "source-wikimedia-commons-tsarkva1-jpg"
+        "source-wikimedia-commons-ourladyoflourdeschurch-plovdiv02-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q29035428",
-        "https://commons.wikimedia.org/wiki/File:%D0%A6%D1%8A%D1%80%D0%BA%D0%B2%D0%B01.jpg"
+        "https://commons.wikimedia.org/wiki/File:OurLadyOfLourdesChurch-Plovdiv02.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -45030,26 +45105,26 @@
           "claim_en": "Description and historical context for Three Hills tunnel, Plovdiv."
         },
         {
-          "source_id": "source-wikimedia-commons-tunnel-plovdiv-jpg",
-          "title_bg": "Wikimedia Commons — Tunnel, Plovdiv.jpg",
-          "title_en": "Wikimedia Commons — Tunnel, Plovdiv.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Tunnel%2C_Plovdiv.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-tunnel-plovdiv-1-jpg",
+          "title_bg": "Wikimedia Commons — Tunnel, Plovdiv 1.jpg",
+          "title_en": "Wikimedia Commons — Tunnel, Plovdiv 1.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Tunnel,_Plovdiv_1.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "Public domain",
           "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Тунел под Трихълмието: Tunnel, Plovdiv.jpg.",
-          "claim_en": "Media and license for Three Hills tunnel, Plovdiv: Tunnel, Plovdiv.jpg."
+          "claim_bg": "Медия и лиценз за Тунел под Трихълмието: Tunnel, Plovdiv 1.jpg.",
+          "claim_en": "Media and license for Three Hills tunnel, Plovdiv: Tunnel, Plovdiv 1.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-three-hills-tunnel-plovdiv",
-        "source-wikimedia-commons-tunnel-plovdiv-jpg"
+        "source-wikimedia-commons-tunnel-plovdiv-1-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q70882697",
-        "https://commons.wikimedia.org/wiki/File:Tunnel%2C_Plovdiv.jpg"
+        "https://commons.wikimedia.org/wiki/File:Tunnel,_Plovdiv_1.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -45156,26 +45231,26 @@
           "claim_en": "Description and historical context for Dzhambaz hill in Plovdiv."
         },
         {
-          "source_id": "source-wikimedia-commons-dzhambaztepe-1892-jpg",
-          "title_bg": "Wikimedia Commons — Dzhambaztepe 1892.jpg",
-          "title_en": "Wikimedia Commons — Dzhambaztepe 1892.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Dzhambaztepe_1892.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-dzhambaztepe-2023-jpg",
+          "title_bg": "Wikimedia Commons — Dzhambaztepe 2023.jpg",
+          "title_en": "Wikimedia Commons — Dzhambaztepe 2023.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Dzhambaztepe_2023.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "Public domain",
-          "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Джамбаз тепе: Dzhambaztepe 1892.jpg.",
-          "claim_en": "Media and license for Dzhambaz hill in Plovdiv: Dzhambaztepe 1892.jpg."
+          "claim_bg": "Медия и лиценз за Джамбаз тепе: Dzhambaztepe 2023.jpg.",
+          "claim_en": "Media and license for Dzhambaz hill in Plovdiv: Dzhambaztepe 2023.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-dzhambaz-hill-in-plovdiv",
-        "source-wikimedia-commons-dzhambaztepe-1892-jpg"
+        "source-wikimedia-commons-dzhambaztepe-2023-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q12277962",
-        "https://commons.wikimedia.org/wiki/File:Dzhambaztepe_1892.jpg"
+        "https://commons.wikimedia.org/wiki/File:Dzhambaztepe_2023.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -45219,26 +45294,26 @@
           "claim_en": "Description and historical context for Sahat hill in Plovdiv."
         },
         {
-          "source_id": "source-wikimedia-commons-tower-from-old-town-plovdiv-jpg",
-          "title_bg": "Wikimedia Commons — Tower from old town plovdiv.JPG",
-          "title_en": "Wikimedia Commons — Tower from old town plovdiv.JPG",
-          "url": "https://commons.wikimedia.org/wiki/File:Tower_from_old_town_plovdiv.JPG",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-sahattepe-jpg",
+          "title_bg": "Wikimedia Commons — Sahattepe.jpg",
+          "title_en": "Wikimedia Commons — Sahattepe.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Sahattepe.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Сахат тепе: Tower from old town plovdiv.JPG.",
-          "claim_en": "Media and license for Sahat hill in Plovdiv: Tower from old town plovdiv.JPG."
+          "claim_bg": "Медия и лиценз за Сахат тепе: Sahattepe.jpg.",
+          "claim_en": "Media and license for Sahat hill in Plovdiv: Sahattepe.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-sahat-hill-in-plovdiv",
-        "source-wikimedia-commons-tower-from-old-town-plovdiv-jpg"
+        "source-wikimedia-commons-sahattepe-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q12293012",
-        "https://commons.wikimedia.org/wiki/File:Tower_from_old_town_plovdiv.JPG"
+        "https://commons.wikimedia.org/wiki/File:Sahattepe.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -45282,26 +45357,26 @@
           "claim_en": "Description and historical context for Hill of the Liberators."
         },
         {
-          "source_id": "source-wikimedia-commons-bunardzik-jpg",
-          "title_bg": "Wikimedia Commons — Bunardzik.JPG",
-          "title_en": "Wikimedia Commons — Bunardzik.JPG",
-          "url": "https://commons.wikimedia.org/wiki/File:Bunardzik.JPG",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-alyosha-full-statue-jpg",
+          "title_bg": "Wikimedia Commons — Alyosha-full-statue.jpg",
+          "title_en": "Wikimedia Commons — Alyosha-full-statue.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Alyosha-full-statue.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license_label": "CC0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Хълм на освободителите: Bunardzik.JPG.",
-          "claim_en": "Media and license for Hill of the Liberators: Bunardzik.JPG."
+          "claim_bg": "Медия и лиценз за Хълм на освободителите: Alyosha-full-statue.jpg.",
+          "claim_en": "Media and license for Hill of the Liberators: Alyosha-full-statue.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-halm-na-osvoboditelite",
-        "source-wikimedia-commons-bunardzik-jpg"
+        "source-wikimedia-commons-alyosha-full-statue-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q58079069",
-        "https://commons.wikimedia.org/wiki/File:Bunardzik.JPG"
+        "https://commons.wikimedia.org/wiki/File:Alyosha-full-statue.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -45534,26 +45609,26 @@
           "claim_en": "Description and historical context for St. Marina, Plovdiv."
         },
         {
-          "source_id": "source-wikimedia-commons-sveta-marina-plovdiv-jpg",
-          "title_bg": "Wikimedia Commons — Sveta Marina, Plovdiv.jpg",
-          "title_en": "Wikimedia Commons — Sveta Marina, Plovdiv.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Sveta_Marina%2C_Plovdiv.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-cerkiew-mariny-p-owdiw-dzwonnica-jpg",
+          "title_bg": "Wikimedia Commons — Cerkiew Mariny Płowdiw dzwonnica.jpg",
+          "title_en": "Wikimedia Commons — Cerkiew Mariny Płowdiw dzwonnica.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Cerkiew_Mariny_P%C5%82owdiw_dzwonnica.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Света Марина: Sveta Marina, Plovdiv.jpg.",
-          "claim_en": "Media and license for St. Marina, Plovdiv: Sveta Marina, Plovdiv.jpg."
+          "claim_bg": "Медия и лиценз за Света Марина: Cerkiew Mariny Płowdiw dzwonnica.jpg.",
+          "claim_en": "Media and license for St. Marina, Plovdiv: Cerkiew Mariny Płowdiw dzwonnica.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-st-marina-plovdiv",
-        "source-wikimedia-commons-sveta-marina-plovdiv-jpg"
+        "source-wikimedia-commons-cerkiew-mariny-p-owdiw-dzwonnica-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q12293062",
-        "https://commons.wikimedia.org/wiki/File:Sveta_Marina%2C_Plovdiv.jpg"
+        "https://commons.wikimedia.org/wiki/File:Cerkiew_Mariny_P%C5%82owdiw_dzwonnica.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -45912,26 +45987,26 @@
           "claim_en": "Description and historical context for Dzhumaya square."
         },
         {
-          "source_id": "source-wikimedia-commons-plovdiv-bulgarien-019-jpg",
-          "title_bg": "Wikimedia Commons — Plovdiv - Bulgarien 019.JPG",
-          "title_en": "Wikimedia Commons — Plovdiv - Bulgarien 019.JPG",
-          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_-_Bulgarien_019.JPG",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-plovdiv-feb-2020-17-07-46-897000-jpeg",
+          "title_bg": "Wikimedia Commons — Plovdiv Feb 2020 17 07 46 897000.jpeg",
+          "title_en": "Wikimedia Commons — Plovdiv Feb 2020 17 07 46 897000.jpeg",
+          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_46_897000.jpeg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Римски стадион: Plovdiv - Bulgarien 019.JPG.",
-          "claim_en": "Media and license for Dzhumaya square: Plovdiv - Bulgarien 019.JPG."
+          "claim_bg": "Медия и лиценз за Римски стадион: Plovdiv Feb 2020 17 07 46 897000.jpeg.",
+          "claim_en": "Media and license for Dzhumaya square: Plovdiv Feb 2020 17 07 46 897000.jpeg."
         }
       ],
       "source_ids": [
         "source-wikidata-dzhumaya-square",
-        "source-wikimedia-commons-plovdiv-bulgarien-019-jpg"
+        "source-wikimedia-commons-plovdiv-feb-2020-17-07-46-897000-jpeg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q59368698",
-        "https://commons.wikimedia.org/wiki/File:Plovdiv_-_Bulgarien_019.JPG"
+        "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_46_897000.jpeg"
       ],
       "license_statuses": [
         "open_license"
@@ -46038,26 +46113,26 @@
           "claim_en": "Description and historical context for Drama Theatre N. O. Masalitinov."
         },
         {
-          "source_id": "source-wikimedia-commons-glavnata2-jpg",
-          "title_bg": "Wikimedia Commons — Glavnata2.jpg",
-          "title_en": "Wikimedia Commons — Glavnata2.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Glavnata2.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-nikolai-masalitinov-dramatic-theater-48923467058-jpg",
+          "title_bg": "Wikimedia Commons — Nikolai Masalitinov Dramatic Theater (48923467058).jpg",
+          "title_en": "Wikimedia Commons — Nikolai Masalitinov Dramatic Theater (48923467058).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Nikolai_Masalitinov_Dramatic_Theater_(48923467058).jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 4.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "license_label": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Драматичен театър „Н. О. Масалитинов“: Glavnata2.jpg.",
-          "claim_en": "Media and license for Drama Theatre N. O. Masalitinov: Glavnata2.jpg."
+          "claim_bg": "Медия и лиценз за Драматичен театър „Н. О. Масалитинов“: Nikolai Masalitinov Dramatic Theater (48923467058).jpg.",
+          "claim_en": "Media and license for Drama Theatre N. O. Masalitinov: Nikolai Masalitinov Dramatic Theater (48923467058).jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-drama-theatre-n-o-masalitinov",
-        "source-wikimedia-commons-glavnata2-jpg"
+        "source-wikimedia-commons-nikolai-masalitinov-dramatic-theater-48923467058-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q12279120",
-        "https://commons.wikimedia.org/wiki/File:Glavnata2.jpg"
+        "https://commons.wikimedia.org/wiki/File:Nikolai_Masalitinov_Dramatic_Theater_(48923467058).jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -46072,7 +46147,7 @@
       "id": "place-kino-balkan-q105664675",
       "collection": "places",
       "role": "primary_entity",
-      "title_bg": "Балкан",
+      "title_bg": "Кино „Балкан“",
       "title_en": "Kino Balkan",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
@@ -46097,7 +46172,7 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "public_source",
-          "claim_bg": "Описание и исторически контекст за Балкан.",
+          "claim_bg": "Описание и исторически контекст за Кино „Балкан“.",
           "claim_en": "Description and historical context for Kino Balkan."
         },
         {
@@ -46110,7 +46185,7 @@
           "license_label": "CC BY-SA 4.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Балкан: Plovdiv-2021-02-KinoBalkan01.jpg.",
+          "claim_bg": "Медия и лиценз за Кино „Балкан“: Plovdiv-2021-02-KinoBalkan01.jpg.",
           "claim_en": "Media and license for Kino Balkan: Plovdiv-2021-02-KinoBalkan01.jpg."
         }
       ],
@@ -46227,26 +46302,26 @@
           "claim_en": "Description and historical context for Hindliyan house."
         },
         {
-          "source_id": "source-wikimedia-commons-casa-hindliyan-01-5641181670-jpg",
-          "title_bg": "Wikimedia Commons — Casa Hindliyan - 01 (5641181670).jpg",
-          "title_en": "Wikimedia Commons — Casa Hindliyan - 01 (5641181670).jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Casa_Hindliyan_-_01_(5641181670).jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-hindliyan-house-54143505274-jpg",
+          "title_bg": "Wikimedia Commons — Hindliyan House (54143505274).jpg",
+          "title_en": "Wikimedia Commons — Hindliyan House (54143505274).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Hindliyan_House_(54143505274).jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "CC BY-SA 2.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Къща Хиндлиян: Casa Hindliyan - 01 (5641181670).jpg.",
-          "claim_en": "Media and license for Hindliyan house: Casa Hindliyan - 01 (5641181670).jpg."
+          "claim_bg": "Медия и лиценз за Къща Хиндлиян: Hindliyan House (54143505274).jpg.",
+          "claim_en": "Media and license for Hindliyan house: Hindliyan House (54143505274).jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-hindliyan-house",
-        "source-wikimedia-commons-casa-hindliyan-01-5641181670-jpg"
+        "source-wikimedia-commons-hindliyan-house-54143505274-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q19810343",
-        "https://commons.wikimedia.org/wiki/File:Casa_Hindliyan_-_01_(5641181670).jpg"
+        "https://commons.wikimedia.org/wiki/File:Hindliyan_House_(54143505274).jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -46290,26 +46365,26 @@
           "claim_en": "Description and historical context for Stefan Stambolov square, Plovdiv."
         },
         {
-          "source_id": "source-wikimedia-commons-fontan-plovdiv-jpg",
-          "title_bg": "Wikimedia Commons — Fontan plovdiv.jpg",
-          "title_en": "Wikimedia Commons — Fontan plovdiv.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Fontan_plovdiv.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-old-town-plaza-scene-plovdiv-bulgaria-43297206382-jpg",
+          "title_bg": "Wikimedia Commons — Old Town Plaza Scene - Plovdiv - Bulgaria (43297206382).jpg",
+          "title_en": "Wikimedia Commons — Old Town Plaza Scene - Plovdiv - Bulgaria (43297206382).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Old_Town_Plaza_Scene_-_Plovdiv_-_Bulgaria_(43297206382).jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY 2.0",
-          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "license_label": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Стефан Стамболов: Fontan plovdiv.jpg.",
-          "claim_en": "Media and license for Stefan Stambolov square, Plovdiv: Fontan plovdiv.jpg."
+          "claim_bg": "Медия и лиценз за Стефан Стамболов: Old Town Plaza Scene - Plovdiv - Bulgaria (43297206382).jpg.",
+          "claim_en": "Media and license for Stefan Stambolov square, Plovdiv: Old Town Plaza Scene - Plovdiv - Bulgaria (43297206382).jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-stefan-stambolov-square-plovdiv",
-        "source-wikimedia-commons-fontan-plovdiv-jpg"
+        "source-wikimedia-commons-old-town-plaza-scene-plovdiv-bulgaria-43297206382-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q59441964",
-        "https://commons.wikimedia.org/wiki/File:Fontan_plovdiv.jpg"
+        "https://commons.wikimedia.org/wiki/File:Old_Town_Plaza_Scene_-_Plovdiv_-_Bulgaria_(43297206382).jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -46353,26 +46428,26 @@
           "claim_en": "Description and historical context for Kapana."
         },
         {
-          "source_id": "source-wikimedia-commons-plovdiv119-jpg",
-          "title_bg": "Wikimedia Commons — Plovdiv119.jpg",
-          "title_en": "Wikimedia Commons — Plovdiv119.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv119.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-kapana-jpg",
+          "title_bg": "Wikimedia Commons — Kapana.jpg",
+          "title_en": "Wikimedia Commons — Kapana.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Kapana.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "CC BY-SA 4.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Капана: Plovdiv119.jpg.",
-          "claim_en": "Media and license for Kapana: Plovdiv119.jpg."
+          "claim_bg": "Медия и лиценз за Капана: Kapana.jpg.",
+          "claim_en": "Media and license for Kapana: Kapana.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-kapana",
-        "source-wikimedia-commons-plovdiv119-jpg"
+        "source-wikimedia-commons-kapana-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q12282547",
-        "https://commons.wikimedia.org/wiki/File:Plovdiv119.jpg"
+        "https://commons.wikimedia.org/wiki/File:Kapana.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -46731,26 +46806,26 @@
           "claim_en": "Description and historical context for Tzar Simeon Garden."
         },
         {
-          "source_id": "source-wikimedia-commons-tzar-simeon-garden-plovdiv-2012-04-jpg",
-          "title_bg": "Wikimedia Commons — Tzar Simeon Garden, Plovdiv 2012 04.JPG",
-          "title_en": "Wikimedia Commons — Tzar Simeon Garden, Plovdiv 2012 04.JPG",
-          "url": "https://commons.wikimedia.org/wiki/File:Tzar_Simeon_Garden%2C_Plovdiv_2012_04.JPG",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-carsimeongarden-plovdiv05-jpg",
+          "title_bg": "Wikimedia Commons — CarSimeonGarden-Plovdiv05.jpg",
+          "title_en": "Wikimedia Commons — CarSimeonGarden-Plovdiv05.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:CarSimeonGarden-Plovdiv05.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Цар Симеонова градина: Tzar Simeon Garden, Plovdiv 2012 04.JPG.",
-          "claim_en": "Media and license for Tzar Simeon Garden: Tzar Simeon Garden, Plovdiv 2012 04.JPG."
+          "claim_bg": "Медия и лиценз за Цар Симеонова градина: CarSimeonGarden-Plovdiv05.jpg.",
+          "claim_en": "Media and license for Tzar Simeon Garden: CarSimeonGarden-Plovdiv05.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-tzar-simeon-garden",
-        "source-wikimedia-commons-tzar-simeon-garden-plovdiv-2012-04-jpg"
+        "source-wikimedia-commons-carsimeongarden-plovdiv05-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q12298697",
-        "https://commons.wikimedia.org/wiki/File:Tzar_Simeon_Garden%2C_Plovdiv_2012_04.JPG"
+        "https://commons.wikimedia.org/wiki/File:CarSimeonGarden-Plovdiv05.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -46794,26 +46869,26 @@
           "claim_en": "Description and historical context for Trimontsium Hotel in Plovdiv."
         },
         {
-          "source_id": "source-wikimedia-commons-plovdiv-princess-road-imagesfrombulgaria-jpg",
-          "title_bg": "Wikimedia Commons — Plovdiv-princess-road-imagesfrombulgaria.JPG",
-          "title_en": "Wikimedia Commons — Plovdiv-princess-road-imagesfrombulgaria.JPG",
-          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv-princess-road-imagesfrombulgaria.JPG",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-hotel-trimontsium-in-plovdiv-2019-jpg",
+          "title_bg": "Wikimedia Commons — Hotel Trimontsium in Plovdiv 2019.jpg",
+          "title_en": "Wikimedia Commons — Hotel Trimontsium in Plovdiv 2019.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Hotel_Trimontsium_in_Plovdiv_2019.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY 2.5",
-          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "license_label": "Public domain",
+          "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Тримонциум: Plovdiv-princess-road-imagesfrombulgaria.JPG.",
-          "claim_en": "Media and license for Trimontsium Hotel in Plovdiv: Plovdiv-princess-road-imagesfrombulgaria.JPG."
+          "claim_bg": "Медия и лиценз за Тримонциум: Hotel Trimontsium in Plovdiv 2019.jpg.",
+          "claim_en": "Media and license for Trimontsium Hotel in Plovdiv: Hotel Trimontsium in Plovdiv 2019.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-trimontsium-hotel-in-plovdiv",
-        "source-wikimedia-commons-plovdiv-princess-road-imagesfrombulgaria-jpg"
+        "source-wikimedia-commons-hotel-trimontsium-in-plovdiv-2019-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q60318638",
-        "https://commons.wikimedia.org/wiki/File:Plovdiv-princess-road-imagesfrombulgaria.JPG"
+        "https://commons.wikimedia.org/wiki/File:Hotel_Trimontsium_in_Plovdiv_2019.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -46857,26 +46932,26 @@
           "claim_en": "Description and historical context for City garden (Dondukova Garden)."
         },
         {
-          "source_id": "source-wikimedia-commons-alley-in-dondukova-garden-plovdiv-bulgaria-05-jpg",
-          "title_bg": "Wikimedia Commons — Alley in Dondukova Garden, Plovdiv, Bulgaria 05.jpg",
-          "title_en": "Wikimedia Commons — Alley in Dondukova Garden, Plovdiv, Bulgaria 05.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Alley_in_Dondukova_Garden%2C_Plovdiv%2C_Bulgaria_05.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-dondukova-garden4-jpg",
+          "title_bg": "Wikimedia Commons — Dondukova Garden4.jpg",
+          "title_en": "Wikimedia Commons — Dondukova Garden4.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Dondukova_Garden4.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Градска градина от 1878 (Дондукова градина): Alley in Dondukova Garden, Plovdiv, Bulgaria 05.jpg.",
-          "claim_en": "Media and license for City garden (Dondukova Garden): Alley in Dondukova Garden, Plovdiv, Bulgaria 05.jpg."
+          "claim_bg": "Медия и лиценз за Градска градина от 1878 (Дондукова градина): Dondukova Garden4.jpg.",
+          "claim_en": "Media and license for City garden (Dondukova Garden): Dondukova Garden4.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-city-garden-dondukova-garden",
-        "source-wikimedia-commons-alley-in-dondukova-garden-plovdiv-bulgaria-05-jpg"
+        "source-wikimedia-commons-dondukova-garden4-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q12279001",
-        "https://commons.wikimedia.org/wiki/File:Alley_in_Dondukova_Garden%2C_Plovdiv%2C_Bulgaria_05.jpg"
+        "https://commons.wikimedia.org/wiki/File:Dondukova_Garden4.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -46920,26 +46995,26 @@
           "claim_en": "Description and historical context for Unification square, Plovdiv."
         },
         {
-          "source_id": "source-wikimedia-commons-monument-of-the-unification-jpg",
-          "title_bg": "Wikimedia Commons — Monument-of-the-Unification.jpg",
-          "title_en": "Wikimedia Commons — Monument-of-the-Unification.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Monument-of-the-Unification.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-the-unification-monument-nightly-plovdiv-bulgaria-1-jpg",
+          "title_bg": "Wikimedia Commons — The Unification monument nightly, Plovdiv, Bulgaria 1.jpg",
+          "title_en": "Wikimedia Commons — The Unification monument nightly, Plovdiv, Bulgaria 1.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:The_Unification_monument_nightly,_Plovdiv,_Bulgaria_1.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "CC BY-SA 3.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Съединение: Monument-of-the-Unification.jpg.",
-          "claim_en": "Media and license for Unification square, Plovdiv: Monument-of-the-Unification.jpg."
+          "claim_bg": "Медия и лиценз за Съединение: The Unification monument nightly, Plovdiv, Bulgaria 1.jpg.",
+          "claim_en": "Media and license for Unification square, Plovdiv: The Unification monument nightly, Plovdiv, Bulgaria 1.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-unification-square-plovdiv",
-        "source-wikimedia-commons-monument-of-the-unification-jpg"
+        "source-wikimedia-commons-the-unification-monument-nightly-plovdiv-bulgaria-1-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q58885892",
-        "https://commons.wikimedia.org/wiki/File:Monument-of-the-Unification.jpg"
+        "https://commons.wikimedia.org/wiki/File:The_Unification_monument_nightly,_Plovdiv,_Bulgaria_1.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -47235,26 +47310,26 @@
           "claim_en": "Description and historical context for Fairground Bridge."
         },
         {
-          "source_id": "source-wikimedia-commons-maritsa-panoramio-jpg",
-          "title_bg": "Wikimedia Commons — Марица - panoramio.jpg",
-          "title_en": "Wikimedia Commons — Марица - panoramio.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D0%B8%D1%86%D0%B0_-_panoramio.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-fair-bridge-in-plovdiv-1-jpg",
+          "title_bg": "Wikimedia Commons — Fair Bridge in Plovdiv 1.jpg",
+          "title_en": "Wikimedia Commons — Fair Bridge in Plovdiv 1.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Fair_Bridge_in_Plovdiv_1.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY 3.0",
-          "license_url": "https://creativecommons.org/licenses/by/3.0",
+          "license_label": "Public domain",
+          "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Моста на Панаира: Марица - panoramio.jpg.",
-          "claim_en": "Media and license for Fairground Bridge: Марица - panoramio.jpg."
+          "claim_bg": "Медия и лиценз за Моста на Панаира: Fair Bridge in Plovdiv 1.jpg.",
+          "claim_en": "Media and license for Fairground Bridge: Fair Bridge in Plovdiv 1.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-fairground-bridge",
-        "source-wikimedia-commons-maritsa-panoramio-jpg"
+        "source-wikimedia-commons-fair-bridge-in-plovdiv-1-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q56613441",
-        "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D0%B8%D1%86%D0%B0_-_panoramio.jpg"
+        "https://commons.wikimedia.org/wiki/File:Fair_Bridge_in_Plovdiv_1.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -47361,26 +47436,26 @@
           "claim_en": "Description and historical context for Professional High School of Interior Architecture and Woodworking."
         },
         {
-          "source_id": "source-wikimedia-commons-professional-school-of-interior-architecture-and-woodworking-p",
-          "title_bg": "Wikimedia Commons — Professional School of Interior Architecture and Woodworking, Plovdiv.jpg",
-          "title_en": "Wikimedia Commons — Professional School of Interior Architecture and Woodworking, Plovdiv.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Professional_School_of_Interior_Architecture_and_Woodworking%2C_Plovdiv.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-professionalschoolofinteriorarchitectureandwoodworking-plovdiv",
+          "title_bg": "Wikimedia Commons — ProfessionalSchoolOfInteriorArchitectureAndWoodworking-Plovdiv005.jpg",
+          "title_en": "Wikimedia Commons — ProfessionalSchoolOfInteriorArchitectureAndWoodworking-Plovdiv005.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:ProfessionalSchoolOfInteriorArchitectureAndWoodworking-Plovdiv005.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "Public domain",
-          "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Професионална гимназия по вътрешна архитектура и дървообработване: Professional School of Interior Architecture and Woodworking, Plovdiv.jpg.",
-          "claim_en": "Media and license for Professional High School of Interior Architecture and Woodworking: Professional School of Interior Architecture and Woodworking, Plovdiv.jpg."
+          "claim_bg": "Медия и лиценз за Професионална гимназия по вътрешна архитектура и дървообработване: ProfessionalSchoolOfInteriorArchitectureAndWoodworking-Plovdiv005.jpg.",
+          "claim_en": "Media and license for Professional High School of Interior Architecture and Woodworking: ProfessionalSchoolOfInteriorArchitectureAndWoodworking-Plovdiv005.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-professional-high-school-of-interior-architecture-and-woodworking",
-        "source-wikimedia-commons-professional-school-of-interior-architecture-and-woodworking-p"
+        "source-wikimedia-commons-professionalschoolofinteriorarchitectureandwoodworking-plovdiv"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q12291596",
-        "https://commons.wikimedia.org/wiki/File:Professional_School_of_Interior_Architecture_and_Woodworking%2C_Plovdiv.jpg"
+        "https://commons.wikimedia.org/wiki/File:ProfessionalSchoolOfInteriorArchitectureAndWoodworking-Plovdiv005.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -47424,31 +47499,46 @@
           "claim_en": "Description and historical context for Bunardzhik."
         },
         {
-          "source_id": "source-wikimedia-commons-bunardzik-jpg",
-          "title_bg": "Wikimedia Commons — Bunardzik.JPG",
-          "title_en": "Wikimedia Commons — Bunardzik.JPG",
-          "url": "https://commons.wikimedia.org/wiki/File:Bunardzik.JPG",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-view-from-sahat-hill-plovdiv-10-jpg",
+          "title_bg": "Wikimedia Commons — View from Sahat hill, Plovdiv 10.jpg",
+          "title_en": "Wikimedia Commons — View from Sahat hill, Plovdiv 10.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:View_from_Sahat_hill,_Plovdiv_10.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license_label": "Public domain",
+          "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Бунарджик: Bunardzik.JPG.",
-          "claim_en": "Media and license for Bunardzhik: Bunardzik.JPG."
+          "claim_bg": "Медия и лиценз за Бунарджик: View from Sahat hill, Plovdiv 10.jpg.",
+          "claim_en": "Media and license for Bunardzhik: View from Sahat hill, Plovdiv 10.jpg."
+        },
+        {
+          "source_id": "source-wikimedia-commons-view-from-bunardzhik-hill-in-plovdiv-6-jpg",
+          "title_bg": "Wikimedia Commons — View from Bunardzhik Hill in Plovdiv 6.jpg",
+          "title_en": "Wikimedia Commons — View from Bunardzhik Hill in Plovdiv 6.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:View_from_Bunardzhik_Hill_in_Plovdiv_6.jpg",
+          "accessed_at": "2026-12-20",
+          "license_status": "open_license",
+          "license_label": "Public domain",
+          "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+          "evidence_type": "media_reference",
+          "claim_bg": "Медия и лиценз за Бунарджик: View from Bunardzhik Hill in Plovdiv 6.jpg.",
+          "claim_en": "Media and license for Bunardzhik: View from Bunardzhik Hill in Plovdiv 6.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-bunardzhik",
-        "source-wikimedia-commons-bunardzik-jpg"
+        "source-wikimedia-commons-view-from-sahat-hill-plovdiv-10-jpg",
+        "source-wikimedia-commons-view-from-bunardzhik-hill-in-plovdiv-6-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q12274023",
-        "https://commons.wikimedia.org/wiki/File:Bunardzik.JPG"
+        "https://commons.wikimedia.org/wiki/File:View_from_Sahat_hill,_Plovdiv_10.jpg",
+        "https://commons.wikimedia.org/wiki/File:View_from_Bunardzhik_Hill_in_Plovdiv_6.jpg"
       ],
       "license_statuses": [
         "open_license"
       ],
-      "source_count": 2,
+      "source_count": 3,
       "has_license_or_reuse_status": true,
       "blockers": [
         "needs_independent_editorial_signoff"
@@ -47550,26 +47640,26 @@
           "claim_en": "Description and historical context for Naycho Tsanov Boulevard in Plovdiv."
         },
         {
-          "source_id": "source-wikimedia-commons-naycho-tsanov-boulevard-in-plovdiv-jpg",
-          "title_bg": "Wikimedia Commons — Naycho Tsanov Boulevard in Plovdiv.jpg",
-          "title_en": "Wikimedia Commons — Naycho Tsanov Boulevard in Plovdiv.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Naycho_Tsanov_Boulevard_in_Plovdiv.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-goods-railway-station-square-in-plovdiv-1-jpg",
+          "title_bg": "Wikimedia Commons — Goods Railway Station Square in Plovdiv 1.jpg",
+          "title_en": "Wikimedia Commons — Goods Railway Station Square in Plovdiv 1.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Goods_Railway_Station_Square_in_Plovdiv_1.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "Public domain",
           "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Найчо Цанов: Naycho Tsanov Boulevard in Plovdiv.jpg.",
-          "claim_en": "Media and license for Naycho Tsanov Boulevard in Plovdiv: Naycho Tsanov Boulevard in Plovdiv.jpg."
+          "claim_bg": "Медия и лиценз за Найчо Цанов: Goods Railway Station Square in Plovdiv 1.jpg.",
+          "claim_en": "Media and license for Naycho Tsanov Boulevard in Plovdiv: Goods Railway Station Square in Plovdiv 1.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-naycho-tsanov-boulevard-in-plovdiv",
-        "source-wikimedia-commons-naycho-tsanov-boulevard-in-plovdiv-jpg"
+        "source-wikimedia-commons-goods-railway-station-square-in-plovdiv-1-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q31192970",
-        "https://commons.wikimedia.org/wiki/File:Naycho_Tsanov_Boulevard_in_Plovdiv.jpg"
+        "https://commons.wikimedia.org/wiki/File:Goods_Railway_Station_Square_in_Plovdiv_1.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -47584,8 +47674,8 @@
       "id": "place-hospital-st-josif-plovdiv-q27048499",
       "collection": "places",
       "role": "primary_entity",
-      "title_bg": "Свети Йосиф",
-      "title_en": "Hospital St Josif, Plovdiv",
+      "title_bg": "Католическа болница „Св. Йосиф“",
+      "title_en": "St Joseph Catholic Hospital",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -47609,8 +47699,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "public_source",
-          "claim_bg": "Описание и исторически контекст за Свети Йосиф.",
-          "claim_en": "Description and historical context for Hospital St Josif, Plovdiv."
+          "claim_bg": "Описание и исторически контекст за Католическа болница „Св. Йосиф“.",
+          "claim_en": "Description and historical context for St Joseph Catholic Hospital."
         },
         {
           "source_id": "source-wikimedia-commons-hospital-st-josif-plovdiv-jpg",
@@ -47622,8 +47712,8 @@
           "license_label": "Public domain",
           "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Свети Йосиф: Hospital St Josif, Plovdiv.jpg.",
-          "claim_en": "Media and license for Hospital St Josif, Plovdiv: Hospital St Josif, Plovdiv.jpg."
+          "claim_bg": "Медия и лиценз за Католическа болница „Св. Йосиф“: Hospital St Josif, Plovdiv.jpg.",
+          "claim_en": "Media and license for St Joseph Catholic Hospital: Hospital St Josif, Plovdiv.jpg."
         }
       ],
       "source_ids": [
@@ -47676,26 +47766,26 @@
           "claim_en": "Description and historical context for Gerdzhika Bridge."
         },
         {
-          "source_id": "source-wikimedia-commons-maritza-river-panoramio-jpg",
-          "title_bg": "Wikimedia Commons — Maritza river - panoramio.jpg",
-          "title_en": "Wikimedia Commons — Maritza river - panoramio.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Maritza_river_-_panoramio.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-gerdzhikabridge-plovdiv004-jpg",
+          "title_bg": "Wikimedia Commons — GerdzhikaBridge-Plovdiv004.jpg",
+          "title_en": "Wikimedia Commons — GerdzhikaBridge-Plovdiv004.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:GerdzhikaBridge-Plovdiv004.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Герджика: Maritza river - panoramio.jpg.",
-          "claim_en": "Media and license for Gerdzhika Bridge: Maritza river - panoramio.jpg."
+          "claim_bg": "Медия и лиценз за Герджика: GerdzhikaBridge-Plovdiv004.jpg.",
+          "claim_en": "Media and license for Gerdzhika Bridge: GerdzhikaBridge-Plovdiv004.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-gerdzhika-bridge",
-        "source-wikimedia-commons-maritza-river-panoramio-jpg"
+        "source-wikimedia-commons-gerdzhikabridge-plovdiv004-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q56636017",
-        "https://commons.wikimedia.org/wiki/File:Maritza_river_-_panoramio.jpg"
+        "https://commons.wikimedia.org/wiki/File:GerdzhikaBridge-Plovdiv004.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -47739,26 +47829,26 @@
           "claim_en": "Description and historical context for Marasha."
         },
         {
-          "source_id": "source-wikimedia-commons-basa-1735k-1-345-1-post-card-from-plovdiv-1900-jpg",
-          "title_bg": "Wikimedia Commons — BASA-1735K-1-345-1-Post card from Plovdiv, 1900.jpg",
-          "title_en": "Wikimedia Commons — BASA-1735K-1-345-1-Post card from Plovdiv, 1900.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:BASA-1735K-1-345-1-Post_card_from_Plovdiv%2C_1900.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-st-haralampy-church-plovdiv-1-jpg",
+          "title_bg": "Wikimedia Commons — St. Haralampy Church Plovdiv 1.jpg",
+          "title_en": "Wikimedia Commons — St. Haralampy Church Plovdiv 1.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:St._Haralampy_Church_Plovdiv_1.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "Public domain",
           "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Мараша: BASA-1735K-1-345-1-Post card from Plovdiv, 1900.jpg.",
-          "claim_en": "Media and license for Marasha: BASA-1735K-1-345-1-Post card from Plovdiv, 1900.jpg."
+          "claim_bg": "Медия и лиценз за Мараша: St. Haralampy Church Plovdiv 1.jpg.",
+          "claim_en": "Media and license for Marasha: St. Haralampy Church Plovdiv 1.jpg."
         }
       ],
       "source_ids": [
         "source-wikidata-marasha",
-        "source-wikimedia-commons-basa-1735k-1-345-1-post-card-from-plovdiv-1900-jpg"
+        "source-wikimedia-commons-st-haralampy-church-plovdiv-1-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q12285874",
-        "https://commons.wikimedia.org/wiki/File:BASA-1735K-1-345-1-Post_card_from_Plovdiv%2C_1900.jpg"
+        "https://commons.wikimedia.org/wiki/File:St._Haralampy_Church_Plovdiv_1.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -48214,7 +48304,7 @@
       "id": "place-park-sankt-peterburg-hotel-q60324839",
       "collection": "places",
       "role": "primary_entity",
-      "title_bg": "Санкт Петербург",
+      "title_bg": "Парк-хотел „Санкт Петербург“",
       "title_en": "Park Sankt Peterburg Hotel",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
@@ -48239,7 +48329,7 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "public_source",
-          "claim_bg": "Описание и исторически контекст за Санкт Петербург.",
+          "claim_bg": "Описание и исторически контекст за Парк-хотел „Санкт Петербург“.",
           "claim_en": "Description and historical context for Park Sankt Peterburg Hotel."
         },
         {
@@ -48252,7 +48342,7 @@
           "license_label": "Public domain",
           "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Санкт Петербург: Neka.jpg.",
+          "claim_bg": "Медия и лиценз за Парк-хотел „Санкт Петербург“: Neka.jpg.",
           "claim_en": "Media and license for Park Sankt Peterburg Hotel: Neka.jpg."
         }
       ],
@@ -48745,28 +48835,28 @@
           "claim_en": "Coordinates for Regional Archaeological Museum."
         },
         {
-          "source_id": "source-wikimedia-commons-clay-figure-in-the-regional-archaeological-museum-plovdiv-02-j",
-          "title_bg": "Wikimedia Commons — Clay figure in the Regional archaeological museum, Plovdiv 02.jpg",
-          "title_en": "Wikimedia Commons — Clay figure in the Regional archaeological museum, Plovdiv 02.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Clay_figure_in_the_Regional_archaeological_museum,_Plovdiv_02.jpg",
+          "source_id": "source-wikimedia-commons-regional-archaeological-museum-plovdiv-2022-07-08-01-jpg",
+          "title_bg": "Wikimedia Commons — Regional archaeological museum, Plovdiv - 2022-07-08 - 01.jpg",
+          "title_en": "Wikimedia Commons — Regional archaeological museum, Plovdiv - 2022-07-08 - 01.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Regional_archaeological_museum,_Plovdiv_-_2022-07-08_-_01.jpg",
           "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "CC BY-SA 4.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "media_reference",
-          "claim_bg": "Медия и лиценз за Регионален археологически музей: Clay figure in the Regional archaeological museum, Plovdiv 02.jpg.",
-          "claim_en": "Media and license for Regional Archaeological Museum: Clay figure in the Regional archaeological museum, Plovdiv 02.jpg."
+          "claim_bg": "Медия и лиценз за Регионален археологически музей: Regional archaeological museum, Plovdiv - 2022-07-08 - 01.jpg.",
+          "claim_en": "Media and license for Regional Archaeological Museum: Regional archaeological museum, Plovdiv - 2022-07-08 - 01.jpg."
         }
       ],
       "source_ids": [
         "source-regionalen-arheologicheski-muzey-postoyanna-ekspozitsiya",
         "source-openstreetmap-way-1264975217",
-        "source-wikimedia-commons-clay-figure-in-the-regional-archaeological-museum-plovdiv-02-j"
+        "source-wikimedia-commons-regional-archaeological-museum-plovdiv-2022-07-08-01-jpg"
       ],
       "source_urls": [
         "https://ramplovdiv.com/%D0%BF%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%BD%D0%B0-%D0%B5%D0%BA%D1%81%D0%BF%D0%BE%D0%B7%D0%B8%D1%86%D0%B8%D1%8F/",
         "https://www.openstreetmap.org/way/1264975217",
-        "https://commons.wikimedia.org/wiki/File:Clay_figure_in_the_Regional_archaeological_museum,_Plovdiv_02.jpg"
+        "https://commons.wikimedia.org/wiki/File:Regional_archaeological_museum,_Plovdiv_-_2022-07-08_-_01.jpg"
       ],
       "license_statuses": [
         "public_reference_terms_unverified",
@@ -50846,14 +50936,14 @@
           "claim_en": "Historical image, license and source page for then/now pair \"Street in Philippopolis, January 1878 — then/now\"."
         },
         {
-          "source_id": "source-wikimedia-commons-renovated-house-in-plovdiv-old-town-jpg",
-          "title_bg": "Wikimedia Commons — Renovated house in plovdiv old town.jpg",
-          "title_en": "Wikimedia Commons — Renovated house in plovdiv old town.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Renovated_house_in_plovdiv_old_town.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-plovdiv-old-town-54104573884-jpg",
+          "title_bg": "Wikimedia Commons — Plovdiv Old Town (54104573884).jpg",
+          "title_en": "Wikimedia Commons — Plovdiv Old Town (54104573884).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Old_Town_(54104573884).jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY 2.0",
-          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "license_label": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
           "evidence_type": "then_now_current_media",
           "claim_bg": "Съвременен образ, лиценз и източникова страница за двойката \"Улица във Филипопол през януари 1878 г. — тогава/сега\".",
           "claim_en": "Current comparison image, license and source page for then/now pair \"Street in Philippopolis, January 1878 — then/now\"."
@@ -50861,11 +50951,11 @@
       ],
       "source_ids": [
         "source-0530-vid-na-odnu-iz-ulits-filippopolya-plovdiva-yanvar-1878-jpg",
-        "source-wikimedia-commons-renovated-house-in-plovdiv-old-town-jpg"
+        "source-wikimedia-commons-plovdiv-old-town-54104573884-jpg"
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:0530_%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%BE%D0%B4%D0%BD%D1%83_%D0%B8%D0%B7_%D1%83%D0%BB%D0%B8%D1%86_%D0%A4%D0%B8%D0%BB%D0%B8%D0%BF%D0%BF%D0%BE%D0%BF%D0%BE%D0%BB%D1%8F_(%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2%D0%B0)%2C_%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C_1878.jpg",
-        "https://commons.wikimedia.org/wiki/File:Renovated_house_in_plovdiv_old_town.jpg"
+        "https://commons.wikimedia.org/wiki/File:Plovdiv_Old_Town_(54104573884).jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -50909,14 +50999,14 @@
           "claim_en": "Historical image, license and source page for then/now pair \"Plovdiv railway station around 1880 — then/now\"."
         },
         {
-          "source_id": "source-plovdiv-train-station-2021-from-train-window-jpg",
-          "title_bg": "Plovdiv train station 2021 from train window.jpg",
-          "title_en": "Plovdiv train station 2021 from train window.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_train_station_2021_from_train_window.jpg",
-          "accessed_at": "2026-07-09",
+          "source_id": "source-wikimedia-commons-plovdiv-central-train-station3-jpg",
+          "title_bg": "Wikimedia Commons — Plovdiv Central train station3.jpg",
+          "title_en": "Wikimedia Commons — Plovdiv Central train station3.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Central_train_station3.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY 2.0",
-          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "then_now_current_media",
           "claim_bg": "Съвременен образ, лиценз и източникова страница за двойката \"Железопътната гара на Пловдив около 1880 г. — тогава/сега\".",
           "claim_en": "Current comparison image, license and source page for then/now pair \"Plovdiv railway station around 1880 — then/now\"."
@@ -50924,11 +51014,11 @@
       ],
       "source_ids": [
         "source-plovdiv-train-station-around-1880-jpg",
-        "source-plovdiv-train-station-2021-from-train-window-jpg"
+        "source-wikimedia-commons-plovdiv-central-train-station3-jpg"
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:Plovdiv_Train_Station_Around_1880.jpg",
-        "https://commons.wikimedia.org/wiki/File:Plovdiv_train_station_2021_from_train_window.jpg"
+        "https://commons.wikimedia.org/wiki/File:Plovdiv_Central_train_station3.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -50972,14 +51062,14 @@
           "claim_en": "Historical image, license and source page for then/now pair \"Postcard: Bahnhof von Plowdiw — then/now\"."
         },
         {
-          "source_id": "source-plovdiv-train-station-2021-from-train-window-jpg",
-          "title_bg": "Plovdiv train station 2021 from train window.jpg",
-          "title_en": "Plovdiv train station 2021 from train window.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_train_station_2021_from_train_window.jpg",
-          "accessed_at": "2026-07-09",
+          "source_id": "source-wikimedia-commons-plovdiv-central-train-station3-jpg",
+          "title_bg": "Wikimedia Commons — Plovdiv Central train station3.jpg",
+          "title_en": "Wikimedia Commons — Plovdiv Central train station3.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Central_train_station3.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY 2.0",
-          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "then_now_current_media",
           "claim_bg": "Съвременен образ, лиценз и източникова страница за двойката \"Пощенска картичка „Bahnhof von Plowdiw“ — тогава/сега\".",
           "claim_en": "Current comparison image, license and source page for then/now pair \"Postcard: Bahnhof von Plowdiw — then/now\"."
@@ -50987,11 +51077,11 @@
       ],
       "source_ids": [
         "source-bahnhof-von-plowdiw-jpg",
-        "source-plovdiv-train-station-2021-from-train-window-jpg"
+        "source-wikimedia-commons-plovdiv-central-train-station3-jpg"
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:Bahnhof_von_Plowdiw.jpg",
-        "https://commons.wikimedia.org/wiki/File:Plovdiv_train_station_2021_from_train_window.jpg"
+        "https://commons.wikimedia.org/wiki/File:Plovdiv_Central_train_station3.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -51035,14 +51125,14 @@
           "claim_en": "Historical image, license and source page for then/now pair \"Plovdiv photographed by Ivan Karastoyanov — then/now\"."
         },
         {
-          "source_id": "source-view-from-nebet-tepe-54118748660-jpg",
-          "title_bg": "View from Nebet Tepe (54118748660).jpg",
-          "title_en": "View from Nebet Tepe (54118748660).jpg",
+          "source_id": "source-wikimedia-commons-view-from-nebet-tepe-54118748660-jpg",
+          "title_bg": "Wikimedia Commons — View from Nebet Tepe (54118748660).jpg",
+          "title_en": "Wikimedia Commons — View from Nebet Tepe (54118748660).jpg",
           "url": "https://commons.wikimedia.org/wiki/File:View_from_Nebet_Tepe_(54118748660).jpg",
-          "accessed_at": "2026-07-09",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "CC BY-SA 2.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
           "evidence_type": "then_now_current_media",
           "claim_bg": "Съвременен образ, лиценз и източникова страница за двойката \"Пловдив във фотография на Иван Карастоянов — тогава/сега\".",
           "claim_en": "Current comparison image, license and source page for then/now pair \"Plovdiv photographed by Ivan Karastoyanov — then/now\"."
@@ -51050,7 +51140,7 @@
       ],
       "source_ids": [
         "source-plovdiv-ivan-karastoyanov-jpg",
-        "source-view-from-nebet-tepe-54118748660-jpg"
+        "source-wikimedia-commons-view-from-nebet-tepe-54118748660-jpg"
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:Plovdiv_Ivan_Karastoyanov.jpg",
@@ -51085,9 +51175,9 @@
       "api_url": "/api/history/then-now-pairs.json",
       "review_sources": [
         {
-          "source_id": "source-wikimedia-commons-dzhambaztepe-1892-jpg",
-          "title_bg": "Wikimedia Commons — Dzhambaztepe 1892.jpg",
-          "title_en": "Wikimedia Commons — Dzhambaztepe 1892.jpg",
+          "source_id": "source-dzhambaztepe-1892-jpg",
+          "title_bg": "Dzhambaztepe 1892.jpg",
+          "title_en": "Dzhambaztepe 1892.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Dzhambaztepe_1892.jpg",
           "accessed_at": "2026-06-19",
           "license_status": "open_license",
@@ -51098,22 +51188,22 @@
           "claim_en": "Historical image, license and source page for then/now pair \"Dzhambaz Tepe in 1892 — then/now\"."
         },
         {
-          "source_id": "source-dzhambaztepe-2023-jpg",
-          "title_bg": "Dzhambaztepe 2023.jpg",
-          "title_en": "Dzhambaztepe 2023.jpg",
+          "source_id": "source-wikimedia-commons-dzhambaztepe-2023-jpg",
+          "title_bg": "Wikimedia Commons — Dzhambaztepe 2023.jpg",
+          "title_en": "Wikimedia Commons — Dzhambaztepe 2023.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Dzhambaztepe_2023.jpg",
-          "accessed_at": "2026-07-09",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "CC BY-SA 4.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "then_now_current_media",
           "claim_bg": "Съвременен образ, лиценз и източникова страница за двойката \"Джамбаз тепе през 1892 г. — тогава/сега\".",
           "claim_en": "Current comparison image, license and source page for then/now pair \"Dzhambaz Tepe in 1892 — then/now\"."
         }
       ],
       "source_ids": [
-        "source-wikimedia-commons-dzhambaztepe-1892-jpg",
-        "source-dzhambaztepe-2023-jpg"
+        "source-dzhambaztepe-1892-jpg",
+        "source-wikimedia-commons-dzhambaztepe-2023-jpg"
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:Dzhambaztepe_1892.jpg",
@@ -51161,14 +51251,14 @@
           "claim_en": "Historical image, license and source page for then/now pair \"Ottoman clock tower on Sahat Tepe — then/now\"."
         },
         {
-          "source_id": "source-wikimedia-commons-tower-from-old-town-plovdiv-jpg",
-          "title_bg": "Wikimedia Commons — Tower from old town plovdiv.JPG",
-          "title_en": "Wikimedia Commons — Tower from old town plovdiv.JPG",
-          "url": "https://commons.wikimedia.org/wiki/File:Tower_from_old_town_plovdiv.JPG",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-plovdiv-2017-12-hodinovaveza-02-jpg",
+          "title_bg": "Plovdiv-2017-12-HodinovaVeza-02.jpg",
+          "title_en": "Plovdiv-2017-12-HodinovaVeza-02.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv-2017-12-HodinovaVeza-02.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "then_now_current_media",
           "claim_bg": "Съвременен образ, лиценз и източникова страница за двойката \"Османската часовникова кула на Сахат тепе — тогава/сега\".",
           "claim_en": "Current comparison image, license and source page for then/now pair \"Ottoman clock tower on Sahat Tepe — then/now\"."
@@ -51176,11 +51266,11 @@
       ],
       "source_ids": [
         "source-ottoman-clock-tower-in-plovdiv-on-old-photo-jpg",
-        "source-wikimedia-commons-tower-from-old-town-plovdiv-jpg"
+        "source-plovdiv-2017-12-hodinovaveza-02-jpg"
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:Ottoman_clock_tower_in_Plovdiv_on_old_photo.jpg",
-        "https://commons.wikimedia.org/wiki/File:Tower_from_old_town_plovdiv.JPG"
+        "https://commons.wikimedia.org/wiki/File:Plovdiv-2017-12-HodinovaVeza-02.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -51224,14 +51314,14 @@
           "claim_en": "Historical image, license and source page for then/now pair \"Postcard of the clock tower — then/now\"."
         },
         {
-          "source_id": "source-wikimedia-commons-tower-from-old-town-plovdiv-jpg",
-          "title_bg": "Wikimedia Commons — Tower from old town plovdiv.JPG",
-          "title_en": "Wikimedia Commons — Tower from old town plovdiv.JPG",
-          "url": "https://commons.wikimedia.org/wiki/File:Tower_from_old_town_plovdiv.JPG",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-sahattepe-jpg",
+          "title_bg": "Wikimedia Commons — Sahattepe.jpg",
+          "title_en": "Wikimedia Commons — Sahattepe.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Sahattepe.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "then_now_current_media",
           "claim_bg": "Съвременен образ, лиценз и източникова страница за двойката \"Пощенска картичка с часовниковата кула — тогава/сега\".",
           "claim_en": "Current comparison image, license and source page for then/now pair \"Postcard of the clock tower — then/now\"."
@@ -51239,11 +51329,11 @@
       ],
       "source_ids": [
         "source-ottoman-clock-tower-in-plovdiv-on-old-postcard-jpg",
-        "source-wikimedia-commons-tower-from-old-town-plovdiv-jpg"
+        "source-wikimedia-commons-sahattepe-jpg"
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:Ottoman_clock_tower_in_Plovdiv_on_old_postcard.jpg",
-        "https://commons.wikimedia.org/wiki/File:Tower_from_old_town_plovdiv.JPG"
+        "https://commons.wikimedia.org/wiki/File:Sahattepe.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -51287,14 +51377,14 @@
           "claim_en": "Historical image, license and source page for then/now pair \"Sahat Hill on an old postcard — then/now\"."
         },
         {
-          "source_id": "source-wikimedia-commons-tower-from-old-town-plovdiv-jpg",
-          "title_bg": "Wikimedia Commons — Tower from old town plovdiv.JPG",
-          "title_en": "Wikimedia Commons — Tower from old town plovdiv.JPG",
-          "url": "https://commons.wikimedia.org/wiki/File:Tower_from_old_town_plovdiv.JPG",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-sahattepe-jpg",
+          "title_bg": "Wikimedia Commons — Sahattepe.jpg",
+          "title_en": "Wikimedia Commons — Sahattepe.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Sahattepe.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "then_now_current_media",
           "claim_bg": "Съвременен образ, лиценз и източникова страница за двойката \"Сахат тепе на стара пощенска картичка — тогава/сега\".",
           "claim_en": "Current comparison image, license and source page for then/now pair \"Sahat Hill on an old postcard — then/now\"."
@@ -51302,11 +51392,11 @@
       ],
       "source_ids": [
         "source-sahat-hill-in-plovdiv-on-old-postcard-1-jpg",
-        "source-wikimedia-commons-tower-from-old-town-plovdiv-jpg"
+        "source-wikimedia-commons-sahattepe-jpg"
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:Sahat_Hill_in_Plovdiv_on_old_postcard_1.jpg",
-        "https://commons.wikimedia.org/wiki/File:Tower_from_old_town_plovdiv.JPG"
+        "https://commons.wikimedia.org/wiki/File:Sahattepe.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -51350,14 +51440,14 @@
           "claim_en": "Historical image, license and source page for then/now pair \"Dzhumaya Square on an old postcard — then/now\"."
         },
         {
-          "source_id": "source-plovdiv-feb-2020-17-07-46-897000-jpeg",
-          "title_bg": "Plovdiv Feb 2020 17 07 46 897000.jpeg",
-          "title_en": "Plovdiv Feb 2020 17 07 46 897000.jpeg",
-          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_46_897000.jpeg",
-          "accessed_at": "2026-07-09",
+          "source_id": "source-plovdiv1112-jpg",
+          "title_bg": "Plovdiv1112.jpg",
+          "title_en": "Plovdiv1112.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv1112.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "CC BY-SA 4.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "then_now_current_media",
           "claim_bg": "Съвременен образ, лиценз и източникова страница за двойката \"Площад Джумая на стара картичка — тогава/сега\".",
           "claim_en": "Current comparison image, license and source page for then/now pair \"Dzhumaya Square on an old postcard — then/now\"."
@@ -51365,11 +51455,11 @@
       ],
       "source_ids": [
         "source-dzhumaya-square-on-old-postcard-jpg",
-        "source-plovdiv-feb-2020-17-07-46-897000-jpeg"
+        "source-plovdiv1112-jpg"
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:Dzhumaya_square_on_old_postcard.jpg",
-        "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_46_897000.jpeg"
+        "https://commons.wikimedia.org/wiki/File:Plovdiv1112.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -51413,14 +51503,14 @@
           "claim_en": "Historical image, license and source page for then/now pair \"Dzhumaya Square - postcard 2 — then/now\"."
         },
         {
-          "source_id": "source-plovdiv-feb-2020-17-07-46-897000-jpeg",
-          "title_bg": "Plovdiv Feb 2020 17 07 46 897000.jpeg",
-          "title_en": "Plovdiv Feb 2020 17 07 46 897000.jpeg",
+          "source_id": "source-wikimedia-commons-plovdiv-feb-2020-17-07-46-897000-jpeg",
+          "title_bg": "Wikimedia Commons — Plovdiv Feb 2020 17 07 46 897000.jpeg",
+          "title_en": "Wikimedia Commons — Plovdiv Feb 2020 17 07 46 897000.jpeg",
           "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_46_897000.jpeg",
-          "accessed_at": "2026-07-09",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "CC BY-SA 4.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "then_now_current_media",
           "claim_bg": "Съвременен образ, лиценз и източникова страница за двойката \"Площад Джумая - картичка 2 — тогава/сега\".",
           "claim_en": "Current comparison image, license and source page for then/now pair \"Dzhumaya Square - postcard 2 — then/now\"."
@@ -51428,7 +51518,7 @@
       ],
       "source_ids": [
         "source-dzhumaya-square-on-old-postcard-2-jpg",
-        "source-plovdiv-feb-2020-17-07-46-897000-jpeg"
+        "source-wikimedia-commons-plovdiv-feb-2020-17-07-46-897000-jpeg"
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:Dzhumaya_square_on_old_postcard_2.jpg",
@@ -51476,14 +51566,14 @@
           "claim_en": "Historical image, license and source page for then/now pair \"Dzhumaya Square - postcard 3 — then/now\"."
         },
         {
-          "source_id": "source-plovdiv-feb-2020-17-07-46-897000-jpeg",
-          "title_bg": "Plovdiv Feb 2020 17 07 46 897000.jpeg",
-          "title_en": "Plovdiv Feb 2020 17 07 46 897000.jpeg",
+          "source_id": "source-wikimedia-commons-plovdiv-feb-2020-17-07-46-897000-jpeg",
+          "title_bg": "Wikimedia Commons — Plovdiv Feb 2020 17 07 46 897000.jpeg",
+          "title_en": "Wikimedia Commons — Plovdiv Feb 2020 17 07 46 897000.jpeg",
           "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_46_897000.jpeg",
-          "accessed_at": "2026-07-09",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "CC BY-SA 4.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "then_now_current_media",
           "claim_bg": "Съвременен образ, лиценз и източникова страница за двойката \"Площад Джумая - картичка 3 — тогава/сега\".",
           "claim_en": "Current comparison image, license and source page for then/now pair \"Dzhumaya Square - postcard 3 — then/now\"."
@@ -51491,7 +51581,7 @@
       ],
       "source_ids": [
         "source-dzhumaya-square-on-old-postcard-3-jpg",
-        "source-plovdiv-feb-2020-17-07-46-897000-jpeg"
+        "source-wikimedia-commons-plovdiv-feb-2020-17-07-46-897000-jpeg"
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:Dzhumaya_square_on_old_postcard_3.jpg",
@@ -51539,14 +51629,14 @@
           "claim_en": "Historical image, license and source page for then/now pair \"Gerdzhika in 1931 — then/now\"."
         },
         {
-          "source_id": "source-bridge-of-gerdjika-in-plovdiv-jpg",
-          "title_bg": "Bridge of Gerdjika in Plovdiv.jpg",
-          "title_en": "Bridge of Gerdjika in Plovdiv.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Bridge_of_Gerdjika_in_Plovdiv.jpg",
-          "accessed_at": "2026-07-09",
+          "source_id": "source-wikimedia-commons-gerdzhikabridge-plovdiv004-jpg",
+          "title_bg": "Wikimedia Commons — GerdzhikaBridge-Plovdiv004.jpg",
+          "title_en": "Wikimedia Commons — GerdzhikaBridge-Plovdiv004.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:GerdzhikaBridge-Plovdiv004.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "Public domain",
-          "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "then_now_current_media",
           "claim_bg": "Съвременен образ, лиценз и източникова страница за двойката \"Герджика през 1931 г. — тогава/сега\".",
           "claim_en": "Current comparison image, license and source page for then/now pair \"Gerdzhika in 1931 — then/now\"."
@@ -51554,11 +51644,11 @@
       ],
       "source_ids": [
         "source-gerdjica-1931-jpg",
-        "source-bridge-of-gerdjika-in-plovdiv-jpg"
+        "source-wikimedia-commons-gerdzhikabridge-plovdiv004-jpg"
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:Gerdjica_1931.jpg",
-        "https://commons.wikimedia.org/wiki/File:Bridge_of_Gerdjika_in_Plovdiv.jpg"
+        "https://commons.wikimedia.org/wiki/File:GerdzhikaBridge-Plovdiv004.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -51602,14 +51692,14 @@
           "claim_en": "Historical image, license and source page for then/now pair \"Old Bridge and Gerdzhika Bridge in the 1930s — then/now\"."
         },
         {
-          "source_id": "source-bridge-of-gerdjika-in-plovdiv-jpg",
-          "title_bg": "Bridge of Gerdjika in Plovdiv.jpg",
-          "title_en": "Bridge of Gerdjika in Plovdiv.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Bridge_of_Gerdjika_in_Plovdiv.jpg",
-          "accessed_at": "2026-07-09",
+          "source_id": "source-wikimedia-commons-gerdzhikabridge-plovdiv004-jpg",
+          "title_bg": "Wikimedia Commons — GerdzhikaBridge-Plovdiv004.jpg",
+          "title_en": "Wikimedia Commons — GerdzhikaBridge-Plovdiv004.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:GerdzhikaBridge-Plovdiv004.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "Public domain",
-          "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "then_now_current_media",
           "claim_bg": "Съвременен образ, лиценз и източникова страница за двойката \"Старият мост и Герджика през 1930-те — тогава/сега\".",
           "claim_en": "Current comparison image, license and source page for then/now pair \"Old Bridge and Gerdzhika Bridge in the 1930s — then/now\"."
@@ -51617,11 +51707,11 @@
       ],
       "source_ids": [
         "source-plovdiv-old-bridge-and-gerdjika-bridge-1930s-jpg",
-        "source-bridge-of-gerdjika-in-plovdiv-jpg"
+        "source-wikimedia-commons-gerdzhikabridge-plovdiv004-jpg"
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:Plovdiv%2C_Old_Bridge_and_Gerdjika_Bridge%2C_1930s.jpg",
-        "https://commons.wikimedia.org/wiki/File:Bridge_of_Gerdjika_in_Plovdiv.jpg"
+        "https://commons.wikimedia.org/wiki/File:GerdzhikaBridge-Plovdiv004.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -51917,14 +52007,14 @@
           "claim_en": "Historical image, license and source page for then/now pair \"First Plovdiv Exhibition, 1892 - image 1 — then/now\"."
         },
         {
-          "source_id": "source-wikimedia-commons-internationa-fair-plovdiv-front-jpg",
-          "title_bg": "Wikimedia Commons — Internationa Fair Plovdiv Front.jpg",
-          "title_en": "Wikimedia Commons — Internationa Fair Plovdiv Front.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Internationa_Fair_Plovdiv_Front.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-carsimeongarden-plovdiv05-jpg",
+          "title_bg": "Wikimedia Commons — CarSimeonGarden-Plovdiv05.jpg",
+          "title_en": "Wikimedia Commons — CarSimeonGarden-Plovdiv05.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:CarSimeonGarden-Plovdiv05.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "Public domain",
-          "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "then_now_current_media",
           "claim_bg": "Съвременен образ, лиценз и източникова страница за двойката \"Първото пловдивско изложение, 1892 - кадър 1 — тогава/сега\".",
           "claim_en": "Current comparison image, license and source page for then/now pair \"First Plovdiv Exhibition, 1892 - image 1 — then/now\"."
@@ -51932,11 +52022,11 @@
       ],
       "source_ids": [
         "source-basa-3k-7-327-1-international-fair-plovdiv-1892-jpg",
-        "source-wikimedia-commons-internationa-fair-plovdiv-front-jpg"
+        "source-wikimedia-commons-carsimeongarden-plovdiv05-jpg"
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:BASA-3K-7-327-1-International_Fair_Plovdiv%2C_1892.jpg",
-        "https://commons.wikimedia.org/wiki/File:Internationa_Fair_Plovdiv_Front.jpg"
+        "https://commons.wikimedia.org/wiki/File:CarSimeonGarden-Plovdiv05.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -51980,14 +52070,14 @@
           "claim_en": "Historical image, license and source page for then/now pair \"First Plovdiv Exhibition, 1892 - image 10 — then/now\"."
         },
         {
-          "source_id": "source-wikimedia-commons-internationa-fair-plovdiv-front-jpg",
-          "title_bg": "Wikimedia Commons — Internationa Fair Plovdiv Front.jpg",
-          "title_en": "Wikimedia Commons — Internationa Fair Plovdiv Front.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Internationa_Fair_Plovdiv_Front.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-carsimeongarden-plovdiv05-jpg",
+          "title_bg": "Wikimedia Commons — CarSimeonGarden-Plovdiv05.jpg",
+          "title_en": "Wikimedia Commons — CarSimeonGarden-Plovdiv05.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:CarSimeonGarden-Plovdiv05.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "Public domain",
-          "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "then_now_current_media",
           "claim_bg": "Съвременен образ, лиценз и източникова страница за двойката \"Първото пловдивско изложение, 1892 - кадър 10 — тогава/сега\".",
           "claim_en": "Current comparison image, license and source page for then/now pair \"First Plovdiv Exhibition, 1892 - image 10 — then/now\"."
@@ -51995,11 +52085,11 @@
       ],
       "source_ids": [
         "source-basa-3k-7-327-10-international-fair-plovdiv-1892-jpg",
-        "source-wikimedia-commons-internationa-fair-plovdiv-front-jpg"
+        "source-wikimedia-commons-carsimeongarden-plovdiv05-jpg"
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:BASA-3K-7-327-10-International_Fair_Plovdiv%2C_1892.jpg",
-        "https://commons.wikimedia.org/wiki/File:Internationa_Fair_Plovdiv_Front.jpg"
+        "https://commons.wikimedia.org/wiki/File:CarSimeonGarden-Plovdiv05.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -52169,14 +52259,14 @@
           "claim_en": "Historical image, license and source page for then/now pair \"Uncovering the Ancient Stadium - image 1 — then/now\"."
         },
         {
-          "source_id": "source-plovdiv-feb-2020-17-07-46-897000-jpeg",
-          "title_bg": "Plovdiv Feb 2020 17 07 46 897000.jpeg",
-          "title_en": "Plovdiv Feb 2020 17 07 46 897000.jpeg",
-          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_46_897000.jpeg",
-          "accessed_at": "2026-07-09",
+          "source_id": "source-romanstadiumplovdiv-jpg",
+          "title_bg": "Romanstadiumplovdiv.jpg",
+          "title_en": "Romanstadiumplovdiv.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Romanstadiumplovdiv.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 4.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license_label": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
           "evidence_type": "then_now_current_media",
           "claim_bg": "Съвременен образ, лиценз и източникова страница за двойката \"Разкриване на Античния стадион - кадър 1 — тогава/сега\".",
           "claim_en": "Current comparison image, license and source page for then/now pair \"Uncovering the Ancient Stadium - image 1 — then/now\"."
@@ -52184,11 +52274,11 @@
       ],
       "source_ids": [
         "source-razkrivane-stadion-jpg",
-        "source-plovdiv-feb-2020-17-07-46-897000-jpeg"
+        "source-romanstadiumplovdiv-jpg"
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:Razkrivane_stadion.jpg",
-        "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_46_897000.jpeg"
+        "https://commons.wikimedia.org/wiki/File:Romanstadiumplovdiv.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -52232,14 +52322,14 @@
           "claim_en": "Historical image, license and source page for then/now pair \"Uncovering the Ancient Stadium - image 2 — then/now\"."
         },
         {
-          "source_id": "source-plovdiv-feb-2020-17-07-46-897000-jpeg",
-          "title_bg": "Plovdiv Feb 2020 17 07 46 897000.jpeg",
-          "title_en": "Plovdiv Feb 2020 17 07 46 897000.jpeg",
-          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_46_897000.jpeg",
-          "accessed_at": "2026-07-09",
+          "source_id": "source-romanstadiumplovdiv-jpg",
+          "title_bg": "Romanstadiumplovdiv.jpg",
+          "title_en": "Romanstadiumplovdiv.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Romanstadiumplovdiv.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 4.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "license_label": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
           "evidence_type": "then_now_current_media",
           "claim_bg": "Съвременен образ, лиценз и източникова страница за двойката \"Разкриване на Античния стадион - кадър 2 — тогава/сега\".",
           "claim_en": "Current comparison image, license and source page for then/now pair \"Uncovering the Ancient Stadium - image 2 — then/now\"."
@@ -52247,11 +52337,11 @@
       ],
       "source_ids": [
         "source-razkrivane-stadion2-jpg",
-        "source-plovdiv-feb-2020-17-07-46-897000-jpeg"
+        "source-romanstadiumplovdiv-jpg"
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:Razkrivane_stadion2.jpg",
-        "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_46_897000.jpeg"
+        "https://commons.wikimedia.org/wiki/File:Romanstadiumplovdiv.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -52421,14 +52511,14 @@
           "claim_en": "Historical image, license and source page for then/now pair \"View from the Trimontium Hotel, 1958 — then/now\"."
         },
         {
-          "source_id": "source-wikimedia-commons-plovdiv-princess-road-imagesfrombulgaria-jpg",
-          "title_bg": "Wikimedia Commons — Plovdiv-princess-road-imagesfrombulgaria.JPG",
-          "title_en": "Wikimedia Commons — Plovdiv-princess-road-imagesfrombulgaria.JPG",
-          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv-princess-road-imagesfrombulgaria.JPG",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-hotel-trimontsium-in-plovdiv-2019-jpg",
+          "title_bg": "Wikimedia Commons — Hotel Trimontsium in Plovdiv 2019.jpg",
+          "title_en": "Wikimedia Commons — Hotel Trimontsium in Plovdiv 2019.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Hotel_Trimontsium_in_Plovdiv_2019.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY 2.5",
-          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "license_label": "Public domain",
+          "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "then_now_current_media",
           "claim_bg": "Съвременен образ, лиценз и източникова страница за двойката \"Изглед от хотел „Тримонциум“, 1958 г. — тогава/сега\".",
           "claim_en": "Current comparison image, license and source page for then/now pair \"View from the Trimontium Hotel, 1958 — then/now\"."
@@ -52436,11 +52526,11 @@
       ],
       "source_ids": [
         "source-plovdiv-blick-vom-zimmer-im-trimontium-58-046-44-jpg",
-        "source-wikimedia-commons-plovdiv-princess-road-imagesfrombulgaria-jpg"
+        "source-wikimedia-commons-hotel-trimontsium-in-plovdiv-2019-jpg"
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:PLOVDIV%2C_Blick_vom_Zimmer_im_Trimontium_-_58_-_046.44.jpg",
-        "https://commons.wikimedia.org/wiki/File:Plovdiv-princess-road-imagesfrombulgaria.JPG"
+        "https://commons.wikimedia.org/wiki/File:Hotel_Trimontsium_in_Plovdiv_2019.jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -52484,14 +52574,14 @@
           "claim_en": "Historical image, license and source page for then/now pair \"Lamartine House restoration archive, 1972 — then/now\"."
         },
         {
-          "source_id": "source-wikimedia-commons-file-old-town3-jpg",
-          "title_bg": "Wikimedia Commons — File:Old town3.jpg",
-          "title_en": "Wikimedia Commons — File:Old town3.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Old_town3.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-20190523-bulgaria-6621-plovdiv-srgb-48656481542-jpg",
+          "title_bg": "Wikimedia Commons — 20190523 Bulgaria 6621 Plovdiv sRGB (48656481542).jpg",
+          "title_en": "Wikimedia Commons — 20190523 Bulgaria 6621 Plovdiv sRGB (48656481542).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:20190523_Bulgaria_6621_Plovdiv_sRGB_(48656481542).jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY 2.0",
-          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "license_label": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
           "evidence_type": "then_now_current_media",
           "claim_bg": "Съвременен образ, лиценз и източникова страница за двойката \"Ламартинова къща - реставрационен архив, 1972 г. — тогава/сега\".",
           "claim_en": "Current comparison image, license and source page for then/now pair \"Lamartine House restoration archive, 1972 — then/now\"."
@@ -52499,11 +52589,11 @@
       ],
       "source_ids": [
         "source-1972feb-150-lamartine-ffloor-jpeg",
-        "source-wikimedia-commons-file-old-town3-jpg"
+        "source-wikimedia-commons-20190523-bulgaria-6621-plovdiv-srgb-48656481542-jpg"
       ],
       "source_urls": [
         "https://commons.wikimedia.org/wiki/File:1972Feb_150*_Lamartine_FFloor.jpeg",
-        "https://commons.wikimedia.org/wiki/File:Old_town3.jpg"
+        "https://commons.wikimedia.org/wiki/File:20190523_Bulgaria_6621_Plovdiv_sRGB_(48656481542).jpg"
       ],
       "license_statuses": [
         "open_license"
@@ -52943,9 +53033,9 @@
           "claim_en": "Sources and editorial claims for story longread \"Where did Plovdiv’s seventh hill go?\"."
         },
         {
-          "source_id": "source-wikimedia-commons-dzhambaztepe-1892-jpg",
-          "title_bg": "Wikimedia Commons — Dzhambaztepe 1892.jpg",
-          "title_en": "Wikimedia Commons — Dzhambaztepe 1892.jpg",
+          "source_id": "source-dzhambaztepe-1892-jpg",
+          "title_bg": "Dzhambaztepe 1892.jpg",
+          "title_en": "Dzhambaztepe 1892.jpg",
           "url": "https://commons.wikimedia.org/wiki/File:Dzhambaztepe_1892.jpg",
           "accessed_at": "2026-06-19",
           "license_status": "open_license",
@@ -52979,7 +53069,7 @@
         "source-wikipedia-old-town-plovdiv",
         "source-wikipedia-philippopolis",
         "source-wikidata-nebet-tepe-coordinates",
-        "source-wikimedia-commons-dzhambaztepe-1892-jpg",
+        "source-dzhambaztepe-1892-jpg",
         "source-regional-archaeological-museum-plovdiv-the-fortress-of-nebet-tepe"
       ],
       "source_urls": [
@@ -53559,14 +53649,14 @@
           "claim_en": "Sources and editorial claims for story longread \"Which bank is the other side?\"."
         },
         {
-          "source_id": "source-wikimedia-commons-maritsa-panoramio-jpg",
-          "title_bg": "Wikimedia Commons — Марица - panoramio.jpg",
-          "title_en": "Wikimedia Commons — Марица - panoramio.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D0%B8%D1%86%D0%B0_-_panoramio.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-fair-bridge-in-plovdiv-1-jpg",
+          "title_bg": "Wikimedia Commons — Fair Bridge in Plovdiv 1.jpg",
+          "title_en": "Wikimedia Commons — Fair Bridge in Plovdiv 1.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Fair_Bridge_in_Plovdiv_1.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY 3.0",
-          "license_url": "https://creativecommons.org/licenses/by/3.0",
+          "license_label": "Public domain",
+          "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "story_longread_source",
           "claim_bg": "Източници и редакционни твърдения за дългия разказ \"От коя страна е „отсреща“?\".",
           "claim_en": "Sources and editorial claims for story longread \"Which bank is the other side?\"."
@@ -53608,7 +53698,7 @@
         "source-rim-plovdiv-infrastructure-1944-1990",
         "source-gerdjica-1931-jpg",
         "source-plovdiv-old-bridge-and-gerdjika-bridge-1930s-jpg",
-        "source-wikimedia-commons-maritsa-panoramio-jpg",
+        "source-wikimedia-commons-fair-bridge-in-plovdiv-1-jpg",
         "source-pod-tepeto-plovdiv-1957-flood",
         "source-pod-tepeto-stolipinovo-history"
       ],
@@ -53622,7 +53712,7 @@
         "https://rimplovdiv.com/wp-content/uploads/2025/12/infrastruktura.pdf",
         "https://commons.wikimedia.org/wiki/File:Gerdjica_1931.jpg",
         "https://commons.wikimedia.org/wiki/File:Plovdiv%2C_Old_Bridge_and_Gerdjika_Bridge%2C_1930s.jpg",
-        "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D0%B8%D1%86%D0%B0_-_panoramio.jpg",
+        "https://commons.wikimedia.org/wiki/File:Fair_Bridge_in_Plovdiv_1.jpg",
         "https://podtepeto.com/besedka-za-grada/navodnenieto-prez-1957-g-ostavilo-10500-plovdivchani-bez-pokriv/",
         "https://podtepeto.com/aktualno/kak-se-e-rodilo-stolipinovo/"
       ],
@@ -53682,11 +53772,11 @@
           "claim_en": "Sources and editorial claims for story longread \"Who held the keys to Hisar Kapia?\"."
         },
         {
-          "source_id": "source-wikimedia-commons-file-pli-hisarkapija001-jpg",
-          "title_bg": "Wikimedia Commons — File:PLI-HisarKapija001.jpg",
-          "title_en": "Wikimedia Commons — File:PLI-HisarKapija001.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:PLI-HisarKapija001.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-plovdiv-bulgaria-old-town-hisar-kapia-gate-jpg",
+          "title_bg": "Wikimedia Commons — Plovdiv, Bulgaria--Old Town Hisar Kapia Gate.jpg",
+          "title_en": "Wikimedia Commons — Plovdiv, Bulgaria--Old Town Hisar Kapia Gate.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Plovdiv,_Bulgaria--Old_Town_Hisar_Kapia_Gate.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "CC BY-SA 4.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -53763,7 +53853,7 @@
       "source_ids": [
         "source-wikipedia-plovdiv",
         "source-wikipedia-hisar-kapia",
-        "source-wikimedia-commons-file-pli-hisarkapija001-jpg",
+        "source-wikimedia-commons-plovdiv-bulgaria-old-town-hisar-kapia-gate-jpg",
         "source-wikipedia-old-town-plovdiv",
         "source-visit-plovdiv-dzhumaya-mosque",
         "source-wikipedia-dzhumaya-mosque",
@@ -53773,7 +53863,7 @@
       "source_urls": [
         "https://en.wikipedia.org/wiki/Plovdiv",
         "https://en.wikipedia.org/wiki/Hisar_Kapia",
-        "https://commons.wikimedia.org/wiki/File:PLI-HisarKapija001.jpg",
+        "https://commons.wikimedia.org/wiki/File:Plovdiv,_Bulgaria--Old_Town_Hisar_Kapia_Gate.jpg",
         "https://en.wikipedia.org/wiki/Old_Town_(Plovdiv)",
         "https://www.visitplovdiv.com/en/node/598",
         "https://en.wikipedia.org/wiki/Dzhumaya_Mosque",
@@ -54036,14 +54126,14 @@
           "claim_en": "Sources and editorial claims for story longread \"Daylight stars in the bathhouse\"."
         },
         {
-          "source_id": "source-wikimedia-commons-tower-from-old-town-plovdiv-jpg",
-          "title_bg": "Wikimedia Commons — Tower from old town plovdiv.JPG",
-          "title_en": "Wikimedia Commons — Tower from old town plovdiv.JPG",
-          "url": "https://commons.wikimedia.org/wiki/File:Tower_from_old_town_plovdiv.JPG",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-sahattepe-jpg",
+          "title_bg": "Wikimedia Commons — Sahattepe.jpg",
+          "title_en": "Wikimedia Commons — Sahattepe.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Sahattepe.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "story_longread_source",
           "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Звезди посред бял ден в Чифте баня\".",
           "claim_en": "Sources and editorial claims for story longread \"Daylight stars in the bathhouse\"."
@@ -54085,7 +54175,7 @@
         "source-wikidata-dervish-monastery-plovdiv-q37813757",
         "source-wikidata-sahat-hill-in-plovdiv",
         "source-ottoman-clock-tower-in-plovdiv-on-old-photo-jpg",
-        "source-wikimedia-commons-tower-from-old-town-plovdiv-jpg",
+        "source-wikimedia-commons-sahattepe-jpg",
         "source-wikimedia-commons-historical-images-plovdiv",
         "source-u-s-commission-muslim-historic-sites-in-bulgaria"
       ],
@@ -54099,7 +54189,7 @@
         "https://www.wikidata.org/wiki/Q37813757",
         "https://www.wikidata.org/wiki/Q12293012",
         "https://commons.wikimedia.org/wiki/File:Ottoman_clock_tower_in_Plovdiv_on_old_photo.jpg",
-        "https://commons.wikimedia.org/wiki/File:Tower_from_old_town_plovdiv.JPG",
+        "https://commons.wikimedia.org/wiki/File:Sahattepe.jpg",
         "https://commons.wikimedia.org/wiki/Category:Historical_images_of_Plovdiv",
         "https://www.heritageabroad.gov/wp-content/uploads/2022/10/Muslim_Historic_Sites_in_Bulgaria_FINAL_Web-3.11.10.pdf"
       ],
@@ -54445,14 +54535,14 @@
           "claim_en": "Sources and editorial claims for story longread \"The Christmas Plovdiv heard in Bulgarian\"."
         },
         {
-          "source_id": "source-wikimedia-commons-file-old-town3-jpg",
-          "title_bg": "Wikimedia Commons — File:Old town3.jpg",
-          "title_en": "Wikimedia Commons — File:Old town3.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Old_town3.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-20190523-bulgaria-6621-plovdiv-srgb-48656481542-jpg",
+          "title_bg": "Wikimedia Commons — 20190523 Bulgaria 6621 Plovdiv sRGB (48656481542).jpg",
+          "title_en": "Wikimedia Commons — 20190523 Bulgaria 6621 Plovdiv sRGB (48656481542).jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:20190523_Bulgaria_6621_Plovdiv_sRGB_(48656481542).jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY 2.0",
-          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "license_label": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
           "evidence_type": "story_longread_source",
           "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Коледата, която Пловдив чу на български\".",
           "claim_en": "Sources and editorial claims for story longread \"The Christmas Plovdiv heard in Bulgarian\"."
@@ -54490,7 +54580,7 @@
         "source-wikipedia-church-of-the-holy-mother-of-god-plovdiv",
         "source-wikidata-church-of-the-holy-mother-of-god-q966311",
         "source-wikidata-lamartine-house-q12284656",
-        "source-wikimedia-commons-file-old-town3-jpg",
+        "source-wikimedia-commons-20190523-bulgaria-6621-plovdiv-srgb-48656481542-jpg",
         "source-1972feb-150-lamartine-ffloor-jpeg",
         "source-wikimedia-commons-historical-images-plovdiv"
       ],
@@ -54500,7 +54590,7 @@
         "https://en.wikipedia.org/wiki/Church_of_the_Holy_Mother_of_God,_Plovdiv",
         "https://www.wikidata.org/wiki/Q966311",
         "https://www.wikidata.org/wiki/Q12284656",
-        "https://commons.wikimedia.org/wiki/File:Old_town3.jpg",
+        "https://commons.wikimedia.org/wiki/File:20190523_Bulgaria_6621_Plovdiv_sRGB_(48656481542).jpg",
         "https://commons.wikimedia.org/wiki/File:1972Feb_150*_Lamartine_FFloor.jpeg",
         "https://commons.wikimedia.org/wiki/Category:Historical_images_of_Plovdiv"
       ],
@@ -54650,14 +54740,14 @@
           "claim_en": "Sources and editorial claims for story longread \"The stadium under Plovdiv’s main street\"."
         },
         {
-          "source_id": "source-wikimedia-commons-antique-theater-plovdiv-jpg",
-          "title_bg": "Wikimedia Commons — Antique-theater-plovdiv.jpg",
-          "title_en": "Wikimedia Commons — Antique-theater-plovdiv.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Antique-theater-plovdiv.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-ancien-theatre-of-philippopolis-jpg",
+          "title_bg": "Wikimedia Commons — Ancien theatre of philippopolis.jpg",
+          "title_en": "Wikimedia Commons — Ancien theatre of philippopolis.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Ancien_theatre_of_philippopolis.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
-          "license_label": "CC BY-SA 3.0",
-          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "story_longread_source",
           "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Стадионът под Главната\".",
           "claim_en": "Sources and editorial claims for story longread \"The stadium under Plovdiv’s main street\"."
@@ -54673,7 +54763,7 @@
         "source-wikidata-dzhumaya-square",
         "source-wikidata-ancient-theatre-coordinates",
         "source-wikidata-ancient-stadium-coordinates",
-        "source-wikimedia-commons-antique-theater-plovdiv-jpg"
+        "source-wikimedia-commons-ancien-theatre-of-philippopolis-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Plovdiv",
@@ -54685,7 +54775,7 @@
         "https://www.wikidata.org/wiki/Q59368698",
         "https://www.wikidata.org/wiki/Q1363208",
         "https://www.wikidata.org/wiki/Q7205170",
-        "https://commons.wikimedia.org/wiki/File:Antique-theater-plovdiv.jpg"
+        "https://commons.wikimedia.org/wiki/File:Ancien_theatre_of_philippopolis.jpg"
       ],
       "license_statuses": [
         "open_license",
@@ -54833,11 +54923,11 @@
           "claim_en": "Sources and editorial claims for story longread \"The night Plovdiv gave up being a capital\"."
         },
         {
-          "source_id": "source-wikimedia-commons-monument-of-the-unification-jpg",
-          "title_bg": "Wikimedia Commons — Monument-of-the-Unification.jpg",
-          "title_en": "Wikimedia Commons — Monument-of-the-Unification.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Monument-of-the-Unification.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-the-unification-monument-nightly-plovdiv-bulgaria-1-jpg",
+          "title_bg": "Wikimedia Commons — The Unification monument nightly, Plovdiv, Bulgaria 1.jpg",
+          "title_en": "Wikimedia Commons — The Unification monument nightly, Plovdiv, Bulgaria 1.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:The_Unification_monument_nightly,_Plovdiv,_Bulgaria_1.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "CC BY-SA 3.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -54851,14 +54941,14 @@
         "source-museu-ms-the-unification-of-bulgaria-of-1885",
         "source-plovdiv-mayor-archive",
         "source-wikidata-unification-square-plovdiv",
-        "source-wikimedia-commons-monument-of-the-unification-jpg"
+        "source-wikimedia-commons-the-unification-monument-nightly-plovdiv-bulgaria-1-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Plovdiv",
         "https://museu.ms/museum/details/16378/the-unification-of-bulgaria-of-1885",
         "https://www.plovdiv.bg/administration/mayor/mayors-of-plovdiv/",
         "https://www.wikidata.org/wiki/Q58885892",
-        "https://commons.wikimedia.org/wiki/File:Monument-of-the-Unification.jpg"
+        "https://commons.wikimedia.org/wiki/File:The_Unification_monument_nightly,_Plovdiv,_Bulgaria_1.jpg"
       ],
       "license_statuses": [
         "open_license",
@@ -55332,11 +55422,11 @@
           "claim_en": "Sources and educational claims for lesson \"The Unification and the City of Civic Decisions\"."
         },
         {
-          "source_id": "source-wikimedia-commons-monument-of-the-unification-jpg",
-          "title_bg": "Wikimedia Commons — Monument-of-the-Unification.jpg",
-          "title_en": "Wikimedia Commons — Monument-of-the-Unification.jpg",
-          "url": "https://commons.wikimedia.org/wiki/File:Monument-of-the-Unification.jpg",
-          "accessed_at": "2026-06-19",
+          "source_id": "source-wikimedia-commons-the-unification-monument-nightly-plovdiv-bulgaria-1-jpg",
+          "title_bg": "Wikimedia Commons — The Unification monument nightly, Plovdiv, Bulgaria 1.jpg",
+          "title_en": "Wikimedia Commons — The Unification monument nightly, Plovdiv, Bulgaria 1.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:The_Unification_monument_nightly,_Plovdiv,_Bulgaria_1.jpg",
+          "accessed_at": "2026-12-20",
           "license_status": "open_license",
           "license_label": "CC BY-SA 3.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
@@ -55349,13 +55439,13 @@
         "source-wikipedia-plovdiv",
         "source-plovdiv-mayor-archive",
         "source-wikidata-unification-square-plovdiv",
-        "source-wikimedia-commons-monument-of-the-unification-jpg"
+        "source-wikimedia-commons-the-unification-monument-nightly-plovdiv-bulgaria-1-jpg"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Plovdiv",
         "https://www.plovdiv.bg/administration/mayor/mayors-of-plovdiv/",
         "https://www.wikidata.org/wiki/Q58885892",
-        "https://commons.wikimedia.org/wiki/File:Monument-of-the-Unification.jpg"
+        "https://commons.wikimedia.org/wiki/File:The_Unification_monument_nightly,_Plovdiv,_Bulgaria_1.jpg"
       ],
       "license_statuses": [
         "open_license",

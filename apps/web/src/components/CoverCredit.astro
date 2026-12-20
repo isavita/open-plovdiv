@@ -4,16 +4,17 @@ import { mediaAttribution } from "@lib/format";
 
 type Props = {
   lang: Lang;
-  photo: { page_url: string; license_url: string; credit: string; license: string; title?: string };
+  photo: { page_url: string; license_url: string; credit: string; license: string; title?: string; taken_year?: number };
   label?: string;
   edit?: string;
 };
 const { lang, photo, label, edit } = Astro.props;
 const sources = ui[lang].footer.sources;
 ---
-<details class="cover-credit">
+<details class:list={["cover-credit", { "has-label": label }]}>
   <summary title={sources} aria-label={label ? label + " · " + sources : sources}>{label ?? "i"}</summary>
   <span>
+    {photo.taken_year && <>{photo.taken_year} · </>}
     <a href={photo.page_url} title={photo.title} target="_blank" rel="noreferrer">{mediaAttribution(photo.credit, lang)}</a>
     {photo.license && <> · <a href={photo.license_url || photo.page_url} target="_blank" rel="noreferrer">{mediaAttribution(photo.license, lang)}</a></>}
     {edit && <> · {edit}</>}

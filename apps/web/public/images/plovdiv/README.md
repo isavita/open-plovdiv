@@ -1,97 +1,28 @@
 # Plovdiv photographs
 
-Credited, locally served WebP and AVIF derivatives for the visitor guide. Original authors retain their copyrights. Derivatives use the same license as their source. Images are resized and cropped by CSS when displayed; no structures or historical features have been added or removed.
+The guide serves responsive WebP and AVIF copies of the photographs and archive images below. Select a creator to see the original and its full credit. Each copy keeps the original license. We resized the images and use CSS for display crops.
 
-Source metadata checked 8 September 2026. The photographs are illustrative views, not a claim of current site conditions.
+Source records checked on 20 December 2026. Where the source identifies the year of a photograph, the guide can display it alongside the credit. Archive and comparison views show the site at the time of the photograph.
 
-## Ancient Theatre
-
-- Files: `place-ancient-theatre-*.webp`, `place-ancient-theatre-*.avif`
-- Author: Edal Anton Lefterov
-- Original: https://commons.wikimedia.org/wiki/File:Antique-theater-plovdiv.jpg
-- License: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
-
-## The Old Town (Old Plovdiv)
-
-- Files: `place-old-town-*.webp`, `place-old-town-768.avif`
-- Author: Faces&&Places
-- Original: https://commons.wikimedia.org/wiki/File:Renovated_house_in_plovdiv_old_town.jpg
-- License: [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
-
-## Kapana
-
-- Files: `place-kapana-q12282547-*.webp`, `place-kapana-q12282547-768.avif`
-- Author: Realsteel007
-- Original: https://commons.wikimedia.org/wiki/File:Plovdiv119.jpg
-- License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
-
-## Nebet Tepe
-
-- Files: `place-nebet-tepe-*.webp`, `place-nebet-tepe-*.avif`
-- Author: VladislavNedelev
-- Original: https://commons.wikimedia.org/wiki/File:View_from_Nebet_hill%2C_Plovdiv%2C_Bulgaria.jpg
-- License: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
-
-## BASA-3K-7-327-1-International Fair Plovdiv, 1892.jpg
-
-- Files: archive-fair-1892-*.webp
-- Author: Ivan Karastoyanov
-- Original: https://commons.wikimedia.org/wiki/File:BASA-3K-7-327-1-International_Fair_Plovdiv%2C_1892.jpg
-- License: Public domain (https://commons.wikimedia.org/wiki/Commons:Licensing)
-
-## BASA-741K-2-124-2-Ivan Vazov National Library, Plovdiv.JPG
-
-- Files: archive-library-1928-*.webp
-- Author: Unknown author
-- Original: https://commons.wikimedia.org/wiki/File:BASA-741K-2-124-2-Ivan_Vazov_National_Library%2C_Plovdiv.JPG
-- License: Public domain (https://commons.wikimedia.org/wiki/Commons:Licensing)
-
-## Places, walks and stories
-
-These Commons photographs and archive images were resized and encoded as WebP on 20 December 2026. The file stems below include 480 and 960 pixel variants. Selected guide and history covers also have a 768 pixel AVIF variant. The 1888 market painting by Ivan Mrkvichka has a 1881 pixel WebP for close viewing. Follow each source link for the full attribution and original file.
-
-The separate `panorama-*`, `night-*` and `table-*` images are original illustrations made with the built-in image generation tool. The project records the prompts and export details in `docs/visitor-artwork.md`.
+The separate `panorama-*`, `night-*` and `table-*` files are original illustrations. See `docs/visitor-artwork.md` for the production notes. Food examples have their own credits in `apps/web/src/lib/foodPhotos.json`.
 
 File stem | Original and creator | License
 :-- | :-- | :--
-`place-ancient-stadium` | [Kmrakmra](https://commons.wikimedia.org/wiki/File:Stadio_romano.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
-`place-dzhumaya-mosque` | [Ivelin Vraykov](https://commons.wikimedia.org/wiki/File:Dzhumayata.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
-`place-forum-philippopolis` | [Dennis G. Jarvis, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bulgaria-0813_-_Roman_Odeon_%287432946560%29.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
 `place-hisar-kapia` | [Michal Valach, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PLI-HisarKapija001.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-st-louis-cathedral` | [Pasztilla aka Attila Terbócs, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plovdiv,_Saint_Louis_cathedral_2024_02.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
-`place-holy-mother-of-god` | [Mopkob, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:St._Bogoroditza_plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Public_domain)
 `place-lamartine-house` | [Juan Antonio F. Segal, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Old_town3.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
 `place-chifte-hamam` | [Ymblanter, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Turkish_ancient_baths_Plovdiv.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-alyosha-monument-q4063802` | [Wingrime32](https://commons.wikimedia.org/wiki/File:AlyoshaPoldivMonument.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
-`place-bishop-s-basilica-of-philippopolis-q20500169` | [Realsteel007](https://commons.wikimedia.org/wiki/File:Bazilika_golyama2.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
-`place-church-of-st-constantine-and-helena-q5117391` | [Бирдас](https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B2.%D0%A1%D0%B2.%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD_%D0%B8_%D0%95%D0%BB%D0%B5%D0%BD%D0%B0_%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
-`place-dzhendem-tepe-q5319673` | [Gatanass from Espoo, Finland](https://commons.wikimedia.org/wiki/File:Dzhendem.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
 `place-international-fair-plovdiv-q1667383` | [Boyan.prodanov](https://commons.wikimedia.org/wiki/File:Internationa_Fair_Plovdiv_Front.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-ivan-vazov-national-library-q630839` | [Спасимир](https://commons.wikimedia.org/wiki/File:Ivan_Vazov_National_Library.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 `place-kamenitza-q12282497` | [LeeKeoma](https://commons.wikimedia.org/wiki/File:Kamenitza_beer.2.JPG) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
-`place-odeon-of-philippopolis-q26046109` | [Dennis G. Jarvis](https://commons.wikimedia.org/wiki/File:Bulgaria_Bulgaria-0812_-_Roman_Odeon_%287432938030%29.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
 `place-plovdiv-central-railway-station-q7205164` | [Bahnfrend](https://commons.wikimedia.org/wiki/File:Plovdiv_Central_railway_station_platform_side%2C_2007.JPG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-plovdiv-medical-university-q3557727` | [Anton Lefterov](https://commons.wikimedia.org/wiki/File:Plovdiv_Medical_Unoversity.JPG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
-`place-plovdiv-regional-ethnographic-museum-q876619` | [Klearchos Kapoutsis from Paleo Faliro, Athens, Greece](https://commons.wikimedia.org/wiki/File:Regional_Ethnographic_Museum%2C_Plovdiv.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
-`place-plovdiv-regional-history-museum-q1501330` | [Vassia Atanassova - Spiritia](https://commons.wikimedia.org/wiki/File:Plovdiv-Regional-history-museum.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 `place-plovdiv-synagogue-q7205169` | [יוסי נבו, Yossi Nevo](https://commons.wikimedia.org/wiki/File:Synagogue_in_Plovdiv_D.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
-`place-small-basilica-q16744679` | [Realsteel007](https://commons.wikimedia.org/wiki/File:Small_basilica.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 `place-trakiya-district-q3557743` | [futura](https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BC%D0%B5%D1%82%D0%BD%D0%B8%D0%BA_%D0%9A%D0%90%D0%9D_%D0%9A%D0%A0%D0%A3%D0%9C_-_panoramio.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
-`place-klianti-house-q50073497` | [Kmrakmra](https://commons.wikimedia.org/wiki/File:Klianti.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
-`place-house-of-nikola-nedkovich-q29961368` | [Ramón from Llanera, España](https://commons.wikimedia.org/wiki/File:Casa_Nedkovich_-_1_%285640619087%29.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
-`place-sahabettin-imaret-mosque-q3409168` | [Михал Орела](https://commons.wikimedia.org/wiki/File:Imaret-Mosque-Plovdiv.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
-`place-sahat-hill-in-plovdiv-q12293012` | [Psy guy](https://commons.wikimedia.org/wiki/File:Tower_from_old_town_plovdiv.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 `place-hippocrates-pharmacy-plovdiv-q113632624` | [Gitanes232](https://commons.wikimedia.org/wiki/File:DrSotirAntoniadiHouse-Plovdiv03.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
-`place-dzhumaya-square-q59368698` | [Ivanowitsch](https://commons.wikimedia.org/wiki/File:Plovdiv_-_Bulgarien_019.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 `place-zlatyu-boyadzhiev-exposition-q12291130` | [Edal Anton Lefterov](https://commons.wikimedia.org/wiki/File:Zlatyu-Boyadzhiev-Exposition-Plovdiv.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
-`place-drama-theatre-n-o-masalitinov-q12279120` | [Realsteel007](https://commons.wikimedia.org/wiki/File:Glavnata2.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-balabanov-house-q12272873` | [https://www.flickr.com/photos/klearchos/](https://commons.wikimedia.org/wiki/File:Plovdiv_old_city.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
-`place-hindliyan-house-q19810343` | [Ramón from Llanera, España](https://commons.wikimedia.org/wiki/File:Casa_Hindliyan_-_01_%285641181670%29.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
-`place-tzar-simeon-garden-q12298697` | [Спасимир](https://commons.wikimedia.org/wiki/File:Tzar_Simeon_Garden%2C_Plovdiv_2012_04.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
-`place-trimontsium-hotel-in-plovdiv-q60318638` | [Nenko Lazarov](https://commons.wikimedia.org/wiki/File:Plovdiv-princess-road-imagesfrombulgaria.JPG) | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5)
-`place-unification-square-plovdiv-q58885892` | [Neriyana Ivanova](https://commons.wikimedia.org/wiki/File:Monument-of-the-Unification.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
-`place-fairground-bridge-q56613441` | [Alkhimov Maxim](https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D0%B8%D1%86%D0%B0_-_panoramio.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
-`place-bunardzhik-q12274023` | [XxTTcc](https://commons.wikimedia.org/wiki/File:Bunardzik.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 `place-rowing-canal-plovdiv` | [Община Пловдив, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Grebna_baza_Plovdiv.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 `then-now-lamartine-house-restoration-1972` | [PeterDix = Peter Dikidjiev, architect and town planner, NYCity =](https://commons.wikimedia.org/wiki/File:1972Feb_150*_Lamartine_FFloor.jpeg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 `then-now-trimontium-view-1958` | [Peter H. Feist](https://commons.wikimedia.org/wiki/File:PLOVDIV%2C_Blick_vom_Zimmer_im_Trimontium_-_58_-_046.44.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
@@ -117,31 +48,20 @@ File stem | Original and creator | License
 `story-plovdiv-painters-1` | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dimitar-Zograf-portrait-by-Stanislav-Dospevski-c.1860.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `story-plovdiv-painters-4` | [Edal](https://commons.wikimedia.org/wiki/File:Encho-Pironkov-Gallery-Plovdiv.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 `place-seven-hills` | [Avidius ( talk )](https://commons.wikimedia.org/wiki/File:Plovdiv_Hills.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
-`place-plovdiv-city` | [Ilia Markov from Sofia, Bulgaria](https://commons.wikimedia.org/wiki/File:Plovdiv_view.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
 `place-st-george-armenian-church` | [Edal Anton Lefterov, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:St-George-Armenian-Church.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 `place-stoyan-chomakov-house` | [Michal Valach, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Portra-ArtGallery001.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
-`place-hadzhi-dragan-kaloferetsa-house` | [Gitanes232](https://commons.wikimedia.org/wiki/File:HadzhiDraganKaloferetsaHouse-Plovdiv001.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-mevlevi-hane` | [Michal Valach, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Portra-MevleviHane004.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-chalakova-house` | [Michal Valach, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PLI-ChalakovaKashta002.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-geo-milev-school` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Geo_Milev_School%2C_Plovdiv_1.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-agricultural-university-plovdiv-q30257336` | [self](https://commons.wikimedia.org/wiki/File:Agricultural_University_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-botev-1912-football-complex-q30644373` | [Botev Plovdiv](https://commons.wikimedia.org/wiki/File:Botev_Plovdiv_stadium.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
-`place-eastern-gate-of-philippopolis-q20500154` | [Realsteel007](https://commons.wikimedia.org/wiki/File:East_gate38.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-eirene-residence-q26898191` | [Realsteel007](https://commons.wikimedia.org/wiki/File:Eirene_mosaics_3.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
-`place-hristo-botev-stadium-q849662` | [Todor Bozhinov](https://commons.wikimedia.org/wiki/File:Hristo_Botev_Stadium_Plovdiv_TB.JPG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-humanitarian-high-school-saints-cyril-and-methodius-plovdiv-q12290859` | [Unknown authorUnknown author](https://commons.wikimedia.org/wiki/File:BASA-1735K-1-345-1-Post_card_from_Plovdiv%2C_1900.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-library-of-philippopolis-q26260744` | [Realsteel007](https://commons.wikimedia.org/wiki/File:Plovdiv_library_2.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
-`place-lokomotiv-stadium-q3623331` | [Realsteel007](https://commons.wikimedia.org/wiki/File:Dsc01891a.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
-`place-maritsa-hotel-q6765912` | [Иван Иванов](https://commons.wikimedia.org/wiki/File:Maritza_Hotel_in_Plovdiv.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 `place-markovo-tepe-q6771348` | [Isip2 westboro, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:View_from_Bunardzhik_to_mall_Markovo_tepe_1.jpg) | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/)
 `place-northern-district-q7059194` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:District_North_in_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
-`place-novotel-plovdiv-q7065087` | [alcoron](https://commons.wikimedia.org/wiki/File:Novotel_Plovdiv_1.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 `place-philippopolis-q27047924` | [Realsteel007](https://commons.wikimedia.org/wiki/File:Philippopolis_urban_plan.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
-`place-plovdiv-university-q7205171` | [VladislavNedelev](https://commons.wikimedia.org/wiki/File:Plovdiv_University%2C_Plovdiv%2C_Bulgaria.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
-`place-southern-district-q7570666` | [Аврам Драганов Якимски](https://commons.wikimedia.org/wiki/File:Olovnata.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
-`place-synagogue-of-philippopolis-q20499146` | [Realsteel007](https://commons.wikimedia.org/wiki/File:Synagogue.png) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-tashkyopryu-mosque-q26258392` | [Litev](https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2_%D0%B1%D0%B0%D0%BD%D1%8F.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
-`place-central-district-q5062096` | [Nenko Lazarov](https://commons.wikimedia.org/wiki/File:Plovdiv-main-street-imagesfrombulgaria.JPG) | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5)
 `place-eastern-district-q12281496` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:View_to_District_East_in_Plovdiv_1.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-western-district-q7988480` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:View_to_District_West_in_Plovdiv_1.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-ritora-house-plovdiv-q113564786` | [Gitanes232](https://commons.wikimedia.org/wiki/File:KashtaNaRitora-Plovdiv03.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
@@ -155,7 +75,6 @@ File stem | Original and creator | License
 `place-house-of-kostadin-kaftandzhiyata-q29961233` | [Saketo saketo](https://commons.wikimedia.org/wiki/File:GeorgiBojilovHouse2.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-house-of-philibos-nishanyan-q29961255` | [Gitanes232](https://commons.wikimedia.org/wiki/File:FilibosNishanyan_house-Plovdiv006.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-slaveykov-house-plovdiv-q117750380` | [Gitanes232](https://commons.wikimedia.org/wiki/File:Slaveykov_house-Plovdiv001.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
-`place-veren-stambolyan-house-plovdiv-q105552912` | [Gitanes232](https://commons.wikimedia.org/wiki/File:Plovdiv-2020-08-KashtaNaVerenStambolyan04.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-nevena-atanasova-house-plovdiv-q117818220` | [Gitanes232](https://commons.wikimedia.org/wiki/File:NevenaAtanasovaHouse-Plovdiv002.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-ivan-furnadzhiev-house-plovdiv-q118500439` | [Gitanes232](https://commons.wikimedia.org/wiki/File:IvanFurnadzhievHouse-Plovdiv012.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-nediyalko-nemski-house-plovdiv-q118499676` | [Gitanes232](https://commons.wikimedia.org/wiki/File:Nediyalko_Nemski_house-Plovdiv002.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
@@ -180,35 +99,28 @@ File stem | Original and creator | License
 `place-jewish-cemetery-in-plovdiv-q64578596` | [יוסי נבו, Yossi Nevo](https://commons.wikimedia.org/wiki/File:Jewish_Cemetery_in_Plovdiv_B.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 `place-orthodox-church-ascension-of-the-lord-plovdiv-q105105506` | [Gitanes232](https://commons.wikimedia.org/wiki/File:Plovdiv-2020-08-OrthodoxChurchAscencion07.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-st-haralampy-church-plovdiv-q63677241` | [Gitanes232](https://commons.wikimedia.org/wiki/File:PLD-03-17-SvCharampilij01.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
-`place-our-lady-of-lourdes-church-q29035428` | [Super mystere](https://commons.wikimedia.org/wiki/File:%D0%A6%D1%8A%D1%80%D0%BA%D0%B2%D0%B01.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-saint-ivan-of-rila-church-q57601813` | [Super mystere](https://commons.wikimedia.org/wiki/File:%D0%A6%D1%8A%D1%80%D0%BA%D0%B2%D0%B02.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
-`place-three-hills-tunnel-plovdiv-q70882697` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Tunnel%2C_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-taksim-hill-in-plovdiv-q12295975` | [Gitanes232](https://commons.wikimedia.org/wiki/File:PLD-04-2019-TaksimTepe01.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-djakov-house-plovdiv-q44412888` | [Boyanats](https://commons.wikimedia.org/wiki/File:Klinika_na_tretiya_etazh.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 `place-academy-of-music-dance-and-fine-arts-q12271285` | [Boukvite](https://commons.wikimedia.org/wiki/File:Amtii_pan_2.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
 `place-yellow-school-in-plovdiv-q60728884` | [User:Boukvite](https://commons.wikimedia.org/wiki/File:Amtii_pan_2_part.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
-`place-st-marina-plovdiv-q12293062` | [Kmrakmra](https://commons.wikimedia.org/wiki/File:Sveta_Marina%2C_Plovdiv.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 `place-sveta-petka-stara-q12293078` | [BeshevI](https://commons.wikimedia.org/wiki/File:Plovdiv_1.JPG) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-georgi-bojilov-house-museum-q20497770` | [Saketo saketo](https://commons.wikimedia.org/wiki/File:GeorgiBojilovHouse1.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-monday-market-in-plovdiv-q60242590` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Monday_Market_in_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-kino-balkan-q105664675` | [Gitanes232](https://commons.wikimedia.org/wiki/File:Plovdiv-2021-02-KinoBalkan01.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
-`place-stefan-stambolov-square-plovdiv-q59441964` | [Morris Depot Kid](https://commons.wikimedia.org/wiki/File:Fontan_plovdiv.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
 `place-jewish-cultural-centre-shalom-aleichem-plovdiv-q113559164` | [Gitanes232](https://commons.wikimedia.org/wiki/File:Jewish_cultural_centre_Shalom_Aleichem%2C_Plovdiv3.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-grain-market-square-in-plovdiv-q60227632` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Grain_Market_Square_in_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-22nd-of-september-square-plovdiv-q60221662` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Twenty_second_of_September_Square_in_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-11th-of-may-square-plovdiv-q60206648` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Eleventh_of_May_Square%2C_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-pravoslavna-duhovna-akademiya-sv-sv-kiril-i-metodiy-q19706780` | [Ivanov id](https://commons.wikimedia.org/wiki/File:St._St._Kiril_and_Methodii_Seminary_in_Plovdiv.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
-`place-city-garden-dondukova-garden-q12279001` | [VladislavNedelev](https://commons.wikimedia.org/wiki/File:Alley_in_Dondukova_Garden%2C_Plovdiv%2C_Bulgaria_05.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 `place-panair-han-q60394704` | [Ivan Karastoyanov](https://commons.wikimedia.org/wiki/File:BASA-3K-7-327-27-International_Fair_Plovdiv%2C_1892.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-orta-mezar-q37813975` | [Michal Valach](https://commons.wikimedia.org/wiki/File:PB-OrtaMezar004.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-german-school-in-plovdiv-q98054499` | [S.Nasimov/С. Насимов](https://commons.wikimedia.org/wiki/File:The_German_school%2C_Plovdiv%2C_1928.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-natsionalno-uchilishte-za-muzikalno-i-tantsovo-izkustvo-dobrin-petkov-q12297325` | [Epolitan](https://commons.wikimedia.org/wiki/File:NUMTI_Dobrin_Petkov.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 `place-tsanko-lavrenov-national-high-school-of-art-plovdiv-q12287929` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Tsanko_Lavrenov_National_High_School_of_Art%2C_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
-`place-professional-high-school-of-interior-architecture-and-woodworking-q12291596` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Professional_School_of_Interior_Architecture_and_Woodworking%2C_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-st-archangel-michael-plovdiv-q28055288` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:St._Archangel_Michael%2C_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-naycho-tsanov-boulevard-in-plovdiv-q31192970` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Naycho_Tsanov_Boulevard_in_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-hospital-st-josif-plovdiv-q27048499` | [Unknown auther, Owner - Пловдивъ, Католишката / Павликянската махала, до към 1960-та (@katolishka.mahala.plovdiv)](https://commons.wikimedia.org/wiki/File:Hospital_St_Josif%2C_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
-`place-gerdzhika-bridge-q56636017` | [PEYCHO PANAYOTOV](https://commons.wikimedia.org/wiki/File:Maritza_river_-_panoramio.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 `place-ivan-vazov-street-q58177011` | [Eric Gunther](https://commons.wikimedia.org/wiki/File:Plovdiv_Bulgaria_street_view.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
 `place-secondary-school-ekzarh-antim-i-q106329286` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Exarch_Antim_First_School_in_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-russian-boulevard-in-plovdiv-q58300426` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Russian_Boulevard_in_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
@@ -219,13 +131,6 @@ File stem | Original and creator | License
 `place-green-bridge-in-plovdiv-q56632059` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Green_Bridge_in_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-brezovsko-shose-in-plovdiv-q60402282` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Ribnica_roundabout_in_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `place-zala-stroitel-q61115940` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Stroitel_Hall_in_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
-
-## Story galleries and historical photographs
-
-Additional WebP derivatives, 20 December 2026. Each original file and license is linked below.
-
-File stem | Original and creator | License
-:-- | :-- | :--
 `archive-photo-plovdiv-karastoyanov-c1908` | [Ivan Karastoyanov](https://commons.wikimedia.org/wiki/File:Plovdiv_Ivan_Karastoyanov.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `archive-photo-ottoman-clock-tower-1936` | [Unknown photographer](https://commons.wikimedia.org/wiki/File:Ottoman_clock_tower_in_Plovdiv_on_old_photo.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `archive-postcard-sahat-hill-1` | [VladislavNedelev](https://commons.wikimedia.org/wiki/File:Sahat_Hill_in_Plovdiv_on_old_postcard_1.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
@@ -239,7 +144,6 @@ File stem | Original and creator | License
 `then-now-plovdiv-karastoyanov-c1908-now` | [Jocelyn Erskine-Kellie from London, UK](https://commons.wikimedia.org/wiki/File:View_from_Nebet_Tepe_%2854118748660%29.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
 `then-now-dzhambaztepe-1892-now` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Dzhambaztepe_2023.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 `then-now-dzhumaya-square-1-now` | [Robot8A](https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_46_897000.jpeg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-`then-now-gerdjica-1931-now` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Bridge_of_Gerdjika_in_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `then-now-tsar-simeon-garden-1915-now` | [David Stanley from Nanaimo, Canada](https://commons.wikimedia.org/wiki/File:Tsar_Simeon_Public_Garden_%2848916046738%29.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
 `then-now-ancient-theatre-uncovered-1-now` | [CivArmy](https://commons.wikimedia.org/wiki/File:Ancient_theatre_of_Plovdiv,_Bulgaria.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 `then-now-balkan-cinema-plovdiv-now` | [Mick D Kirkov](https://commons.wikimedia.org/wiki/File:Left_Former_Movie_Theater_Balkan_Right_Hotel_Bulgaria_%28158046439%29.jpeg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
@@ -289,7 +193,7 @@ File stem | Original and creator | License
 `story-plovdiv-painters-gallery-1-4` | [Ivan Mrkvichka](https://commons.wikimedia.org/wiki/File:Ivan_Mrkvi%C4%8Dka_-_Rachenitsa.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `story-plovdiv-painters-gallery-2-1` | [Bulgarian Archives State Agency](https://commons.wikimedia.org/wiki/File:BASA-1510K-1-1507-1-Stanislav_Dospevski_painting.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `story-plovdiv-painters-gallery-2-2` | [Stanislav Dospevski](https://commons.wikimedia.org/wiki/File:Salcho_Chomakov_by_Stanislav_Dospevski%2C_1857.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
-`story-plovdiv-painters-gallery-2-3` | [Photograph: Randona.bg](https://commons.wikimedia.org/wiki/File:Elisaveta_Chalakova.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+`story-plovdiv-painters-gallery-2-3` | [Stanislav Dospevski, photograph by Randona.bg](https://commons.wikimedia.org/wiki/File:Elisaveta_Chalakova.jpg) | Public domain artwork, photograph under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 `story-plovdiv-painters-gallery-2-4` | [Stanislav Dospevski](https://commons.wikimedia.org/wiki/File:Stanislav-Dospevski-selfportrait-c.1872.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `story-plovdiv-painters-gallery-3-1` | [BrankaVV](https://commons.wikimedia.org/wiki/File:Detail_from_The_Old_Town_of_Plovdiv_-_Tzanko_Lavrenov_Street_%281%29.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 `story-plovdiv-painters-gallery-3-2` | [BrankaVV](https://commons.wikimedia.org/wiki/File:Detail_from_The_Old_Town_of_Plovdiv_-_Tzanko_Lavrenov_Street_%282%29.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
@@ -318,14 +222,71 @@ File stem | Original and creator | License
 `story-unification-civic-memory-gallery-3-2` | [Gavril Krastevich](https://commons.wikimedia.org/wiki/File:Gavril_Krastevich_Order_18_August_1883.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `story-unification-civic-memory-gallery-4-1` | [Unknown author](https://commons.wikimedia.org/wiki/File:BASA-1599K-1-811-4-Manifesto_of_proclaiming_the_unification_of_the_Principality_of_Bulgaria_with_Eastern_Rumelia.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
 `story-unification-civic-memory-gallery-4-2` | [Nikolai Pavlovich](https://commons.wikimedia.org/wiki/File:Syedinena_Bylgaria_-_Litografia_na_N.Pavlovich.JPG) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
-
-## Family outings
-
-WebP derivatives at 480 and 960 pixels, 20 December 2026.
-
-File stem | Author and original | License
---- | --- | ---
 `place-childrens-railway` | [DemieK07, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Children%27s_Railway_Plovdiv_01-01.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 `place-natural-history-museum` | [Agity88, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BC%D0%BC%D1%83%D0%B7%D0%B5%D0%B9.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
-`place-regional-archaeological-museum` | [Kritzolina, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Clay_figure_in_the_Regional_archaeological_museum,_Plovdiv_02.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 `place-singing-fountains` | [Jbiznesa, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D0%B5%D1%89%D0%B8%D1%82%D0%B5_%D1%84%D0%BE%D0%BD%D1%82%D0%B0%D0%BD%D0%B8.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+`place-nebet-tepe` | [VladislavNedelev](https://commons.wikimedia.org/wiki/File:View_from_Nebet_hill%2C_Plovdiv%2C_Bulgaria.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+`archive-fair-1892` | [Ivan Karastoyanov](https://commons.wikimedia.org/wiki/File:BASA-3K-7-327-1-International_Fair_Plovdiv%2C_1892.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
+`archive-library-1928` | [Unknown author](https://commons.wikimedia.org/wiki/File:BASA-741K-2-124-2-Ivan_Vazov_National_Library%2C_Plovdiv.JPG) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
+`place-ancient-theatre-v2` | [Община Пловдив](https://commons.wikimedia.org/wiki/File:Ancien_theatre_of_philippopolis.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-ancient-theatre-performance` | [BulubuluR](https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_romain_de_Plovdiv.jpg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)
+`place-ancient-stadium-view` | [Rjdeadly](https://commons.wikimedia.org/wiki/File:Ancient_Stadium,_Philippopolis_1.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-dzhumaya-mosque-v2` | [DanielBoulanger](https://commons.wikimedia.org/wiki/File:Cuma_camii_%28Mosqu%C3%A9_%C3%A0_Plovdiv_construit_par_Murat_Hudavendiga_1364-1369%29.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-dzhumaya-mosque-stadium-view` | [Robot8A](https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_36_677000.jpeg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-old-town-v2` | [Jocelyn Erskine-Kellie from London, UK](https://commons.wikimedia.org/wiki/File:Plovdiv_Old_Town_%2854104573884%29.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+`place-plovdiv-city-v2` | [Pipetko](https://commons.wikimedia.org/wiki/File:%D0%A1%D1%82%D0%B0%D1%80%D0%B8%D1%8F%D1%82_%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2_%28_%D1%81%D1%82%D0%B0%D1%80%D0%B8%D1%8F_%D0%B3%D1%80%D0%B0%D0%B4_%29_%D0%B2%D1%8A%D0%B7%D0%B4%D1%83%D1%88%D0%BD%D0%B0_%D1%84%D0%BE%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F_%D0%BE%D1%82_%D0%A4%D0%BE%D1%82%D0%BE%D0%BD.%D0%B5%D1%8E.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-forum-philippopolis-v2` | [Gitanes232](https://commons.wikimedia.org/wiki/File:AncientForum-Plovdiv005.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-holy-mother-of-god-v2` | [Robot8A](https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_08_04_175000.jpeg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-hadzhi-dragan-kaloferetsa-house-v2` | [Gitanes232](https://commons.wikimedia.org/wiki/File:HadzhiDraganKaloferetsaHouse-Plovdiv005.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-bishop-s-basilica-of-philippopolis-q20500169-v2` | [Gitanes232](https://commons.wikimedia.org/wiki/File:GreatBasilica-Plovdiv011.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-church-of-st-constantine-and-helena-q5117391-v2` | [Gitanes232](https://commons.wikimedia.org/wiki/File:Plovdiv-2020-08-SvSvKonstantinElena03.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-dzhendem-tepe-q5319673-v2` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:View_from_Bunardzhik_Hill_in_Plovdiv_2.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
+`place-eastern-gate-of-philippopolis-q20500154-v2` | [Michal Valach](https://commons.wikimedia.org/wiki/File:PLI-IztochnaPorta002.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-hristo-botev-stadium-q849662-v2` | [Subiestoian](https://commons.wikimedia.org/wiki/File:Stadium_Hristo_Botev.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-humanitarian-high-school-saints-cyril-and-methodius-plovdiv-q12290859-facade` | [Gitanes232](https://commons.wikimedia.org/wiki/File:StsCyrilandMethodiusSchool-Plovdiv02.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-lokomotiv-stadium-q3623331-v2` | [Valkovtodor](https://commons.wikimedia.org/wiki/File:Lokomotiv_Stadium_2022.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-maritsa-hotel-q6765912-v2` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Maritza_Hotel,_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
+`place-novotel-plovdiv-q7065087-v2` | [LoveLux&Travel](https://commons.wikimedia.org/wiki/File:Grand_Hotel_Plovdivs2_IMG_5915.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-odeon-of-philippopolis-q26046109-v2` | [Gitanes232](https://commons.wikimedia.org/wiki/File:AncientRomanOdeon-Plovdiv004.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-plovdiv-central-railway-station-q7205164-facade` | [Gitanes232](https://commons.wikimedia.org/wiki/File:Plovdiv_Central_train_station3.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-plovdiv-regional-ethnographic-museum-q876619-v2` | [Gitanes232](https://commons.wikimedia.org/wiki/File:EthnographicMuseum-Plovdiv024.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-plovdiv-regional-history-museum-q1501330-v2` | [David Stanley from Nanaimo, Canada](https://commons.wikimedia.org/wiki/File:Georgiadi_House_%2848906423891%29.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+`place-plovdiv-university-q7205171-v2` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:University_of_Plovdiv,_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
+`place-small-basilica-q16744679-v2` | [Gitanes232](https://commons.wikimedia.org/wiki/File:SmallBasilica-Plovdiv001.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-southern-district-q7570666-v2` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:View_to_District_South_in_Plovdiv_1.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
+`place-synagogue-of-philippopolis-q20499146-v2` | [Realsteel007](https://commons.wikimedia.org/wiki/File:Synagogue2.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-klianti-house-q50073497-v2` | [Whitepixels](https://commons.wikimedia.org/wiki/File:Plovdiv_Klianti_house.jpg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)
+`place-veren-stambolyan-house-plovdiv-q105552912-v2` | [Whitepixels](https://commons.wikimedia.org/wiki/File:Plovdiv_Stambolyan_house_01.jpg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)
+`place-house-of-nikola-nedkovich-q29961368-v2` | [Whitepixels](https://commons.wikimedia.org/wiki/File:Plovdiv_Nedkovich_house_01.jpg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)
+`place-sahabettin-imaret-mosque-q3409168-v2` | [Андрей Романенко](https://commons.wikimedia.org/wiki/File:%C5%9Eahabettin_%C4%B0maret_Mosque.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-our-lady-of-lourdes-church-q29035428-v2` | [Gitanes232](https://commons.wikimedia.org/wiki/File:OurLadyOfLourdesChurch-Plovdiv02.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-three-hills-tunnel-plovdiv-q70882697-v2` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Tunnel,_Plovdiv_1.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
+`place-sahat-hill-in-plovdiv-q12293012-v2` | [Община Пловдив](https://commons.wikimedia.org/wiki/File:Sahattepe.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-halm-na-osvoboditelite-q58079069` | [Bollweevil](https://commons.wikimedia.org/wiki/File:Alyosha-full-statue.jpg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)
+`place-st-marina-plovdiv-q12293062-v2` | [Loraine](https://commons.wikimedia.org/wiki/File:Cerkiew_Mariny_P%C5%82owdiw_dzwonnica.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-drama-theatre-n-o-masalitinov-q12279120-v2` | [David Stanley from Nanaimo, Canada](https://commons.wikimedia.org/wiki/File:Nikolai_Masalitinov_Dramatic_Theater_%2848923467058%29.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+`place-hindliyan-house-q19810343-v2` | [Jocelyn Erskine-Kellie from London, UK](https://commons.wikimedia.org/wiki/File:Hindliyan_House_%2854143505274%29.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+`place-stefan-stambolov-square-plovdiv-q59441964-v2` | [Adam Jones from Kelowna, BC, Canada](https://commons.wikimedia.org/wiki/File:Old_Town_Plaza_Scene_-_Plovdiv_-_Bulgaria_%2843297206382%29.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+`place-tzar-simeon-garden-q12298697-v2` | [Gitanes232](https://commons.wikimedia.org/wiki/File:CarSimeonGarden-Plovdiv05.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-trimontsium-hotel-in-plovdiv-q60318638-v2` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Hotel_Trimontsium_in_Plovdiv_2019.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
+`place-city-garden-dondukova-garden-q12279001-v2` | [Gitanes232](https://commons.wikimedia.org/wiki/File:Dondukova_Garden4.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-unification-square-plovdiv-q58885892-v2` | [VladislavNedelev](https://commons.wikimedia.org/wiki/File:The_Unification_monument_nightly,_Plovdiv,_Bulgaria_1.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)
+`place-professional-high-school-of-interior-architecture-and-woodworking-q12291596-v2` | [Gitanes232](https://commons.wikimedia.org/wiki/File:ProfessionalSchoolOfInteriorArchitectureAndWoodworking-Plovdiv005.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-bunardzhik-q12274023-v2` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:View_from_Sahat_hill,_Plovdiv_10.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
+`place-bunardzhik-q12274023-panorama` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:View_from_Bunardzhik_Hill_in_Plovdiv_6.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
+`place-naycho-tsanov-boulevard-in-plovdiv-q31192970-junction` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Goods_Railway_Station_Square_in_Plovdiv_1.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
+`place-gerdzhika-bridge-q56636017-v2` | [Gitanes232](https://commons.wikimedia.org/wiki/File:GerdzhikaBridge-Plovdiv004.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`place-marasha-q12285874` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:St._Haralampy_Church_Plovdiv_1.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
+`place-regional-archaeological-museum-v2` | [Alicia Fagerving](https://commons.wikimedia.org/wiki/File:Regional_archaeological_museum,_Plovdiv_-_2022-07-08_-_01.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`neighbourhood-stolipinovo` | [NASA](https://commons.wikimedia.org/wiki/File:Stolipinovo_world_wind_20100820.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
+`neighbourhood-smirnenski` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:View_to_District_West_in_Plovdiv_2.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
+`neighbourhood-izgrev` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:View_to_District_East_in_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
+`neighbourhood-belomorski-vardarski` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:View_to_District_South_in_Plovdiv_2.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
+`neighbourhood-filipovo` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Filipovo_Train_Station,_Plovdiv.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)
+`park-lauta` | [Stellentina](https://commons.wikimedia.org/wiki/File:Park_Lauta_15.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`then-now-sahat-clock-tower` | [Gitanes232](https://commons.wikimedia.org/wiki/File:Plovdiv-2017-12-HodinovaVeza-02.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`then-now-dzhumaya-bookshop` | [Realsteel007](https://commons.wikimedia.org/wiki/File:Plovdiv1112.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`then-now-roman-stadium` | [rivigan](https://commons.wikimedia.org/wiki/File:Romanstadiumplovdiv.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
+`story-medieval-hisar-gate` | [David Stanley from Nanaimo, Canada](https://commons.wikimedia.org/wiki/File:Hisar_Gate_%2848903487276%29.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
+`story-kapana-zlatarska` | [Realsteel007](https://commons.wikimedia.org/wiki/File:Plovdiv11754.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+`story-maritsa-fair-bridge` | [Isip2 westboro](https://commons.wikimedia.org/wiki/File:Fair_Bridge_in_Plovdiv_2.jpg) | [Public domain](https://commons.wikimedia.org/wiki/Commons:Licensing)

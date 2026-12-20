@@ -33,6 +33,7 @@ export type NeighbourhoodPhoto = {
   license_url: string;
   accessed_at: string;
   source_id?: string;
+  taken_year?: number;
   scope?: NeighbourhoodPhotoScope;
   caption_bg?: string;
   caption_en?: string;
@@ -151,8 +152,8 @@ export const neighbourhoodAreaOrder: NeighbourhoodArea[] = [
 
 /**
  * One shared image-selection rule for index cards, detail heroes and tests.
- * Directly curated imagery wins; otherwise retain the established first-place
- * ordering and finally consider the optional anchor place.
+ * Prefer a curated image or the landmark representing this neighbourhood.
+ * The first stop on a walk can look out over a different part of the city.
  */
 export function neighbourhoodLeadPhoto<T extends { media: NeighbourhoodPhoto[] }>(
   neighbourhood: NeighbourhoodHistory,
@@ -160,13 +161,9 @@ export function neighbourhoodLeadPhoto<T extends { media: NeighbourhoodPhoto[] }
 ): NeighbourhoodPhoto | null {
   if (neighbourhood.hero_media) return neighbourhood.hero_media;
 
-  const ids = [
-    ...neighbourhood.place_ids,
-    ...(neighbourhood.anchor_place_id && !neighbourhood.place_ids.includes(neighbourhood.anchor_place_id)
-      ? [neighbourhood.anchor_place_id]
-      : [])
-  ];
+  const ids = [neighbourhood.anchor_place_id, ...neighbourhood.place_ids];
   for (const id of ids) {
+    if (!id) continue;
     const media = placesById.get(id)?.media[0];
     if (media) return { ...media, scope: media.scope ?? "neighbourhood" };
   }

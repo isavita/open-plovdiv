@@ -15,36 +15,44 @@ export function commonsImageUrl(url: string, width: number): string {
   return `https://upload.wikimedia.org/wikipedia/commons/thumb/${sourcePath}/${thumbnailWidth}px-${fileName}`;
 }
 
-// Local, attributed derivatives keep the main city photographs available
-// when Wikimedia throttles image requests. Other archive media stays remote.
-const cityPhotoFiles: Record<string, string> = {
-  "Antique-theater-plovdiv.jpg": "place-ancient-theatre",
-  "View_from_Nebet_hill,_Plovdiv,_Bulgaria.jpg": "place-nebet-tepe",
-  "Renovated_house_in_plovdiv_old_town.jpg": "place-old-town",
-  "Plovdiv119.jpg": "place-kapana-q12282547",
-  "BASA-3K-7-327-1-International_Fair_Plovdiv,_1892.jpg": "archive-fair-1892",
-  "BASA-741K-2-124-2-Ivan_Vazov_National_Library,_Plovdiv.JPG": "archive-library-1928"
-};
+// Read the available widths at build time. Some archives have a smaller original
+// and only selected photographs have an extra-large zoom image.
+const photoWidths = new Map<string, number[]>();
+for (const path of Object.keys(import.meta.glob("../../public/images/plovdiv/*-*.webp"))) {
+  const match = path.match(/\/([^/]+)-(\d+)\.webp$/);
+  if (!match) continue;
+  const [, stem, width] = match;
+  const widths = photoWidths.get(stem) ?? [];
+  widths.push(Number(width));
+  photoWidths.set(stem, widths);
+}
+for (const widths of photoWidths.values()) widths.sort((a, b) => a - b);
 
 const guidePhotoFiles: Readonly<Record<string, string>> = localPhotos;
 
-export function placeImageUrl(url: string, width: number): string {
+function guidePhoto(url: string) {
   const source = commonsSourcePath(url);
-  if (!source) return url;
-  let name: string;
+  if (!source) return;
   try {
-    name = decodeURIComponent(source.split("/").at(-1)!);
+    const stem = guidePhotoFiles[decodeURIComponent(source.split("/").at(-1)!)];
+    const widths = photoWidths.get(stem);
+    if (widths) return { path: `/images/plovdiv/${stem}`, widths };
   } catch {
-    return url;
+    // Fall back to the source URL for malformed file names.
   }
-  const photo = guidePhotoFiles[name];
-  if (photo === "story-plovdiv-painters-0" && width > 960) return `/images/plovdiv/${photo}-1881.webp`;
-  if (typeof photo === "string") return `/images/plovdiv/${photo}-${width <= 480 ? 480 : 960}.webp`;
-  const file = cityPhotoFiles[name];
-  if (!file) return commonsImageUrl(url, width);
-  const large = file === "place-ancient-theatre" || file === "place-nebet-tepe";
-  const size = width <= 480 ? 480 : width <= 768 ? 768 : width > 960 && large ? 1600 : 960;
-  return `/images/plovdiv/${file}-${size}.webp`;
+}
+
+export function placeImageUrl(url: string, width: number): string {
+  const photo = guidePhoto(url);
+  if (!photo) return commonsImageUrl(url, width);
+  const size = photo.widths.find(w => w >= width) ?? photo.widths.at(-1);
+  return `${photo.path}-${size}.webp`;
+}
+
+export function placeImageSrcset(url: string): string | undefined {
+  const photo = guidePhoto(url);
+  if (!photo) return;
+  return photo.widths.filter(w => w <= 960).map(w => `${photo.path}-${w}.webp ${w}w`).join(", ");
 }
 
 export function isCommonsUploadImageUrl(url: string): boolean {

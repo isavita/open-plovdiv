@@ -176,6 +176,7 @@
           "type": "string",
           "format": "date"
         },
+        "taken_year": { "type": "integer", "minimum": 1800, "maximum": 2100 },
         "scope": {
           "type": "string",
           "enum": [

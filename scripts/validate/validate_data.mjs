@@ -1150,9 +1150,12 @@ function assertStoryLongreads(loaded) {
       if (!place) {
         throw new Error(`story longreads: ${story.id} hero references missing place ${story.hero.ref_id}`);
       }
-      if (!place.media?.length) {
-        throw new Error(`story longreads: ${story.id} hero place ${story.hero.ref_id} has no media`);
+      const imageIndex = story.hero.media_index ?? 0;
+      if (!place.media?.[imageIndex]) {
+        throw new Error(`story longreads: ${story.id} hero references missing media ${story.hero.ref_id}[${imageIndex}]`);
       }
+    } else if (story.hero.media_index !== undefined) {
+      throw new Error(`story longreads: ${story.id} only place media supports a hero media index`);
     }
 
     for (const [index, section] of story.sections.entries()) {

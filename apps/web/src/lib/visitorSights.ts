@@ -3,6 +3,14 @@ import { field } from "../i18n/utils";
 import { sightTips } from "../i18n/sightTips";
 import type { KnowledgePlace } from "./data";
 
+// A historic view, model or detail needs the same context in a map popup as on the place page.
+export function sightPhotoContext(
+  photo: Pick<KnowledgePlace["media"][number], "caption_en" | "caption_bg" | "taken_year">,
+  lang: Lang
+): string {
+  return [photo.caption_en && field(photo, "caption", lang), photo.taken_year].filter(Boolean).join(" · ");
+}
+
 // Prefer a concrete observation to a catalogue description on small screens.
 export function sightIntro(place: KnowledgePlace, lang: Lang): string {
   const tip = sightTips[place.id]?.[lang];
@@ -17,6 +25,9 @@ export function sightIntro(place: KnowledgePlace, lang: Lang): string {
 // Visitors often look for the activity or the station on a sign, rather
 // than the formal name of the museum or attraction.
 const aliases: Record<string, string> = {
+  "place-lokomotiv-stadium-q3623331": "Христо Бонев Локомотив Лаута Hristo Bonev Lokomotiv Lauta",
+  "place-novotel-plovdiv-q7065087": "Grand Hotel Plovdiv Novotel Гранд Хотел Пловдив Новотел",
+  "place-hospital-st-josif-plovdiv-q27048499": "St Joseph St Josif Свети Йосиф",
   "place-botev-1912-football-complex-q30644373": "Коматево Komatevo ул. Воден 2 Voden 2",
   "place-hristo-botev-stadium-q849662": "Колежа Kolezha бул. Източен 10 Iztochen 10",
   "place-childrens-railway": "детско влакче гара Пионер Pioner station children's train Youth Hill",

@@ -6,7 +6,7 @@ import SectionNav from "@components/SectionNav.astro";
 import Layout from "@layouts/Layout.astro";
 import { type Lang } from "@i18n/ui";
 import { field, localeForLang, localizePath } from "@i18n/utils";
-import { commonsImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
+import { placeImageSrcset, placeImageUrl as commonsImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
 import {
   cityArchive,
   historicalArchiveItems,
@@ -511,7 +511,6 @@ const copy = withZhLocale({
 type VisualCopy = {
   contextImage: string;
   referenceImage: string;
-  archivePostcard: string;
   projectVisualNote: string;
   provisionalRecord: string;
   listedFunding: string;
@@ -521,7 +520,6 @@ const visualCopy = withZhLocale({
   bg: {
     contextImage: "Контекстно изображение",
     referenceImage: "Справочна снимка",
-    archivePostcard: "Архивна картичка",
     projectVisualNote: "Снимките показват мястото или историята му, а не напредъка на строителството.",
     provisionalRecord: "предварителен запис",
     listedFunding: "посочено финансиране"
@@ -529,7 +527,6 @@ const visualCopy = withZhLocale({
   en: {
     contextImage: "Context image",
     referenceImage: "Reference image",
-    archivePostcard: "Archive postcard",
     projectVisualNote: "Images show the place or its history, not construction progress.",
     provisionalRecord: "provisional registry record",
     listedFunding: "listed funding"
@@ -537,7 +534,6 @@ const visualCopy = withZhLocale({
   de: {
     contextImage: "Kontextbild",
     referenceImage: "Referenzbild",
-    archivePostcard: "Archivpostkarte",
     projectVisualNote: "Die Bilder zeigen den Ort oder seine Geschichte, nicht den Baufortschritt.",
     provisionalRecord: "vorläufiger Registereintrag",
     listedFunding: "ausgewiesene Finanzierung"
@@ -545,7 +541,6 @@ const visualCopy = withZhLocale({
   fr: {
     contextImage: "Image de contexte",
     referenceImage: "Image de référence",
-    archivePostcard: "Carte postale d’archive",
     projectVisualNote: "Les images montrent le lieu ou son histoire, pas l’avancement des travaux.",
     provisionalRecord: "fiche provisoire du registre",
     listedFunding: "financement indiqué"
@@ -553,7 +548,6 @@ const visualCopy = withZhLocale({
   it: {
     contextImage: "Immagine di contesto",
     referenceImage: "Immagine di riferimento",
-    archivePostcard: "Cartolina d’archivio",
     projectVisualNote: "Le immagini mostrano il luogo o la sua storia, non l’avanzamento dei lavori.",
     provisionalRecord: "scheda provvisoria del registro",
     listedFunding: "finanziamento indicato"
@@ -561,7 +555,6 @@ const visualCopy = withZhLocale({
   tr: {
     contextImage: "Bağlam görseli",
     referenceImage: "Referans görseli",
-    archivePostcard: "Arşiv kartpostalı",
     projectVisualNote: "Görseller inşaat ilerlemesini değil, yeri veya geçmişini gösterir.",
     provisionalRecord: "geçici kayıt",
     listedFunding: "belirtilen finansman"
@@ -569,7 +562,6 @@ const visualCopy = withZhLocale({
   es: {
     contextImage: "Imagen de contexto",
     referenceImage: "Imagen de referencia",
-    archivePostcard: "Postal de archivo",
     projectVisualNote: "Las imágenes muestran el lugar o su historia, no el avance de las obras.",
     provisionalRecord: "registro provisional",
     listedFunding: "financiación indicada"
@@ -577,7 +569,6 @@ const visualCopy = withZhLocale({
   el: {
     contextImage: "Εικόνα αναφοράς",
     referenceImage: "Εικόνα αναφοράς",
-    archivePostcard: "Αρχειακή καρτ ποστάλ",
     projectVisualNote: "Οι εικόνες δείχνουν τον χώρο ή την ιστορία του, όχι την πρόοδο των έργων.",
     provisionalRecord: "προσωρινή εγγραφή μητρώου",
     listedFunding: "αναγραφόμενη χρηματοδότηση"
@@ -585,7 +576,6 @@ const visualCopy = withZhLocale({
   ja: {
     contextImage: "参考画像",
     referenceImage: "参考画像",
-    archivePostcard: "アーカイブ絵はがき",
     projectVisualNote: "画像は場所やその歴史を示すもので、工事の進捗写真ではありません。",
     provisionalRecord: "暫定登録情報",
     listedFunding: "記載された資金"
@@ -593,7 +583,6 @@ const visualCopy = withZhLocale({
   tl: {
     contextImage: "Larawang pangkonteksto",
     referenceImage: "Larawang sanggunian",
-    archivePostcard: "Postkard mula sa arkibo",
     projectVisualNote: "Ipinapakita ng mga larawan ang lugar o kasaysayan nito, hindi ang progreso ng konstruksyon.",
     provisionalRecord: "pansamantalang tala sa rehistro",
     listedFunding: "nakalistang pondo"
@@ -601,7 +590,6 @@ const visualCopy = withZhLocale({
   uk: {
     contextImage: "Контекстне зображення",
     referenceImage: "Довідкове зображення",
-    archivePostcard: "Архівна листівка",
     projectVisualNote: "Зображення показують місце або його історію, а не хід будівельних робіт.",
     provisionalRecord: "попередній запис реєстру",
     listedFunding: "зазначене фінансування"
@@ -609,7 +597,6 @@ const visualCopy = withZhLocale({
   ru: {
     contextImage: "Контекстное изображение",
     referenceImage: "Справочное изображение",
-    archivePostcard: "Архивная открытка",
     projectVisualNote: "Изображения показывают место или его историю, а не ход строительных работ.",
     provisionalRecord: "предварительная запись реестра",
     listedFunding: "указанное финансирование"
@@ -617,7 +604,6 @@ const visualCopy = withZhLocale({
   pl: {
     contextImage: "Zdjęcie kontekstowe",
     referenceImage: "Zdjęcie referencyjne",
-    archivePostcard: "Pocztówka archiwalna",
     projectVisualNote: "Zdjęcia pokazują miejsce lub jego historię, a nie postęp prac budowlanych.",
     provisionalRecord: "wstępny wpis rejestru",
     listedFunding: "wskazane finansowanie"
@@ -625,7 +611,6 @@ const visualCopy = withZhLocale({
 , pt: {
     contextImage: "Imagem de contexto",
     referenceImage: "Imagem de referência",
-    archivePostcard: "Postal de arquivo",
     projectVisualNote: "As imagens mostram o local ou a sua história, e não o progresso da construção.",
     provisionalRecord: "registo provisório",
     listedFunding: "financiamento listado"
@@ -785,6 +770,7 @@ const archiveHighlights = [...governanceChanges].sort(
 );
 
 type GovernanceVisual = {
+  takenYear?: number;
   url: string;
   pageUrl: string;
   alt: string;
@@ -795,6 +781,7 @@ type GovernanceVisual = {
 };
 
 type MediaLike = {
+  taken_year?: number;
   url: string;
   page_url?: string;
   credit: string;
@@ -806,6 +793,7 @@ type MediaLike = {
 function governanceVisual(media: MediaLike | null | undefined, alt: string): GovernanceVisual | null {
   if (!media) return null;
   return {
+    takenYear: media.taken_year,
     url: media.url,
     pageUrl: media.page_url ?? media.url,
     alt,
@@ -887,12 +875,6 @@ const projectVisuals: Record<string, GovernanceVisual | null> = {
     "place-humanitarian-high-school-saints-cyril-and-methodius-plovdiv-q12290859"
   ),
   "plovdiv-stadium-lokomotiv": placeVisual("place-lokomotiv-stadium-q3623331")
-};
-
-const projectImageLabels: Record<string, string> = {
-  "plovdiv-pavement-ivan-vazov": `${v.referenceImage} · 2011`,
-  "plovdiv-education-kiril-metodii": `${v.archivePostcard} · 1900`,
-  "plovdiv-stadium-lokomotiv": `${v.referenceImage} · 2013`
 };
 
 function termEnd(term: CityArchiveRecord): number {
@@ -1052,13 +1034,11 @@ const mayorGroups = [
                 <figure class="turning-visual">
                   <picture>
                     {isCommonsUploadImageUrl(visual.url) && (
-                      <source media="(max-width: 760px)" srcset={commonsImageUrl(visual.url, 500)} />
+                      <source media="(max-width: 760px)" srcset={commonsImageUrl(visual.url, 480)} />
                     )}
                     <img
                       src={isCommonsUploadImageUrl(visual.url) ? commonsImageUrl(visual.url, 960) : visual.url}
-                      srcset={isCommonsUploadImageUrl(visual.url)
-                        ? `${commonsImageUrl(visual.url, 500)} 500w, ${commonsImageUrl(visual.url, 960)} 960w`
-                        : undefined}
+                      srcset={placeImageSrcset(visual.url)}
                       sizes="(max-width: 760px) 100vw, 50vw"
                       alt={visual.alt}
                       width={visual.width}
@@ -1070,7 +1050,7 @@ const mayorGroups = [
                     />
                   </picture>
                   <span class="turning-sequence" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                  <span class="visual-context">{turningImageLabels[record.id] ?? v.contextImage}</span>
+                  <span class="visual-context">{[turningImageLabels[record.id] ?? v.contextImage, visual.takenYear].filter(Boolean).join(" · ")}</span>
                   <figcaption>
                     <a href={visual.pageUrl} target="_blank" rel="noreferrer">{visualCredit(visual)} <LinkIcon direction="up-right" /></a>
                   </figcaption>
@@ -1139,13 +1119,11 @@ const mayorGroups = [
                   >
                     <picture>
                       {isCommonsUploadImageUrl(visual.url) && (
-                        <source media="(max-width: 760px)" srcset={commonsImageUrl(visual.url, 500)} />
+                        <source media="(max-width: 760px)" srcset={commonsImageUrl(visual.url, 480)} />
                       )}
                       <img
                         src={isCommonsUploadImageUrl(visual.url) ? commonsImageUrl(visual.url, 960) : visual.url}
-                        srcset={isCommonsUploadImageUrl(visual.url)
-                          ? `${commonsImageUrl(visual.url, 500)} 500w, ${commonsImageUrl(visual.url, 960)} 960w`
-                          : undefined}
+                        srcset={placeImageSrcset(visual.url)}
                         sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
                         alt={visual.alt}
                         width={visual.width}
@@ -1157,7 +1135,7 @@ const mayorGroups = [
                       />
                     </picture>
                   </a>
-                  <span class="visual-context">{projectImageLabels[project.id] ?? v.referenceImage}</span>
+                  <span class="visual-context">{[v.referenceImage, visual.takenYear].filter(Boolean).join(" · ")}</span>
                   <figcaption>
                     <a href={visual.pageUrl} target="_blank" rel="noreferrer">{visualCredit(visual)} <LinkIcon direction="up-right" /></a>
                   </figcaption>

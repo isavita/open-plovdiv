@@ -8,7 +8,7 @@ const strict = args.has("--strict");
 const writeReport = args.has("--write");
 const reportPath = path.join(root, "data/audits/media-rights-audit.json");
 const commonsApi = "https://commons.wikimedia.org/w/api.php";
-const userAgent = "OpenPlovdivMediaRightsAudit/1.0 (https://github.com/openai/open-plovdiv)";
+const userAgent = "OpenPlovdivMediaRightsAudit/1.0 (https://github.com/isavita/open-plovdiv)";
 
 function readJson(relativePath) {
   return JSON.parse(fs.readFileSync(path.join(root, relativePath), "utf8"));
@@ -54,16 +54,16 @@ function commonsFileTitle(pageUrl) {
   }
 }
 
-function addMediaRecord(records, scope, media) {
+function addMediaRecord(records, scope, media, localPath = null) {
   records.push({
     scope,
-    source_type: "remote_media",
+    source_type: localPath ? "local_derivative" : "remote_media",
     title: commonsFileTitle(media.page_url),
     page_url: media.page_url,
-    direct_url: media.url,
+    direct_url: media.url ?? null,
     listed_license: media.license,
     listed_credit: media.credit,
-    local_path: null
+    local_path: localPath
   });
 }
 
@@ -73,6 +73,9 @@ function collectRecords() {
   const archiveItems = readJson("data/curated/historical-archive-items.json");
   const thenNowPairs = readJson("data/curated/then-now-pairs.json");
   const storyGalleries = readJson("data/curated/story-galleries.json");
+  const stories = readJson("data/curated/story-longreads.json");
+  const foodPhotos = readJson("apps/web/src/lib/foodPhotos.json");
+  const communityPhotos = readJson("apps/web/src/lib/communityPhotos.json");
   const neighbourhoods = readJson("data/curated/neighbourhood-histories.json");
   const cityArchive = readJson("data/curated/city-archive.json");
   const mayorCredits = readJson("data/curated/mayor-image-credits.json");
@@ -101,6 +104,26 @@ function collectRecords() {
         }
       }
     }
+  }
+
+  for (const story of stories) {
+    for (const [index, section] of story.sections.entries()) {
+      const visuals = [...(section.media ? [section.media] : []), ...(section.gallery ?? [])];
+      for (const [position, visual] of visuals.entries()) {
+        // Inline credits put the work's licence before any separate photo credit.
+        const license = visual.credit.split("·").map(part => part.trim())
+          .find(part => /^(?:CC(?:0| BY)|Public domain)/i.test(part));
+        addMediaRecord(records, `story:${story.id}:${index}:${position}`, { ...visual, license });
+      }
+    }
+  }
+
+  for (const [id, photo] of Object.entries(communityPhotos)) {
+    addMediaRecord(records, `community:${id}`, photo);
+  }
+
+  for (const [id, photo] of Object.entries(foodPhotos)) {
+    addMediaRecord(records, `food:${id}`, photo, path.join(root, "apps/web/public/images/food", `${id}-720.avif`));
   }
 
   for (const neighbourhood of neighbourhoods) {
@@ -292,7 +315,7 @@ const summary = {
 const report = {
   generated_at: new Date().toISOString(),
   policy:
-    "Checks Wikimedia Commons file existence, licence labels, direct image URLs and local mayor portrait files. A non-Commons source is reported for manual rights confirmation rather than treated as open-licensed.",
+    "Checks Wikimedia Commons files, primary licence labels, direct image URLs, food covers and local mayor portraits. Non-Commons sources require manual confirmation.",
   summary,
   issues,
   records: auditedRecords

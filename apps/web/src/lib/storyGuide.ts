@@ -45,13 +45,17 @@ export function storyCover(story: StoryLongread, lang: Lang) {
       return { ...work, page_url: work.page_url, caption: field(work, "caption", lang), license: "", license_url: "" };
     }
   }
-  if (story.id === "story-revival-houses-schools") {
-    const church = storyVisit(story.id).place;
-    if (church?.media[0]) return { ...church.media[0], caption: field(church, "name", lang) };
-  }
   const { kind, ref_id } = story.hero;
   const photo = kind === "archive_item" ? historicalArchiveItems.find((item) => item.id === ref_id)?.media
     : kind === "then_now_pair" ? thenNowPairs.find((pair) => pair.id === ref_id)?.then_media
-    : places.get(ref_id)?.media[0];
+    : places.get(ref_id)?.media[story.hero.media_index ?? 0];
   return photo && { ...photo, caption: field(story.hero, "caption", lang) };
+}
+
+// The complete archive stays available in the data even when a work leads the story.
+export function storySectionPhotos(section: StoryLongread["sections"][number], coverUrl?: string) {
+  return {
+    media: section.media?.url === coverUrl ? undefined : section.media,
+    gallery: section.gallery?.filter(item => item.url !== coverUrl) ?? []
+  };
 }

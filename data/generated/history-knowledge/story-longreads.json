@@ -83,7 +83,8 @@
           "caption_en": "The damaged St Josif building in Plovdiv after the April 1928 earthquakes.",
           "credit": "Wikimedia Commons · Public domain",
           "width": 1474,
-          "height": 1130
+          "height": 1130,
+          "page_url": "https://commons.wikimedia.org/wiki/File:Chirpan_Earthquake_-_Plovdiv.jpg"
         },
         "gallery_label_bg": "Преди и по време на разрушението",
         "gallery_label_en": "Before and during the destruction",
@@ -342,7 +343,8 @@
       "kind": "place_media",
       "ref_id": "place-nebet-tepe",
       "caption_bg": "Гледката от Небет тепе през 2012 г., преди скорошната реставрация.",
-      "caption_en": "The view from Nebet Tepe in 2012, before the recent restoration."
+      "caption_en": "The view from Nebet Tepe in 2012, before the recent restoration.",
+      "media_index": 1
     },
     "sections": [
       {
@@ -352,7 +354,7 @@
         "body_en": "Try drawing Plovdiv with a single line. Start with the outline of Dzhambaz Tepe in the photograph from 1892. Leave out the houses, however thickly they crowd the slope. You’re left with a dome of rock you could recognise from miles away. Now try drawing all seven hills from the skyline you see today.\n\nSix of the celebrated seven hills survive today. Markovo Tepe was quarried away during the twentieth century, while the others still divide, guide and gather the streets around them. Before there was a city called Plovdiv, the terrain had already determined where a person could see far across the plain—and where a settlement might become a defended centre.",
         "source_ids": [
           "source-wikipedia-plovdiv",
-          "source-wikimedia-commons-dzhambaztepe-1892-jpg"
+          "source-dzhambaztepe-1892-jpg"
         ],
         "linked_event_ids": [],
         "linked_place_ids": [
@@ -381,13 +383,13 @@
             "height": 331
           },
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Bunardzik.JPG",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Bunardzik.JPG",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/View_from_Bunardzhik_Hill_in_Plovdiv_6.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:View_from_Bunardzhik_Hill_in_Plovdiv_6.jpg",
             "caption_bg": "Погледът от Бунарджика показва защо височините са едновременно ориентири, наблюдателни точки и рамка на равнината.",
             "caption_en": "The view from Bunardzhik shows why the heights are simultaneously landmarks, lookout points and a frame for the plain.",
-            "credit": "XxTTcc · CC BY-SA 3.0",
-            "width": 3600,
-            "height": 2400
+            "credit": "Isip2 westboro · Public domain",
+            "width": 4032,
+            "height": 1960
           }
         ]
       },
@@ -469,14 +471,6 @@
         "linked_place_ids": [
           "place-nebet-tepe"
         ],
-        "media": {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/7/72/View_from_Nebet_hill%2C_Plovdiv%2C_Bulgaria.jpg",
-          "caption_bg": "Гледката от Небет тепе през 2012 г., преди скорошната реставрация.",
-          "caption_en": "The view from Nebet Tepe in 2012, before the recent restoration.",
-          "credit": "Wikimedia Commons · CC BY-SA 3.0 · VladislavNedelev",
-          "width": 3872,
-          "height": 2592
-        },
         "gallery_label_bg": "Проходът и гледката от Небет тепе",
         "gallery_label_en": "Passage and prospect from Nebet Tepe",
         "gallery": [
@@ -569,13 +563,13 @@
             "height": 2183
           },
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Dzhendem.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Dzhendem.jpg",
-            "caption_bg": "Джендем тепе се издига зад съвременната застройка; отпред търговският център пази името на разрушеното Марково тепе.",
-            "caption_en": "Dzhendem Tepe rises behind modern development; in front, a shopping centre preserves the name of the destroyed Markovo Tepe.",
-            "credit": "Gatanass from Espoo, Finland · CC BY-SA 2.0",
-            "width": 5760,
-            "height": 3840
+            "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/View_from_Bunardzhik_Hill_in_Plovdiv_2.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:View_from_Bunardzhik_Hill_in_Plovdiv_2.jpg",
+            "caption_bg": "От Бунарджика се вижда как зеленият склон на Джендем тепе се издига над града.",
+            "caption_en": "From Bunardzhik, the green slope of Dzhendem Tepe rises above the city.",
+            "credit": "Isip2 westboro · Public domain",
+            "width": 4032,
+            "height": 1960
           }
         ]
       }
@@ -609,7 +603,7 @@
       "source-wikipedia-old-town-plovdiv",
       "source-wikipedia-philippopolis",
       "source-wikidata-nebet-tepe-coordinates",
-      "source-wikimedia-commons-dzhambaztepe-1892-jpg",
+      "source-dzhambaztepe-1892-jpg",
       "source-regional-archaeological-museum-plovdiv-the-fortress-of-nebet-tepe"
     ],
     "data_quality": "public_source",
@@ -703,7 +697,7 @@
         "license_status": "open_license"
       },
       {
-        "source_id": "source-wikimedia-commons-dzhambaztepe-1892-jpg",
+        "source_id": "source-dzhambaztepe-1892-jpg",
         "evidence_type": "story_longread_source",
         "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Къде е седмото тепе на Пловдив?\".",
         "claim_en": "Sources and editorial claims for story longread \"Where did Plovdiv’s seventh hill go?\".",
@@ -762,12 +756,13 @@
           "place-plovdiv-city"
         ],
         "media": {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Antique-theater-plovdiv.jpg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Ancien_theatre_of_philippopolis.jpg",
           "caption_bg": "Мраморните редове и сцената на Античния театър, отворени към небето над Трихълмието.",
           "caption_en": "The Ancient Theatre's marble seating and stage, open to the sky above the Three Hills.",
-          "credit": "Wikimedia Commons · CC BY-SA 3.0 · Edal Anton Lefterov",
-          "width": 1500,
-          "height": 940
+          "credit": "Община Пловдив · CC BY-SA 4.0",
+          "width": 8413,
+          "height": 4900,
+          "page_url": "https://commons.wikimedia.org/wiki/File:Ancien_theatre_of_philippopolis.jpg"
         }
       },
       {
@@ -854,12 +849,13 @@
           "place-plovdiv-city"
         ],
         "media": {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Plovdiv119.jpg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Plovdiv11754.jpg",
           "caption_bg": "Пешеходна улица в Капана с цветни фасади и отворени партери.",
           "caption_en": "A pedestrian lane in Kapana with colourful façades and open ground-floor premises.",
-          "credit": "Wikimedia Commons · CC BY-SA 4.0 · Realsteel007",
+          "credit": "Realsteel007 · CC BY-SA 4.0",
           "width": 3264,
-          "height": 1836
+          "height": 1836,
+          "page_url": "https://commons.wikimedia.org/wiki/File:Plovdiv11754.jpg"
         },
         "gallery_label_bg": "Капана между тихия проход и откритата сцена",
         "gallery_label_en": "Kapana between quiet passage and open-air stage",
@@ -1087,7 +1083,8 @@
           "caption_en": "Pavilions of the First Bulgarian Agricultural and Industrial Exhibition in Plovdiv in 1892.",
           "credit": "Wikimedia Commons · Public domain",
           "width": 749,
-          "height": 588
+          "height": 588,
+          "page_url": "https://commons.wikimedia.org/wiki/File:BASA-3K-7-327-10-International_Fair_Plovdiv,_1892.jpg"
         },
         "gallery_label_bg": "Архитектура за едно изложение",
         "gallery_label_en": "Architecture for an exhibition",
@@ -1136,7 +1133,8 @@
           "caption_en": "The formal opening of the Plovdiv Fair in 1939 before an assembled crowd.",
           "credit": "Wikimedia Commons · Public domain",
           "width": 1527,
-          "height": 936
+          "height": 936,
+          "page_url": "https://commons.wikimedia.org/wiki/File:BASA_1318K-1-5896-2_Opening_of_1939_Plovdiv_fair.jpg"
         },
         "gallery_label_bg": "Пловдив в светлината на изложението",
         "gallery_label_en": "Plovdiv in the exhibition spotlight",
@@ -1530,7 +1528,8 @@
           "caption_en": "Dzhumaya Mosque, the surrounding buildings, and the open square in the early twentieth century.",
           "credit": "Wikimedia Commons · Public domain",
           "width": 1767,
-          "height": 1140
+          "height": 1140,
+          "page_url": "https://commons.wikimedia.org/wiki/File:Dzhumaya_square_on_old_postcard_3.jpg"
         },
         "gallery_label_bg": "Джумаята около времето на пожара от 1906 г.",
         "gallery_label_en": "Dzhumaya around the time of the 1906 fire",
@@ -1545,13 +1544,13 @@
             "height": 1213
           },
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Dzhumayata.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Dzhumayata.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Cuma_camii_%28Mosqu%C3%A9_%C3%A0_Plovdiv_construit_par_Murat_Hudavendiga_1364-1369%29.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Cuma_camii_(Mosqu%C3%A9_%C3%A0_Plovdiv_construit_par_Murat_Hudavendiga_1364-1369).jpg",
             "caption_bg": "Джумая джамия остава при южния вход към Капана; около нея възстановените фасади показват колко различен е днешният ръб на квартала след пожари и преустройства.",
             "caption_en": "Dzhumaya Mosque remains at Kapana's southern entrance; the rebuilt façades around it show how different the quarter's edge looks after fires and redevelopment.",
-            "credit": "Ivelin Vraykov · CC BY-SA 3.0",
-            "width": 2592,
-            "height": 1944
+            "credit": "DanielBoulanger · CC BY-SA 4.0",
+            "width": 4000,
+            "height": 3000
           }
         ]
       },
@@ -1590,12 +1589,13 @@
           "place-dzhumaya-square-q59368698"
         ],
         "media": {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Plovdiv119.jpg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Kapana.jpg",
           "caption_bg": "Пешеходна улица в съвременния Капана — цветни фасади, малки помещения и живот на нивото на партера.",
           "caption_en": "A pedestrian lane in present-day Kapana — colourful façades, small premises and activity at ground-floor level.",
-          "credit": "Wikimedia Commons · CC BY-SA 4.0 · Realsteel007",
-          "width": 3264,
-          "height": 1836
+          "credit": "Община Пловдив · CC BY-SA 4.0",
+          "width": 4032,
+          "height": 3024,
+          "page_url": "https://commons.wikimedia.org/wiki/File:Kapana.jpg"
         }
       },
       {
@@ -1630,13 +1630,13 @@
             "height": 1536
           },
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Plovdiv_-_Bulgarien_019.JPG",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Plovdiv_-_Bulgarien_019.JPG",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Plovdiv_Feb_2020_17_07_46_897000.jpeg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_46_897000.jpeg",
             "caption_bg": "Площад Джумая маркира южния вход към мрежата; оттук пешеходецът преминава от Главната към завоите на Капана.",
             "caption_en": "Dzhumaya Square marks the network's southern entrance; from here a pedestrian moves from the main street into Kapana's turns.",
-            "credit": "Ivanowitsch · CC BY-SA 3.0",
-            "width": 4000,
-            "height": 3000
+            "credit": "Robot8A · CC BY-SA 4.0",
+            "width": 3024,
+            "height": 4032
           }
         ],
         "gallery_link": {
@@ -1751,7 +1751,7 @@
       "source-rim-plovdiv-infrastructure-1944-1990",
       "source-gerdjica-1931-jpg",
       "source-plovdiv-old-bridge-and-gerdjika-bridge-1930s-jpg",
-      "source-wikimedia-commons-maritsa-panoramio-jpg",
+      "source-wikimedia-commons-fair-bridge-in-plovdiv-1-jpg",
       "source-pod-tepeto-plovdiv-1957-flood",
       "source-pod-tepeto-stolipinovo-history"
     ],
@@ -1868,19 +1868,20 @@
           "caption_en": "Gerdzhika on a 1931 postcard — the bridge, its pedestrians and the north bank beyond.",
           "credit": "Wikimedia Commons · CC BY 4.0 · Realsteel007",
           "width": 640,
-          "height": 386
+          "height": 386,
+          "page_url": "https://commons.wikimedia.org/wiki/File:Gerdjica_1931.jpg"
         },
         "gallery_label_bg": "Герджика и реката в съвременния град",
         "gallery_label_en": "Gerdzhika and the river in the contemporary city",
         "gallery": [
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Bridge_of_Gerdjika_in_Plovdiv.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Bridge_of_Gerdjika_in_Plovdiv.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/GerdzhikaBridge-Plovdiv004.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:GerdzhikaBridge-Plovdiv004.jpg",
             "caption_bg": "Съвременният мост Герджика запазва всекидневното пресичане, видимо на картичката от 1931 г., но в по-широк автомобилен мащаб.",
             "caption_en": "The present Gerdzhika Bridge continues the everyday crossing seen in the 1931 postcard, now at a wider motor-traffic scale.",
-            "credit": "Isip2 westboro · Public domain",
-            "width": 1008,
-            "height": 490
+            "credit": "Gitanes232 · CC BY-SA 4.0",
+            "width": 4160,
+            "height": 3120
           },
           {
             "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Maritsa_in_Plovdiv_01.jpg",
@@ -1929,19 +1930,20 @@
           "place-plovdiv-city"
         ],
         "media": {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/%D0%9C%D0%B0%D1%80%D0%B8%D1%86%D0%B0_-_panoramio.jpg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Fair_Bridge_in_Plovdiv_1.jpg",
           "caption_bg": "Марица при Панаирния мост — широкото корито, автомобилната връзка и застрояването по двата бряга.",
           "caption_en": "The Maritsa at Fairground Bridge — the broad channel, road crossing and development on both banks.",
-          "credit": "Wikimedia Commons · CC BY 3.0 · Alkhimov Maxim",
-          "width": 2539,
-          "height": 1680
+          "credit": "Isip2 westboro · Public domain",
+          "width": 1008,
+          "height": 490,
+          "page_url": "https://commons.wikimedia.org/wiki/File:Fair_Bridge_in_Plovdiv_1.jpg"
         },
         "gallery_label_bg": "Панаирният мост и оста към северния бряг",
         "gallery_label_en": "Fairground Bridge and the north-bank axis",
         "gallery": [
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Fair_Bridge_in_Plovdiv_1.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Fair_Bridge_in_Plovdiv_1.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Fair_Bridge_in_Plovdiv_2.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Fair_Bridge_in_Plovdiv_2.jpg",
             "caption_bg": "Панаирният мост превежда основната градска ос над Марица към изложбените палати и Кършияка.",
             "caption_en": "Fairground Bridge carries a principal city axis over the Maritsa toward the exhibition halls and Karshiyaka.",
             "credit": "Isip2 westboro · Public domain",
@@ -2092,12 +2094,12 @@
         "license_status": "open_license"
       },
       {
-        "source_id": "source-wikimedia-commons-maritsa-panoramio-jpg",
+        "source_id": "source-wikimedia-commons-fair-bridge-in-plovdiv-1-jpg",
         "evidence_type": "story_longread_source",
         "claim_bg": "Източници и редакционни твърдения за дългия разказ \"От коя страна е „отсреща“?\".",
         "claim_en": "Sources and editorial claims for story longread \"Which bank is the other side?\".",
-        "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%80%D0%B8%D1%86%D0%B0_-_panoramio.jpg",
-        "accessed_at": "2026-06-19",
+        "url": "https://commons.wikimedia.org/wiki/File:Fair_Bridge_in_Plovdiv_1.jpg",
+        "accessed_at": "2026-12-20",
         "license_status": "open_license"
       },
       {
@@ -2150,7 +2152,7 @@
         "body_en": "Beneath the arch of Hisar Kapia, several centuries stand on top of one another. The first gate on this spot belonged to the Roman acropolis defences in the second century. The form visible today dates from the thirteenth and fourteenth centuries, when stone and fragments of brick were bound with white mortar. Later Revival houses leaned directly onto the old fortifications.\n\nTry to pick out the last stone of the fortress and the first stone of someone’s home. Where would you put the dividing line? To the householder it hardly mattered. Here was a solid wall ready to carry another floor. To the rulers of the city, control of a single gateway was worth fighting for.",
         "source_ids": [
           "source-wikipedia-hisar-kapia",
-          "source-wikimedia-commons-file-pli-hisarkapija001-jpg"
+          "source-wikimedia-commons-plovdiv-bulgaria-old-town-hisar-kapia-gate-jpg"
         ],
         "linked_event_ids": [],
         "linked_place_ids": [
@@ -2163,7 +2165,8 @@
           "caption_en": "Hisar Kapia and the houses built alongside the old fortifications.",
           "credit": "Wikimedia Commons · CC BY-SA 4.0 · Michal Valach, Wikimedia Commons",
           "width": 4267,
-          "height": 6311
+          "height": 6311,
+          "page_url": "https://commons.wikimedia.org/wiki/File:PLI-HisarKapija001.jpg"
         },
         "gallery_label_bg": "Хисар капия от двете страни на стената",
         "gallery_label_en": "Hisar Kapia on both sides of the wall",
@@ -2178,13 +2181,13 @@
             "height": 4288
           },
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Plovdiv%2C_Bulgaria--Old_Town_Hisar_Kapia_Gate.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Plovdiv,_Bulgaria--Old_Town_Hisar_Kapia_Gate.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Hisar_Gate_%2848903487276%29.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Hisar_Gate_(48903487276).jpg",
             "caption_bg": "По-широкият уличен изглед прави ясно, че портата не е изолиран паметник, а проход, вплетен между по-късните домове.",
             "caption_en": "The broader street view makes clear that the gate is not an isolated monument but a passage woven between later homes.",
-            "credit": "Perigrinator · CC BY-SA 4.0",
-            "width": 4032,
-            "height": 3024
+            "credit": "David Stanley from Nanaimo, Canada · CC BY 2.0",
+            "width": 1024,
+            "height": 768
           }
         ]
       },
@@ -2316,12 +2319,13 @@
           "place-hisar-kapia"
         ],
         "media": {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Dzhumayata.jpg",
-          "caption_bg": "Деветте купола на Джумая джамия в съвременния център на Пловдив.",
-          "caption_en": "The nine domes of Dzhumaya Mosque in modern central Plovdiv.",
-          "credit": "Wikimedia Commons · CC BY-SA 3.0 · Ivelin Vraykov",
-          "width": 2592,
-          "height": 1944
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Cuma_camii_%28Mosqu%C3%A9_%C3%A0_Plovdiv_construit_par_Murat_Hudavendiga_1364-1369%29.jpg",
+          "caption_bg": "Минарето на Джумая джамия се издига над дървената фасада към площада.",
+          "caption_en": "The minaret of Dzhumaya Mosque rises above the wooden façade facing the square.",
+          "credit": "DanielBoulanger · CC BY-SA 4.0",
+          "width": 4000,
+          "height": 3000,
+          "page_url": "https://commons.wikimedia.org/wiki/File:Cuma_camii_(Mosqu%C3%A9_%C3%A0_Plovdiv_construit_par_Murat_Hudavendiga_1364-1369).jpg"
         },
         "gallery_label_bg": "От средновековния град към османското Филибе",
         "gallery_label_en": "From the medieval city to Ottoman Filibe",
@@ -2336,13 +2340,13 @@
             "height": 1194
           },
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Plovdiv_Feb_2020_17_07_46_897000.jpeg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_46_897000.jpeg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Plovdiv1112.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Plovdiv1112.jpg",
             "caption_bg": "Днес същият площад свързва джамията, стадиона и Главната в един маршрут между античния, средновековния и османския град.",
             "caption_en": "Today the same square connects mosque, stadium and Main Street in one route between the ancient, medieval and Ottoman city.",
-            "credit": "Robot8A · CC BY-SA 4.0",
-            "width": 3024,
-            "height": 4032
+            "credit": "Realsteel007 · CC BY-SA 4.0",
+            "width": 3264,
+            "height": 1836
           }
         ]
       }
@@ -2368,7 +2372,7 @@
     "source_ids": [
       "source-wikipedia-plovdiv",
       "source-wikipedia-hisar-kapia",
-      "source-wikimedia-commons-file-pli-hisarkapija001-jpg",
+      "source-wikimedia-commons-plovdiv-bulgaria-old-town-hisar-kapia-gate-jpg",
       "source-wikipedia-old-town-plovdiv",
       "source-visit-plovdiv-dzhumaya-mosque",
       "source-wikipedia-dzhumaya-mosque",
@@ -2403,12 +2407,12 @@
         "license_status": "open_license"
       },
       {
-        "source_id": "source-wikimedia-commons-file-pli-hisarkapija001-jpg",
+        "source_id": "source-wikimedia-commons-plovdiv-bulgaria-old-town-hisar-kapia-gate-jpg",
         "evidence_type": "story_longread_source",
         "claim_bg": "Източници и редакционни твърдения за дългия разказ \"На кого принадлежи портата?\".",
         "claim_en": "Sources and editorial claims for story longread \"Who held the keys to Hisar Kapia?\".",
-        "url": "https://commons.wikimedia.org/wiki/File:PLI-HisarKapija001.jpg",
-        "accessed_at": "2026-06-19",
+        "url": "https://commons.wikimedia.org/wiki/File:Plovdiv,_Bulgaria--Old_Town_Hisar_Kapia_Gate.jpg",
+        "accessed_at": "2026-12-20",
         "license_status": "open_license"
       },
       {
@@ -2502,28 +2506,29 @@
           "caption_en": "Rooftops and hills seen from Hotel Trimontium in 1958.",
           "credit": "Wikimedia Commons · CC BY-SA 4.0 · Peter H. Feist",
           "width": 855,
-          "height": 605
+          "height": 605,
+          "page_url": "https://commons.wikimedia.org/wiki/File:PLOVDIV,_Blick_vom_Zimmer_im_Trimontium_-_58_-_046.44.jpg"
         },
         "gallery_label_bg": "Къщите като градски ансамбъл",
         "gallery_label_en": "Houses as an urban ensemble",
         "gallery": [
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Regional_Ethnographic_Museum%2C_Plovdiv.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Regional_Ethnographic_Museum%2C_Plovdiv.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/EthnographicMuseum-Plovdiv024.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:EthnographicMuseum-Plovdiv024.jpg",
             "caption_bg": "Куюмджиоглувата къща от 1847 г., днес Регионален етнографски музей — един възрожденски дом, запазен като част от по-големия ансамбъл.",
             "caption_en": "The 1847 Kuyumdzhioglu House, now the Regional Ethnographic Museum — one Revival home preserved as part of the larger ensemble.",
-            "credit": "Klearchos Kapoutsis from Paleo Faliro, Athens, Greece · CC BY 2.0",
-            "width": 4290,
-            "height": 2856
+            "credit": "Gitanes232 · CC BY-SA 4.0",
+            "width": 4160,
+            "height": 3120
           },
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Renovated_house_in_plovdiv_old_town.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Renovated_house_in_plovdiv_old_town.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Plovdiv_Old_Town_%2854104573884%29.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Old_Town_(54104573884).jpg",
             "caption_bg": "Реставрирана възрожденска къща над калдъръмения проход показва как фасада, улица и наклон се четат като едно цяло.",
             "caption_en": "A restored Revival house above a cobbled passage shows how façade, street and slope are read as a single whole.",
-            "credit": "Faces&&Places · CC BY 2.0",
-            "width": 5184,
-            "height": 3456
+            "credit": "Jocelyn Erskine-Kellie from London, UK · CC BY-SA 2.0",
+            "width": 1473,
+            "height": 991
           }
         ]
       },
@@ -2573,11 +2578,11 @@
             "height": 2297
           },
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/5/55/Old_town3.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Old_town3.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/20190523_Bulgaria_6621_Plovdiv_sRGB_%2848656481542%29.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:20190523_Bulgaria_6621_Plovdiv_sRGB_(48656481542).jpg",
             "caption_bg": "Ламартиновата къща след реставрацията — изнесените горни етажи и дървената конструкция отново образуват завършен дом.",
             "caption_en": "Lamartine House after restoration — its projecting upper storeys and timber frame once again form a complete home.",
-            "credit": "Juan Antonio F. Segal, Wikimedia Commons · CC BY 2.0",
+            "credit": "Dan Lundberg · CC BY-SA 2.0",
             "width": 5472,
             "height": 3648
           }
@@ -2598,24 +2603,25 @@
           "place-lamartine-house"
         ],
         "media": {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/St._Bogoroditza_plovdiv.jpg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Plovdiv_Feb_2020_17_08_04_175000.jpeg",
           "caption_bg": "Църквата „Св. Богородица“ се издига над покривите и калдъръмените улици на Стария град.",
           "caption_en": "The Church of the Holy Mother of God rises above the roofs and cobbled streets of the Old Town.",
-          "credit": "Wikimedia Commons · Public domain",
-          "width": 400,
-          "height": 600
+          "credit": "Robot8A · CC BY-SA 4.0",
+          "width": 4032,
+          "height": 3024,
+          "page_url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_08_04_175000.jpeg"
         },
         "gallery_label_bg": "Домове, дворове и всекидневен маршрут",
         "gallery_label_en": "Homes, courtyards and an everyday route",
         "gallery": [
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Casa_Hindliyan_-_01_%285641181670%29.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Casa_Hindliyan_-_01_(5641181670).jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Hindliyan_House_%2854143505274%29.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Hindliyan_House_(54143505274).jpg",
             "caption_bg": "Дворът на Хиндлиянската къща е част от преживяването на квартала: архитектурата продължава отвъд фасадата към градината и прохода.",
             "caption_en": "The courtyard of Hindliyan House is part of the quarter's experience: architecture continues beyond the façade into garden and passage.",
-            "credit": "Ramón from Llanera, España · CC BY-SA 2.0",
-            "width": 3456,
-            "height": 2304
+            "credit": "Jocelyn Erskine-Kellie from London, UK · CC BY-SA 2.0",
+            "width": 5845,
+            "height": 3857
           },
           {
             "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Plovdiv_old_city.jpg",
@@ -2813,7 +2819,8 @@
           "caption_en": "Shops and passers-by on Dzhumaya Square in an old postcard.",
           "credit": "Wikimedia Commons · Public domain",
           "width": 1797,
-          "height": 1213
+          "height": 1213,
+          "page_url": "https://commons.wikimedia.org/wiki/File:Dzhumaya_square_on_old_postcard_2.jpg"
         },
         "gallery_label_bg": "Джумая тогава и сега",
         "gallery_label_en": "Dzhumaya then and now",
@@ -2828,13 +2835,13 @@
             "height": 1194
           },
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Plovdiv_Feb_2020_17_07_46_897000.jpeg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_46_897000.jpeg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Plovdiv1112.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Plovdiv1112.jpg",
             "caption_bg": "Съвременният площад държи минарето, входа към стадиона и пешеходния поток в един и същи всекидневен кадър.",
             "caption_en": "The modern square holds the minaret, the stadium entrance and pedestrian movement within the same everyday frame.",
-            "credit": "Robot8A · CC BY-SA 4.0",
-            "width": 3024,
-            "height": 4032
+            "credit": "Realsteel007 · CC BY-SA 4.0",
+            "width": 3264,
+            "height": 1836
           }
         ]
       },
@@ -2873,13 +2880,13 @@
         "gallery_label_en": "The nine domes outside and within",
         "gallery": [
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Dzhumayata.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Dzhumayata.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Plovdiv_Feb_2020_17_07_36_677000.jpeg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_36_677000.jpeg",
             "caption_bg": "Погледът от Главната показва широкия покрив на Джумая джамия над мраморните седалки на стадиона.",
             "caption_en": "The view from Main Street shows Dzhumaya Mosque's broad roof above the marble seating of the stadium.",
-            "credit": "Ivelin Vraykov · CC BY-SA 3.0",
-            "width": 2592,
-            "height": 1944
+            "credit": "Robot8A · CC BY-SA 4.0",
+            "width": 4032,
+            "height": 3024
           },
           {
             "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Plovdiv%2C_Dshumaja_Moschee_10.jpg",
@@ -2910,8 +2917,8 @@
           {
             "url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Turkish_ancient_baths_Plovdiv.jpg",
             "page_url": "https://commons.wikimedia.org/wiki/File:Turkish_ancient_baths_Plovdiv.jpg",
-            "caption_bg": "Погледът от улицата разкрива дебелата каменна зидария и наслагваните обеми на двойната баня от 1582 г.",
-            "caption_en": "The street-level view reveals the thick stone masonry and layered volumes of the double bath built in 1582.",
+            "caption_bg": "Отгоре се вижда как куполите на Чифте баня се издигат един над друг.",
+            "caption_en": "Seen from above, the domes of Chifte Hamam rise in tiers.",
             "credit": "Ymblanter, Wikimedia Commons · CC BY-SA 4.0",
             "width": 2274,
             "height": 1536
@@ -2993,19 +3000,20 @@
         "source_ids": [
           "source-wikidata-sahat-hill-in-plovdiv",
           "source-ottoman-clock-tower-in-plovdiv-on-old-photo-jpg",
-          "source-wikimedia-commons-tower-from-old-town-plovdiv-jpg"
+          "source-wikimedia-commons-sahattepe-jpg"
         ],
         "linked_event_ids": [],
         "linked_place_ids": [
           "place-sahat-hill-in-plovdiv-q12293012"
         ],
         "media": {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Ottoman_clock_tower_in_Plovdiv_on_old_postcard.jpg",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Sahattepe.jpg",
           "caption_bg": "Часовниковата кула върху скалистия връх на Сахат тепе.",
           "caption_en": "The clock tower on the rocky summit of Sahat Tepe.",
-          "credit": "Wikimedia Commons · Public domain",
-          "width": 1791,
-          "height": 1200
+          "credit": "Община Пловдив · CC BY-SA 4.0",
+          "width": 5345,
+          "height": 3561,
+          "page_url": "https://commons.wikimedia.org/wiki/File:Sahattepe.jpg"
         },
         "gallery_label_bg": "Сахат тепе и общото време на града",
         "gallery_label_en": "Sahat Tepe and the city's shared time",
@@ -3062,7 +3070,7 @@
       "source-wikidata-dervish-monastery-plovdiv-q37813757",
       "source-wikidata-sahat-hill-in-plovdiv",
       "source-ottoman-clock-tower-in-plovdiv-on-old-photo-jpg",
-      "source-wikimedia-commons-tower-from-old-town-plovdiv-jpg",
+      "source-wikimedia-commons-sahattepe-jpg",
       "source-wikimedia-commons-historical-images-plovdiv",
       "source-u-s-commission-muslim-historic-sites-in-bulgaria"
     ],
@@ -3157,12 +3165,12 @@
         "license_status": "open_license"
       },
       {
-        "source_id": "source-wikimedia-commons-tower-from-old-town-plovdiv-jpg",
+        "source_id": "source-wikimedia-commons-sahattepe-jpg",
         "evidence_type": "story_longread_source",
         "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Звезди посред бял ден в Чифте баня\".",
         "claim_en": "Sources and editorial claims for story longread \"Daylight stars in the bathhouse\".",
-        "url": "https://commons.wikimedia.org/wiki/File:Tower_from_old_town_plovdiv.JPG",
-        "accessed_at": "2026-06-19",
+        "url": "https://commons.wikimedia.org/wiki/File:Sahattepe.jpg",
+        "accessed_at": "2026-12-20",
         "license_status": "open_license"
       },
       {
@@ -3335,7 +3343,7 @@
             "page_url": "https://commons.wikimedia.org/wiki/File:Elisaveta_Chalakova.jpg",
             "caption_bg": "Станислав Доспевски, „Портрет на Елисавета В. Чалъкова“ (1857). Светлата рокля и спокойният поглед превръщат назованата жена в личност, а не в декоративен тип.",
             "caption_en": "Stanislav Dospevski, Portrait of Elisaveta V. Chalakova (1857). The pale dress and steady gaze make the named sitter an individual rather than a decorative type.",
-            "credit": "Photograph: Randona.bg · CC BY-SA 4.0",
+            "credit": "Stanislav Dospevski · Public domain · Photograph by Randona.bg · CC BY-SA 4.0",
             "width": 2996,
             "height": 3313
           },
@@ -3810,7 +3818,8 @@
           "caption_en": "The station's symmetrical façade on an early-twentieth-century postcard.",
           "credit": "Wikimedia Commons · Public domain",
           "width": 1096,
-          "height": 703
+          "height": 703,
+          "page_url": "https://commons.wikimedia.org/wiki/File:Bahnhof_von_Plowdiw.jpg"
         },
         "gallery_label_bg": "Архитектурното лице на гарата",
         "gallery_label_en": "The station’s architectural face",
@@ -3857,7 +3866,8 @@
           "caption_en": "A 1928 archive map of the Plovdiv–Stanimaka railway, showing the route and settlements along it.",
           "credit": "Wikimedia Commons · Public domain",
           "width": 1898,
-          "height": 1278
+          "height": 1278,
+          "page_url": "https://commons.wikimedia.org/wiki/File:BASA-3K-7-334-14-Map_of_Plovdiv_-_Stanimaka_railway.jpeg"
         },
         "gallery_label_bg": "Железопътният възел в движение",
         "gallery_label_en": "The railway junction in motion",
@@ -3928,10 +3938,10 @@
       "community"
     ],
     "hero": {
-      "kind": "then_now_pair",
-      "ref_id": "then-now-lamartine-house-restoration-1972",
-      "caption_bg": "Ламартиновата къща по време на реставрация през 1972 г. и в по-късен външен изглед.",
-      "caption_en": "Lamartine House during restoration in 1972 and in a later exterior view."
+      "kind": "place_media",
+      "ref_id": "place-holy-mother-of-god",
+      "caption_bg": "Стълбите към църквата „Успение Богородично“ в Стария град.",
+      "caption_en": "The steps to the Church of the Holy Mother of God in the Old Town."
     },
     "sections": [
       {
@@ -3952,13 +3962,13 @@
         "gallery_label_en": "Church, language and community",
         "gallery": [
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/St._Bogoroditza_plovdiv.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:St._Bogoroditza_plovdiv.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Plovdiv_Feb_2020_17_08_04_175000.jpeg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_08_04_175000.jpeg",
             "caption_bg": "Църквата „Света Богородица“ се издига над Стария град — мястото, където спорът за езика на богослужението става видим обществен въпрос.",
             "caption_en": "The Church of the Holy Mother of God rises above the Old Town—the place where the language of worship became a visible public question.",
-            "credit": "Mopkob, Wikimedia Commons · Public domain",
-            "width": 400,
-            "height": 600
+            "credit": "Robot8A · CC BY-SA 4.0",
+            "width": 4032,
+            "height": 3024
           },
           {
             "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Interior_of_Virgin_Mary_Cathedral_-_Old_Town_-_Plovdiv_-_Bulgaria_%2843346413751%29.jpg",
@@ -3987,22 +3997,22 @@
         "gallery_label_en": "Homes of the merchant city",
         "gallery": [
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Casa_Hindliyan_-_01_%285641181670%29.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Casa_Hindliyan_-_01_(5641181670).jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Hindliyan_House_%2854143505274%29.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Hindliyan_House_(54143505274).jpg",
             "caption_bg": "Хиндлиянската къща показва как търговското богатство се превръща в симетрична фасада, просторен салон и градско самочувствие.",
             "caption_en": "Hindliyan House shows merchant wealth becoming a symmetrical façade, a generous salon and a new kind of urban confidence.",
-            "credit": "Ramón from Llanera, España · CC BY-SA 2.0",
-            "width": 3456,
-            "height": 2304
+            "credit": "Jocelyn Erskine-Kellie from London, UK · CC BY-SA 2.0",
+            "width": 5845,
+            "height": 3857
           },
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Casa_Nedkovich_-_1_%285640619087%29.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Casa_Nedkovich_-_1_(5640619087).jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Plovdiv_Nedkovich_house_01.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Nedkovich_house_01.jpg",
             "caption_bg": "Къщата на Никола Недкович добавя друга версия на представителния възрожденски дом — висока фасада, извити еркери и богата вътрешна украса.",
             "caption_en": "Nikola Nedkovich House offers another version of the representative Revival home: a tall façade, curved bays and richly decorated interiors.",
-            "credit": "Ramón from Llanera, España · CC BY-SA 2.0",
-            "width": 3456,
-            "height": 2304
+            "credit": "Whitepixels · CC0",
+            "width": 1800,
+            "height": 2400
           }
         ]
       },
@@ -4013,7 +4023,7 @@
         "body_en": "Lamartine House was built around 1830 as a representative example of Plovdiv's symmetrical Revival architecture. Only three years later, the French poet Alphonse de Lamartine stayed there during his journey to the East. The encounter was brief, yet it connected the merchant city on the slopes with a much wider world of travel and literature.\n\nThe building now carries its guest's name and serves as a house-museum. That later purpose changes how it is seen: a private home becomes a public place, and one stay becomes part of its identity. Behind the famous name, however, remains the house itself—its plan, facade and rooms produced by Plovdiv's urban culture around 1830.",
         "source_ids": [
           "source-wikidata-lamartine-house-q12284656",
-          "source-wikimedia-commons-file-old-town3-jpg"
+          "source-wikimedia-commons-20190523-bulgaria-6621-plovdiv-srgb-48656481542-jpg"
         ],
         "linked_event_ids": [],
         "linked_place_ids": [
@@ -4026,7 +4036,8 @@
           "caption_en": "The symmetrical facade of Lamartine House in the Old Town.",
           "credit": "Wikimedia Commons · CC BY 2.0 · Juan Antonio F. Segal, Wikimedia Commons",
           "width": 5472,
-          "height": 3648
+          "height": 3648,
+          "page_url": "https://commons.wikimedia.org/wiki/File:Old_town3.jpg"
         },
         "gallery_label_bg": "Ламартиновата къща отблизо",
         "gallery_label_en": "Lamartine House up close",
@@ -4163,7 +4174,7 @@
       "source-wikipedia-church-of-the-holy-mother-of-god-plovdiv",
       "source-wikidata-church-of-the-holy-mother-of-god-q966311",
       "source-wikidata-lamartine-house-q12284656",
-      "source-wikimedia-commons-file-old-town3-jpg",
+      "source-wikimedia-commons-20190523-bulgaria-6621-plovdiv-srgb-48656481542-jpg",
       "source-1972feb-150-lamartine-ffloor-jpeg",
       "source-wikimedia-commons-historical-images-plovdiv"
     ],
@@ -4222,12 +4233,12 @@
         "license_status": "open_license"
       },
       {
-        "source_id": "source-wikimedia-commons-file-old-town3-jpg",
+        "source_id": "source-wikimedia-commons-20190523-bulgaria-6621-plovdiv-srgb-48656481542-jpg",
         "evidence_type": "story_longread_source",
         "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Коледата, която Пловдив чу на български\".",
         "claim_en": "Sources and editorial claims for story longread \"The Christmas Plovdiv heard in Bulgarian\".",
-        "url": "https://commons.wikimedia.org/wiki/File:Old_town3.jpg",
-        "accessed_at": "2026-06-19",
+        "url": "https://commons.wikimedia.org/wiki/File:20190523_Bulgaria_6621_Plovdiv_sRGB_(48656481542).jpg",
+        "accessed_at": "2026-12-20",
         "license_status": "open_license"
       },
       {
@@ -4267,9 +4278,9 @@
     ],
     "hero": {
       "kind": "place_media",
-      "ref_id": "place-ancient-theatre",
-      "caption_bg": "Античният театър на Филипопол — възстановен паметник и съвременна сцена.",
-      "caption_en": "The Ancient Theatre of Philippopolis, a restored monument and a venue today."
+      "ref_id": "place-ancient-stadium",
+      "caption_bg": "Римският стадион под площад „Джумаята“.",
+      "caption_en": "The Roman Stadium beneath Dzhumaya Square."
     },
     "sections": [
       {
@@ -4293,22 +4304,22 @@
         "gallery_label_en": "The stadium beneath the modern square",
         "gallery": [
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Stadio_romano.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Stadio_romano.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Ancient_Stadium%2C_Philippopolis_1.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Ancient_Stadium,_Philippopolis_1.jpg",
             "caption_bg": "Откритата северна извивка на стадиона е само малка част от арената, която продължава под днешната Главна.",
             "caption_en": "The exposed northern curve of the stadium is only a small part of the arena continuing beneath today's Main Street.",
-            "credit": "Kmrakmra · CC BY-SA 3.0",
-            "width": 800,
-            "height": 600
+            "credit": "Rjdeadly · CC BY-SA 4.0",
+            "width": 3264,
+            "height": 2448
           },
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Dzhumayata.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Dzhumayata.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Plovdiv_Feb_2020_17_07_36_677000.jpeg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_36_677000.jpeg",
             "caption_bg": "Погледът от Главната поставя римските седалки под Джумая джамия и прави вертикалните пластове на площада видими наведнъж.",
             "caption_en": "The view from Main Street places the Roman seating below Dzhumaya Mosque, making the square's vertical layers visible at once.",
-            "credit": "Ivelin Vraykov · CC BY-SA 3.0",
-            "width": 2592,
-            "height": 1944
+            "credit": "Robot8A · CC BY-SA 4.0",
+            "width": 4032,
+            "height": 3024
           }
         ]
       },
@@ -4367,22 +4378,22 @@
         "gallery_label_en": "The forum and its smaller theatre",
         "gallery": [
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Bulgaria-0813_-_Roman_Odeon_%287432946560%29.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Bulgaria-0813_-_Roman_Odeon_(7432946560).jpg",
-            "caption_bg": "Компактните редове на одеона стоят до форума — първоначално място на градския съвет, а по-късно малък театър.",
-            "caption_en": "The compact rows of the odeon stand beside the forum—first a meeting place for the city council and later a small theatre.",
-            "credit": "Dennis G. Jarvis, Wikimedia Commons · CC BY-SA 2.0",
-            "width": 2848,
-            "height": 4288
+            "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/AncientForum-Plovdiv005.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:AncientForum-Plovdiv005.jpg",
+            "caption_bg": "Колоните очертават западната страна на римския форум.",
+            "caption_en": "Columns mark the western side of the Roman forum.",
+            "credit": "Gitanes232 · CC BY-SA 4.0",
+            "width": 4160,
+            "height": 3120
           },
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Bulgaria_Bulgaria-0812_-_Roman_Odeon_%287432938030%29.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Bulgaria_Bulgaria-0812_-_Roman_Odeon_(7432938030).jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/AncientRomanOdeon-Plovdiv004.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:AncientRomanOdeon-Plovdiv004.jpg",
             "caption_bg": "По-широкият изглед към одеона разкрива близостта между местата за решения, търговия и представления в центъра на Филипопол.",
             "caption_en": "A wider view of the odeon reveals the proximity of decision-making, commerce and performance at the centre of Philippopolis.",
-            "credit": "Dennis G. Jarvis · CC BY-SA 2.0",
-            "width": 4288,
-            "height": 2848
+            "credit": "Gitanes232 · CC BY-SA 4.0",
+            "width": 4160,
+            "height": 3120
           }
         ]
       },
@@ -4395,7 +4406,7 @@
           "source-plovdiv-municipality-archaeological-sight-seeing",
           "source-visit-plovdiv-ancient-theatre",
           "source-wikipedia-plovdiv",
-          "source-wikimedia-commons-antique-theater-plovdiv-jpg"
+          "source-wikimedia-commons-ancien-theatre-of-philippopolis-jpg"
         ],
         "linked_event_ids": [
           "event-roman-theatre"
@@ -4409,7 +4420,8 @@
           "caption_en": "The Ancient Theatre's marble seating during excavation.",
           "credit": "Wikimedia Commons · CC BY 4.0 · Realsteel007",
           "width": 2048,
-          "height": 1709
+          "height": 1709,
+          "page_url": "https://commons.wikimedia.org/wiki/File:Razkrivane_antichen_teatur.jpg"
         },
         "gallery_label_bg": "Театърът: от разкопките до сцената",
         "gallery_label_en": "The theatre: from excavation to stage",
@@ -4424,13 +4436,13 @@
             "height": 463
           },
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Antique-theater-plovdiv.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Antique-theater-plovdiv.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Th%C3%A9%C3%A2tre_romain_de_Plovdiv.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Th%C3%A9%C3%A2tre_romain_de_Plovdiv.jpg",
             "caption_bg": "След разкриването и реставрацията театърът отново събира публика, този път вътре в живия съвременен град.",
             "caption_en": "After excavation and restoration, the theatre gathers audiences again, this time within the living modern city.",
-            "credit": "Edal Anton Lefterov · CC BY-SA 3.0",
-            "width": 1500,
-            "height": 940
+            "credit": "BulubuluR · CC0",
+            "width": 2048,
+            "height": 1152
           }
         ]
       },
@@ -4456,7 +4468,8 @@
           "caption_en": "The northern curve of the Ancient Stadium during excavation.",
           "credit": "Wikimedia Commons · CC BY 4.0 · Realsteel007",
           "width": 689,
-          "height": 520
+          "height": 520,
+          "page_url": "https://commons.wikimedia.org/wiki/File:Razkrivane_stadion.jpg"
         },
         "gallery_label_bg": "Стадионът преди и след разкриването",
         "gallery_label_en": "The stadium before and after excavation",
@@ -4471,13 +4484,13 @@
             "height": 2250
           },
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Plovdiv_Feb_2020_17_07_46_897000.jpeg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Feb_2020_17_07_46_897000.jpeg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Romanstadiumplovdiv.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Romanstadiumplovdiv.jpg",
             "caption_bg": "Днешният площад оставя античните седалки отворени към пешеходния поток — археологически обект, който остава част от всекидневния маршрут.",
             "caption_en": "Today's square leaves the ancient seating open to pedestrian life—an archaeological site that remains part of an everyday route.",
-            "credit": "Robot8A · CC BY-SA 4.0",
-            "width": 3024,
-            "height": 4032
+            "credit": "rivigan · CC BY-SA 2.0",
+            "width": 3233,
+            "height": 2425
           }
         ]
       },
@@ -4489,7 +4502,7 @@
         "source_ids": [
           "source-wikipedia-plovdiv",
           "source-wikipedia-roman-forum-of-philippopolis",
-          "source-wikimedia-commons-antique-theater-plovdiv-jpg"
+          "source-wikimedia-commons-ancien-theatre-of-philippopolis-jpg"
         ],
         "linked_event_ids": [],
         "linked_place_ids": [
@@ -4501,13 +4514,13 @@
         "gallery_label_en": "The city returning to the surface",
         "gallery": [
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/East_gate38.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:East_gate38.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/PLI-IztochnaPorta002.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:PLI-IztochnaPorta002.jpg",
             "caption_bg": "Източната порта връща на повърхността един от главните входове към римския град и пътя през неговите укрепления.",
             "caption_en": "The Eastern Gate brings one of the principal entrances to the Roman city—and the route through its defences—back to the surface.",
-            "credit": "Realsteel007 · CC BY-SA 4.0",
-            "width": 3264,
-            "height": 1836
+            "credit": "Michal Valach · CC BY-SA 4.0",
+            "width": 6501,
+            "height": 4113
           },
           {
             "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Eirene_mosaics_3.jpg",
@@ -4552,7 +4565,7 @@
       "source-wikidata-dzhumaya-square",
       "source-wikidata-ancient-theatre-coordinates",
       "source-wikidata-ancient-stadium-coordinates",
-      "source-wikimedia-commons-antique-theater-plovdiv-jpg"
+      "source-wikimedia-commons-ancien-theatre-of-philippopolis-jpg"
     ],
     "data_quality": "public_source",
     "editorial": {
@@ -4645,12 +4658,12 @@
         "license_status": "open_license"
       },
       {
-        "source_id": "source-wikimedia-commons-antique-theater-plovdiv-jpg",
+        "source_id": "source-wikimedia-commons-ancien-theatre-of-philippopolis-jpg",
         "evidence_type": "story_longread_source",
         "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Стадионът под Главната\".",
         "claim_en": "Sources and editorial claims for story longread \"The stadium under Plovdiv’s main street\".",
-        "url": "https://commons.wikimedia.org/wiki/File:Antique-theater-plovdiv.jpg",
-        "accessed_at": "2026-06-19",
+        "url": "https://commons.wikimedia.org/wiki/File:Ancien_theatre_of_philippopolis.jpg",
+        "accessed_at": "2026-12-20",
         "license_status": "open_license"
       }
     ]
@@ -4826,24 +4839,25 @@
           "place-trimontsium-hotel-in-plovdiv-q60318638"
         ],
         "media": {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Plovdiv-princess-road-imagesfrombulgaria.JPG",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Hotel_Trimontsium_in_Plovdiv_2019.jpg",
           "caption_bg": "Хотел „Тримонциум“, завършен през 1956 г., се издига край централния площад на Пловдив.",
           "caption_en": "Hotel Trimontium, completed in 1956, rises beside Plovdiv's central square.",
-          "credit": "Wikimedia Commons · CC BY 2.5 · Nenko Lazarov",
-          "width": 2560,
-          "height": 1920
+          "credit": "Isip2 westboro · Public domain",
+          "width": 1008,
+          "height": 490,
+          "page_url": "https://commons.wikimedia.org/wiki/File:Hotel_Trimontsium_in_Plovdiv_2019.jpg"
         },
         "gallery_label_bg": "Инфраструктура в мащаба на целия град",
         "gallery_label_en": "Infrastructure at the scale of the whole city",
         "gallery": [
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Tunnel%2C_Plovdiv.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Tunnel%2C_Plovdiv.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Tunnel%2C_Plovdiv_1.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Tunnel,_Plovdiv_1.jpg",
             "caption_bg": "Пътният тунел под Трихълмието превръща инфраструктурата в буквален прорез през историческия център.",
             "caption_en": "The road tunnel beneath the Three Hills turns infrastructure into a literal cut through the historic centre.",
             "credit": "Isip2 westboro · Public domain",
-            "width": 490,
-            "height": 1008
+            "width": 1008,
+            "height": 490
           },
           {
             "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Grebna_baza_Plovdiv.jpg",
@@ -4864,13 +4878,13 @@
             "height": 1529
           },
           {
-            "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Naycho_Tsanov_Boulevard_in_Plovdiv.jpg",
-            "page_url": "https://commons.wikimedia.org/wiki/File:Naycho_Tsanov_Boulevard_in_Plovdiv.jpg",
-            "caption_bg": "Булевард „Найчо Цанов“ и надлезът показват автомобилния мащаб на града, мислен като свързана транспортна система.",
-            "caption_en": "Naycho Tsanov Boulevard and its overpass show the motor-city scale of Plovdiv conceived as a connected transport system.",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Goods_Railway_Station_Square_in_Plovdiv_1.jpg",
+            "page_url": "https://commons.wikimedia.org/wiki/File:Goods_Railway_Station_Square_in_Plovdiv_1.jpg",
+            "caption_bg": "Булевард „Найчо Цанов“ при кръстовището на Сточна гара.",
+            "caption_en": "Naycho Tsanov Boulevard at the Stochna Gara junction.",
             "credit": "Isip2 westboro · Public domain",
-            "width": 490,
-            "height": 1008
+            "width": 1008,
+            "height": 490
           }
         ]
       },
@@ -4988,7 +5002,8 @@
           "caption_en": "A street in Philippopolis in January 1878.",
           "credit": "Wikimedia Commons · Public domain",
           "width": 1329,
-          "height": 1905
+          "height": 1905,
+          "page_url": "https://commons.wikimedia.org/wiki/File:0530_%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%BE%D0%B4%D0%BD%D1%83_%D0%B8%D0%B7_%D1%83%D0%BB%D0%B8%D1%86_%D0%A4%D0%B8%D0%BB%D0%B8%D0%BF%D0%BF%D0%BE%D0%BF%D0%BE%D0%BB%D1%8F_(%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2%D0%B0),_%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8C_1878.jpg"
         },
         "gallery_label_bg": "Столицата на Източна Румелия",
         "gallery_label_en": "Capital of Eastern Rumelia",
@@ -5136,7 +5151,7 @@
         "body_en": "A century after the events, the city gave their memory a monumental form. Unification Square and its monument, dating to 1985, placed the political act inside Plovdiv's everyday centre. The figures rise not in a closed museum but above a place where people pass, meet, and gather for the anniversary.\n\nIn this way, 1885 remains visible beyond the holiday calendar. The square's name, the monument, and the observance of 6 September lay national history over the contemporary city. Few cities share their own day with a national holiday. In Plovdiv, that coincidence explains why the date belongs at once to Bulgaria and to the precise place where, over the course of one night, a political border ceased to govern people's lives.",
         "source_ids": [
           "source-wikidata-unification-square-plovdiv",
-          "source-wikimedia-commons-monument-of-the-unification-jpg"
+          "source-wikimedia-commons-the-unification-monument-nightly-plovdiv-bulgaria-1-jpg"
         ],
         "linked_event_ids": [
           "event-unification-1885"
@@ -5152,7 +5167,7 @@
         "body_en": "The two decisive moments in Plovdiv's story of the Unification stand a century apart. In 1885, the provisional government proclaimed political change while the outcome was still uncertain. The 1985 monument belongs to confident remembrance, when the city already knew that this night would remain in the national calendar.\n\nStand at the foot of the steps and look up at the two wings raised above the square. Every year on 6 September, Plovdiv comes here to celebrate the day it gave up a privilege.",
         "source_ids": [
           "source-museu-ms-the-unification-of-bulgaria-of-1885",
-          "source-wikimedia-commons-monument-of-the-unification-jpg"
+          "source-wikimedia-commons-the-unification-monument-nightly-plovdiv-bulgaria-1-jpg"
         ],
         "linked_event_ids": [
           "event-unification-1885"
@@ -5185,7 +5200,7 @@
       "source-museu-ms-the-unification-of-bulgaria-of-1885",
       "source-plovdiv-mayor-archive",
       "source-wikidata-unification-square-plovdiv",
-      "source-wikimedia-commons-monument-of-the-unification-jpg"
+      "source-wikimedia-commons-the-unification-monument-nightly-plovdiv-bulgaria-1-jpg"
     ],
     "data_quality": "public_source",
     "editorial": {
@@ -5233,12 +5248,12 @@
         "license_status": "open_license"
       },
       {
-        "source_id": "source-wikimedia-commons-monument-of-the-unification-jpg",
+        "source_id": "source-wikimedia-commons-the-unification-monument-nightly-plovdiv-bulgaria-1-jpg",
         "evidence_type": "story_longread_source",
         "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Нощта, в която Пловдив престана да бъде столица\".",
         "claim_en": "Sources and editorial claims for story longread \"The night Plovdiv gave up being a capital\".",
-        "url": "https://commons.wikimedia.org/wiki/File:Monument-of-the-Unification.jpg",
-        "accessed_at": "2026-06-19",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Unification_monument_nightly,_Plovdiv,_Bulgaria_1.jpg",
+        "accessed_at": "2026-12-20",
         "license_status": "open_license"
       }
     ]

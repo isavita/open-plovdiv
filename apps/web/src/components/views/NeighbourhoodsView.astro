@@ -3,7 +3,7 @@ import { mediaAttribution } from "@lib/format";
 import { visitor } from "@i18n/visitor";
 import Layout from "@layouts/Layout.astro";
 import { field, localeForLang, localizePath, type Lang } from "@i18n/utils";
-import { placeImageUrl as commonsImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
+import { placeImageSrcset, placeImageUrl as commonsImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
 import { sectionMotifs } from "@lib/motifs";
 import { historyKnowledgePlaces } from "@lib/data";
 import {
@@ -142,17 +142,22 @@ const mapConfig = {
             {media && (
               <a class="nb-card-media" href={href} tabindex="-1">
                 <img
-                  src={commonsImageUrl(media.url, 560)}
-                  alt={name}
+                  src={commonsImageUrl(media.url, 480)}
+                  srcset={placeImageSrcset(media.url)}
+                  sizes="(max-width: 620px) 100vw, (max-width: 1040px) 50vw, 33vw"
+                  alt={localizedAny(media, "caption") || (media.scope === "district_context" ? `${t.districtContextPhoto} · ${name}` : name)}
                   loading="lazy"
                   decoding="async"
                   crossorigin={isCommonsUploadImageUrl(media.url) ? "anonymous" : undefined}
                   referrerpolicy="no-referrer"
                 />
-                {media.scope === "district_context" && (
-                  <span class="nb-card-media-context">{t.districtContextPhoto}</span>
+                {(media.scope === "district_context" || media.caption_en) && (
+                  <span class="nb-card-media-context">{media.scope === "district_context" ? t.districtContextPhoto : localizedAny(media, "caption")}</span>
                 )}
-                <span class="nb-card-media-credit">{mediaAttribution(media.credit, lang)} · {mediaAttribution(media.license, lang)}</span>
+                <span class="nb-card-media-credit">
+                  {media.taken_year && <>{media.taken_year} · </>}
+                  {mediaAttribution(media.credit, lang)} · {mediaAttribution(media.license, lang)}
+                </span>
               </a>
             )}
             <div class="nb-card-body">
@@ -165,7 +170,7 @@ const mapConfig = {
                 ))}
                 <span class="nb-card-area">{areaLabels[neighbourhood.area]}</span>
               </p>
-              <h3><a href={href}>{name}</a></h3>
+              <h2><a href={href}>{name}</a></h2>
               <p class="nb-card-tagline">{tagline}</p>
               <p class="nb-card-summary">{summary}</p>
               {(earliest || neighbourhood.place_ids.length === 0) && (
@@ -497,6 +502,7 @@ const mapConfig = {
     .nb-card-media-context {
       top: 12px;
       left: 12px;
+      max-width: calc(100% - 24px);
       border: 1px solid rgba(255, 255, 255, 0.58);
       border-radius: var(--r-pill);
       background: rgba(8, 24, 31, 0.75);
@@ -549,7 +555,7 @@ const mapConfig = {
       color: var(--muted);
     }
 
-    .nb-card h3 {
+    .nb-card h2 {
       scroll-margin-top: 90px;
       margin: 0;
       font-family: var(--font-display);
@@ -558,13 +564,13 @@ const mapConfig = {
       overflow-wrap: break-word;
     }
 
-    .nb-card h3 a {
+    .nb-card h2 a {
       color: inherit;
       text-decoration: none;
     }
 
-    .nb-card h3 a:hover,
-    .nb-card h3 a:focus-visible {
+    .nb-card h2 a:hover,
+    .nb-card h2 a:focus-visible {
       color: var(--brand);
     }
 

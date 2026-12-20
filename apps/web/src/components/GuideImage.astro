@@ -1,5 +1,5 @@
 ---
-import { placeImageUrl } from "@lib/commons";
+import { placeImageSrcset, placeImageUrl } from "@lib/commons";
 import { mobileCoverUrl } from "@lib/guideCovers";
 
 type Props = {
@@ -7,19 +7,26 @@ type Props = {
   alt: string;
   sizes: string;
   priority?: boolean | "low";
+  thumbnail?: boolean;
+  detail?: boolean;
   width?: number;
   height?: number;
 };
 
-const { url, alt, sizes, priority = false, width, height } = Astro.props;
-const small = placeImageUrl(url, 480);
+const { url, alt, sizes, priority = false, thumbnail = false, detail = false, width, height } = Astro.props;
 const large = placeImageUrl(url, 960);
 const avif = mobileCoverUrl(large);
+const phone = mobileCoverUrl(large, 480);
+// Offer extra detail for full-width photographs on high-density phones.
+const phoneSrcset = detail && phone && avif ? `${phone} 480w, ${avif} 768w` : phone;
+const srcset = placeImageSrcset(url);
 const original = placeImageUrl(url, 1600);
 ---
 <picture>
+  {phoneSrcset && <source type="image/avif" media="(max-width: 480px)" srcset={phoneSrcset} sizes={detail && avif ? sizes : undefined} />}
+  {thumbnail && <source media="(max-width: 480px)" srcset={placeImageUrl(url, 480)} />}
   {avif && <source type="image/avif" media="(max-width: 760px)" srcset={avif} />}
-  <img src={large} srcset={`${small} 480w, ${large} 960w`} sizes={sizes}
+  <img src={large} srcset={srcset} sizes={sizes}
     width={width} height={height} alt={alt}
     data-full-size={original === large ? undefined : original}
     loading={priority === true ? "eager" : "lazy"}

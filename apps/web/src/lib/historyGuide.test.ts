@@ -19,6 +19,13 @@ describe("visitor history downloads", () => {
       for (const [i, place] of places.entries()) {
         expect(place.href).toBe(localizePath("/places/" + place.id, lang));
         expect(place.summary).toBe(sightIntro(sites[i], lang));
+        const photo = sites[i].media[0];
+        if (photo?.taken_year) expect(place.media.context).toContain(String(photo.taken_year));
+        if (photo?.caption_en) {
+          const caption = field(photo, "caption", lang);
+          expect(place.media.context, place.id).toContain(caption);
+          if (lang !== "en") expect(caption, lang + "/" + place.id).not.toBe(photo.caption_en);
+        }
       }
       const survey = archiveItems.find(item => item.kind === "map" && item.dateDisplay.includes("1928"))!;
       expect(survey.overlayBounds?.north).toBeGreaterThan(42.14);

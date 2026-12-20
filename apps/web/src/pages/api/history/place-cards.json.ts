@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
-import { placeImageUrl as commonsImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
+import { placeImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
+import { sightPhotoContext } from "@lib/visitorSights";
 import { knownHistoryLabel, sourceTitle } from "@lib/format";
 import { json } from "@lib/server/http";
 import { thenNowCountByPlace } from "@lib/thenNow";
@@ -155,6 +156,8 @@ function placeCards(lang: Lang) {
       const archiveCount = archiveCountByPlace.get(place.id) ?? 0;
       const pairCount = pairCountByPlace.get(place.id) ?? 0;
       const eventCount = eventCountByPlace.get(place.id) ?? 0;
+      const photo = place.media[0];
+      const src = photo && placeImageUrl(photo.url, 480);
       const search = [
         localized(place, "name", lang),
         localized(place, "summary", lang),
@@ -179,12 +182,14 @@ function placeCards(lang: Lang) {
         eventCount,
         archiveCount,
         pairCount,
-        media: place.media?.[0]
+        media: photo
           ? {
-              src: commonsImageUrl(place.media[0].url, 500),
-              credit: `${place.media[0].credit} · ${place.media[0].license}`,
-              licenseUrl: place.media[0].license_url,
-              isCommonsUpload: isCommonsUploadImageUrl(place.media[0].url)
+              src,
+              context: sightPhotoContext(photo, lang) || undefined,
+              sourceUrl: photo.page_url,
+              credit: `${photo.credit} · ${photo.license}`,
+              licenseUrl: photo.license_url,
+              isCommonsUpload: isCommonsUploadImageUrl(src)
             }
           : null,
         source: source

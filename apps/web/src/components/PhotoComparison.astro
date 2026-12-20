@@ -1,0 +1,56 @@
+---
+import { placeImageSrcset, placeImageUrl } from "@lib/commons";
+import type { ThenNowPair } from "@lib/data";
+
+type Props = {
+  pair: ThenNowPair;
+  title: string;
+  thenDate?: string | number;
+  labels: { thenLabel: string; nowLabel: string };
+};
+const { pair, title, thenDate, labels } = Astro.props;
+const before = thenDate || labels.thenLabel;
+const after = pair.now_media.taken_year || labels.nowLabel;
+// Both photos of the tower are vertical. A landscape crop cuts off the clock.
+const portrait = pair.id === "then-now-ottoman-clock-tower-1936";
+const sizes = portrait ? "(max-width: 380px) 90vw, 350px" : "(max-width: 760px) 100vw, 50vw";
+---
+<div class="compare-frame" data-portrait={portrait || undefined}>
+  <img
+    class="compare-now"
+    src={placeImageUrl(pair.now_media.url, 960)} srcset={placeImageSrcset(pair.now_media.url)} sizes={sizes}
+    alt={`${title} · ${after}`} loading="lazy" decoding="async"
+  />
+  <div class="compare-then">
+    <img
+      src={placeImageUrl(pair.then_media.url, 960)} srcset={placeImageSrcset(pair.then_media.url)} sizes={sizes}
+      alt={`${title} · ${before}`} loading="lazy" decoding="async"
+    />
+  </div>
+  <span class="compare-label compare-label-then" aria-hidden="true">{before}</span>
+  <span class="compare-label compare-label-now" aria-hidden="true">{after}</span>
+  <input
+    class="compare-range" data-compare-range type="range" min="0" max="100" value="50"
+    data-then={before} data-now={after} aria-label={title}
+  />
+</div>
+
+<script>
+  for (const range of document.querySelectorAll<HTMLInputElement>("[data-compare-range]")) {
+    const frame = range.closest<HTMLElement>(".compare-frame");
+    const update = () => {
+      frame?.style.setProperty("--split", range.value + "%");
+      range.setAttribute("aria-valuetext", `${range.dataset.then} · ${range.value}% / ${range.dataset.now} · ${100 - range.valueAsNumber}%`);
+    };
+    range.addEventListener("input", update);
+    range.addEventListener("change", update);
+    // Native range controls handle touch, pointer and keyboard. Keep the larger keyboard step, too.
+    range.addEventListener("keydown", event => {
+      if (!event.shiftKey || !["ArrowLeft", "ArrowDown", "ArrowRight", "ArrowUp"].includes(event.key)) return;
+      event.preventDefault();
+      range.stepUp(event.key === "ArrowLeft" || event.key === "ArrowDown" ? -10 : 10);
+      update();
+    });
+    update();
+  }
+</script>

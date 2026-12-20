@@ -5,12 +5,13 @@ import PictureViewer from "@components/PictureViewer.astro";
 import GuideIcon from "@components/GuideIcon.astro";
 import SaveButton from "@components/SaveButton.astro";
 import { mediaAttribution, sourceTitle } from "@lib/format";
-import { storyCover, storyVisit } from "@lib/storyGuide";
+import { storyCover, storySectionPhotos, storyVisit } from "@lib/storyGuide";
 import { visitor } from "@i18n/visitor";
 import GuideImage from "@components/GuideImage.astro";
 import Layout from "@layouts/Layout.astro";
 import { field, localizePath, ui, type Lang } from "@i18n/utils";
-import { placeImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
+import { placeImageUrl } from "@lib/commons";
+import { photoDimensions } from "@lib/server/photoDimensions";
 import { publicThenNowPairs } from "@lib/thenNow";
 import {
   historicalArchiveItems,
@@ -267,6 +268,7 @@ function paragraphs(record: Record<string, unknown>): string[] {
 }
 
 const cover = storyCover(story, lang);
+const dimensions = cover && await photoDimensions(cover.url);
 const storyThenNowPairs = publicThenNowPairs(
   story.linked_then_now_pair_ids.map((id) => pairById.get(id)).filter(Boolean),
   { preferredPairIds: new Set(story.linked_then_now_pair_ids) }
@@ -322,7 +324,8 @@ const relatedStories = storyLongreads
         </div>
         {cover && (
           <figure class="story-detail-media" data-viewable>
-            <GuideImage url={cover.url} sizes="(max-width: 960px) calc(100vw - 36px), 46vw" alt={cover.caption} priority />
+            <GuideImage url={cover.url} sizes="(max-width: 960px) calc(100vw - 36px), 46vw" alt={cover.caption}
+              width={dimensions?.width} height={dimensions?.height} priority detail />
             <figcaption>
               {cover.caption}
               <span class="story-detail-media-credit">
@@ -370,9 +373,7 @@ const relatedStories = storyLongreads
 
         <div class="story-narrative">
           {story.sections.map((section, index) => {
-            const media = section.media?.url === cover?.url ? undefined : section.media;
-            const mediaCommons = media ? isCommonsUploadImageUrl(media.url) : false;
-            const gallery = section.gallery ?? [];
+            const { media, gallery } = storySectionPhotos(section, cover?.url);
             return (
               <section class="story-chapter" id={`chapter-${index + 1}`}>
                 <header class="story-chapter-head">
@@ -381,20 +382,8 @@ const relatedStories = storyLongreads
                 </header>
                 {media && (
                   <figure class="story-section-figure" data-viewable>
-                    <picture>
-                      {mediaCommons && <source media="(max-width: 760px)" srcset={placeImageUrl(media.url, 480)} />}
-                      <img
-                        src={mediaCommons ? placeImageUrl(media.url, 960) : media.url}
-                        alt={localized(media, "caption")}
-                        width={media.width}
-                        height={media.height}
-                        loading="lazy"
-                        fetchpriority="low"
-                        decoding="async"
-                        crossorigin={mediaCommons ? "anonymous" : undefined}
-                        referrerpolicy="no-referrer"
-                      />
-                    </picture>
+                    <GuideImage url={media.url} alt={localized(media, "caption")} width={media.width}
+                      height={media.height} sizes="(max-width: 760px) 100vw, 760px" priority="low" detail />
                     <figcaption>
                       {localized(media, "caption")}
                       {media.page_url ? (
@@ -414,34 +403,20 @@ const relatedStories = storyLongreads
                       <p class="eyebrow">{localized(section, "gallery_label") || labels.gallery}</p>
                     </header>
                     <div class="story-art-gallery">
-                      {gallery.map((artwork) => {
-                        const artworkCommons = isCommonsUploadImageUrl(artwork.url);
-                        return (
-                          <figure class="story-artwork" data-viewable>
-                            <img
-                              data-story-gallery-image
-                              src={placeImageUrl(artwork.url, 960)}
-                              srcset={artworkCommons ? `${placeImageUrl(artwork.url, 480)} 480w, ${placeImageUrl(artwork.url, 960)} 960w` : undefined}
-                              sizes="(max-width: 760px) 46vw, 355px"
-                              alt={localized(artwork, "caption")}
-                              width={artwork.width}
-                              height={artwork.height}
-                              style={`aspect-ratio: ${artwork.width} / ${artwork.height}`}
-                              loading="lazy"
-                              fetchpriority="low"
-                              decoding="async"
-                            />
-                            <figcaption>
-                              <span>{localized(artwork, "caption")}</span>
-                              {artwork.page_url ? (
-                                <a href={artwork.page_url} target="_blank" rel="noreferrer">{mediaAttribution(artwork.credit, lang)} <LinkIcon direction="up-right" /></a>
-                              ) : (
-                                <span class="meta">{mediaAttribution(artwork.credit, lang)}</span>
-                              )}
-                            </figcaption>
-                          </figure>
-                        );
-                      })}
+                      {gallery.map((artwork) => (
+                        <figure class="story-artwork" data-viewable>
+                          <GuideImage url={artwork.url} alt={localized(artwork, "caption")} width={artwork.width}
+                            height={artwork.height} sizes="(max-width: 760px) 46vw, 355px" priority="low" thumbnail />
+                          <figcaption>
+                            <span>{localized(artwork, "caption")}</span>
+                            {artwork.page_url ? (
+                              <a href={artwork.page_url} target="_blank" rel="noreferrer">{mediaAttribution(artwork.credit, lang)} <LinkIcon direction="up-right" /></a>
+                            ) : (
+                              <span class="meta">{mediaAttribution(artwork.credit, lang)}</span>
+                            )}
+                          </figcaption>
+                        </figure>
+                      ))}
                     </div>
                   </section>
                 )}

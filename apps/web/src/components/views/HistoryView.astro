@@ -2,6 +2,7 @@
 import { withZhLocale } from "@i18n/zhUiTranslations";
 import LinkIcon from "@components/LinkIcon.astro";
 import GuideIcon from "@components/GuideIcon.astro";
+import PhotoComparison from "@components/PhotoComparison.astro";
 import GuideImage from "@components/GuideImage.astro";
 import { sightIntro } from "@lib/visitorSights";
 import { mediaAttribution } from "@lib/format";
@@ -17,7 +18,8 @@ import { createHash } from "node:crypto";
 import { roleLabels, ui, type Lang } from "@i18n/ui";
 import { localeForLang, localizePath } from "@i18n/utils";
 import { publicArchiveItems } from "@lib/archive";
-import { placeImageUrl as commonsImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
+import { placeImageSrcset, placeImageUrl as commonsImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
+import { mobileCoverUrl } from "@lib/guideCovers";
 import { editorialReviewStatusLabel, pendingEditorialReviewNote } from "@lib/editorial";
 import { knownHistoryLabel, sourceTitle } from "@lib/format";
 import { publicThenNowPairs } from "@lib/thenNow";
@@ -1574,7 +1576,7 @@ function placeChapterVisual(id: string, titleOverride?: string): HistoryChapterV
     license: mediaAttribution(media.license, lang),
     title: titleOverride ?? localized(place, "name"),
     kind: "context",
-    date: ""
+    date: String(media.taken_year ?? "")
   };
 }
 
@@ -1595,10 +1597,7 @@ function archiveChapterVisual(id: string): HistoryChapterVisual {
 
 function modernCultureChapterVisual(): HistoryChapterVisual {
   return {
-    url: "https://upload.wikimedia.org/wikipedia/commons/f/f7/Kapana.jpg",
-    pageUrl: "https://commons.wikimedia.org/wiki/File:Kapana.jpg",
-    credit: "Plovdiv Municipality",
-    license: "CC BY-SA 4.0",
+    ...placeChapterVisual("place-kapana-q12282547"),
     title: tr(
       "Капана по пътя към Пловдив 2019",
       "Kapana on the road to Plovdiv 2019",
@@ -1614,8 +1613,6 @@ function modernCultureChapterVisual(): HistoryChapterVisual {
       "Капана на пути к Пловдиву 2019",
       "Kapana w drodze do Plovdiv 2019"
     ),
-    kind: "context",
-    date: "",
     badge: "PLOVDIV 2019"
   };
 }
@@ -1632,10 +1629,17 @@ const chapterVisuals: Record<HistoryEra, HistoryChapterVisual> = {
 };
 
 const historyHeroVisuals = [
-  { ...placeChapterVisual("place-nebet-tepe"), date: "2012" },
+  chapterVisuals.thracian,
   archiveChapterVisual("archive-photo-international-fair-1892-1"),
   archiveChapterVisual("archive-photo-ivan-vazov-library-earthquake-1928")
 ];
+
+const cover = commonsImageUrl(historyHeroVisuals[0].url, 960);
+const phoneCover = mobileCoverUrl(cover, 480);
+const tabletCover = mobileCoverUrl(cover);
+const mosaicCovers = historyHeroVisuals.map((visual, index) =>
+  index === 0 ? phoneCover : mobileCoverUrl(commonsImageUrl(visual.url, 960), 360)
+);
 
 const featuredEventIdsByEra = {
   prehistory: [
@@ -3096,9 +3100,9 @@ const climateSourceUrl = climate[0]?.source.url ?? "https://en.wikipedia.org/wik
 <Layout lang={lang} path="/history" title={t.history.title} description={t.history.lead}
   image={commonsImageUrl(historyHeroVisuals[0].url, 1200)} imageAlt={historyHeroVisuals[0].title}>
   <Fragment slot="preload">
-    {!["bg", "uk", "ru"].includes(lang) && (
+    {phoneCover && !["bg", "uk", "ru"].includes(lang) && (
       <link rel="preload" as="image" media="(max-width: 480px)" type="image/avif"
-        href="/images/plovdiv/place-nebet-tepe-480.avif" fetchpriority="high" />
+        href={phoneCover} fetchpriority="high" />
     )}
   </Fragment>
   <section class="hero hero-compact history-hero" data-section="history">
@@ -3121,13 +3125,13 @@ const climateSourceUrl = climate[0]?.source.url ?? "https://en.wikipedia.org/wik
             rel="noreferrer"
           >
             <picture>
-              {visualIndex === 0 && <source media="(max-width: 480px)" type="image/avif" srcset="/images/plovdiv/place-nebet-tepe-480.avif" />}
-              {visualIndex === 0 && <source media="(max-width: 760px)" type="image/avif" srcset="/images/plovdiv/place-nebet-tepe-768.avif" />}
+              {mosaicCovers[visualIndex] && <source media="(max-width: 480px)" type="image/avif" srcset={mosaicCovers[visualIndex]} />}
+              {visualIndex === 0 && tabletCover && <source media="(max-width: 760px)" type="image/avif" srcset={tabletCover} />}
             <img
               src={commonsImageUrl(visual.url, visualIndex === 0 ? 960 : 640)}
-              srcset={isCommonsUploadImageUrl(visual.url) ? `${commonsImageUrl(visual.url, 480)} 480w, ${commonsImageUrl(visual.url, 768)} 768w, ${commonsImageUrl(visual.url, 960)} 960w` : undefined}
+              srcset={placeImageSrcset(visual.url)}
               sizes={visualIndex === 0 ? "(max-width: 760px) 62vw, 34vw" : "(max-width: 760px) 38vw, 18vw"}
-              alt=""
+              alt={visual.title}
               loading={visualIndex === 0 ? "eager" : "lazy"}
               fetchpriority={visualIndex === 0 ? "high" : "low"}
               decoding="async"
@@ -3303,7 +3307,7 @@ const climateSourceUrl = climate[0]?.source.url ?? "https://en.wikipedia.org/wik
                 <figure class="landmark-media">
                   <img
                     src={commonsImageUrl(image.url, 640)}
-                    srcset={isCommonsUploadImageUrl(image.url) ? `${commonsImageUrl(image.url, 360)} 360w, ${commonsImageUrl(image.url, 640)} 640w` : undefined}
+                    srcset={placeImageSrcset(image.url)}
                     sizes="(max-width: 860px) 100vw, 33vw"
                     alt={localized(place, "name")}
                     loading="lazy"
@@ -3311,7 +3315,7 @@ const climateSourceUrl = climate[0]?.source.url ?? "https://en.wikipedia.org/wik
                     crossorigin="anonymous"
                     referrerpolicy="no-referrer"
                   />
-                  <figcaption>{`${mediaAttribution(image.credit, lang)} · ${mediaAttribution(image.license, lang)}`}</figcaption>
+                  <figcaption>{[image.taken_year, mediaAttribution(image.credit, lang), mediaAttribution(image.license, lang)].filter(Boolean).join(" · ")}</figcaption>
                 </figure>
               )}
               <p class="eyebrow">{localized(place, "era")}</p>
@@ -3356,7 +3360,7 @@ const climateSourceUrl = climate[0]?.source.url ?? "https://en.wikipedia.org/wik
               <figure class="archive-media">
                 <img
                   src={commonsImageUrl(item.media.url, 640)}
-                  srcset={isCommonsUploadImageUrl(item.media.url) ? `${commonsImageUrl(item.media.url, 360)} 360w, ${commonsImageUrl(item.media.url, 640)} 640w` : undefined}
+                  srcset={placeImageSrcset(item.media.url)}
                   sizes="(max-width: 760px) 100vw, 33vw"
                   alt={localized(item, "title")}
                   loading="lazy"
@@ -3399,45 +3403,7 @@ const climateSourceUrl = climate[0]?.source.url ?? "https://en.wikipedia.org/wik
       <div class="then-now-grid">
         {thenNowPairsForView.slice(0, 8).map((pair) => (
           <article class="card then-now-card" data-then-now-pair>
-            <div class="compare-frame" style="--split:50%">
-              <img
-                class="compare-now"
-                src={commonsImageUrl(pair.now_media.url, 640)}
-                srcset={isCommonsUploadImageUrl(pair.now_media.url) ? `${commonsImageUrl(pair.now_media.url, 360)} 360w, ${commonsImageUrl(pair.now_media.url, 640)} 640w` : undefined}
-                sizes="(max-width: 760px) 100vw, 50vw"
-                alt={`${labels.nowLabel}: ${localized(pair, "title")}`}
-                loading="lazy"
-                decoding="async"
-                crossorigin="anonymous"
-                referrerpolicy="no-referrer"
-              />
-              <div class="compare-then" aria-hidden="true">
-                <img
-                  src={commonsImageUrl(pair.then_media.url, 640)}
-                  srcset={isCommonsUploadImageUrl(pair.then_media.url) ? `${commonsImageUrl(pair.then_media.url, 360)} 360w, ${commonsImageUrl(pair.then_media.url, 640)} 640w` : undefined}
-                  sizes="(max-width: 760px) 100vw, 50vw"
-                  alt=""
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                  crossorigin="anonymous"
-                  referrerpolicy="no-referrer"
-                />
-              </div>
-              <span class="compare-label compare-label-then">
-                {thenPhotoDate(pair) ? `${labels.thenLabel} · ${thenPhotoDate(pair)}` : labels.thenLabel}
-              </span>
-              <span class="compare-label compare-label-now">{labels.nowLabel}</span>
-              <input
-                class="compare-range"
-                data-compare-range
-                type="range"
-                min="0"
-                max="100"
-                value="50"
-                aria-label={`${labels.thenNowTitle}: ${localized(pair, "title")}`}
-              />
-            </div>
+            <PhotoComparison pair={pair} title={localized(pair, "title")} thenDate={thenPhotoDate(pair)} labels={labels} />
             <h3>{localized(pair, "title")}</h3>
             <p>{localized(pair, "caption")}</p>
             {pendingEditorialReviewNote(pair.editorial, lang) && (
@@ -4189,50 +4155,6 @@ const climateSourceUrl = climate[0]?.source.url ?? "https://en.wikipedia.org/wik
     window.addEventListener("hashchange", syncHistoryHashTarget);
   </script>
 
-  <script>
-    document.querySelectorAll<HTMLInputElement>("[data-compare-range]").forEach((range) => {
-      const frame = range.closest<HTMLElement>(".compare-frame");
-      const update = () => frame?.style.setProperty("--split", `${range.value}%`);
-      const setValue = (value: number) => {
-        range.value = String(Math.min(100, Math.max(0, Math.round(value))));
-        update();
-      };
-      const setFromPointer = (event: PointerEvent | MouseEvent) => {
-        const rect = range.getBoundingClientRect();
-        if (!rect.width) return;
-        setValue(((event.clientX - rect.left) / rect.width) * 100);
-        range.focus();
-      };
-      range.addEventListener("input", update);
-      range.addEventListener("change", update);
-      range.addEventListener("pointerdown", setFromPointer);
-      range.addEventListener("click", setFromPointer);
-      range.addEventListener("keydown", (event) => {
-        const current = Number(range.value);
-        const step = event.shiftKey ? 10 : 1;
-        if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
-          event.preventDefault();
-          setValue(current - step);
-        } else if (event.key === "ArrowRight" || event.key === "ArrowUp") {
-          event.preventDefault();
-          setValue(current + step);
-        } else if (event.key === "PageDown") {
-          event.preventDefault();
-          setValue(current - 10);
-        } else if (event.key === "PageUp") {
-          event.preventDefault();
-          setValue(current + 10);
-        } else if (event.key === "Home") {
-          event.preventDefault();
-          setValue(0);
-        } else if (event.key === "End") {
-          event.preventDefault();
-          setValue(100);
-        }
-      });
-      update();
-    });
-  </script>
 
   <script>
     import { setupHistoryMap } from "@lib/historyMap";
@@ -4470,6 +4392,11 @@ const climateSourceUrl = climate[0]?.source.url ?? "https://en.wikipedia.org/wik
     background: var(--surface);
     box-shadow: var(--shadow-card);
     transition: border-color 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+  }
+
+  .history-chapter:not([open]) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 310px;
   }
 
   .history-chapter:hover,
@@ -4961,6 +4888,10 @@ const climateSourceUrl = climate[0]?.source.url ?? "https://en.wikipedia.org/wik
 
     .history-chapters {
       gap: 18px;
+    }
+
+    .history-chapter:not([open]) {
+      contain-intrinsic-block-size: auto 490px;
     }
 
     .history-chapter-summary {

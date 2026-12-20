@@ -11,8 +11,9 @@ import {
   type Lang
 } from "@i18n/ui";
 import { field, localeForLang, localizePath } from "@i18n/utils";
-import { commonsImageUrl } from "@lib/commons";
-import { communityInitiatives, projects } from "@lib/data";
+import communityPhotos from "@lib/communityPhotos.json";
+import { placeImageSrcset, placeImageUrl as commonsImageUrl } from "@lib/commons";
+import { communityInitiatives, historyKnowledgePlaces, projects } from "@lib/data";
 import { busStopLabels } from "@lib/busStopLabels";
 import { sectionMotifs } from "@lib/motifs";
 
@@ -257,49 +258,32 @@ const categoryGlyphs: Record<string, string> = {
 
 type Visual = {
   url: string;
-  pageUrl: string;
+  page_url: string;
   credit: string;
   license: string;
-  position?: string;
+  taken_year?: number;
+  subject?: string;
 };
 
+function placeVisual(id: string): Visual {
+  const place = historyKnowledgePlaces.find(candidate => candidate.id === id);
+  const photo = place?.media[0];
+  if (!place || !photo) throw new Error(`Missing community place image for ${id}`);
+  return {
+    url: photo.url,
+    page_url: photo.page_url,
+    credit: photo.credit,
+    license: photo.license,
+    taken_year: photo.taken_year,
+    subject: field(place, "name", lang)
+  };
+}
+
 const initiativeVisuals: Record<string, Visual> = {
-  "community-plovdiv-bg-be-active-green-mile": {
-    url: "https://upload.wikimedia.org/wikipedia/commons/1/18/Maritsa_in_Plovdiv_01.jpg",
-    pageUrl: "https://commons.wikimedia.org/wiki/File:Maritsa_in_Plovdiv_01.jpg",
-    credit: "Kritzolina",
-    license: "CC BY-SA 4.0"
-  },
-  "community-plovdiv-krasiv-plovdiv-cleanups": {
-    url: "https://upload.wikimedia.org/wikipedia/commons/7/71/Alley_in_Dondukova_Garden%2C_Plovdiv%2C_Bulgaria_05.jpg",
-    pageUrl: "https://commons.wikimedia.org/wiki/File:Alley_in_Dondukova_Garden%2C_Plovdiv%2C_Bulgaria_05.jpg",
-    credit: "VladislavNedelev",
-    license: "CC BY-SA 3.0"
-  },
-  "community-plovdiv-mission-lauta": {
-    url: "https://upload.wikimedia.org/wikipedia/commons/a/ac/Dsc01891a.jpg",
-    pageUrl: "https://commons.wikimedia.org/wiki/File:Dsc01891a.jpg",
-    credit: "Realsteel007",
-    license: "CC BY-SA 3.0"
-  },
-  "community-plovdiv-stolipinovo-cleanup": {
-    url: "https://upload.wikimedia.org/wikipedia/commons/0/02/View_to_District_East_in_Plovdiv_1.jpg",
-    pageUrl: "https://commons.wikimedia.org/wiki/File:View_to_District_East_in_Plovdiv_1.jpg",
-    credit: "Isip2 westboro",
-    license: "Public domain"
-  },
-  "community-plovdiv-zeleni-balkani": {
-    url: "https://upload.wikimedia.org/wikipedia/commons/0/08/Maritsa_River_-_Aerial_%28_drone_%29_photography_-_Nature.jpg",
-    pageUrl: "https://commons.wikimedia.org/wiki/File:Maritsa_River_-_Aerial_(_drone_)_photography_-_Nature.jpg",
-    credit: "Pipetko",
-    license: "CC BY-SA 4.0"
-  },
-  "community-plovdiv-cyclists": {
-    url: "https://upload.wikimedia.org/wikipedia/commons/c/c1/Grebna_baza_Plovdiv.jpg",
-    pageUrl: "https://commons.wikimedia.org/wiki/File:Grebna_baza_Plovdiv.jpg",
-    credit: "Plovdiv Municipality",
-    license: "CC BY-SA 4.0"
-  }
+  ...communityPhotos,
+  "community-plovdiv-krasiv-plovdiv-cleanups": placeVisual("place-city-garden-dondukova-garden-q12279001"),
+  "community-plovdiv-stolipinovo-cleanup": placeVisual("place-eastern-district-q12281496"),
+  "community-plovdiv-cyclists": placeVisual("place-rowing-canal-plovdiv")
 };
 
 const heroItems = [
@@ -356,22 +340,22 @@ const clientConfig = {
             <figure class:list={["community-hero-tile", `tile-${index + 1}`]}>
               <a href={`#${item.id}`} aria-label={field(item, "title", lang)}>
                 <img
-                  src={commonsImageUrl(visual.url, index === 0 ? 960 : 500)}
-                  srcset={`${commonsImageUrl(visual.url, 500)} 500w, ${commonsImageUrl(visual.url, 960)} 960w`}
+                  src={commonsImageUrl(visual.url, index === 0 ? 960 : 480)}
+                  srcset={placeImageSrcset(visual.url)}
                   sizes={index === 0 ? "(max-width: 620px) 100vw, 36vw" : "(max-width: 620px) 50vw, 20vw"}
-                  alt=""
+                  alt={visual.subject ?? ""}
                   width="1200"
                   height="800"
                   loading={index === 0 ? "eager" : "lazy"}
                   decoding="async"
                 />
                 <span class="community-hero-caption">
-                  <small>{copy.visualContext}</small>
+                  <small>{visual.subject ?? copy.visualContext}</small>
                   <strong>{field(item, "title", lang)}</strong>
                 </span>
               </a>
               <figcaption>
-                <a href={visual.pageUrl} target="_blank" rel="noreferrer">
+                <a href={visual.page_url} target="_blank" rel="noreferrer">
                   {mediaAttribution(visual.credit, lang)} · {mediaAttribution(visual.license, lang)}
                 </a>
               </figcaption>
@@ -471,18 +455,17 @@ const clientConfig = {
                 {visual ? (
                   <>
                     <img
-                      src={commonsImageUrl(visual.url, 500)}
-                      srcset={`${commonsImageUrl(visual.url, 330)} 330w, ${commonsImageUrl(visual.url, 500)} 500w, ${commonsImageUrl(visual.url, 960)} 960w`}
+                      src={commonsImageUrl(visual.url, 480)}
+                      srcset={placeImageSrcset(visual.url)}
                       sizes="(max-width: 620px) 100vw, (max-width: 1040px) 50vw, 33vw"
-                      alt=""
+                      alt={visual.subject ?? ""}
                       width="1200"
                       height="800"
                       loading="lazy"
                       decoding="async"
-                      style={visual.position ? `object-position:${visual.position}` : undefined}
                     />
-                    <span class="community-media-context">{copy.visualContext}</span>
-                    <a class="community-media-credit" href={visual.pageUrl} target="_blank" rel="noreferrer">
+                    <span class="community-media-context">{[visual.subject ?? copy.visualContext, visual.taken_year].filter(Boolean).join(" · ")}</span>
+                    <a class="community-media-credit" href={visual.page_url} target="_blank" rel="noreferrer">
                       {mediaAttribution(visual.credit, lang)} · {mediaAttribution(visual.license, lang)}
                     </a>
                   </>

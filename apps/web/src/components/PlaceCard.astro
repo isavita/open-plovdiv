@@ -1,5 +1,5 @@
 ---
-import { sightIntro } from "@lib/visitorSights";
+import { sightIntro, sightPhotoContext } from "@lib/visitorSights";
 import GuideIcon from "./GuideIcon.astro";
 import SaveButton from "./SaveButton.astro";
 import { visitor } from "@i18n/visitor";
@@ -14,14 +14,15 @@ const { place, category, lang, priority } = Astro.props;
 const v = visitor[lang];
 const photo = place.media[0];
 const title = field(place, "name", lang);
+const label = photo?.caption_en ? sightPhotoContext(photo, lang) : undefined;
 const path = "/places/" + place.id;
 ---
 <article class="sight-card" data-place-card={place.id}>
   <div class="guide-cover">
     <a href={localizePath(path, lang)} aria-label={title} tabindex="-1">
-      {photo && <GuideImage url={photo.url} alt={title} sizes="(max-width: 600px) 96vw, (max-width: 980px) 50vw, 316px" width={480} height={360} priority={priority} />}
+      {photo && <GuideImage url={photo.url} alt={label ? `${title} · ${label}` : title} sizes="(max-width: 600px) 96vw, (max-width: 980px) 50vw, 316px" width={480} height={360} priority={priority} />}
     </a>
-    {photo && <CoverCredit lang={lang} photo={photo} />}
+    {photo && <CoverCredit lang={lang} photo={photo} label={label} />}
     <span class="walk-index" data-stop-number hidden></span>
   </div>
   <SaveButton lang={lang} path={path} title={title} />
@@ -34,7 +35,7 @@ const path = "/places/" + place.id;
     <p>{sightIntro(place, lang)}</p>
     {place.coordinates && (
       <div class="sight-actions">
-        <button type="button" data-show-on-map={place.id} aria-label={`${v.showMap} · ${title}`}><GuideIcon name="map" />{v.shortMap}</button>
+        <button type="button" data-show-on-map={place.id} title={v.showMap} aria-label={`${v.shortMap} · ${title}`}><GuideIcon name="map" />{v.shortMap}</button>
         <a href={walkingDirections(place.coordinates)} target="_blank" rel="noreferrer"><GuideIcon name="directions" />{v.directions}</a>
       </div>
     )}
