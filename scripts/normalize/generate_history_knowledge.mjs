@@ -265,10 +265,15 @@ function isWikimediaMedia(media) {
     .some((value) => String(value).toLocaleLowerCase("bg-BG").includes("wikimedia"));
 }
 
-function landmarkMediaSource(media) {
+function landmarkMediaSource(media, landmark, index) {
   if (isWikimediaMedia(media)) {
+    // Keep the original filename for credit and source IDs. Readers see the
+    // local caption and year instead of an untranslated upload filename.
+    const caption = media.caption_bg || (landmark.media.length > 1 ? `снимка ${index + 1}` : "");
+    const label = [landmark.name_bg, caption, media.taken_year].filter(Boolean).join(" · ");
     return {
       title: `Wikimedia Commons — ${media.title}`,
+      title_bg: `Wikimedia Commons — ${label}`,
       limitations_bg: "Медията е от Wikimedia Commons; спазвайте конкретния лиценз и атрибуция на файла.",
       limitations_en: "Media from Wikimedia Commons; follow the file-specific license and attribution."
     };
@@ -580,9 +585,16 @@ function organizationLinksForText(...parts) {
   return links;
 }
 
+// The imported title also forms the public source ID. Keep it stable and
+// supply a display title from our Bulgarian catalogue for Wikidata citations.
+function landmarkSource(source, landmark) {
+  if (!source.title.startsWith("Wikidata — ") || source.title_bg) return source;
+  return { ...source, title_bg: `Wikidata — ${landmark.name_bg}` };
+}
+
 const places = landmarks.map((landmark) => {
   const primarySourceId = registerSource(
-    landmark.source,
+    landmarkSource(landmark.source, landmark),
     `Забележителност: ${landmark.name_bg}`,
     `Landmark: ${landmark.name_en}`
   );
@@ -590,7 +602,7 @@ const places = landmarks.map((landmark) => {
   const coordinate = landmark.coordinates ?? placeCoordinateHints[landmark.id] ?? null;
   const coordinateSourceId = landmark.coordinate_source
     ? registerSource(
-        landmark.coordinate_source,
+        landmarkSource(landmark.coordinate_source, landmark),
         `Координати за забележителност: ${landmark.name_bg}`,
         `Coordinates for landmark: ${landmark.name_en}`
       )
@@ -599,11 +611,12 @@ const places = landmarks.map((landmark) => {
       : coordinate
         ? osmSourceId
         : null;
-  const media = (landmark.media ?? []).map((item) => {
-    const mediaSource = landmarkMediaSource(item);
+  const media = (landmark.media ?? []).map((item, index) => {
+    const mediaSource = landmarkMediaSource(item, landmark, index);
     const mediaSourceId = registerSource(
       {
         title: mediaSource.title,
+        title_bg: mediaSource.title_bg,
         url: item.page_url,
         accessed_at: item.accessed_at,
         license: {
@@ -687,7 +700,7 @@ const places = landmarks.map((landmark) => {
       ...media.flatMap((item) =>
         provenance(
           item.source_id,
-          `Медия и лиценз за ${landmark.name_bg}: ${item.title}.`,
+          `Снимка и лиценз за ${landmark.name_bg}.`,
           `Media and license for ${landmark.name_en}: ${item.title}.`,
           "media_reference"
         )

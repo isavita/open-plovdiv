@@ -1740,9 +1740,28 @@ function assertTranslatedStrings(label, records) {
   return englishStrings.size;
 }
 
-function assertLandmarkEnglishSummaryIntegrity(landmarks) {
+function assertLandmarkLanguageIntegrity(landmarks) {
   const cyrillic = /[\u0400-\u04ff]/u;
   for (const landmark of landmarks) {
+    // A missing Bulgarian label was sometimes imported as the English name,
+    // then embedded in otherwise Bulgarian sentences. Allow individual brands
+    // and Roman numerals, but reject those copied labels as well as empty prose.
+    const checkBulgarian = (key, value) => {
+      if (!/[А-Яа-я]/u.test(value) || value.includes(landmark.name_en)) {
+        throw new Error(`landmarks: ${landmark.id} ${key} needs Bulgarian text without the copied English name`);
+      }
+    };
+    checkBulgarian("name_bg", landmark.name_bg);
+    checkBulgarian("summary_bg", landmark.summary_bg);
+    if (landmark.current_status_bg) checkBulgarian("current_status_bg", landmark.current_status_bg);
+    if (landmark.history) {
+      checkBulgarian("history.lede_bg", landmark.history.lede_bg);
+      for (const section of landmark.history.sections) {
+        checkBulgarian(`history.${section.id}.heading_bg`, section.heading_bg);
+        checkBulgarian(`history.${section.id}.body_bg`, section.body_bg);
+      }
+    }
+
     const summary = String(landmark.summary_en ?? "").trim();
     if (!summary) throw new Error(`landmarks: ${landmark.id} is missing summary_en`);
     if (cyrillic.test(summary)) {
@@ -2149,7 +2168,7 @@ assertCommunityProjectLinks(loaded.get("community initiatives"), loaded.get("pro
 assertMayorArchiveCompleteness(loaded.get("city archive"));
 assertReviewedTimelineFacts(loaded.get("history timeline"));
 assertEnglishArchiveDateParity(loaded.get("city archive"));
-assertLandmarkEnglishSummaryIntegrity(loaded.get("landmarks"));
+assertLandmarkLanguageIntegrity(loaded.get("landmarks"));
 assertKnowledgeLinks(loaded);
 assertTimelineExactDateCoverage(loaded);
 assertTimelineSourceRigor(loaded);

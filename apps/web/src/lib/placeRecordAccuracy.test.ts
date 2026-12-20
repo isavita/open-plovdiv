@@ -1,6 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import landmarks from "../../../../data/curated/plovdiv-landmarks.json";
+import { field, localeCodes } from "../i18n/utils";
+import { historyKnowledgePlaces } from "./data";
+import { sightIntro } from "./visitorSights";
 
 describe("source-backed place descriptions", () => {
   it("does not describe the modern football complex as a Revival house", () => {
@@ -54,13 +57,45 @@ describe("source-backed place descriptions", () => {
       Q105581474: "Къща на Георги Данчов – Зографина",
       Q105415800: "Къща „Георги Павлити“",
       Q117750307: "Бакалова къща",
-      Q105622469: "Къща на Касандра Баятова"
+      Q105622469: "Къща на Касандра Баятова",
+      Q113646361: "Къщата с главите",
+      Q113633922: "Къщата с медальона",
+      Q117818220: "Къща на Невена Атанасова",
+      Q105105506: "Православен храм „Възнесение Господне“",
+      Q63677241: "Храм „Св. Харалампий“",
+      Q113559164: "Народно читалище „Шалом Алейхем – 1945“"
     };
     for (const [id, name] of Object.entries(expected)) {
       const place = landmarks.find((item) => item.wikidata_id === id);
       expect(place?.name_bg).toBe(name);
       const bgNarrative = [place?.history?.lede_bg, ...(place?.history?.sections ?? []).map((section) => section.body_bg)].join(" ");
       expect(bgNarrative).not.toContain(place?.name_en);
+    }
+  });
+
+  it("renders Bulgarian names and introductions across the full place catalogue", () => {
+    expect(historyKnowledgePlaces).toHaveLength(landmarks.length);
+    for (const place of historyKnowledgePlaces) {
+      const title = field(place, "name", "bg");
+      const intro = sightIntro(place, "bg");
+      expect(title, place.id).toMatch(/[А-Яа-я]/u);
+      expect(intro, place.id).toMatch(/[А-Яа-я]/u);
+      expect(intro, place.id).not.toContain(place.name_en);
+      expect(field(place, "name", "en"), place.id).toBe(place.name_en);
+    }
+  });
+
+  it("keeps the six modern buildings out of the Old Town Revival template in every language", () => {
+    for (const id of ["Q113646361", "Q117818220", "Q117739724", "Q113633922", "Q117832121", "Q117735725"]) {
+      const place = historyKnowledgePlaces.find(item => item.wikidata_id === id)!;
+      expect(place.era, id).toBe("modern");
+      expect(sightIntro(place, "bg"), id).not.toContain("възрожденските къщи");
+      expect(sightIntro(place, "en"), id).not.toContain("National Revival");
+      const section = place.history!.sections[0];
+      for (const lang of localeCodes.filter(lang => lang !== "en")) {
+        expect(sightIntro(place, lang), `${lang} ${id}`).not.toBe(sightIntro(place, "en"));
+        expect(field(section, "body", lang), `${lang} ${id}`).not.toBe(section.body_en);
+      }
     }
   });
 });

@@ -3386,7 +3386,7 @@ const climateSourceUrl = climate[0]?.source.url ?? "https://en.wikipedia.org/wik
                 <p class="editorial-caveat"><strong>{editorialReviewLabel}:</strong> {pendingEditorialReviewNote(item.editorial, lang)}</p>
               )}
               <a class="src-link" href={item.source.url} target="_blank" rel="noreferrer">
-                {`${labels.source}: ${sourceTitle(item.source.title, lang)} ↗`}
+                {`${labels.source}: ${sourceTitle(item.source.title, lang, localized(item, "title"))} ↗`}
               </a>
             </article>
           );

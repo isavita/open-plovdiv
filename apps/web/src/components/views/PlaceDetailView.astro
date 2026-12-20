@@ -1981,6 +1981,10 @@ const dimensions = image && await photoDimensions(image.url);
 const photoContext = image && sightPhotoContext(image, lang);
 const imageAlt = [localized(place, "name"), photoContext].filter(Boolean).join(" · ");
 const sourceRecords = place.source_ids.map((sourceId) => sourceById.get(sourceId)).filter(Boolean);
+function historySourceTitle(source: { url: string; title: string }) {
+  const citation = sourceRecords.find(record => record?.url === source.url);
+  return sourceTitle(lang === "bg" && citation?.title_bg ? citation.title_bg : source.title, lang);
+}
 const wikidataRecord = placeWikidataEnrichment[place.id] ?? null;
 // Chinese falls back to English when Wikidata has no Chinese description.
 const wikidataDescription = wikidataRecord?.descriptions?.[lang] || (lang === "zh" ? zhText(wikidataRecord?.descriptions?.en || "") : "") || "";
@@ -2129,7 +2133,7 @@ const mapHref = place.coordinates
                           .map((para) => <p>{para}</p>)}
                         {section.source && (
                           <a class="src-link" href={section.source.url} target="_blank" rel="noreferrer">
-                            {storyLabels.sourceLabel}: {sourceTitle(section.source.title, lang)} <LinkIcon direction="up-right" />
+                            {storyLabels.sourceLabel}: {historySourceTitle(section.source)} <LinkIcon direction="up-right" />
                           </a>
                         )}
                       </section>
@@ -2204,7 +2208,7 @@ const mapHref = place.coordinates
                       <p class="editorial-caveat"><strong>{editorialReviewLabel}:</strong> {pendingEditorialReviewNote(item.editorial, lang)}</p>
                     )}
                     <a class="src-link" href={item.source.url} target="_blank" rel="noreferrer">
-                      {labels.source}: {sourceTitle(item.source.title, lang)} <LinkIcon direction="up-right" />
+                      {labels.source}: {sourceTitle(item.source.title, lang, localized(item, "title"))} <LinkIcon direction="up-right" />
                     </a>
                   </article>
                 ))}

@@ -190,13 +190,19 @@ const v = visitor[lang];
       dialog.showModal();
       dialog.scrollTop = 0;
       // Only public directory data crosses the network. Keep saved IDs here.
-      if (![...saved.values()].some(item => item.lang !== lang)) return;
+      // Older Bulgarian bookmarks could store an English place title as "bg".
+      const bookmarks = [...saved.values()];
+      const repairTitles = lang === "bg" && bookmarks.some(item =>
+        item.lang === lang && item.path.startsWith("/places/") && !/[А-Яа-я]/u.test(item.title)
+      );
+      if (!repairTitles && !bookmarks.some(item => item.lang !== lang)) return;
       try {
         const all = await entries();
         for (const item of saved.values()) {
           const title = all.get(item.path)?.title;
           if (title) { item.title = title; item.lang = lang!; }
         }
+        if (repairTitles) persist();
         if (dialog.open) {
           for (const row of list.querySelectorAll("li")) {
             const title = saved.get(row.dataset.path!)?.title;

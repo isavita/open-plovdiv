@@ -51,6 +51,15 @@ describe("universal site search", () => {
     expect(rankSiteSearch(bg.items, "Dzhumaya", 6).map(item => item.href)).toContain("/food#dzhumaya");
   });
 
+  it("shows Bulgarian place titles for local names and English search aliases", () => {
+    const index = buildSiteSearchIndex("bg");
+    for (const query of ["Къщата с главите", "House with the heads"]) {
+      expect(rankSiteSearch(index.items, query, 1)[0]?.title, query).toBe("Къщата с главите");
+    }
+    expect(rankSiteSearch(index.items, "Шалом Алейхем", 1)[0]?.title).toBe("Народно читалище „Шалом Алейхем – 1945“");
+    expect(rankSiteSearch(index.items, "Музей на ютията", 1)[0]?.title).toBe("Къща на Невена Атанасова");
+  });
+
   it("finds day trips by name, local signage and landmarks", () => {
     const index = buildSiteSearchIndex("en");
     const best = (query: string) => rankSiteSearch(index.items, query, 1)[0]?.href;

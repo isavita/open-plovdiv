@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { categoryLabel, distanceKm, formatMoneyBGN, knownHistoryLabel, projectStatusLabel, sourceTitle } from "./format";
+import { categoryLabel, distanceKm, formatMoneyBGN, knownHistoryLabel, mediaAttribution, projectStatusLabel, sourceTitle } from "./format";
 
 describe("format utilities", () => {
+  it("localizes Bulgarian source and photo labels while keeping names and identifiers intact", () => {
+    expect(sourceTitle("Wikipedia — Nebet Tepe", "bg")).toBe("Уикипедия — Небет тепе");
+    expect(sourceTitle("Wikimedia Commons — Plovdiv.jpg", "bg", "Изглед от Пловдив")).toBe("Wikimedia Commons — Изглед от Пловдив");
+    expect(sourceTitle("OpenStreetMap — way 79173495", "bg")).toBe("OpenStreetMap — линия 79173495");
+    expect(knownHistoryLabel("wikidata_coordinate", "bg")).toBe("Координати от Wikidata");
+    expect(mediaAttribution("Unknown author · Public domain", "bg")).toBe("Неизвестен автор · Обществено достояние");
+    expect(mediaAttribution("Gitanes232 · CC BY-SA 4.0", "bg")).toBe("Gitanes232 · CC BY-SA 4.0");
+  });
+
   it("formats BGN without cents", () => {
     expect(formatMoneyBGN(125000)).toContain("125");
     expect(formatMoneyBGN(125000)).toContain("лв");

@@ -15,7 +15,12 @@ import { zhText } from "../i18n/zhUiTranslations";
 const moneyLocale: Record<Lang, string> = { bg: "bg-BG", en: "en-GB", de: "de-DE", fr: "fr-FR", it: "it-IT", tr: "tr-TR", es: "es-ES", el: "el-GR", ja: "ja-JP", zh: "zh-CN", tl: "fil-PH", uk: "uk-UA", ru: "ru-RU", pl: "pl-PL" , pt: "pt-PT"};
 
 const knownHistoryText: Record<Lang, Record<string, string>> = {
-  bg: {},
+  bg: {
+    wikidata_coordinate: "Координати от Wikidata",
+    approximate_site: "Приблизително местоположение",
+    city_centroid: "Географски център на града",
+    official_regatta_venue_boathouse: "Лодъчна база на Гребния канал"
+  },
   en: {},
   zh: {
     historical_timeline: "历史年表",
@@ -310,6 +315,13 @@ export function districtLabel(value: string | null, lang: Lang = "bg"): string {
 
 /** Preserve author names and license identifiers while localizing generic attribution terms. */
 export function mediaAttribution(value: string, lang: Lang): string {
+  if (lang === "bg") {
+    return value
+      .replace(/(?:Unknown auth(?:or|er))+/gi, "Неизвестен автор")
+      .replace(/Unknown photographer/gi, "Неизвестен фотограф")
+      .replace(/Unknown artist/gi, "Неизвестен художник")
+      .replace(/Public domain/gi, "Обществено достояние");
+  }
   if (lang !== "pt") return value;
   return value
     .replace(/(?:Unknown author){2,}/g, "Unknown author")
@@ -319,7 +331,13 @@ export function mediaAttribution(value: string, lang: Lang): string {
     .replace(/Public domain/gi, "Domínio público");
 }
 
-export function sourceTitle(title: string, lang: Lang = "bg"): string {
+export function sourceTitle(title: string, lang: Lang = "bg", caption?: string): string {
+  if (caption && title.startsWith("Wikimedia Commons — ")) {
+    return `Wikimedia Commons — ${caption}`;
+  }
+  if (lang === "bg" && title.startsWith("OpenStreetMap — ")) {
+    return title.replace("— node ", "— точка ").replace("— way ", "— линия ");
+  }
   // Imported coordinate records are useful evidence, but their machine-like
   // source titles made otherwise editorial pages read like an export. Keep
   // the source and place name visible while presenting the record naturally.

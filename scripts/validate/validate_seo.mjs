@@ -18,7 +18,7 @@ const expectedOrigin = process.env.PUBLIC_SITE_URL ? new URL(process.env.PUBLIC_
 const urls = new Set();
 const groups = new Map();
 const files = new Map();
-const placeIds = JSON.parse(readFileSync("data/generated/history-knowledge/places.json", "utf8")).map((place) => place.id);
+const places = JSON.parse(readFileSync("data/generated/history-knowledge/places.json", "utf8"));
 const trips = JSON.parse(readFileSync("data/curated/day-trips.json", "utf8"));
 const englishPlaceNames = {
   "place-halm-na-osvoboditelite-q58079069": "Hill of the Liberators",
@@ -91,17 +91,30 @@ for (const logicalPath of renderedPages) {
       const directory = document.querySelector("details[data-place-directory]");
       assert(directory && directory.querySelector("summary")?.textContent.trim(), `Missing accessible place directory on ${loc}`);
       assert(!directory.querySelector("img"), `Place directory must not eagerly load images: ${loc}`);
-      const links = new Set([...directory.querySelectorAll("a[href]")].map((link) => link.getAttribute("href")));
+      const links = new Map([...directory.querySelectorAll("a[href]")].map((link) => [link.getAttribute("href"), link.textContent.trim()]));
       const prefix = locale === "bg" ? "" : `/${locale}`;
-      assert(links.size === placeIds.length, `Place directory link count mismatch on ${loc}`);
-      for (const id of placeIds) assert(links.has(`${prefix}/places/${id}`), `Missing crawlable place link ${id} on ${loc}`);
+      assert(links.size === places.length, `Place directory link count mismatch on ${loc}`);
+      for (const { id } of places) assert(links.has(`${prefix}/places/${id}`), `Missing crawlable place link ${id} on ${loc}`);
+      if (locale === "bg") {
+        // Most cards start in a template and only appear after search or "load more".
+        const cards = new Map([
+          ...document.querySelectorAll("#places-list [data-place-card]"),
+          ...document.querySelector("#more-sights").content.querySelectorAll("[data-place-card]")
+        ].map(card => [card.getAttribute("data-place-card"), card]));
+        for (const { id, name_bg, name_en } of places) {
+          const card = cards.get(id);
+          const intro = card?.querySelector(".sight-body > p")?.textContent.trim();
+          assert(links.get(`/places/${id}`) === name_bg, `Wrong Bulgarian directory name for ${id}`);
+          assert(card?.querySelector("h2")?.textContent.trim() === name_bg, `Wrong Bulgarian card title for ${id}`);
+          assert(intro && /[А-Яа-я]/u.test(intro) && !intro.includes(name_en), `Untranslated Bulgarian card text for ${id}`);
+        }
+      }
       if (locale === "en") {
         assert(/<title>Places and Landmarks in Plovdiv · Open Plovdiv<\/title>/.test(head), `Missing English places title: ${loc}`);
         assert(document.querySelector("h1")?.textContent.trim() === "Places and Landmarks in Plovdiv", `Missing English places heading: ${loc}`);
         for (const [id, name] of Object.entries(englishPlaceNames)) {
           const href = `/en/places/${id}`;
-          const directoryLink = directory.querySelector(`a[href="${href}"]`);
-          assert(directoryLink?.textContent.trim() === name, `Missing English directory name for ${id}`);
+          assert(links.get(href) === name, `Missing English directory name for ${id}`);
           const detailUrl = new URL(href, expectedOrigin).href;
           assert(files.has(detailUrl), `Missing English place detail ${detailUrl}`);
           const detail = parseHTML(readFileSync(files.get(detailUrl), "utf8")).document;
