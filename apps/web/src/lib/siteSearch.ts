@@ -1,3 +1,9 @@
+import { placeLabels, storyLabels } from "../i18n/discoveryLabels";
+import { visitor } from "../i18n/visitor";
+import { foodStops, describeFood } from "./food";
+import { discoveryGroups } from "./placeDiscovery";
+import { sightSearchTerms } from "./visitorSights";
+import { romanizeBulgarian } from "./bulgarianTransliteration";
 import { categoryLabels, ui, type Lang } from "../i18n/ui";
 import { field, localizePath } from "../i18n/utils";
 import {
@@ -191,6 +197,26 @@ function makeItem(input: SearchItemInput, lang: Lang): SiteSearchItem {
   };
 }
 
+// Visitors often type a question or a business category instead of the
+// short verb in the navigation. Keep these as search terms, not UI copy.
+const diningQueries: Record<Lang, string[]> = {
+  bg: ["ресторанти", "къде да хапнем", "къде да ядем", "заведения"],
+  en: ["restaurants", "where to eat", "where can I eat", "dining"],
+  de: ["Restaurants", "wo kann man essen", "Essen gehen"],
+  fr: ["restaurants", "où manger", "où déjeuner"],
+  it: ["ristoranti", "dove mangiare"],
+  tr: ["restoranlar", "lokantalar", "nerede yemek yenir"],
+  es: ["restaurantes", "dónde comer"],
+  el: ["εστιατόρια", "πού να φάμε", "ταβέρνες"],
+  ja: ["レストラン", "食事", "どこで食べる", "グルメ"],
+  zh: ["餐厅", "餐馆", "美食", "在哪里吃饭", "去哪吃"],
+  tl: ["mga restawran", "saan kakain", "kainan"],
+  uk: ["ресторани", "де поїсти", "заклади харчування"],
+  ru: ["рестораны", "где поесть", "где пообедать"],
+  pl: ["restauracje", "gdzie zjeść"],
+  pt: ["restaurantes", "onde comer"]
+};
+
 function buildPageItems(lang: Lang): SiteSearchItem[] {
   const t = ui[lang] as unknown as Record<string, any>;
   const routes = routeLabels(lang);
@@ -198,15 +224,18 @@ function buildPageItems(lang: Lang): SiteSearchItem[] {
   const busStops = busStopLabels(lang);
   const fallback = String(t.site.tagline);
   const pages: Array<[string, string, string, unknown[]?]> = [
-    ["/", t.site.name, t.site.tagline, [t.nav.home]],
+    ["/", t.site.name, visitor[lang].intro, [t.nav.home, visitor[lang].guide]],
     ["/history", t.nav.history, t.history?.lead ?? fallback],
     ["/routes", routes.indexTitle, routes.indexLead],
-    ["/places", t.nav.places, t.history?.mapLead ?? fallback],
-    ["/stories", t.nav.stories, t.history?.storiesLead ?? fallback],
+    ["/food", visitor[lang].eat, visitor[lang].foodLead,
+      [visitor[lang].food, visitor[lang].breakfast, visitor[lang].cafes, visitor[lang].meals,
+       "храна кафе food eat coffee cafés cafe vegetarian vegan"]],
+    ["/places", t.nav.places, placeLabels[lang].lead, [visitor[lang].discover, placeLabels[lang].title, visitor[lang].map]],
+    ["/stories", t.nav.stories, storyLabels[lang].lead, [storyLabels[lang].title, storyLabels[lang].eyebrow]],
     ["/neighbourhoods", neighbourhoods.indexTitle, neighbourhoods.indexLead],
     ["/mayors", t.mayors.title, t.mayors.lead],
-    ["/people", t.nav.people, t.history?.peopleLead ?? fallback],
-    ["/governance", governanceTitles[lang], t.history?.governanceLead ?? fallback],
+    ["/people", t.nav.people, [t.nav.people, t.mayors.title, t.nav.history].join(" · ")],
+    ["/governance", governanceTitles[lang], [t.mayors.title, t.nav.archive, t.nav.projects].join(" · ")],
     ["/overview", t.nav.overview, t.overview.lead],
     ["/projects", t.nav.projects, t.projects.lead],
     ["/community", t.nav.community, t.community.lead],
@@ -228,6 +257,7 @@ function buildPageItems(lang: Lang): SiteSearchItem[] {
         title: String(title),
         description: String(description),
         href: localizePath(path, lang),
+        titleAliases: path === "/food" ? [...diningQueries[lang], ...diningQueries.en, ...diningQueries.bg] : undefined,
         aliases
       },
       lang
@@ -244,6 +274,30 @@ export function buildSiteSearchIndex(lang: Lang): SiteSearchIndex {
     historyKnowledgePlaces.map((place) => [place.id, localized(place, "name", lang)])
   );
   const items: SiteSearchItem[] = [...buildPageItems(lang)];
+  items.push(makeItem({
+    id: "page:family",
+    kind: "page",
+    title: visitor[lang].family,
+    description: discoveryGroups.family.slice(0, 4).map(id => placeNames.get(id)).join(" · "),
+    href: localizePath("/places?group=family", lang),
+    titleAliases: Object.values(visitor).map(labels => labels.family),
+    aliases: ["family families children kids деца семейство семейства"]
+  }, lang));
+
+  for (const stop of foodStops) {
+    const entry = describeFood(stop, lang);
+    const item = makeItem({
+      id: `food:${stop.id}`,
+      kind: "place",
+      title: entry.title,
+      description: entry.text,
+      href: localizePath(entry.path, lang),
+      meta: `${entry.areaLabel} · ${entry.address}`,
+      titleAliases: [entry.name_bg, entry.name_en, romanizeBulgarian(entry.name_bg)],
+      aliases: entry.aliases
+    }, lang);
+    items.push({ ...item, typeLabel: visitor[lang].food });
+  }
 
   for (const route of walkingRoutes) {
     const stopNames = route.stops.map((stop) => placeNames.get(stop.place_id)).filter(Boolean);
@@ -284,9 +338,10 @@ export function buildSiteSearchIndex(lang: Lang): SiteSearchIndex {
           description: localized(place, "summary", lang),
           href: localizePath(`/places/${place.id}`, lang),
           meta: eraLabel,
-          titleAliases: localizedVariants(place, ["name"], lang),
+          titleAliases: [...localizedVariants(place, ["name"], lang), romanizeBulgarian(place.name_bg)],
           aliases: [
-            localizedVariants(place, ["name", "architect", "builder"], lang),
+            romanizeBulgarian(place.name_bg), localizedVariants(place, ["name", "architect", "builder"], lang),
+            sightSearchTerms(place.id, lang),
             localized(place, "summary", lang),
             localized(place, "current_status", lang),
             place.category,
@@ -445,7 +500,7 @@ export function buildSiteSearchIndex(lang: Lang): SiteSearchIndex {
           kind: "event",
           title,
           description: localized(event, "summary", lang),
-          href: `${localizePath("/history", lang)}?q=${encodeURIComponent(title)}#timeline`,
+          href: `${localizePath("/history", lang)}?event=${encodeURIComponent(event.id)}#timeline`,
           meta: date,
           titleAliases: localizedVariants(event, ["title"], lang),
           aliases: [
@@ -469,7 +524,7 @@ export function buildSiteSearchIndex(lang: Lang): SiteSearchIndex {
     "route:first-day-plovdiv",
     "place:place-kapana-q12282547",
     "story:story-roman-philippopolis",
-    "page:mayors"
+    "page:food"
   ];
   const suggestions = suggestionIds
     .map((id) => items.find((item) => item.id === id)?.title)

@@ -44,6 +44,29 @@ afterAll(async () => {
 });
 
 describe("production response compression", () => {
+  it.each(["br", "gzip"])("isolates a client disconnect during a %s write", async encoding => {
+    const request = { method: "GET", headers: { "accept-encoding": encoding } };
+    const response = new http.ServerResponse(request);
+    const disconnected = Object.assign(new Error("write EPIPE"), { code: "EPIPE" });
+    // Simulate a socket that closes after a successful writeHead but before
+    // Node completes the first write. No network timing assumptions needed.
+    response.write = (_chunk, _encoding, done) => {
+      process.nextTick(done, disconnected);
+      return false;
+    };
+    const failure = new Promise(resolve => {
+      response.destroy = error => {
+        resolve(error);
+        return response;
+      };
+    });
+    applyCompression(request, response);
+    response.setHeader("Content-Type", "text/html");
+    response.end("<p>Open Plovdiv</p>".repeat(1024));
+    await expect(failure).resolves.toBe(disconnected);
+    expect(response.getHeader("Content-Encoding")).toBe(encoding);
+  });
+
   it("preserves existing Vary fields on conditional responses", async () => {
     const response = await fetch(`${baseUrl}/conditional`);
 

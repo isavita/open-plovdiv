@@ -1,3 +1,5 @@
+import localPhotos from "./localPhotos.json";
+
 export function commonsImageUrl(url: string, width: number): string {
   const sourcePath = commonsSourcePath(url);
   if (!sourcePath) return url;
@@ -24,9 +26,21 @@ const cityPhotoFiles: Record<string, string> = {
   "BASA-741K-2-124-2-Ivan_Vazov_National_Library,_Plovdiv.JPG": "archive-library-1928"
 };
 
+const guidePhotoFiles: Readonly<Record<string, string>> = localPhotos;
+
 export function placeImageUrl(url: string, width: number): string {
   const source = commonsSourcePath(url);
-  const file = source ? cityPhotoFiles[decodeURIComponent(source.split("/").at(-1)!)] : undefined;
+  if (!source) return url;
+  let name: string;
+  try {
+    name = decodeURIComponent(source.split("/").at(-1)!);
+  } catch {
+    return url;
+  }
+  const photo = guidePhotoFiles[name];
+  if (photo === "story-plovdiv-painters-0" && width > 960) return `/images/plovdiv/${photo}-1881.webp`;
+  if (typeof photo === "string") return `/images/plovdiv/${photo}-${width <= 480 ? 480 : 960}.webp`;
+  const file = cityPhotoFiles[name];
   if (!file) return commonsImageUrl(url, width);
   const large = file === "place-ancient-theatre" || file === "place-nebet-tepe";
   const size = width <= 480 ? 480 : width <= 768 ? 768 : width > 960 && large ? 1600 : 960;

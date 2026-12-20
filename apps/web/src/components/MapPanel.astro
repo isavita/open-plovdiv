@@ -1,0 +1,9 @@
+---
+import { visitor } from "@i18n/visitor";
+import type { Lang } from "@i18n/ui";
+const { lang, id, title } = Astro.props as { lang: Lang; id: string; title: string };
+const v = visitor[lang];
+---
+<aside class="explorer-map" id={id + "-section"} data-map-panel aria-label={title} hidden>
+  <div id={id} aria-label={title} data-map-canvas data-title={title} data-fit={v.fit} data-details={v.details} data-directions={v.directions}></div>
+</aside>

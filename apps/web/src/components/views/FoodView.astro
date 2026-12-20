@@ -1,0 +1,131 @@
+---
+import Layout from "@layouts/Layout.astro";
+import GuideIcon from "@components/GuideIcon.astro";
+import SaveButton from "@components/SaveButton.astro";
+import LinkIcon from "@components/LinkIcon.astro";
+import MapPanel from "@components/MapPanel.astro";
+import ExplorerActions from "@components/ExplorerActions.astro";
+import { visitorGuide } from "@lib/visitorGuide";
+import { visitor } from "@i18n/visitor";
+import { field, localeForLang, localizePath, ui, type Lang } from "@i18n/utils";
+import { foodStops, foodAreas, foodTags, describeFood, foodIcon } from "@lib/food";
+import { walkingDirections } from "@lib/geo";
+import { historyKnowledgePlaces } from "@lib/data";
+import { normalizeSearchText } from "@lib/searchCore";
+
+const { lang } = Astro.props as { lang: Lang };
+const v = visitor[lang];
+const locale = localeForLang(lang);
+const entries = foodStops.map(stop => describeFood(stop, lang));
+const formatDate = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
+const origins = historyKnowledgePlaces.flatMap(place => place.coordinates ? [{
+  id: place.id, lat: place.coordinates.lat, lng: place.coordinates.lng, name: field(place, "name", lang)
+}] : []);
+const path = (url: string) => localizePath(url, lang);
+const pins = entries.map(entry => ({
+  ...entry.coordinates, id: entry.id, name: entry.title, subtitle: entry.address,
+  href: "#" + entry.id, icon: foodIcon(entry.tags[0]), area: entry.area, tags: entry.tags,
+  search: normalizeSearchText([entry.title, entry.text, ...entry.aliases].join(" "))
+}));
+const config = { locale, origins, pins };
+---
+
+<Layout lang={lang} path="/food" title={v.eat + " · " + visitorGuide(lang).city} description={v.foodLead}
+  image="/images/plovdiv/table-1220.webp" imageAlt={v.food}>
+  <link slot="preload" rel="preload" as="image" media="(max-width: 760px)" type="image/avif"
+    href="/images/plovdiv/table-mobile.avif" fetchpriority="high" />
+  <header class="food-intro">
+    <div class="container">
+      <picture>
+        <source media="(max-width: 760px)" type="image/avif" srcset="/images/plovdiv/table-mobile.avif" />
+        <img src="/images/plovdiv/table-800.webp" srcset="/images/plovdiv/table-800.webp 800w, /images/plovdiv/table-1220.webp 1220w, /images/plovdiv/table-1660.webp 1660w" sizes="(max-width: 640px) 330px, 780px" width="800" height="320" decoding="async" alt="" fetchpriority="high" />
+      </picture>
+      <div>
+        <p class="guide-kicker"><GuideIcon name="food" />{v.food === v.eat ? v.guide : v.food}</p>
+        <h1>{v.eat}</h1>
+        <p>{v.foodLead}</p>
+      </div>
+    </div>
+  </header>
+  <section class="container explorer food-guide" id="food-guide" aria-label={v.eat}>
+    <div class="explorer-tools">
+      <div class="explorer-controls">
+        <label class="explorer-search">
+          <GuideIcon name="search" />
+          <input id="food-search" type="search" placeholder={v.foodSearch} aria-label={v.foodSearch} autocomplete="off" />
+        </label>
+        <select id="food-area" aria-label={v.allAreas}>
+          <option value="">{v.allAreas}</option>
+          {foodAreas.map(area => <option value={area}>{v[area]}</option>)}
+        </select>
+        <ExplorerActions lang={lang} id="food-map" />
+      </div>
+      <div class="guide-chips" role="group" aria-label={v.food}>
+        <button type="button" data-tag="" aria-pressed="true">{v.all}</button>
+        {foodTags.map(tag => <button type="button" data-tag={tag} aria-pressed="false">{v[tag]}</button>)}
+      </div>
+    </div>
+
+    <div class="explorer-info">
+      <span role="status">{v.results} <strong id="food-count">{entries.length}</strong></span>
+      <span id="food-origin" hidden>{v.from} <a>{v.details}</a></span>
+      <span data-location-status role="status"></span>
+      <span data-straight hidden>{v.straight}</span>
+      <button type="button" class="explorer-reset" id="food-reset" hidden><GuideIcon name="close" />{v.reset}</button>
+    </div>
+
+    <div class="explorer-body">
+      <MapPanel lang={lang} id="food-map" title={v.food} />
+      <div class="food-cards" id="food-list">
+        {entries.map(entry => (
+          <article id={entry.id} class="food-card" tabindex="-1">
+            <header>
+              <span class:list={["food-icon", "food-icon-" + foodIcon(entry.tags[0])]}><GuideIcon name={foodIcon(entry.tags[0])} /></span>
+              <div>
+                <small>{entry.areaLabel}</small>
+                <h2><a href={`#${entry.id}`}>{entry.title}</a></h2>
+              </div>
+              <SaveButton lang={lang} path={entry.path} title={entry.title} />
+            </header>
+            <div class="food-location">
+              <button type="button" data-show-on-map={entry.id} title={v.showMap} aria-label={`${v.showMap} · ${entry.address}`}>
+                <GuideIcon name="pin" />{entry.address}
+              </button>
+              <span class="guide-fallback">{entry.address}</span>
+              <strong data-distance hidden></strong>
+            </div>
+            {lang !== "bg" && <span class="food-cyrillic" lang="bg">{entry.name_bg !== entry.title && entry.name_bg + " · "}{entry.address_bg}</span>}
+            <p>{entry.text}</p>
+            <div class="food-card-actions">
+              <a href={walkingDirections(entry.coordinates)} class="food-directions" target="_blank" rel="noreferrer"><GuideIcon name="directions" />{v.directions}</a>
+              <a href={entry.menu_url ?? entry.source_url} target="_blank" rel="noreferrer">{entry.menu_url ? v.menu : v.details}<LinkIcon direction="up-right" /></a>
+            </div>
+          </article>
+        ))}
+        <p class="explorer-empty" id="food-empty" hidden>{v.noResults}</p>
+      </div>
+    </div>
+    <div class="explorer-notes">
+      <p>{v.foodNote}</p>
+      <details>
+        <summary>{ui[lang].footer.sources}</summary>
+        <ul>
+          {entries.map(entry => (
+            <li>
+              <a href={entry.source_url} target="_blank" rel="noreferrer">{entry.title}</a>
+              {entry.source_url !== entry.coordinate_source && <> · <a href={entry.coordinate_source} target="_blank" rel="noreferrer">OpenStreetMap</a></>}
+              {` · ${v.verified} ${formatDate.format(new Date(entry.checked_at))}`}
+            </li>
+          ))}
+        </ul>
+      </details>
+      <a class="visitor-text-link" href={path("/places")}>{v.discover} <LinkIcon direction="right" /></a>
+    </div>
+  </section>
+
+  <script type="application/json" id="food-config" set:html={JSON.stringify(config).replaceAll("<", "\\u003c")} />
+  <script>
+    import { initFoodGuide } from "@lib/foodGuide";
+    initFoodGuide();
+  </script>
+</Layout>

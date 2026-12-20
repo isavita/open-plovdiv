@@ -16,6 +16,12 @@ execFileSync(process.execPath, ["scripts/normalize/generate_history_knowledge.mj
 
 const datasets = [
   {
+    label: "food stops",
+    dataPath: "data/curated/food-stops.json",
+    schemaPath: "data/schemas/food-stop.schema.json",
+    minRecords: 1
+  },
+  {
     label: "projects",
     dataPath: "data/curated/projects.json",
     schemaPath: "data/schemas/project.schema.json",

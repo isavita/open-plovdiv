@@ -1,4 +1,4 @@
-import { Writable } from "node:stream";
+import { pipeline, Writable } from "node:stream";
 import { constants as zlibConstants, createBrotliCompress, createGzip } from "node:zlib";
 
 // Keep the threshold small enough to cover the document and stylesheet payloads
@@ -166,18 +166,23 @@ export function applyCompression(req, response, { beforeCommit } = {}) {
           }
         });
 
-        activeCompressor.on("error", (error) => {
-          if (!response.destroyed) response.destroy(error);
-        });
         // Static files are piped directly into ServerResponse by Astro's Node
         // adapter. Relay compressor backpressure so a large HTML document does
         // not leave that source waiting for a drain event that only the
         // compressor can produce.
         activeCompressor.on("drain", () => response.emit("drain"));
         response.once("close", () => {
-          if (!activeCompressor.destroyed) activeCompressor.destroy();
+          if (!response.writableFinished) {
+            activeCompressor.destroy();
+            sink.destroy();
+          }
         });
-        activeCompressor.pipe(sink);
+        // A cancelled page load can fail an in-flight socket write. The
+        // Writable emits that error independently of the compressor. Handle
+        // both ends and release any pending backpressure for this response.
+        pipeline(activeCompressor, sink, (error) => {
+          if (error && !response.destroyed) response.destroy(error);
+        });
       }
     }
 

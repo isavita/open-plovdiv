@@ -1,7 +1,9 @@
 ---
 import { withZhLocale } from "@i18n/zhUiTranslations";
 import LinkIcon from "@components/LinkIcon.astro";
+import GuideIcon from "@components/GuideIcon.astro";
 import Layout from "@layouts/Layout.astro";
+import { placeLabels } from "@i18n/discoveryLabels";
 import SectionNav from "@components/SectionNav.astro";
 import { roleLabels, ui, type Lang } from "@i18n/ui";
 import { localeForLang } from "@i18n/utils";
@@ -12,7 +14,7 @@ import {
   type KnowledgePerson
 } from "@lib/data";
 import { commonsImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
-import { featuredPortraitDerivative } from "@lib/featuredPortraits";
+import { featuredPortraitDerivative, portraitThumbnail, resizedLabel } from "@lib/featuredPortraits";
 import { bustGlyph, sectionMotifs } from "@lib/motifs";
 import { siteSearchUi } from "@lib/siteSearchI18n";
 import { peopleCatalogMessages } from "@lib/peopleCatalogMessages";
@@ -29,7 +31,7 @@ const labels = (withZhLocale({
     title: "Хората на Пловдив",
     eyebrow: "Личности и връзки",
     lead:
-      "Каталог на личностите в Open Plovdiv: всички кметове и подбрани забележителни пловдивчани, свързани със събития, роли и източници.",
+      "Чие е името на табелата пред вас? Потърсете го на кирилица или латиница и се запознайте с художниците, музикантите и кметовете на Пловдив.",
     people: "хора",
     roles: "роли",
     links: "връзки",
@@ -74,7 +76,7 @@ const labels = (withZhLocale({
     title: "People of Plovdiv",
     eyebrow: "People and connections",
     lead:
-      "A catalogue of people in Open Plovdiv: all mayors and a selection of notable Plovdivians, linked to events, roles and sources.",
+      "Whose name did you spot on a street sign? Search in Cyrillic or Latin letters to meet Plovdiv’s artists, musicians and mayors.",
     people: "people",
     roles: "roles",
     links: "links",
@@ -119,7 +121,7 @@ const labels = (withZhLocale({
     title: "Persönlichkeiten von Plovdiv",
     eyebrow: "Personen und Verbindungen",
     lead:
-      "Ein Katalog der Personen in Open Plovdiv: alle Bürgermeister und eine Auswahl bemerkenswerter Plovdiver, verknüpft mit Ereignissen, Rollen und Quellen.",
+      "Wessen Namen haben Sie auf einem Straßenschild entdeckt? Suchen Sie in kyrillischer oder lateinischer Schrift nach den Künstlern, Musikern und Bürgermeistern von Plovdiv.",
     people: "Personen",
     roles: "Rollen",
     links: "Verbindungen",
@@ -164,7 +166,7 @@ const labels = (withZhLocale({
     title: "Personnalités de Plovdiv",
     eyebrow: "Personnalités et liens",
     lead:
-      "Un catalogue des personnalités d'Open Plovdiv : tous les maires et une sélection de figures notables de Plovdiv, reliées à des événements, des fonctions et des sources.",
+      "Vous avez repéré un nom sur une plaque de rue ? Saisissez-le en alphabet cyrillique ou latin pour découvrir les artistes, musiciens et maires de Plovdiv.",
     people: "personnalités",
     roles: "fonctions",
     links: "liens",
@@ -209,7 +211,7 @@ const labels = (withZhLocale({
     title: "Personalità di Plovdiv",
     eyebrow: "Personalità e legami",
     lead:
-      "Un catalogo delle personalità di Open Plovdiv: tutti i sindaci e una selezione di figure di rilievo di Plovdiv, collegate a eventi, cariche e fonti.",
+      "Hai notato un nome sulla targa di una via? Cercalo in cirillico o in caratteri latini per conoscere gli artisti, i musicisti e i sindaci di Plovdiv.",
     people: "personalità",
     roles: "cariche",
     links: "legami",
@@ -254,7 +256,7 @@ const labels = (withZhLocale({
     title: "Plovdiv'in kişileri",
     eyebrow: "Kişiler ve bağlar",
     lead:
-      "Open Plovdiv'deki kişilerin bir kataloğu: tüm belediye başkanları ve Plovdiv'in seçkin figürlerinden bir seçki; etkinliklere, görevlere ve kaynaklara bağlı.",
+      "Sokak tabelasındaki isim kime ait? Filibe’nin sanatçılarını, müzisyenlerini ve belediye başkanlarını Kiril ya da Latin harfleriyle arayın.",
     people: "kişi",
     roles: "görev",
     links: "bağ",
@@ -299,7 +301,7 @@ const labels = (withZhLocale({
     title: "Las personas de Plovdiv",
     eyebrow: "Personas y conexiones",
     lead:
-      "Un catálogo de las personas de Open Plovdiv: todos los alcaldes y una selección de figuras destacadas de Plovdiv, vinculadas a eventos, cargos y fuentes.",
+      "¿Has visto un nombre en la placa de una calle? Búscalo en cirílico o en alfabeto latino para conocer a los artistas, músicos y alcaldes de Plovdiv.",
     people: "personas",
     roles: "cargos",
     links: "vínculos",
@@ -344,7 +346,7 @@ const labels = (withZhLocale({
     title: "Τα πρόσωπα του Plovdiv",
     eyebrow: "Πρόσωπα και συνδέσεις",
     lead:
-      "Ένας κατάλογος των προσώπων του Open Plovdiv: όλοι οι δήμαρχοι και μια επιλογή αξιόλογων προσωπικοτήτων του Plovdiv, συνδεδεμένων με γεγονότα, αξιώματα και πηγές.",
+      "Ποιο όνομα είδατε σε μια πινακίδα δρόμου; Αναζητήστε το με κυριλλικά ή λατινικά γράμματα και γνωρίστε καλλιτέχνες, μουσικούς και δημάρχους του Πλόβντιβ.",
     people: "πρόσωπα",
     roles: "αξιώματα",
     links: "δεσμοί",
@@ -389,7 +391,7 @@ const labels = (withZhLocale({
     title: "Plovdivの人物",
     eyebrow: "人物とつながり",
     lead:
-      "Open Plovdivに収録された人物カタログです。すべての市長と、Plovdivに関わる主な人物を、出来事、役割、出典と結びます。",
+      "通りの標識に書かれた名前は誰のものでしょう。キリル文字でもローマ字でも、プロヴディフの芸術家や音楽家、市長の名前を検索できます。",
     people: "人物",
     roles: "役割",
     links: "つながり",
@@ -434,7 +436,7 @@ const labels = (withZhLocale({
     title: "Mga Tao ng Plovdiv",
     eyebrow: "Mga tao at koneksyon",
     lead:
-      "Isang katalogo ng mga tao sa Open Plovdiv: lahat ng alkalde at mga piling kilalang Plovdivian, na nakaugnay sa mga pangyayari, tungkulin at pinagmulan.",
+      "Kaninong pangalan ang nakita mo sa karatula ng kalye? Hanapin ito gamit ang mga titik na Cyrillic o Latin at kilalanin ang mga artista, musikero at alkalde ng Plovdiv.",
     people: "mga tao",
     roles: "tungkulin",
     links: "koneksyon",
@@ -479,7 +481,7 @@ const labels = (withZhLocale({
     title: "Люди Пловдива",
     eyebrow: "Особи та зв'язки",
     lead:
-      "Каталог осіб Open Plovdiv: усі мери та добірка визначних пловдивчан, пов'язаних із подіями, ролями та джерелами.",
+      "Чиє ім’я ви побачили на вуличній табличці? Введіть його кирилицею або латинкою й познайомтеся з митцями, музикантами та міськими головами Пловдива.",
     people: "особи",
     roles: "ролі",
     links: "зв'язки",
@@ -524,7 +526,7 @@ const labels = (withZhLocale({
     title: "Люди Пловдива",
     eyebrow: "Личности и связи",
     lead:
-      "Каталог личностей Open Plovdiv: все мэры и подборка выдающихся пловдивчан, связанных с событиями, ролями и источниками.",
+      "Чьё имя вы увидели на уличной табличке? Введите его кириллицей или латиницей и познакомьтесь с художниками, музыкантами и мэрами Пловдива.",
     people: "люди",
     roles: "роли",
     links: "связи",
@@ -569,7 +571,7 @@ const labels = (withZhLocale({
     title: "Ludzie Plovdivu",
     eyebrow: "Postacie i powiązania",
     lead:
-      "Katalog postaci Open Plovdiv: wszyscy burmistrzowie i wybór wybitnych mieszkańców Plovdivu, powiązanych z wydarzeniami, rolami i źródłami.",
+      "Czyje nazwisko widnieje na tabliczce z nazwą ulicy? Wpisz je cyrylicą lub alfabetem łacińskim i poznaj artystów, muzyków oraz burmistrzów Płowdiwu.",
     people: "ludzie",
     roles: "role",
     links: "powiązania",
@@ -614,7 +616,7 @@ const labels = (withZhLocale({
     title: "Pessoas de Plovdiv",
     eyebrow: "Pessoas e ligações",
     lead:
-      "Um catálogo de pessoas em Open Plovdiv: todos os presidentes de câmara e uma seleção de plovdivianos notáveis, ligados a eventos, funções e fontes.",
+      "Viu um nome numa placa de rua? Pesquise em alfabeto cirílico ou latino e conheça artistas, músicos e presidentes da câmara de Plovdiv.",
     people: "pessoas",
     roles: "funções",
     links: "links",
@@ -956,85 +958,71 @@ const editorialLabels = (withZhLocale({
   bg: {
     featuredNav: "Личности",
     featuredTitle: "Лица, които разказват града",
-    featuredLead: "Разпознаваеми пловдивчани от културата, спорта, науката и обществения живот — с проверени портрети и профили.",
     imageSource: "Източник на снимката"
   },
   en: {
     featuredNav: "Featured",
     featuredTitle: "Faces that tell the city’s story",
-    featuredLead: "Recognisable Plovdivians from culture, sport, science and public life — with verified portraits and profiles.",
     imageSource: "Image source"
   },
   de: {
     featuredNav: "Porträts",
     featuredTitle: "Gesichter, die die Stadt erzählen",
-    featuredLead: "Bekannte Plovdiver aus Kultur, Sport, Wissenschaft und öffentlichem Leben — mit geprüften Porträts und Profilen.",
     imageSource: "Bildquelle"
   },
   fr: {
     featuredNav: "Portraits",
     featuredTitle: "Des visages qui racontent la ville",
-    featuredLead: "Des Plovdiviens connus de la culture, du sport, des sciences et de la vie publique — avec portraits et profils vérifiés.",
     imageSource: "Source de l’image"
   },
   it: {
     featuredNav: "Ritratti",
     featuredTitle: "Volti che raccontano la città",
-    featuredLead: "Plovdiviani noti della cultura, dello sport, della scienza e della vita pubblica — con ritratti e profili verificati.",
     imageSource: "Fonte dell’immagine"
   },
   tr: {
     featuredNav: "Portreler",
     featuredTitle: "Şehrin hikâyesini anlatan yüzler",
-    featuredLead: "Kültür, spor, bilim ve kamusal yaşamdan tanınmış Filibeliler — doğrulanmış portreler ve profillerle.",
     imageSource: "Görsel kaynağı"
   },
   es: {
     featuredNav: "Retratos",
     featuredTitle: "Rostros que cuentan la ciudad",
-    featuredLead: "Personas conocidas de Plovdiv en la cultura, el deporte, la ciencia y la vida pública — con retratos y perfiles verificados.",
     imageSource: "Fuente de la imagen"
   },
   el: {
     featuredNav: "Πρόσωπα",
     featuredTitle: "Πρόσωπα που αφηγούνται την πόλη",
-    featuredLead: "Αναγνωρίσιμοι άνθρωποι του Πλόβντιβ από τον πολιτισμό, τον αθλητισμό, την επιστήμη και τη δημόσια ζωή — με επαληθευμένα πορτρέτα και προφίλ.",
     imageSource: "Πηγή εικόνας"
   },
   ja: {
     featuredNav: "人物",
     featuredTitle: "街の物語を伝える顔",
-    featuredLead: "文化、スポーツ、科学、公共の分野で知られるプロヴディフゆかりの人物を、確認済みの肖像とプロフィールで紹介します。",
     imageSource: "画像出典"
   },
   tl: {
     featuredNav: "Mga Tampok",
     featuredTitle: "Mga mukhang nagsasalaysay ng lungsod",
-    featuredLead: "Mga kilalang taga-Plovdiv mula sa kultura, isports, agham at buhay-publiko — may beripikadong larawan at profile.",
     imageSource: "Pinagmulan ng larawan"
   },
   uk: {
     featuredNav: "Постаті",
     featuredTitle: "Обличчя, що розповідають історію міста",
-    featuredLead: "Відомі пловдивці зі сфер культури, спорту, науки та громадського життя — з перевіреними портретами й профілями.",
     imageSource: "Джерело зображення"
   },
   ru: {
     featuredNav: "Личности",
     featuredTitle: "Лица, рассказывающие историю города",
-    featuredLead: "Известные пловдивцы из культуры, спорта, науки и общественной жизни — с проверенными портретами и профилями.",
     imageSource: "Источник изображения"
   },
   pl: {
     featuredNav: "Postacie",
     featuredTitle: "Twarze, które opowiadają historię miasta",
-    featuredLead: "Znani mieszkańcy Plovdivu z kultury, sportu, nauki i życia publicznego — ze zweryfikowanymi portretami i profilami.",
     imageSource: "Źródło zdjęcia"
   }
 , pt: {
     featuredNav: "Destaque",
     featuredTitle: "Rostos que contam a história da cidade",
-    featuredLead: "Figuras de Plovdiv conhecidas na cultura, no desporto, na ciência e na vida pública — com retratos e perfis verificados.",
     imageSource: "Fonte da imagem"
   }}) satisfies Record<Lang, Record<string, string>>)[lang];
 
@@ -1347,13 +1335,6 @@ const featuredPortraitIds = [
 const featuredPeople = featuredPortraitIds
   .map((id) => personById.get(id))
   .filter((person): person is KnowledgePerson => Boolean(person?.image));
-const resizedLabel: Record<Lang, string> = {
-  bg: "преоразмерено", en: "resized", de: "verkleinert", fr: "redimensionnée",
-  it: "ridimensionata", tr: "yeniden boyutlandırıldı", es: "redimensionada",
-  el: "αλλαγή μεγέθους", ja: "サイズ変更", zh: "已调整大小", tl: "binago ang laki",
-  uk: "розмір змінено", ru: "размер изменён", pl: "zmieniono rozmiar", pt: "redimensionada"
-};
-
 const personIndex = people.map((person) => ({
   id: person.id,
   year: personReferenceYear(person),
@@ -1560,9 +1541,7 @@ const nodeConfig = {
       <div class="container">
         <div class="section-head people-featured-head">
           <div>
-            <p class="eyebrow">{labels.eyebrow}</p>
             <h2>{editorialLabels.featuredTitle}</h2>
-            <p class="meta">{editorialLabels.featuredLead}</p>
           </div>
         </div>
         <div class="featured-people" id="featured-people" aria-label={editorialLabels.featuredTitle}>
@@ -1581,15 +1560,18 @@ const nodeConfig = {
             return (
               <article class={`featured-person people-group-${group}`}>
                 <a class="featured-person-media" href={`${languagePrefix}/people/${person.id}`}>
-                  <img
-                    src={source500}
-                    srcset={derivative || isCommonsUploadImageUrl(person.image!) ? `${source330} 330w, ${source500} 500w` : undefined}
-                    sizes="(max-width: 760px) min(76vw, 282px), (max-width: 1100px) 33vw, 25vw"
-                    alt={localized(person, "name")}
-                    loading={index === 0 ? "eager" : "lazy"}
-                    fetchpriority={index === 0 ? undefined : "low"}
-                    decoding="async"
-                  />
+                  <picture>
+                    {derivative && <source type="image/avif" srcset={derivative.avif} />}
+                    <img
+                      src={source500}
+                      srcset={derivative || isCommonsUploadImageUrl(person.image!) ? `${source330} 330w, ${source500} 500w` : undefined}
+                      sizes="(max-width: 760px) min(76vw, 282px), (max-width: 1100px) 33vw, 25vw"
+                      alt={localized(person, "name")}
+                      loading={index === 0 ? "eager" : "lazy"}
+                      fetchpriority={index === 0 ? "high" : "low"}
+                      decoding="async"
+                    />
+                  </picture>
                   <span class="featured-person-group">{groupLabels[group]}</span>
                 </a>
                 <div class="featured-person-copy">
@@ -1602,7 +1584,7 @@ const nodeConfig = {
                         {media.image_credit && <>{media.image_credit} · </>}
                         <a href={media.image_page_url} target="_blank" rel="noreferrer">{editorialLabels.imageSource}</a>
                         {media.image_license && <> · {media.image_license_url ? <a href={media.image_license_url} target="_blank" rel="noreferrer">{media.image_license}</a> : media.image_license}</>}
-                        {` · ${resizedLabel[lang]} · WebP`}
+                        {` · ${resizedLabel[lang]} · AVIF / WebP`}
                       </span>
                     ) : media.image_page_url && (
                       <a
@@ -1610,7 +1592,7 @@ const nodeConfig = {
                         href={media.image_page_url}
                         target="_blank"
                         rel="noreferrer"
-                        aria-label={`${editorialLabels.imageSource}: ${localized(person, "name")}`}
+                        aria-label={`${media.image_license ?? editorialLabels.imageSource} · ${localized(person, "name")}`}
                       >
                         {media.image_license ?? editorialLabels.imageSource} <LinkIcon direction="up-right" />
                       </a>
@@ -1650,7 +1632,7 @@ const nodeConfig = {
               <div class="relationship-preview-people">
                 <a class="relationship-preview-person" href={`${languagePrefix}/people/${from.id}`}>
                   {from.image ? (
-                    <img src={commonsImageUrl(from.image, 330)} alt="" loading="lazy" decoding="async" />
+                    <img src={portraitThumbnail(from.id, from.image)} alt="" loading="lazy" decoding="async" />
                   ) : (
                     <span class={`relationship-preview-fallback people-group-${fromGroup}`} aria-hidden="true" set:html={bustGlyph} />
                   )}
@@ -1662,7 +1644,7 @@ const nodeConfig = {
                 </div>
                 <a class="relationship-preview-person" href={`${languagePrefix}/people/${to.id}`}>
                   {to.image ? (
-                    <img src={commonsImageUrl(to.image, 330)} alt="" loading="lazy" decoding="async" />
+                    <img src={portraitThumbnail(to.id, to.image)} alt="" loading="lazy" decoding="async" />
                   ) : (
                     <span class={`relationship-preview-fallback people-group-${toGroup}`} aria-hidden="true" set:html={bustGlyph} />
                   )}
@@ -1755,7 +1737,7 @@ const nodeConfig = {
 
       <div id="people-catalog-controls" class="people-catalog-controls">
         <noscript><p class="meta">{catalogMessages.noJavaScript}</p></noscript>
-        <div class="map-legend people-legend" role="group" aria-label={legendLabel}>
+        <div class="map-legend people-legend" tabindex="0" role="group" aria-label={legendLabel}>
           {groupLegend.map((item) => (
             <button
               type="button"
@@ -1810,13 +1792,13 @@ const nodeConfig = {
         </div>
 
         <div class="results-bar">
-          <p id="people-count" class="meta">{personIndex.length} {labels.people}</p>
+          <p id="people-count" class="meta" role="status">{personIndex.length} {labels.people}</p>
           <button type="button" id="people-reset" class="link-button" hidden disabled>{labels.reset}</button>
         </div>
       </div>
 
       <p id="people-load-error" class="error" role="status" hidden></p>
-      <div class="person-grid" id="people-list" aria-live="polite">
+      <div class="person-grid" id="people-list">
         {people.map((person) => {
           const group = roleGroups[person.roles?.[0] ?? ""] ?? "civic";
           return (
@@ -1833,13 +1815,16 @@ const nodeConfig = {
           );
         })}
       </div>
+      <button type="button" id="people-load-more" class="guide-action outline" aria-controls="people-list" hidden>
+        {placeLabels[lang].loadMore} <span></span> <GuideIcon name="down" />
+      </button>
       <p id="people-empty" class="empty" hidden>{labels.noResults}</p>
     </div>
   </section>
 
   <script type="application/json" id="people-config" set:html={JSON.stringify(nodeConfig)}></script>
   <script>
-    import { commonsImageUrl } from "@lib/commons";
+    import { portraitThumbnail } from "@lib/featuredPortraits";
     import { matchesSearchText } from "@lib/searchCore";
 
     const config = JSON.parse(document.getElementById("people-config")?.textContent ?? "{}");
@@ -1852,6 +1837,8 @@ const nodeConfig = {
     const empty = document.querySelector<HTMLElement>("#people-empty")!;
     const loadError = document.querySelector<HTMLElement>("#people-load-error")!;
     const list = document.querySelector<HTMLElement>("#people-list")!;
+    const more = document.querySelector<HTMLButtonElement>("#people-load-more")!;
+    const batch = 12;
     const relationshipList = document.querySelector<HTMLElement>("#people-relationship-list")!;
     const relationshipCount = document.querySelector<HTMLElement>("#people-relationship-count");
     let cards: any[] = [];
@@ -1965,6 +1952,7 @@ const nodeConfig = {
             id: person.id,
             search: [
               localizedPerson(person, "name"),
+              ...(person.aliases ?? []),
               localizedPerson(person, "summary"),
               lifeLabel(person),
               ...(person.roles ?? []).map(roleLabel),
@@ -2105,7 +2093,7 @@ const nodeConfig = {
       const prefix = config.lang === "bg" ? "" : `/${config.lang}`;
       const profileHref = `${prefix}/people/${encodeURIComponent(card.id)}`;
       const avatar = card.avatar
-        ? `<img class="person-avatar" src="${escapePeopleHtml(commonsImageUrl(card.avatar, 330))}" alt="${escapePeopleHtml(card.name)}" loading="lazy" decoding="async" crossorigin="anonymous" referrerpolicy="no-referrer" />`
+        ? `<img class="person-avatar" src="${escapePeopleHtml(portraitThumbnail(card.id, card.avatar))}" alt="${escapePeopleHtml(card.name)}" loading="lazy" decoding="async" crossorigin="anonymous" referrerpolicy="no-referrer" />`
         : `<span class="person-avatar person-avatar-fallback bust-fallback" aria-hidden="true">${config.bustGlyph ?? ""}<span class="bust-mono">${escapePeopleHtml(card.initials)}</span></span>`;
       const roles = Array.isArray(card.roles)
         ? `<div class="tag-row">${card.roles.map((role: string) => `<span>${escapePeopleHtml(role)}</span>`).join("")}</div>`
@@ -2156,9 +2144,22 @@ const nodeConfig = {
       );
     }
 
+    // Keep the full server-rendered index for readers without JavaScript or
+    // a catalogue connection. Enhance it in batches when the data arrives.
+    let visibleCards: typeof cards = [];
+    function appendPeople() {
+      const start = list.childElementCount;
+      list.insertAdjacentHTML("beforeend", visibleCards.slice(start, start + batch).map(renderPersonCard).join(""));
+      more.hidden = list.childElementCount >= visibleCards.length;
+      more.querySelector("span")!.textContent = list.childElementCount + " / " + visibleCards.length;
+      if (start) list.children[start]?.querySelector("h3 a")?.focus();
+    }
+    more.addEventListener("click", appendPeople);
+
     function applyPeopleFilters() {
-      const visibleCards = cards.filter(matches);
-      list.innerHTML = visibleCards.map(renderPersonCard).join("");
+      visibleCards = cards.filter(matches);
+      list.replaceChildren();
+      appendPeople();
 
       count.textContent =
         visibleCards.length === cards.length
@@ -2389,7 +2390,7 @@ const nodeConfig = {
               group: config.roleGroups?.[p.roles?.[0]] ?? "civic",
               degree: deg,
               year,
-              image: p.image ? commonsImageUrl(p.image, 330) : "",
+              image: p.image ? portraitThumbnail(p.id, p.image) : "",
               important: deg >= 3 || p.image ? 1 : 0
             }
           };
@@ -2476,7 +2477,7 @@ const nodeConfig = {
         .join("");
       const prefix = config.lang === "bg" ? "" : `/${config.lang}`;
       const portrait = person?.image
-        ? `<img class="graph-detail-portrait" src="${escapePeopleHtml(commonsImageUrl(person.image, 330))}" alt="" crossorigin="anonymous" referrerpolicy="no-referrer" />`
+        ? `<img class="graph-detail-portrait" src="${escapePeopleHtml(portraitThumbnail(person.id, person.image))}" alt="" crossorigin="anonymous" referrerpolicy="no-referrer" />`
         : "";
       const roleRow = roles.length
         ? `<p class="graph-detail-roles"><span class="graph-detail-key">${escapePeopleHtml(config.graph.roles)}</span> ${escapePeopleHtml(roles.join(" · "))}</p>`

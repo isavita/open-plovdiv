@@ -627,23 +627,23 @@ img {
   color: var(--brand);
 }
 
-.theme-toggle .moon {
+.theme-toggle .to-light {
   display: none;
 }
 
-[data-theme="dark"] .theme-toggle .sun {
+[data-theme="dark"] .theme-toggle .to-dark {
   display: none;
 }
 
-[data-theme="dark"] .theme-toggle .moon {
+[data-theme="dark"] .theme-toggle .to-light {
   display: inline;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-toggle .sun {
+  :root:not([data-theme="light"]) .theme-toggle .to-dark {
     display: none;
   }
-  :root:not([data-theme="light"]) .theme-toggle .moon {
+  :root:not([data-theme="light"]) .theme-toggle .to-light {
     display: inline;
   }
 }
@@ -689,7 +689,7 @@ img {
 
 /* ---- Mobile nav ---------------------------------------------------------- */
 
-@media (max-width: 1240px) {
+@media (max-width: 1120px) {
   /* Keep the header actions comfortably touchable after the compact desktop
      breakpoint reduces their visual chrome. */
   .nav-right .icon-btn {
@@ -4083,7 +4083,6 @@ code {
 .archive-card,
 .then-now-card,
 .story-card,
-.person-card,
 .place-card {
   content-visibility: auto;
   contain-intrinsic-size: 320px;
@@ -5342,10 +5341,6 @@ html:lang(ja) .story-detail {
   max-height: 620px;
   object-fit: contain;
   width: 100%;
-}
-
-html:not(.js) .story-artwork [data-story-gallery-image] {
-  display: none;
 }
 
 .story-artwork figcaption {
@@ -7827,7 +7822,7 @@ h3 {
   color: #d2b979;
 }
 
-@media (max-width: 1240px) {
+@media (max-width: 1120px) {
   .nav-more {
     display: none;
   }
@@ -8548,7 +8543,7 @@ h3 {
 }
 
 /* ---- Mobile menu: designed, grouped, clear active state -------------- */
-@media (max-width: 1240px) {
+@media (max-width: 1120px) {
   .site-header[data-open="true"] .nav-links {
     border-radius: 0 0 var(--r-lg) var(--r-lg);
     padding-block: 14px 22px;
@@ -10102,7 +10097,7 @@ body::before {
   display: none;
 }
 
-@media (max-width: 1240px) {
+@media (max-width: 1120px) {
   .site-header[data-open="true"] .nav-links {
     border-radius: 0;
     padding-block: 18px calc(96px + env(safe-area-inset-bottom));

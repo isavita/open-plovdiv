@@ -1,4 +1,5 @@
 import type { Lang } from "../i18n/ui";
+import { romanizeBulgarian } from "./bulgarianTransliteration";
 import {
   historyKnowledgeEvents,
   historyKnowledgePeople,
@@ -22,9 +23,13 @@ export function buildPeopleCatalog(lang: Lang) {
     if (person.source_ids[0]) sourceIds.add(person.source_ids[0]);
     for (const relation of person.relationships) if (relation.source_id) sourceIds.add(relation.source_id);
     for (const id of person.term_events) eventIds.add(id);
+    const name = localized(person, "name", lang);
+    const aliases = new Set([person.name_bg, person.name_en, romanizeBulgarian(person.name_bg)]);
+    aliases.delete(name);
     return {
       id: person.id,
-      name: localized(person, "name", lang),
+      name,
+      aliases: [...aliases],
       summary: localized(person, "summary", lang),
       roles: person.roles,
       birth_year: person.birth_year,

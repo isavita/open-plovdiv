@@ -5,10 +5,27 @@ import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const publicDir = path.join(root, "apps/web/public");
-const markSvg = await readFile(path.join(publicDir, "brand/open-plovdiv-mark.svg"));
-const maskableSvg = await readFile(path.join(publicDir, "brand/open-plovdiv-maskable.svg"));
+const symbol = await readFile(path.join(root, "apps/web/src/components/plovdiv-symbol.svg"), "utf8");
 
-await mkdir(publicDir, { recursive: true });
+// Share the header's original drawing. Keep the maskable version inside
+// the safe circle so launchers can crop to a round or square icon.
+function icon(maskable) {
+  const inset = maskable ? 11 : 5;
+  const size = 64 - 2 * inset;
+  const drawing = symbol.trim().replace("<svg ", `<svg x="${inset}" y="${inset}" width="${size}" height="${size}" `)
+    .replaceAll("currentColor", "#fffdf7");
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Open Plovdiv">
+  <rect width="64" height="64" rx="${maskable ? 0 : 14}" fill="#103938"/>
+  ${drawing}
+</svg>\n`);
+}
+const markSvg = icon(false);
+const maskableSvg = icon(true);
+await mkdir(path.join(publicDir, "brand"), { recursive: true });
+await writeFile(path.join(publicDir, "brand/open-plovdiv-mark.svg"), markSvg);
+await writeFile(path.join(publicDir, "brand/open-plovdiv-maskable.svg"), maskableSvg);
+await writeFile(path.join(publicDir, "favicon.svg"), markSvg);
+await writeFile(path.join(publicDir, "safari-pinned-tab.svg"), symbol.replace(/fill="#[\da-fA-F]+"/g, 'fill="currentColor"'));
 
 async function renderPng(source, size, filename) {
   const output = await sharp(source, { density: 1024 })

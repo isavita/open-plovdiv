@@ -103,7 +103,7 @@ const note = field(project, "note", lang);
       <article>
         <div class="section-head"><h2>{t.project.location}</h2></div>
         <div
-          id="project-map"
+          id="project-map" data-map-canvas
           class="map-canvas mini-map"
           data-lat={project.location.lat}
           data-lng={project.location.lng}
@@ -213,8 +213,8 @@ const note = field(project, "note", lang);
   </section>
 
   <script>
+    import { addCityMap } from "@lib/cityMap";
     import L from "leaflet";
-    import "leaflet/dist/leaflet.css";
 
     const mapElement = document.querySelector<HTMLElement>("#project-map");
     if (mapElement) {
@@ -222,10 +222,7 @@ const note = field(project, "note", lang);
       const lng = Number(mapElement.dataset.lng);
       const color = mapElement.dataset.color ?? "#15657f";
       const map = L.map(mapElement, { scrollWheelZoom: false }).setView([lat, lng], 15);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: "&copy; OpenStreetMap contributors"
-      }).addTo(map);
+      void addCityMap(L, map);
       const icon = L.divIcon({
         className: "",
         html: `<span class="marker-pin" style="--pin:${color}"></span>`,

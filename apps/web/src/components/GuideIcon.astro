@@ -1,0 +1,9 @@
+---
+import { guideIcons } from "@lib/guideIcons";
+
+type Props = { name: keyof typeof guideIcons; class?: string };
+const { name, class: className } = Astro.props;
+---
+<svg class:list={["guide-icon", className]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+  <path d={guideIcons[name]} />
+</svg>

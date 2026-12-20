@@ -1,520 +1,33 @@
 ---
-import { localizeChineseUi } from "@i18n/zhUiTranslations";
 import { withZhLocale } from "@i18n/zhUiTranslations";
 import LinkIcon from "@components/LinkIcon.astro";
-import { mediaAttribution } from "@lib/format";
 import Layout from "@layouts/Layout.astro";
-import { localeForLang, localizePath, ui, type Lang } from "@i18n/utils";
-import { placeImageUrl as commonsImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
-import { placeCategoryPlates, placeFallbackPlate, sectionMotifs } from "@lib/motifs";
-import { fallbackPlaceColor, placeColors } from "@lib/placeCategories";
+import PlaceCard from "@components/PlaceCard.astro";
+import { placeImageUrl } from "@lib/commons";
+import GuideIcon from "@components/GuideIcon.astro";
+import MapPanel from "@components/MapPanel.astro";
+import ExplorerActions from "@components/ExplorerActions.astro";
+import { field, localeForLang, localizePath, ui, type Lang } from "@i18n/utils";
+import { placeLabels } from "@i18n/discoveryLabels";
+import { visitor } from "@i18n/visitor";
+import { romanizeBulgarian } from "@lib/bulgarianTransliteration";
+import { normalizeSearchText } from "@lib/searchCore";
 import { distanceMeters } from "@lib/geo";
 import { formatKm, routeCategoryOrder, routeGeometry, walkingRoutes } from "@lib/routes";
-import { routeCategoryLabels } from "@lib/routeLabels";
-import { sortPlacesForDiscovery } from "@lib/placeDiscovery";
-import { siteSearchUi } from "@lib/siteSearchI18n";
+import { routeCategoryLabels, routeLabels } from "@lib/routeLabels";
+import { discoveryGroups, discoveryKeys, placeIcon, sortPlacesForDiscovery } from "@lib/placeDiscovery";
+import { sightSearchTerms } from "@lib/visitorSights";
 import { thenNowCountByPlace } from "@lib/thenNow";
-import {
-  historicalArchiveItems,
-  historyKnowledgePlaces,
-  thenNowPairs,
-  type KnowledgePlace
-} from "@lib/data";
+import { historicalArchiveItems, historyKnowledgePlaces, thenNowPairs } from "@lib/data";
 
 type Props = { lang: Lang };
 const { lang } = Astro.props;
 const t = ui[lang];
-const searchUi = siteSearchUi[lang];
+const v = visitor[lang];
 const locale = localeForLang(lang);
+const walks = routeLabels(lang);
 
-const labels =
-  localizeChineseUi(lang, (lang === "bg"
-    ? {
-        title: "Места и забележителности",
-        eyebrow: "Градът, разказан чрез своите места",
-        lead:
-          "Открийте Пловдив през улиците, тепетата, античните паметници и живите квартали, които оформят характера на града. Изберете маршрут или разгледайте картата, за да започнете.",
-        places: "места",
-        coordinates: "координати",
-        images: "изображения",
-        events: "събития",
-        thenNow: "тогава/сега",
-        archive: "архив",
-        search: "Търсене",
-        searchPlaceholder: "място, епоха, архитект...",
-        era: "Епоха",
-        category: "Категория",
-        evidence: "Архив",
-        allEras: "Всички епохи",
-        allCategories: "Всички категории",
-        allEvidence: "Всички записи",
-        withThenNow: "с тогава/сега",
-        withArchive: "с архив",
-        visible: "Видими",
-        of: "от",
-        reset: "Изчисти филтрите",
-        noResults: "Няма места за тези филтри.",
-        source: "Източник",
-        status: "Статус",
-        built: "Дата/строеж",
-        architect: "Архитект",
-        builder: "Строител",
-        creator: "Архитект/строител",
-        open: "Отвори",
-        loadMore: "Покажи още"
-      }
-    : lang === "de"
-      ? {
-        title: "Orte und Sehenswürdigkeiten",
-        eyebrow: "Die Stadt, erzählt durch ihre Orte",
-        lead:
-          "Entdecken Sie Plovdiv durch seine Straßen, Hügel, antiken Monumente und lebendigen Viertel. Wählen Sie einen Spaziergang oder beginnen Sie auf der Karte.",
-        places: "Orte",
-        coordinates: "Koordinaten",
-        images: "Bilder",
-        events: "Ereignisse",
-        thenNow: "damals/heute",
-        archive: "Archiv",
-        search: "Suche",
-        searchPlaceholder: "Ort, Epoche, Architekt...",
-        era: "Epoche",
-        category: "Kategorie",
-        evidence: "Archiv",
-        allEras: "Alle Epochen",
-        allCategories: "Alle Kategorien",
-        allEvidence: "Alle Datensätze",
-        withThenNow: "mit damals/heute",
-        withArchive: "mit Archiv",
-        visible: "Sichtbar",
-        of: "von",
-        reset: "Filter zurücksetzen",
-        noResults: "Keine Orte entsprechen diesen Filtern.",
-        source: "Quelle",
-        status: "Status",
-        built: "Bauzeit/Datum",
-        architect: "Architekt",
-        builder: "Bauherr",
-        creator: "Architekt/Bauherr",
-        open: "Öffnen",
-        loadMore: "Mehr anzeigen"
-      }
-      : lang === "fr"
-      ? {
-        title: "Lieux et monuments",
-        eyebrow: "La ville racontée par ses lieux",
-        lead:
-          "Découvrez Plovdiv à travers ses rues, ses collines, ses monuments antiques et ses quartiers vivants. Choisissez une promenade ou commencez par la carte.",
-        places: "lieux",
-        coordinates: "coordonnées",
-        images: "images",
-        events: "événements",
-        thenNow: "avant/après",
-        archive: "archives",
-        search: "Rechercher",
-        searchPlaceholder: "lieu, époque, architecte...",
-        era: "Époque",
-        category: "Catégorie",
-        evidence: "Archives",
-        allEras: "Toutes les époques",
-        allCategories: "Toutes les catégories",
-        allEvidence: "Toutes les fiches",
-        withThenNow: "avec avant/après",
-        withArchive: "avec archives",
-        visible: "Visibles",
-        of: "sur",
-        reset: "Effacer les filtres",
-        noResults: "Aucun lieu ne correspond à ces filtres.",
-        source: "Source",
-        status: "Statut",
-        built: "Construction/date",
-        architect: "Architecte",
-        builder: "Constructeur",
-        creator: "Architecte/constructeur",
-        open: "Ouvrir",
-        loadMore: "Afficher plus"
-      }
-      : lang === "it"
-      ? {
-        title: "Luoghi e monumenti",
-        eyebrow: "La città raccontata dai suoi luoghi",
-        lead:
-          "Scoprite Plovdiv attraverso le sue strade, le colline, i monumenti antichi e i quartieri vivi. Scegliete una passeggiata o iniziate dalla mappa.",
-        places: "luoghi",
-        coordinates: "coordinate",
-        images: "immagini",
-        events: "eventi",
-        thenNow: "prima/dopo",
-        archive: "archivio",
-        search: "Cerca",
-        searchPlaceholder: "luogo, epoca, architetto...",
-        era: "Epoca",
-        category: "Categoria",
-        evidence: "Archivio",
-        allEras: "Tutte le epoche",
-        allCategories: "Tutte le categorie",
-        allEvidence: "Tutte le schede",
-        withThenNow: "con prima/dopo",
-        withArchive: "con archivio",
-        visible: "Visibili",
-        of: "di",
-        reset: "Cancella i filtri",
-        noResults: "Nessun luogo corrisponde a questi filtri.",
-        source: "Fonte",
-        status: "Stato",
-        built: "Costruzione/data",
-        architect: "Architetto",
-        builder: "Costruttore",
-        creator: "Architetto/costruttore",
-        open: "Apri",
-        loadMore: "Mostra altri"
-      }
-      : lang === "tr"
-      ? {
-        title: "Yerler ve anıtlar",
-        eyebrow: "Mekânlarıyla anlatılan şehir",
-        lead:
-          "Plovdiv'i sokakları, tepeleri, antik anıtları ve yaşayan mahalleleri üzerinden keşfedin. Bir yürüyüş seçin veya haritadan başlayın.",
-        places: "yer",
-        coordinates: "koordinat",
-        images: "görsel",
-        events: "etkinlik",
-        thenNow: "önce/sonra",
-        archive: "arşiv",
-        search: "Ara",
-        searchPlaceholder: "yer, dönem, mimar...",
-        era: "Dönem",
-        category: "Kategori",
-        evidence: "Arşiv",
-        allEras: "Tüm dönemler",
-        allCategories: "Tüm kategoriler",
-        allEvidence: "Tüm kayıtlar",
-        withThenNow: "önce/sonra ile",
-        withArchive: "arşiv ile",
-        visible: "Görünür",
-        of: "/",
-        reset: "Filtreleri temizle",
-        noResults: "Bu filtrelere uyan yer yok.",
-        source: "Kaynak",
-        status: "Durum",
-        built: "Yapım/tarih",
-        architect: "Mimar",
-        builder: "Yapımcı",
-        creator: "Mimar/yapımcı",
-        open: "Aç",
-        loadMore: "Daha fazla göster"
-      }
-      : lang === "es"
-      ? {
-        title: "Lugares y monumentos",
-        eyebrow: "La ciudad contada a través de sus lugares",
-        lead:
-          "Descubra Plovdiv a través de sus calles, colinas, monumentos antiguos y barrios vivos. Elija un paseo o empiece por el mapa.",
-        places: "lugares",
-        coordinates: "coordenadas",
-        images: "imágenes",
-        events: "eventos",
-        thenNow: "antes/después",
-        archive: "archivo",
-        search: "Buscar",
-        searchPlaceholder: "lugar, época, arquitecto...",
-        era: "Época",
-        category: "Categoría",
-        evidence: "Archivo",
-        allEras: "Todas las épocas",
-        allCategories: "Todas las categorías",
-        allEvidence: "Todos los registros",
-        withThenNow: "con antes/después",
-        withArchive: "con archivo",
-        visible: "Visibles",
-        of: "de",
-        reset: "Borrar filtros",
-        noResults: "Ningún lugar coincide con estos filtros.",
-        source: "Fuente",
-        status: "Estado",
-        built: "Construcción/fecha",
-        architect: "Arquitecto",
-        builder: "Constructor",
-        creator: "Arquitecto/constructor",
-        open: "Abrir",
-        loadMore: "Mostrar más"
-      }
-      : lang === "el"
-      ? {
-        title: "Τοποθεσίες και μνημεία",
-        eyebrow: "Η πόλη μέσα από τους τόπους της",
-        lead:
-          "Ανακαλύψτε το Πλόβντιβ μέσα από τους δρόμους, τους λόφους, τα αρχαία μνημεία και τις ζωντανές γειτονιές του. Επιλέξτε έναν περίπατο ή ξεκινήστε από τον χάρτη.",
-        places: "τοποθεσίες",
-        coordinates: "συντεταγμένες",
-        images: "εικόνες",
-        events: "γεγονότα",
-        thenNow: "πριν/μετά",
-        archive: "αρχείο",
-        search: "Αναζήτηση",
-        searchPlaceholder: "τόπος, εποχή, αρχιτέκτονας...",
-        era: "Εποχή",
-        category: "Κατηγορία",
-        evidence: "Αρχείο",
-        allEras: "Όλες οι εποχές",
-        allCategories: "Όλες οι κατηγορίες",
-        allEvidence: "Όλες οι καρτέλες",
-        withThenNow: "με πριν/μετά",
-        withArchive: "με αρχείο",
-        visible: "Ορατές",
-        of: "από",
-        reset: "Καθαρισμός φίλτρων",
-        noResults: "Καμία τοποθεσία δεν ταιριάζει με αυτά τα φίλτρα.",
-        source: "Πηγή",
-        status: "Κατάσταση",
-        built: "Κατασκευή/ημερομηνία",
-        architect: "Αρχιτέκτονας",
-        builder: "Κατασκευαστής",
-        creator: "Αρχιτέκτονας/κατασκευαστής",
-        open: "Άνοιγμα",
-        loadMore: "Εμφάνιση περισσότερων"
-      }
-      : lang === "ja"
-      ? {
-        title: "場所とランドマーク",
-        eyebrow: "場所から読み解く街",
-        lead:
-          "通り、丘、古代遺跡、今も息づく街区を通してPlovdivを歩いてみましょう。散策ルートを選ぶか、地図から始められます。",
-        places: "場所",
-        coordinates: "座標",
-        images: "画像",
-        events: "出来事",
-        thenNow: "今昔比較",
-        archive: "アーカイブ",
-        search: "検索",
-        searchPlaceholder: "場所、時代、建築家...",
-        era: "時代",
-        category: "カテゴリ",
-        evidence: "アーカイブ",
-        allEras: "すべての時代",
-        allCategories: "すべてのカテゴリ",
-        allEvidence: "すべての記録",
-        withThenNow: "今昔比較あり",
-        withArchive: "アーカイブあり",
-        visible: "表示中",
-        of: "/",
-        reset: "フィルターをクリア",
-        noResults: "この条件に一致する場所はありません。",
-        source: "出典",
-        status: "状態",
-        built: "建設・年代",
-        architect: "建築家",
-        builder: "施工者",
-        creator: "建築家・施工者",
-        open: "開く",
-        loadMore: "さらに表示"
-      }
-      : lang === "uk"
-      ? {
-        title: "Місця та пам'ятки",
-        eyebrow: "Місто, розказане через його місця",
-        lead:
-          "Відкрийте Пловдив через його вулиці, пагорби, античні пам'ятки та живі квартали. Оберіть прогулянку або почніть із карти.",
-        places: "місця",
-        coordinates: "координати",
-        images: "зображення",
-        events: "події",
-        thenNow: "тоді/зараз",
-        archive: "архів",
-        search: "Пошук",
-        searchPlaceholder: "місце, епоха, архітектор...",
-        era: "Епоха",
-        category: "Категорія",
-        evidence: "Архів",
-        allEras: "Усі епохи",
-        allCategories: "Усі категорії",
-        allEvidence: "Усі записи",
-        withThenNow: "з тоді/зараз",
-        withArchive: "з архівом",
-        visible: "Видимі",
-        of: "з",
-        reset: "Скинути фільтри",
-        noResults: "Немає місць за цими фільтрами.",
-        source: "Джерело",
-        status: "Статус",
-        built: "Дата/спорудження",
-        architect: "Архітектор",
-        builder: "Будівельник",
-        creator: "Архітектор/будівельник",
-        open: "Відкрити",
-        loadMore: "Показати ще"
-      }
-      : lang === "ru"
-      ? {
-        title: "Места и памятники",
-        eyebrow: "Город, рассказанный через его места",
-        lead:
-          "Откройте Пловдив через его улицы, холмы, античные памятники и живые кварталы. Выберите прогулку или начните с карты.",
-        places: "места",
-        coordinates: "координаты",
-        images: "изображения",
-        events: "события",
-        thenNow: "тогда/сейчас",
-        archive: "архив",
-        search: "Поиск",
-        searchPlaceholder: "место, эпоха, архитектор...",
-        era: "Эпоха",
-        category: "Категория",
-        evidence: "Архив",
-        allEras: "Все эпохи",
-        allCategories: "Все категории",
-        allEvidence: "Все записи",
-        withThenNow: "с тогда/сейчас",
-        withArchive: "с архивом",
-        visible: "Видимые",
-        of: "из",
-        reset: "Сбросить фильтры",
-        noResults: "Нет мест по этим фильтрам.",
-        source: "Источник",
-        status: "Статус",
-        built: "Дата/постройка",
-        architect: "Архитектор",
-        builder: "Строитель",
-        creator: "Архитектор/строитель",
-        open: "Открыть",
-        loadMore: "Показать ещё"
-      }
-      : lang === "pl"
-      ? {
-        title: "Miejsca i zabytki",
-        eyebrow: "Miasto opowiedziane przez swoje miejsca",
-        lead:
-          "Odkryj Plovdiv przez jego ulice, wzgórza, antyczne zabytki i żywe dzielnice. Wybierz spacer albo zacznij od mapy.",
-        places: "miejsca",
-        coordinates: "współrzędne",
-        images: "obrazy",
-        events: "wydarzenia",
-        thenNow: "kiedyś/dziś",
-        archive: "archiwum",
-        search: "Szukaj",
-        searchPlaceholder: "miejsce, epoka, architekt...",
-        era: "Epoka",
-        category: "Kategoria",
-        evidence: "Archiwum",
-        allEras: "Wszystkie epoki",
-        allCategories: "Wszystkie kategorie",
-        allEvidence: "Wszystkie wpisy",
-        withThenNow: "z kiedyś/dziś",
-        withArchive: "z archiwum",
-        visible: "Widoczne",
-        of: "z",
-        reset: "Wyczyść filtry",
-        noResults: "Brak miejsc spełniających te filtry.",
-        source: "Źródło",
-        status: "Status",
-        built: "Budowa/data",
-        architect: "Architekt",
-        builder: "Budowniczy",
-        creator: "Architekt/budowniczy",
-        open: "Otwórz",
-        loadMore: "Pokaż więcej"
-      }
-      : lang === "tl"
-      ? {
-        title: "Mga Lugar at Makasaysayang Lugar",
-        eyebrow: "Ang lungsod sa pamamagitan ng mga lugar nito",
-        lead:
-          "Kilalanin ang Plovdiv sa mga kalye, burol, sinaunang monumento at buhay na kapitbahayan nito. Pumili ng lakad o magsimula sa mapa.",
-        places: "lugar",
-        coordinates: "coordinates",
-        images: "larawan",
-        events: "pangyayari",
-        thenNow: "noon/ngayon",
-        archive: "arkibo",
-        search: "Maghanap",
-        searchPlaceholder: "lugar, yugto, arkitekto...",
-        era: "Yugto",
-        category: "Kategorya",
-        evidence: "Arkibo",
-        allEras: "Lahat ng yugto",
-        allCategories: "Lahat ng kategorya",
-        allEvidence: "Lahat ng talaan",
-        withThenNow: "may noon/ngayon",
-        withArchive: "may arkibo",
-        visible: "Nakikita",
-        of: "sa",
-        reset: "I-clear ang mga filter",
-        noResults: "Walang lugar na tumutugma sa mga filter na ito.",
-        source: "Pinagmulan",
-        status: "Katayuan",
-        built: "Itinayo/petsa",
-        architect: "Arkitekto",
-        builder: "Tagapagtayo",
-        creator: "Arkitekto/tagapagtayo",
-        open: "Buksan",
-        loadMore: "Magpakita pa"
-      }
-      : (lang === "pt" ? {
-        title: "Locais e pontos de referência",
-        eyebrow: "A cidade, contada através dos seus lugares",
-        lead:
-          "Descubra Plovdiv pelas ruas, colinas, monumentos antigos e bairros vivos que moldam a cidade. Escolha uma caminhada ou comece pelo mapa.",
-        places: "lugares",
-        coordinates: "coordenadas",
-        images: "imagens",
-        events: "eventos",
-        thenNow: "então/agora",
-        archive: "arquivo",
-        search: "Pesquisar",
-        searchPlaceholder: "lugar, época, arquitecto...",
-        era: "Era",
-        category: "Categoria",
-        evidence: "Arquivo",
-        allEras: "Todas as épocas",
-        allCategories: "Todas as categorias",
-        allEvidence: "Todos os registos",
-        withThenNow: "com então/agora",
-        withArchive: "com ficheiro",
-        visible: "Visível",
-        of: "de",
-        reset: "Limpar filtros",
-        noResults: "Nenhum lugar corresponde a estes filtros.",
-        source: "Fonte",
-        status: "Estado",
-        built: "Construção / data",
-        architect: "Arquiteto",
-        builder: "Construtor",
-        creator: "Arquiteto / construtor",
-        open: "Abrir",
-        loadMore: "Carregar mais"
-      } : {
-        title: "Places and Landmarks in Plovdiv",
-        eyebrow: "The city, told through its places",
-        lead:
-          "Discover places to visit in Plovdiv, Bulgaria, from ancient monuments and hills to streets and living neighbourhoods. Choose a walk or begin with the map.",
-        places: "places",
-        coordinates: "coordinates",
-        images: "images",
-        events: "events",
-        thenNow: "then/now",
-        archive: "archive",
-        search: "Search",
-        searchPlaceholder: "place, era, architect...",
-        era: "Era",
-        category: "Category",
-        evidence: "Archive",
-        allEras: "All eras",
-        allCategories: "All categories",
-        allEvidence: "All records",
-        withThenNow: "with then/now",
-        withArchive: "with archive",
-        visible: "Visible",
-        of: "of",
-        reset: "Clear filters",
-        noResults: "No places match these filters.",
-        source: "Source",
-        status: "Status",
-        built: "Built/date",
-        architect: "Architect",
-        builder: "Builder",
-        creator: "Architect/builder",
-        open: "Open",
-        loadMore: "Load more"
-      })));
+const labels = placeLabels[lang];
 
 const categoryLabels: Record<string, Record<Lang, string>> = {
   civic: withZhLocale({ bg: "Градска среда", en: "Civic", de: "Stadtraum", fr: "Espace urbain", it: "Spazio urbano", tr: "Kentsel alan", es: "Espacio urbano", el: "Αστικός χώρος", ja: "都市空間", tl: "Pampublikong espasyo", uk: "Міський простір", ru: "Городская среда", pl: "Przestrzeń miejska" , pt: "Cívico"}),
@@ -528,25 +41,21 @@ const categoryLabels: Record<string, Record<Lang, string>> = {
   thracian: withZhLocale({ bg: "Тракийски пласт", en: "Thracian", de: "Thrakisch", fr: "Thrace", it: "Tracio", tr: "Trak", es: "Tracio", el: "Θρακικό", ja: "トラキア層", tl: "Trakiano", uk: "Фракійський шар", ru: "Фракийский слой", pl: "Warstwa tracka" , pt: "Trácio"})
 };
 
-function localized(record: Record<string, any>, base: string): string {
-  return String((lang === "zh" ? (record[`${base}_zh`] || record[`${base}_en`] || "") : (record[`${base}_${lang}`] ?? record[`${base}_en`] ?? record[`${base}_bg`] ?? "")));
+function localized(record: Record<string, unknown>, base: string) {
+  return field(record, base, lang);
 }
 
 function categoryLabel(category: string): string {
   return categoryLabels[category]?.[lang] ?? category.replaceAll("_", " ");
 }
 
-function placeFacts(place: KnowledgePlace, options: { includeCreatorFallback?: boolean } = {}) {
-  const includeCreatorFallback = options.includeCreatorFallback ?? true;
-  const hasNamedCreator = Boolean(localized(place, "architect") || localized(place, "builder"));
-  return [
-    localized(place.date_context, "display") ? { label: labels.built, value: localized(place.date_context, "display") } : null,
-    localized(place, "architect") ? { label: labels.architect, value: localized(place, "architect") } : null,
-    localized(place, "builder") ? { label: labels.builder, value: localized(place, "builder") } : null,
-    includeCreatorFallback && !hasNamedCreator && localized(place.creator_context, "display")
-      ? { label: labels.creator, value: localized(place.creator_context, "display") }
-      : null
-  ].filter(Boolean) as Array<{ label: string; value: string }>;
+function cardLabel(place: (typeof historyKnowledgePlaces)[number]) {
+  if (place.category === "civic") {
+    if (place.id === "place-childrens-railway") return v.family;
+    if (discoveryGroups.museums.includes(place.id)) return v.museums;
+    if (discoveryGroups.outdoors.includes(place.id)) return v.outdoors;
+  }
+  return categoryLabel(place.category);
 }
 
 const places = sortPlacesForDiscovery(historyKnowledgePlaces, (place) => localized(place, "name"), locale);
@@ -558,8 +67,6 @@ const eras = [...new Set(places.map((place) => place.era))].sort();
 const categories = [...new Set(places.map((place) => place.category))].sort((a, b) =>
   categoryLabel(a).localeCompare(categoryLabel(b), locale)
 );
-const placeholderImage = "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
-const initialPlaceCount = 24;
 const directoryLabels = withZhLocale({
   bg: "Разгледайте всички места",
   en: "Browse all places",
@@ -577,143 +84,30 @@ const directoryLabels = withZhLocale({
   pt: "Ver todos os lugares"
 }) satisfies Record<Lang, string>;
 
-/** Every card gets a visual: the licensed photo, or its category's plate. */
-function plateFor(category: string): string {
-  return placeCategoryPlates[category] ?? placeFallbackPlate;
-}
 
-const placeCards = places.map((place) => {
-  const facts = placeFacts(place, { includeCreatorFallback: false });
-  const archiveCount = archiveCountByPlace.get(place.id) ?? 0;
-  const pairCount = pairCountByPlace.get(place.id) ?? 0;
-  const search = [
-    localized(place, "name"),
-    localized(place, "summary"),
-    localized(place, "current_status"),
-    localized(place, "era"),
-    categoryLabel(place.category),
-    ...facts.map((fact) => fact.value)
-  ].join(" ").toLocaleLowerCase(locale);
-
+const batch = 12;
+const entries = places.map(place => {
+  const name = localized(place, "name");
+  const category = categoryLabel(place.category);
+  const search = normalizeSearchText([
+    name, place.name_bg, place.name_en, romanizeBulgarian(place.name_bg),
+    sightSearchTerms(place.id, lang), ...discoveryKeys.filter(key => discoveryGroups[key].includes(place.id)).map(key => v[key]),
+    localized(place, "summary"), localized(place, "current_status"), category,
+    localized(place, "era"), localized(place.date_context, "display"), place.built_year,
+    localized(place, "architect"), localized(place, "builder"), place.architect_en, place.architect_bg,
+    place.builder_en, place.builder_bg, place.category, t.history.eraLabels[place.era]
+  ].join(" "));
   return {
-    id: place.id,
-    href: localizePath(`/places/${place.id}`, lang),
-    className: `place-card landmark-${place.category}`,
-    category: place.category,
-    era: place.era,
-    eraLabel: localized(place, "era"),
-    categoryLabel: categoryLabel(place.category),
-    name: localized(place, "name"),
-    summary: localized(place, "summary"),
-    search,
-    facts,
-    plate: plateFor(place.category),
-    archiveCount,
-    pairCount,
-    media: place.media?.[0]
-      ? {
-          src: commonsImageUrl(place.media[0].url, 500),
-          credit: `${mediaAttribution(place.media[0].credit, lang)} · ${mediaAttribution(place.media[0].license, lang)}`,
-          licenseUrl: place.media[0].license_url,
-          isCommonsUpload: isCommonsUploadImageUrl(place.media[0].url)
-        }
-      : null,
+    id: place.id, name, category: place.category, era: place.era, search,
+    coords: place.coordinates ? { lat: place.coordinates.lat, lng: place.coordinates.lng } : null,
+    href: localizePath("/places/" + place.id, lang),
+    icon: placeIcon(place),
+    subtitle: cardLabel(place),
+    archive: archiveCountByPlace.has(place.id),
+    thenNow: !!pairCountByPlace.get(place.id)
   };
 });
-const initialPlaceCards = placeCards.slice(0, initialPlaceCount);
-// This lightweight directory keeps every place reachable without fetching or
-// rendering the remaining cards and their images. It is deliberately not
-// filtered: the interactive catalogue above continues to own filter state.
-const directoryCards = [...placeCards].sort((a, b) => a.name.localeCompare(b.name, locale));
-const config = {
-  labels: {
-    visible: labels.visible,
-    of: labels.of,
-    noResults: labels.noResults,
-    places: labels.places,
-    open: labels.open
-  },
-  total: placeCards.length,
-  batchSize: initialPlaceCount,
-  placeholderImage,
-  lang,
-  // The lazily-fetched cards carry only a category, so the client renderer
-  // needs the same plate drawings the server used for the first batch.
-  plates: placeCategoryPlates,
-  fallbackPlate: placeFallbackPlate,
-  cardsEndpoint: "/api/history/place-cards.json"
-};
-
-// --- all-places map (pins every place with coordinates, synced to filters) ---
-const mapL =
-  localizeChineseUi(lang, (lang === "bg"
-    ? {
-        title: "Карта на местата",
-        lead: "Разгледайте града на карта. Изберете категория, потърсете място или следвайте готов маршрут."
-      }
-    : lang === "de"
-      ? {
-        title: "Karte der Orte",
-        lead: "Erkunden Sie die Stadt auf der Karte. Wählen Sie eine Kategorie, suchen Sie einen Ort oder folgen Sie einer fertigen Route."
-      }
-      : lang === "fr"
-      ? {
-        title: "Carte des lieux",
-        lead: "Explorez la ville sur la carte. Choisissez une catégorie, recherchez un lieu ou suivez un parcours proposé."
-      }
-      : lang === "it"
-      ? {
-        title: "Mappa dei luoghi",
-        lead: "Esplorate la città sulla mappa. Scegliete una categoria, cercate un luogo o seguite un itinerario pronto."
-      }
-      : lang === "tr"
-      ? {
-        title: "Yerlerin haritası",
-        lead: "Şehri haritada keşfedin. Bir kategori seçin, bir yer arayın veya hazır bir rotayı izleyin."
-      }
-      : lang === "es"
-      ? {
-        title: "Mapa de los lugares",
-        lead: "Explore la ciudad en el mapa. Elija una categoría, busque un lugar o siga una ruta preparada."
-      }
-      : lang === "el"
-      ? {
-        title: "Χάρτης των τοποθεσιών",
-        lead: "Εξερευνήστε την πόλη στον χάρτη. Επιλέξτε κατηγορία, αναζητήστε ένα μέρος ή ακολουθήστε μια έτοιμη διαδρομή."
-      }
-      : lang === "ja"
-      ? {
-        title: "場所の地図",
-        lead: "地図で街を探索しましょう。カテゴリを選ぶか、場所を検索するか、用意された散策ルートをたどれます。"
-      }
-      : lang === "tl"
-      ? {
-        title: "Mapa ng mga Lugar",
-        lead: "Galugarin ang lungsod sa mapa. Pumili ng kategorya, maghanap ng lugar, o sundan ang isang handang ruta."
-      }
-      : lang === "uk"
-      ? {
-        title: "Карта місць",
-        lead: "Досліджуйте місто на карті. Оберіть категорію, знайдіть місце або пройдіть готовим маршрутом."
-      }
-      : lang === "ru"
-      ? {
-        title: "Карта мест",
-        lead: "Исследуйте город на карте. Выберите категорию, найдите место или следуйте готовому маршруту."
-      }
-      : lang === "pl"
-      ? {
-        title: "Mapa miejsc",
-        lead: "Poznaj miasto na mapie. Wybierz kategorię, znajdź miejsce albo podążaj gotową trasą."
-      }
-      : (lang === "pt" ? {
-        title: "Mapa dos lugares",
-        lead: "Explore a cidade no mapa. Escolha uma categoria, pesquise um local ou siga um guião já pronto."
-      } : {
-        title: "Map of the places",
-        lead: "Explore the city on the map. Choose a category, search for a place or follow a ready-made route."
-      })));
-// --- discovery layer: guided route strip + clickable category legend -------
+const directoryCards = [...entries].sort((a, b) => a.name.localeCompare(b.name, locale));
 const trd = (
   bg: string,
   en: string,
@@ -738,187 +132,7 @@ const trd = (
   "nearby + detours": "nas proximidades + desvios", "Hide nearby": "Ocultar locais próximos"
 } as Record<string, string>)[en] ?? en : (withZhLocale({ bg, en, de, fr, it, tr: trk, es, el, ja, tl, uk, ru, pl }))[lang];
 
-const discoverL = {
-  routeStrip: trd(
-    "Не знаете откъде да започнете? Тръгнете по готов маршрут:",
-    "Not sure where to start? Follow a ready-made route:",
-    "Sie wissen nicht, wo Sie anfangen sollen? Folgen Sie einer fertigen Route:",
-    "Vous ne savez pas par où commencer ? Suivez un parcours prêt :",
-    "Non sapete da dove iniziare? Seguite un percorso già pronto:",
-    "Nereden başlayacağınızdan emin değil misiniz? Hazır bir rotayı izleyin:",
-    "¿No sabe por dónde empezar? Siga una ruta preparada:",
-    "Δεν ξέρετε από πού να ξεκινήσετε; Ακολουθήστε μια έτοιμη διαδρομή:",
-    "どこから始めるか迷ったら、おすすめルートをどうぞ：",
-    "Hindi sigurado kung saan magsisimula? Sundan ang isang handa nang ruta:",
-    "Не знаєте, з чого почати? Пройдіться готовим маршрутом:",
-    "Не знаете, с чего начать? Пройдите по готовому маршруту:",
-    "Nie wiesz, od czego zacząć? Przejdź gotową trasą:"
-  ),
-  minutes: trd("мин", "min", "Min.", "min", "min", "dk", "min", "λεπ.", "分", "min", "хв", "мин", "min"),
-  stops: trd("спирки", "stops", "Stationen", "étapes", "tappe", "durak", "paradas", "στάσεις", "地点", "hintuan", "зупинок", "остановок", "punktów"),
-  legendLabel: trd(
-    "Категории на картата — натиснете, за да филтрирате",
-    "Map categories — click to filter",
-    "Kartenkategorien — zum Filtern klicken",
-    "Catégories de la carte — cliquez pour filtrer",
-    "Categorie della mappa — clicca per filtrare",
-    "Harita kategorileri — filtrelemek için tıklayın",
-    "Categorías del mapa — pulse para filtrar",
-    "Κατηγορίες χάρτη — πατήστε για φιλτράρισμα",
-    "地図のカテゴリ — クリックで絞り込み",
-    "Mga kategorya sa mapa — pindutin para i-filter",
-    "Категорії карти — натисніть, щоб відфільтрувати",
-    "Категории карты — нажмите, чтобы отфильтровать",
-    "Kategorie na mapie — kliknij, aby filtrować"
-  )
-};
-
-const categoryCounts = new Map<string, number>();
-for (const card of placeCards) {
-  categoryCounts.set(card.category, (categoryCounts.get(card.category) ?? 0) + 1);
-}
-const legendItems = categories.map((category) => ({
-  category,
-  label: categoryLabel(category),
-  color: placeColors[category] ?? fallbackPlaceColor,
-  count: categoryCounts.get(category) ?? 0
-}));
-
-// Route focus data for the all-places map: the walking line (downsampled
-// committed geometry), the NUMBERED stops (only these become markers), and
-// the curated nearby places (≤300 m of a stop) that stay visible as context
-// when a route is selected. One route can be active at a time.
-const placeById = new Map(places.map((place) => [place.id, place]));
-function overlayLine(route: (typeof walkingRoutes)[number]): Array<[number, number]> {
-  const geometry = routeGeometry(route.id);
-  if (geometry) {
-    const coords = geometry.geometry.coordinates;
-    const maxLinePoints = 80;
-    const stride = Math.max(1, Math.ceil(coords.length / maxLinePoints));
-    return coords
-      .filter((_, index) => index % stride === 0 || index === coords.length - 1)
-      .map(([lng, lat]) => [lat, lng] as [number, number]);
-  }
-  return route.stops
-    .map((stop) => placeById.get(stop.place_id)?.coordinates)
-    .filter((c): c is NonNullable<typeof c> => Boolean(c))
-    .map((c) => [c.lat, c.lng] as [number, number]);
-}
-const routeOverlays = walkingRoutes
-  .map((route) => {
-    const geometry = routeGeometry(route.id);
-    const stops = route.stops
-      .map((stop, index) => {
-        const place = placeById.get(stop.place_id);
-        return place?.coordinates
-          ? {
-              id: place.id,
-              index: index + 1,
-              name: localized(place, "name"),
-              href: localizePath(`/places/${place.id}`, lang),
-              lat: place.coordinates.lat,
-              lng: place.coordinates.lng
-            }
-          : null;
-      })
-      .filter((stop): stop is NonNullable<typeof stop> => Boolean(stop));
-    const stopIds = new Set(stops.map((stop) => stop.id));
-    // Nearby context is deliberately small: the route's curated detour places
-    // first, then the closest documented places, capped so central routes do
-    // not flood the focused map (the toggle in the active chip reveals them).
-    const NEARBY_CAP = 10;
-    const detourIds = (route.detours ?? [])
-      .map((detour) => detour.place_id)
-      .filter((id) => placeById.get(id)?.coordinates && !stopIds.has(id));
-    const candidates = places
-      .filter((place) => place.coordinates && !stopIds.has(place.id) && !detourIds.includes(place.id))
-      .map((place) => ({
-        id: place.id,
-        meters: Math.min(...stops.map((stop) => distanceMeters(place.coordinates!, stop)))
-      }))
-      .filter((entry) => entry.meters <= 300)
-      .sort((a, b) => a.meters - b.meters)
-      .slice(0, Math.max(0, NEARBY_CAP - detourIds.length))
-      .map((entry) => entry.id);
-    const nearbyIds = [...detourIds, ...candidates];
-    const detourCount = detourIds.length;
-    return {
-      id: route.id,
-      accent: route.accent,
-      title: localized(route, "short_title"),
-      href: localizePath(`/routes/${route.id}`, lang),
-      km: geometry ? formatKm(geometry.distance_m, locale) : null,
-      minutes: route.duration_minutes,
-      line: overlayLine(route),
-      stops,
-      nearbyIds,
-      detourCount
-    };
-  })
-  .filter((overlay) => overlay.stops.length >= 2);
-
-const routePickerGroups = routeCategoryOrder
-  .map((categoryKey) => ({
-    label: routeCategoryLabels(lang)[categoryKey],
-    routes: walkingRoutes
-      .filter((route) => route.category === categoryKey)
-      .map((route) => ({
-        id: route.id,
-        title: localized(route, "short_title"),
-        minutes: route.duration_minutes
-      }))
-  }))
-  .filter((group) => group.routes.length > 0);
-
 const sheetL = {
-  close: trd("Затвори", "Close", "Schließen", "Fermer", "Chiudi", "Kapat", "Cerrar", "Κλείσιμο", "閉じる", "Isara", "Закрити", "Закрыть", "Zamknij"),
-  openRoute: trd("Отвори маршрута", "Open route", "Route öffnen", "Ouvrir le parcours", "Apri il percorso", "Rotayı aç", "Abrir la ruta", "Άνοιγμα διαδρομής", "ルートを開く", "Buksan ang ruta", "Відкрити маршрут", "Открыть маршрут", "Otwórz trasę"),
-  routeToggleHint: trd(
-    "Покажи на картата",
-    "Show on the map",
-    "Auf der Karte zeigen",
-    "Afficher sur la carte",
-    "Mostra sulla mappa",
-    "Haritada göster",
-    "Mostrar en el mapa",
-    "Εμφάνιση στον χάρτη",
-    "地図に表示",
-    "Ipakita sa mapa",
-    "Показати на карті",
-    "Показать на карте",
-    "Pokaż na mapie"
-  ),
-  noRoute: trd(
-    "Без маршрут — всички места",
-    "No route — all places",
-    "Keine Route — alle Orte",
-    "Aucun parcours — tous les lieux",
-    "Nessun percorso — tutti i luoghi",
-    "Rota yok — tüm yerler",
-    "Sin ruta — todos los lugares",
-    "Χωρίς διαδρομή — όλες οι τοποθεσίες",
-    "ルートなし — すべての場所",
-    "Walang ruta — lahat ng lugar",
-    "Без маршруту — усі місця",
-    "Без маршрута — все места",
-    "Bez trasy — wszystkie miejsca"
-  ),
-  clearRoute: trd("Изчисти", "Clear", "Zurücksetzen", "Effacer", "Rimuovi", "Temizle", "Quitar", "Καθαρισμός", "解除", "Alisin", "Скинути", "Убрать", "Wyczyść"),
-  allRoutes: trd(
-    "Всички маршрути",
-    "All routes",
-    "Alle Routen",
-    "Tous les parcours",
-    "Tutti i percorsi",
-    "Tüm rotalar",
-    "Todas las rutas",
-    "Όλες οι διαδρομές",
-    "すべてのルート",
-    "Lahat ng ruta",
-    "Усі маршрути",
-    "Все маршруты",
-    "Wszystkie trasy"
-  ),
   nearRoute: trd(
     "наблизо",
     "nearby",
@@ -966,906 +180,187 @@ const sheetL = {
   )
 };
 
-const placesMapConfig = {
-  openLabel: labels.open,
-  lang,
-  mapEndpoint: "/api/history/place-map.json",
-  routeOverlays,
-  openRouteLabel: sheetL.openRoute,
-  words: {
-    minutes: discoverL.minutes,
-    stops: discoverL.stops,
-    near: sheetL.nearRoute,
-    nearDetours: sheetL.nearPlusDetours,
-    hideNear: sheetL.hideNearby,
-    clear: sheetL.clearRoute
+const placeById = new Map(places.map((place) => [place.id, place]));
+function overlayLine(route: (typeof walkingRoutes)[number]): Array<[number, number]> {
+  const geometry = routeGeometry(route.id);
+  if (geometry) {
+    const coords = geometry.geometry.coordinates;
+    const maxLinePoints = 80;
+    const stride = Math.max(1, Math.ceil(coords.length / maxLinePoints));
+    return coords
+      .filter((_, index) => index % stride === 0 || index === coords.length - 1)
+      .map(([lng, lat]) => [lat, lng] as [number, number]);
   }
+  return route.stops
+    .map((stop) => placeById.get(stop.place_id)?.coordinates)
+    .filter((c): c is NonNullable<typeof c> => Boolean(c))
+    .map((c) => [c.lat, c.lng] as [number, number]);
+}
+const routeOverlays = walkingRoutes
+  .map((route) => {
+    const geometry = routeGeometry(route.id);
+    const stops = route.stops
+      .map((stop, index) => {
+        const place = placeById.get(stop.place_id);
+        return place?.coordinates
+          ? {
+              id: place.id,
+              index: index + 1,
+              lat: place.coordinates.lat,
+              lng: place.coordinates.lng
+            }
+          : null;
+      })
+      .filter((stop): stop is NonNullable<typeof stop> => Boolean(stop));
+    const stopIds = new Set(stops.map((stop) => stop.id));
+    // Nearby context is deliberately small: the route's curated detour places
+    // first, then the closest documented places, capped so central routes do
+    // not flood the focused map (the toggle in the active chip reveals them).
+    const NEARBY_CAP = 10;
+    const detourIds = (route.detours ?? [])
+      .map((detour) => detour.place_id)
+      .filter((id) => placeById.get(id)?.coordinates && !stopIds.has(id));
+    const candidates = places
+      .filter((place) => place.coordinates && !stopIds.has(place.id) && !detourIds.includes(place.id))
+      .map((place) => ({
+        id: place.id,
+        meters: Math.min(...stops.map((stop) => distanceMeters(place.coordinates!, stop)))
+      }))
+      .filter((entry) => entry.meters <= 300)
+      .sort((a, b) => a.meters - b.meters)
+      .slice(0, Math.max(0, NEARBY_CAP - detourIds.length))
+      .map((entry) => entry.id);
+    const nearbyIds = [...detourIds, ...candidates];
+    const detourCount = detourIds.length;
+    return {
+      id: route.id,
+      accent: route.accent,
+      title: localized(route, "short_title"),
+      href: localizePath(`/routes/${route.id}`, lang),
+      km: geometry ? formatKm(geometry.distance_m, locale) : null,
+      minutes: route.duration_minutes,
+      line: overlayLine(route),
+      stops: stops.map(({ id, index }) => ({ id, index })),
+      nearbyIds,
+      detourCount
+    };
+  })
+  .filter((overlay) => overlay.stops.length >= 2);
+
+const routePickerGroups = routeCategoryOrder
+  .map((categoryKey) => ({
+    label: routeCategoryLabels(lang)[categoryKey],
+    routes: walkingRoutes
+      .filter((route) => route.category === categoryKey)
+      .map((route) => ({
+        id: route.id,
+        title: localized(route, "short_title"),
+        minutes: route.duration_minutes
+      }))
+  }))
+  .filter((group) => group.routes.length > 0);
+
+
+const config = {
+  locale, entries, batch, groups: discoveryGroups, routes: routeOverlays,
+  words: { minutes: walks.minutes, stops: walks.stops, ...sheetL }
 };
 ---
 
-<Layout lang={lang} path="/places" title={labels.title} description={labels.lead}>
-  <section class="section hero hero-compact places-hero" data-section="places">
-    <div class="container">
-      <div class="section-plate compact" aria-hidden="true" set:html={sectionMotifs.places} />
-      <p class="eyebrow">{labels.eyebrow}</p>
-      <h1>{labels.title}</h1>
-      <p class="lead">{labels.lead}</p>
-      <nav class="places-view-switch" aria-label={labels.title}>
-        <a href="#places-results">{labels.title} <span aria-hidden="true"><LinkIcon direction="down" /></span></a>
-        <a href="#places-map-section">{mapL.title} <span aria-hidden="true"><LinkIcon direction="down" /></span></a>
-      </nav>
-    </div>
-  </section>
-
-  <section class="section" id="places-catalog">
-    <div class="container">
-      <div class="route-picker" id="places-route-picker">
-        <label class="route-picker-label meta" for="places-route">{discoverL.routeStrip}</label>
-        <div class="route-picker-row">
-          <select id="places-route">
-            <option value="">{sheetL.noRoute}</option>
-            {routePickerGroups.map((group) => (
-              <optgroup label={group.label}>
-                {group.routes.map((route) => (
-                  <option value={route.id}>{route.title} · {route.minutes} {discoverL.minutes}</option>
-                ))}
-              </optgroup>
-            ))}
-          </select>
-          <a class="text-link route-picker-all" href={localizePath("/routes", lang)}>{sheetL.allRoutes} <LinkIcon /></a>
+<Layout lang={lang} path="/places" title={labels.title} description={labels.lead}
+  image={placeImageUrl(places[0].media[0].url, 1200)} imageAlt={localized(places[0], "name")}>
+  <section class="container explorer sights-guide" id="places-catalog" aria-labelledby="places-title">
+    <header class="guide-heading">
+      <div>
+        <p class="guide-kicker"><GuideIcon name="pin" />{v.discover}</p>
+        <h1 id="places-title">{labels.title}</h1>
+      </div>
+      <a class="visitor-text-link" href={localizePath("/routes", lang)}><GuideIcon name="route" />{v.allWalks} <LinkIcon direction="right" /></a>
+    </header>
+    <div class="explorer-tools" id="places-results">
+      <div class="explorer-controls">
+        <label class="explorer-search">
+          <GuideIcon name="search" />
+          <input id="places-search" type="search" autocomplete="off" placeholder={labels.searchPlaceholder} aria-label={labels.search} />
+        </label>
+        <select id="places-route" aria-label={v.walks}>
+          <option value="">{v.allWalks}</option>
+          {routePickerGroups.map(group => (
+            <optgroup label={group.label}>
+              {group.routes.map(route => <option value={route.id}>{route.title} · {route.minutes} {walks.minutes}</option>)}
+            </optgroup>
+          ))}
+        </select>
+        <ExplorerActions lang={lang} id="places-map" />
+      </div>
+      <div class="guide-chips" role="group" aria-label={v.discover}>
+        <button type="button" data-group="" aria-pressed="true">{v.all}</button>
+        {discoveryKeys.map(key => <button type="button" data-group={key} aria-pressed="false"><GuideIcon name={key} />{v[key]}</button>)}
+      </div>
+      <details id="places-filters" class="explorer-extra">
+        <summary>{v.filters}<GuideIcon name="down" /></summary>
+        <div>
+          <label>{labels.era}
+            <select id="places-era">
+              <option value="">{labels.allEras}</option>
+              {eras.map(era => <option value={era}>{t.history.eraLabels[era]}</option>)}
+            </select>
+          </label>
+          <label>{labels.category}
+            <select id="places-category">
+              <option value="">{labels.allCategories}</option>
+              {categories.map(category => <option value={category}>{categoryLabel(category)} · {entries.filter(p => p.category === category).length}</option>)}
+            </select>
+          </label>
+          <label>{labels.evidence}
+            <select id="places-evidence">
+              <option value="">{labels.allEvidence}</option>
+              <option value="then-now">{labels.withThenNow}</option>
+              <option value="archive">{labels.withArchive}</option>
+            </select>
+          </label>
         </div>
-        <div class="route-active" id="places-route-active" hidden>
-          <span class="route-strip-dot" aria-hidden="true"></span>
-          <span class="route-active-text">
-            <strong id="places-route-active-title"></strong>
-            <span class="meta" id="places-route-active-stats"></span>
-          </span>
-          <a class="text-link" id="places-route-active-open" href="#">{sheetL.openRoute} <LinkIcon /></a>
-          <button type="button" class="route-active-clear route-active-toggle" id="places-route-nearby" aria-label={sheetL.nearRoute} aria-pressed="false" hidden></button>
-          <button type="button" class="route-active-clear" id="places-route-clear">{sheetL.clearRoute} ✕</button>
-        </div>
-      </div>
-
-      <div class="places-map-head" id="places-map-section">
-        <h2>{mapL.title}</h2>
-        <p class="meta" style="max-width:74ch;margin-top:6px">{mapL.lead}</p>
-      </div>
-      <div class="card map-card" style="padding:0;overflow:hidden;margin-bottom:12px">
-        <div id="places-map" class="places-map"></div>
-      </div>
-      <div id="places-sheet" class="map-sheet" role="dialog" aria-modal="false" hidden>
-        <div class="map-sheet-body">
-          <p class="eyebrow" id="places-sheet-kicker"></p>
-          <h3 id="places-sheet-title"></h3>
-          <a class="text-link" id="places-sheet-open" href="#">{labels.open} <LinkIcon /></a>
-        </div>
-        <button type="button" class="map-sheet-close" id="places-sheet-close" aria-label={sheetL.close}>✕</button>
-      </div>
-
-      <div class="map-legend" role="group" aria-label={discoverL.legendLabel}>
-        {legendItems.map((item) => (
-          <button
-            type="button"
-            class="map-legend-chip"
-            data-legend-category={item.category}
-            aria-pressed="false"
-            title={discoverL.legendLabel}
-            style={`--dot:${item.color}`}
-          >
-            <span class="map-legend-dot" aria-hidden="true"></span>
-            {item.label}
-            <span class="map-legend-count">{item.count}</span>
-          </button>
-        ))}
-      </div>
-
-      <div class="toolbar places-toolbar" id="places-results">
-        <div class="catalog-search-layout">
-          <div class="field">
-            <label for="places-search">{labels.search}</label>
-            <input id="places-search" type="search" placeholder={labels.searchPlaceholder} />
-          </div>
-          <details class="catalog-filter-disclosure">
-            <summary>{searchUi.filters}</summary>
-            <div class="catalog-filter-grid">
-              <div class="field">
-                <label for="places-era">{labels.era}</label>
-                <select id="places-era">
-                  <option value="all">{labels.allEras}</option>
-                  {eras.map((era) => <option value={era}>{t.history.eraLabels[era]}</option>)}
-                </select>
-              </div>
-              <div class="field">
-                <label for="places-category">{labels.category}</label>
-                <select id="places-category">
-                  <option value="all">{labels.allCategories}</option>
-                  {categories.map((category) => <option value={category}>{categoryLabel(category)}</option>)}
-                </select>
-              </div>
-              <div class="field">
-                <label for="places-evidence">{labels.evidence}</label>
-                <select id="places-evidence">
-                  <option value="all">{labels.allEvidence}</option>
-                  <option value="then-now">{labels.withThenNow}</option>
-                  <option value="archive">{labels.withArchive}</option>
-                </select>
-              </div>
-            </div>
-          </details>
-        </div>
-      </div>
-
-      <div class="results-bar">
-        <p id="places-count" class="meta">{labels.visible}: {initialPlaceCards.length} {labels.of} {placeCards.length} {labels.places}</p>
-        <button type="button" id="places-reset" class="link-button" hidden>{labels.reset}</button>
-      </div>
-
-      <div class="place-grid" id="places-list">
-        {initialPlaceCards.map((card) => {
-          return (
-            <article
-              class={card.className}
-              data-place-card
-              data-search={card.search}
-              data-era={card.era}
-              data-category={card.category}
-              data-archive={card.archiveCount}
-              data-then-now={card.pairCount}
-            >
-              {card.media ? (
-                <figure class="place-card-media">
-                  <img
-                    src={placeholderImage}
-                    data-src={card.media.src}
-                    data-place-image
-                    alt={card.name}
-                    width="500"
-                    height="313"
-                    loading="lazy"
-                    decoding="async"
-                    crossorigin={card.media.isCommonsUpload ? "anonymous" : undefined}
-                    referrerpolicy="no-referrer"
-                  />
-                  <figcaption class="place-card-credit">
-                    <a href={card.media.licenseUrl} target="_blank" rel="noreferrer">
-                      {card.media.credit}
-                    </a>
-                  </figcaption>
-                </figure>
-              ) : (
-                <div class="place-card-media place-card-plate" aria-hidden="true" set:html={card.plate} />
-              )}
-              <div class="place-card-body">
-                <p class="place-card-tags">
-                  <span class="place-chip">{card.categoryLabel}</span>
-                </p>
-                <h2><a href={card.href}>{card.name}</a></h2>
-                <p class="place-card-summary">{card.summary}</p>
-                <p class="place-card-foot">
-                  <span class="place-card-built">{card.facts[0]?.value ?? card.eraLabel}</span>
-                  <span class="place-card-go">
-                    {labels.open}
-                    <span aria-hidden="true"><LinkIcon direction="right" /></span>
-                  </span>
-                </p>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-      <p id="places-empty" class="empty" hidden>{labels.noResults}</p>
-      <button type="button" id="places-load-more" class="button secondary places-load-more">
-        {labels.loadMore}
-      </button>
-      <details class="places-directory" data-place-directory>
-        <summary>{directoryLabels[lang]} ({directoryCards.length})</summary>
-        <ul>
-          {directoryCards.map((card) => <li><a href={card.href}>{card.name}</a></li>)}
-        </ul>
       </details>
+      <div id="places-route-active" class="explorer-walk" hidden>
+        <div>
+          <strong id="places-route-active-title"></strong>
+          <span id="places-route-active-stats"></span>
+        </div>
+        <a id="places-route-active-open" href="#places-route">{walks.openRoute} <LinkIcon direction="right" /></a>
+        <button type="button" id="places-route-nearby" aria-label={sheetL.nearRoute} aria-pressed="false" hidden></button>
+        <button type="button" id="places-route-clear" aria-label={t.site.close}><GuideIcon name="close" /></button>
+      </div>
     </div>
+    <div class="explorer-info">
+      <span role="status" id="places-count">{v.results} <strong>{places.length}</strong></span>
+      <span role="status" data-location-status></span>
+      <span data-straight hidden>{v.straight}</span>
+      <button type="button" class="explorer-reset" id="places-reset" hidden><GuideIcon name="close" />{v.reset}</button>
+    </div>
+    <div class="explorer-body">
+      <MapPanel lang={lang} id="places-map" title={labels.title} />
+      <div class="sights-results">
+        <div class="sight-grid" id="places-list">
+          {places.slice(0, batch).map((place, i) => <PlaceCard priority={i === 0} lang={lang} place={place} category={cardLabel(place)} />)}
+        </div>
+        <p class="explorer-empty" id="places-empty" hidden>{v.noResults}</p>
+        <button type="button" id="places-load-more" class="guide-action outline">{labels.loadMore} <span>{batch} / {places.length}</span><GuideIcon name="down" /></button>
+      </div>
+    </div>
+    <template id="more-sights">
+      {places.slice(batch).map(place => <PlaceCard lang={lang} place={place} category={cardLabel(place)} />)}
+    </template>
+    <details class="places-directory explorer-notes" data-place-directory>
+      <summary>{directoryLabels[lang]} ({directoryCards.length})</summary>
+      <ul>
+        {directoryCards.map(card => <li><a href={card.href}>{card.name}</a></li>)}
+      </ul>
+    </details>
   </section>
 
-  <style>
-    .places-directory { margin-top: 1.5rem; padding: 1rem; border: 1px solid var(--line); border-radius: 0.5rem; }
-    .places-directory summary { cursor: pointer; font-weight: 650; }
-    .places-directory ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.4rem 1rem; margin: 1rem 0 0; padding-left: 1.25rem; }
-    .places-directory a { display: inline-block; padding: 0.25rem 0; }
-  </style>
-
-  <script type="application/json" id="places-config" set:html={JSON.stringify(config)}></script>
+  <script type="application/json" id="places-config" set:html={JSON.stringify(config).replaceAll("<", "\\u003c")} />
   <script>
-    import { matchesSearchText } from "@lib/searchCore";
-
-    const config = JSON.parse(document.getElementById("places-config")?.textContent ?? "{}");
-    const placeholderImage = config.placeholderImage ?? "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
-    const totalCards = Number(config.total) || 0;
-    const search = document.querySelector<HTMLInputElement>("#places-search")!;
-    const era = document.querySelector<HTMLSelectElement>("#places-era")!;
-    const category = document.querySelector<HTMLSelectElement>("#places-category")!;
-    const evidence = document.querySelector<HTMLSelectElement>("#places-evidence")!;
-    const count = document.querySelector<HTMLElement>("#places-count")!;
-    const reset = document.querySelector<HTMLButtonElement>("#places-reset")!;
-    const empty = document.querySelector<HTMLElement>("#places-empty")!;
-    const list = document.querySelector<HTMLElement>("#places-list")!;
-    const loadMore = document.querySelector<HTMLButtonElement>("#places-load-more")!;
-    let renderedCount = document.querySelectorAll<HTMLElement>("[data-place-card]").length;
-    let cards = [...document.querySelectorAll<HTMLElement>("[data-place-card]")];
-    let allPlaceCards: any[] | null = null;
-    let placeCardsPromise: Promise<any[]> | null = null;
-    let imageObserver: IntersectionObserver | null = null;
-
-    function escapePlacesHtml(value: unknown): string {
-      return String(value)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
-    }
-
-    function renderPlaceCard(card: any): string {
-      const media = card.media
-        ? `<figure class="place-card-media">
-            <img
-              src="${placeholderImage}"
-              data-src="${escapePlacesHtml(card.media.src)}"
-              data-place-image
-              alt="${escapePlacesHtml(card.name)}"
-              width="500"
-              height="313"
-              loading="lazy"
-              decoding="async"
-              ${card.media.isCommonsUpload ? 'crossorigin="anonymous"' : ""}
-              referrerpolicy="no-referrer"
-            />
-            <figcaption class="place-card-credit">
-              <a href="${escapePlacesHtml(card.media.licenseUrl)}" target="_blank" rel="noreferrer">${escapePlacesHtml(card.media.credit)}</a>
-            </figcaption>
-          </figure>`
-        : placePlateMarkup(card.category);
-      const built = `<span class="place-card-built">${escapePlacesHtml(
-        (Array.isArray(card.facts) && card.facts.length ? card.facts[0].value : card.eraLabel) ?? ""
-      )}</span>`;
-      return `<article
-          class="${escapePlacesHtml(card.className)}"
-          data-place-card
-          data-search="${escapePlacesHtml(card.search)}"
-          data-era="${escapePlacesHtml(card.era)}"
-          data-category="${escapePlacesHtml(card.category)}"
-          data-archive="${escapePlacesHtml(card.archiveCount)}"
-          data-then-now="${escapePlacesHtml(card.pairCount)}"
-        >
-          ${media}
-          <div class="place-card-body">
-            <p class="place-card-tags">
-              <span class="place-chip">${escapePlacesHtml(card.categoryLabel)}</span>
-            </p>
-            <h2><a href="${escapePlacesHtml(card.href)}">${escapePlacesHtml(card.name)}</a></h2>
-            <p class="place-card-summary">${escapePlacesHtml(card.summary)}</p>
-            <p class="place-card-foot">
-              ${built}
-              <span class="place-card-go">${escapePlacesHtml(config.labels.open)}<span aria-hidden="true">→</span></span>
-            </p>
-          </div>
-        </article>`;
-    }
-
-    function refreshPlaceCards() {
-      cards = [...document.querySelectorAll<HTMLElement>("[data-place-card]")];
-      loadMore.hidden = renderedCount >= totalCards || hasActiveFilters();
-    }
-
-    // Route focus: the selected route narrows the card list to its stops and
-    // curated nearby places; search/era/category/evidence act as subfilters.
-    // The stop/nearby sets come from the same config the map consumes, so the
-    // two surfaces can never disagree.
-    const routeSelect = document.querySelector<HTMLSelectElement>("#places-route");
-    const routeStopSets = new Map<string, Set<string>>();
-    const routeNearbySets = new Map<string, Set<string>>();
-    {
-      const overlayConfig = JSON.parse(
-        document.getElementById("places-map-config")?.textContent ?? "{}"
-      );
-      for (const overlay of overlayConfig.routeOverlays ?? []) {
-        routeStopSets.set(overlay.id, new Set(overlay.stops.map((stop: { id: string }) => stop.id)));
-        routeNearbySets.set(overlay.id, new Set(overlay.nearbyIds));
-      }
-    }
-
-    /**
-     * The one shared filter state: query, era, category, evidence, routeId,
-     * and whether the route's capped nearby context is revealed. The nearby
-     * flag lives on the route select's dataset so the map and card scripts
-     * read the exact same source.
-     */
-    function readPlacesState() {
-      return {
-        query: search.value.trim(),
-        era: era.value,
-        category: category.value,
-        evidence: evidence.value,
-        routeId: routeSelect?.value ?? "",
-        nearby: routeSelect?.dataset.nearby === "1"
-      };
-    }
-
-    function cardPlaceId(card: HTMLElement): string {
-      if (!card.dataset.pid) {
-        const href = card.querySelector<HTMLAnchorElement>("a[href*='/places/']")?.getAttribute("href") ?? "";
-        card.dataset.pid = decodeURIComponent(href.split("/places/")[1] ?? "");
-      }
-      return card.dataset.pid;
-    }
-
-    function applyPlacesFilters() {
-      const state = readPlacesState();
-      let focus: Set<string> | null = null;
-      if (state.routeId) {
-        focus = new Set(routeStopSets.get(state.routeId) ?? []);
-        if (state.nearby) {
-          for (const id of routeNearbySets.get(state.routeId) ?? []) focus.add(id);
-        }
-      }
-      let visible = 0;
-      for (const card of cards) {
-        const show =
-          (!focus || focus.has(cardPlaceId(card))) &&
-          matchesSearchText(card.dataset.search ?? "", state.query) &&
-          (state.era === "all" || card.dataset.era === state.era) &&
-          (state.category === "all" || card.dataset.category === state.category) &&
-          (state.evidence === "all" ||
-            (state.evidence === "archive" && Number(card.dataset.archive) > 0) ||
-            (state.evidence === "then-now" && Number(card.dataset.thenNow) > 0));
-        card.hidden = !show;
-        if (show) visible += 1;
-      }
-      const total = hasActiveFilters() ? cards.length : totalCards;
-      count.textContent = `${config.labels.visible}: ${visible} ${config.labels.of} ${total} ${config.labels.places}`;
-      empty.hidden = visible !== 0;
-      reset.hidden = !hasActiveFilters();
-      loadMore.hidden = renderedCount >= totalCards || hasActiveFilters();
-    }
-
-    function hasActiveFilters() {
-      const state = readPlacesState();
-      return Boolean(
-        state.query ||
-        state.era !== "all" ||
-        state.category !== "all" ||
-        state.evidence !== "all" ||
-        state.routeId
-      );
-    }
-
-    /** The engraved plate for a category, used when there is no photo. */
-    function placePlateMarkup(category: string): string {
-      return `<div class="place-card-media place-card-plate" aria-hidden="true">${
-        config.plates?.[category] ?? config.fallbackPlate ?? ""
-      }</div>`;
-    }
-
-    function loadPlaceImage(image: HTMLImageElement) {
-      const source = image.dataset.src;
-      if (!source) return;
-      image.addEventListener("load", () => image.removeAttribute("data-src"), { once: true });
-      // Some archive photos are hosted on Commons. When one fails the card used to
-      // keep a blank grey band forever; swap in the category plate instead so
-      // the tile still reads as finished.
-      image.addEventListener(
-        "error",
-        () => {
-          const figure = image.closest("figure.place-card-media");
-          const category = image.closest<HTMLElement>("[data-place-card]")?.dataset.category ?? "";
-          if (figure) figure.outerHTML = placePlateMarkup(category);
-        },
-        { once: true }
-      );
-      image.src = source;
-    }
-
-    function observePlaceImages(scope: ParentNode = document) {
-      const images = [...scope.querySelectorAll<HTMLImageElement>("[data-place-image][data-src]")];
-      if (!imageObserver) {
-        images.forEach(loadPlaceImage);
-        return;
-      }
-      images.forEach((image) => imageObserver?.observe(image));
-    }
-
-    async function loadAllPlaceCards() {
-      if (allPlaceCards) return allPlaceCards;
-      if (!placeCardsPromise) {
-        placeCardsPromise = fetch(config.cardsEndpoint)
-          .then((response) => {
-            if (!response.ok) throw new Error("Unable to load places");
-            return response.json();
-          })
-          .then((payload) => {
-            const localizedCards = payload?.cards?.[config.lang];
-            return Array.isArray(localizedCards) ? localizedCards : [];
-          });
-      }
-      allPlaceCards = await placeCardsPromise;
-      return allPlaceCards;
-    }
-
-    async function renderNextPlaces(batchSize = Number(config.batchSize) || 36) {
-      if (renderedCount >= totalCards) return;
-      const allCards = await loadAllPlaceCards();
-      const nextCards = allCards.slice(renderedCount, renderedCount + batchSize);
-      list.insertAdjacentHTML("beforeend", nextCards.map(renderPlaceCard).join(""));
-      renderedCount += nextCards.length;
-      refreshPlaceCards();
-      observePlaceImages(list);
-      applyPlacesFilters();
-    }
-
-    async function renderAllPlaces() {
-      if (renderedCount >= totalCards) return;
-      const allCards = await loadAllPlaceCards();
-      const nextCards = allCards.slice(renderedCount);
-      list.insertAdjacentHTML("beforeend", nextCards.map(renderPlaceCard).join(""));
-      renderedCount = allCards.length;
-      refreshPlaceCards();
-      observePlaceImages(list);
-    }
-
-    async function applyFiltersFromControls() {
-      if (hasActiveFilters()) await renderAllPlaces();
-      applyPlacesFilters();
-    }
-
-    // Legend chips mirror the category select: click toggles the filter,
-    // and any category change (select or reset) re-syncs the pressed state.
-    const legendChips = [...document.querySelectorAll<HTMLButtonElement>("[data-legend-category]")];
-    function syncLegend() {
-      for (const chip of legendChips) {
-        chip.setAttribute("aria-pressed", String(chip.dataset.legendCategory === category.value));
-      }
-    }
-
-    search.addEventListener("input", () => void applyFiltersFromControls());
-    era.addEventListener("change", () => void applyFiltersFromControls());
-    category.addEventListener("change", () => {
-      syncLegend();
-      void applyFiltersFromControls();
-    });
-    evidence.addEventListener("change", () => void applyFiltersFromControls());
-    routeSelect?.addEventListener("change", () => void applyFiltersFromControls());
-    document.addEventListener("places:nearby-toggle", () => void applyFiltersFromControls());
-    loadMore.addEventListener("click", () => void renderNextPlaces());
-    // Reset funnels through the shared route control: one change event lets
-    // the card and map listeners react over the same pathway.
-    reset.addEventListener("click", () => {
-      search.value = "";
-      era.value = "all";
-      category.value = "all";
-      evidence.value = "all";
-      syncLegend();
-      if (routeSelect) {
-        routeSelect.value = "";
-        delete routeSelect.dataset.nearby;
-        routeSelect.dispatchEvent(new Event("change"));
-      } else {
-        applyPlacesFilters();
-      }
-      search.focus();
-    });
-    for (const chip of legendChips) {
-      chip.addEventListener("click", () => {
-        const next = chip.dataset.legendCategory ?? "all";
-        category.value = category.value === next ? "all" : next;
-        category.dispatchEvent(new Event("change"));
-      });
-    }
-    syncLegend();
-
-    function hydratePlaceImages() {
-      if (!("IntersectionObserver" in window)) {
-        observePlaceImages();
-        return;
-      }
-      imageObserver = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            const image = entry.target as HTMLImageElement;
-            imageObserver?.unobserve(image);
-            loadPlaceImage(image);
-          }
-        },
-        { rootMargin: "120px 0px" }
-      );
-      observePlaceImages();
-    }
-
-    refreshPlaceCards();
-    applyPlacesFilters();
-    window.setTimeout(hydratePlaceImages, 1200);
-  </script>
-
-  <script type="application/json" id="places-map-config" set:html={JSON.stringify(placesMapConfig)}></script>
-  <script>
-    import { matchesSearchText } from "@lib/searchCore";
-
-    const mapCfg = JSON.parse(document.getElementById("places-map-config")?.textContent ?? "{}");
-    const mapEl = document.getElementById("places-map");
-    type PlaceMapItem = {
-      lat: number;
-      lng: number;
-      name: string;
-      category: string;
-      era: string;
-      catLabel: string;
-      href: string;
-      color: string;
-      archive: boolean;
-      thenNow: boolean;
-      search: string;
-    };
-    const mEsc = (v: unknown) =>
-      String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-
-    async function loadPlaceMapItems(): Promise<PlaceMapItem[]> {
-      const response = await fetch(mapCfg.mapEndpoint);
-      if (!response.ok) throw new Error("Unable to load place map data");
-      const payload = await response.json();
-      const localizedPlaces = payload?.places?.[mapCfg.lang];
-      return Array.isArray(localizedPlaces) ? localizedPlaces : [];
-    }
-
-    type PlacesMapApi = { selectRoute: (id: string | null) => void };
-
-    const isNarrowViewport = () => window.matchMedia("(max-width: 760px)").matches;
-
-    async function initPlacesMap(): Promise<PlacesMapApi | null> {
-      if (!mapEl) return null;
-      const placeItems = await loadPlaceMapItems();
-      if (!placeItems.length) return null;
-      const leaflet = await import("leaflet");
-      const L = leaflet.default;
-      const map = L.map(mapEl, { scrollWheelZoom: false }).setView([42.145, 24.75], 13);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: "&copy; OpenStreetMap contributors"
-      }).addTo(map);
-      const layer = L.layerGroup().addTo(map);
-      const routeLayer = L.layerGroup().addTo(map);
-
-      // Mobile bottom sheet: marker taps fill a fixed sheet instead of the
-      // (fiddly on touch) popup. Desktop keeps the regular popup.
-      const sheet = document.getElementById("places-sheet");
-      const sheetKicker = document.getElementById("places-sheet-kicker");
-      const sheetTitle = document.getElementById("places-sheet-title");
-      const sheetOpen = document.getElementById("places-sheet-open") as HTMLAnchorElement | null;
-      document.getElementById("places-sheet-close")?.addEventListener("click", () => {
-        if (sheet) sheet.hidden = true;
-      });
-      function openSheet(it: PlaceMapItem) {
-        if (!sheet || !sheetKicker || !sheetTitle || !sheetOpen) return;
-        sheetKicker.textContent = it.catLabel;
-        sheetTitle.textContent = it.name;
-        sheetOpen.href = it.href;
-        sheet.hidden = false;
-      }
-
-      const markers = placeItems.map((it) => {
-        const marker = L.marker([it.lat, it.lng], {
-          title: it.name,
-          icon: L.divIcon({
-            className: "",
-            html: `<span class="marker-pin places-map-pin" style="--pin:${mEsc(it.color)}"><span>${mEsc(it.name.slice(0, 1))}</span></span>`,
-            iconSize: [30, 30],
-            iconAnchor: [15, 30],
-            popupAnchor: [0, -28]
-          })
-        });
-        marker.on("click", () => {
-          if (isNarrowViewport()) {
-            openSheet(it);
-            return;
-          }
-          marker
-            .bindPopup(
-              `<strong>${mEsc(it.name)}</strong><br><span class="meta">${mEsc(it.catLabel)}</span><br><a href="${mEsc(it.href)}">${mEsc(mapCfg.openLabel)} →</a>`
-            )
-            .openPopup();
-        });
-        return { marker, it };
-      });
-
-      const fSearch = document.querySelector<HTMLInputElement>("#places-search");
-      const fEra = document.querySelector<HTMLSelectElement>("#places-era");
-      const fCat = document.querySelector<HTMLSelectElement>("#places-category");
-      const fEvi = document.querySelector<HTMLSelectElement>("#places-evidence");
-
-      // Grid clustering: below street zoom the filtered markers are grouped
-      // per ~56px screen cell; a numbered bubble zooms into its group.
-      let currentEntries = markers;
-      const CLUSTER_MAX_ZOOM = 16;
-      function renderMarkers() {
-        layer.clearLayers();
-        const zoom = map.getZoom();
-        if (zoom >= CLUSTER_MAX_ZOOM) {
-          for (const { marker } of currentEntries) marker.addTo(layer);
-          return;
-        }
-        const cell = 56;
-        const groups = new Map<string, typeof markers>();
-        for (const entry of currentEntries) {
-          const point = map.project([entry.it.lat, entry.it.lng], zoom);
-          const key = `${Math.floor(point.x / cell)}:${Math.floor(point.y / cell)}`;
-          const group = groups.get(key) ?? [];
-          if (group.length === 0) groups.set(key, group);
-          group.push(entry);
-        }
-        for (const group of groups.values()) {
-          if (group.length === 1) {
-            group[0].marker.addTo(layer);
-            continue;
-          }
-          const lat = group.reduce((sum, entry) => sum + entry.it.lat, 0) / group.length;
-          const lng = group.reduce((sum, entry) => sum + entry.it.lng, 0) / group.length;
-          const bounds = group.map((entry) => [entry.it.lat, entry.it.lng] as [number, number]);
-          const cluster = L.marker([lat, lng], {
-            icon: L.divIcon({
-              className: "",
-              html: `<span class="map-cluster">${group.length}</span>`,
-              // Keep a 44px hit target even though the desktop bubble is
-              // visually smaller; mobile expands the bubble to fill it.
-              iconSize: [44, 44],
-              iconAnchor: [22, 22]
-            })
-          });
-          cluster.on("click", () => map.fitBounds(bounds, { padding: [46, 46], maxZoom: 17 }));
-          cluster.addTo(layer);
-        }
-      }
-      map.on("zoomend", renderMarkers);
-
-      const fRoute = document.querySelector<HTMLSelectElement>("#places-route");
-      const placeIdOf = (it: PlaceMapItem) => decodeURIComponent((it.href.split("/places/")[1] ?? ""));
-      const placeItemById = new Map(placeItems.map((it) => [placeIdOf(it), it]));
-
-      // Route focus overlays: ONE route active at a time — an accent walking
-      // line plus numbered markers for the actual stops (never for geometry
-      // samples). Selecting a route narrows the map to stops + curated nearby
-      // places; the card list follows through the shared #places-route control.
-      type OverlayStop = { id: string; index: number; name: string; href: string; lat: number; lng: number };
-      type Overlay = {
-        id: string;
-        accent: string;
-        title: string;
-        href: string;
-        km: string | null;
-        minutes: number;
-        line: [number, number][];
-        stops: OverlayStop[];
-        nearbyIds: string[];
-        detourCount: number;
-      };
-      type OverlayEntry = {
-        group: ReturnType<typeof L.layerGroup>;
-        data: Overlay;
-        stopMarkers: Array<{ marker: ReturnType<typeof L.marker>; id: string }>;
-      };
-      const overlays = new Map<string, OverlayEntry>();
-      for (const data of (mapCfg.routeOverlays ?? []) as Overlay[]) {
-        const group = L.layerGroup();
-        const stopMarkers: OverlayEntry["stopMarkers"] = [];
-        L.polyline(data.line, {
-          color: data.accent,
-          weight: 4,
-          opacity: 0.9
-        }).addTo(group);
-        for (const stop of data.stops) {
-          const marker = L.marker([stop.lat, stop.lng], {
-            title: stop.name,
-            icon: L.divIcon({
-              className: "",
-              html: `<span class="route-map-stop" style="--route-accent:${mEsc(data.accent)}">${stop.index}</span>`,
-              iconSize: [26, 26],
-              iconAnchor: [13, 13]
-            })
-          });
-          marker.on("click", () => {
-            if (isNarrowViewport()) {
-              openSheet({ catLabel: `${stop.index}. ${data.title}`, name: stop.name, href: stop.href } as PlaceMapItem);
-              return;
-            }
-            marker
-              .bindPopup(
-                `<strong>${mEsc(stop.index)}. ${mEsc(stop.name)}</strong><br><a href="${mEsc(stop.href)}">${mEsc(mapCfg.openLabel)} →</a>`
-              )
-              .openPopup();
-          });
-          marker.addTo(group);
-          stopMarkers.push({ marker, id: stop.id });
-        }
-        overlays.set(data.id, { group, data, stopMarkers });
-      }
-
-      let activeRouteId: string | null = null;
-      const activeChip = document.getElementById("places-route-active");
-      const activeTitle = document.getElementById("places-route-active-title");
-      const activeStats = document.getElementById("places-route-active-stats");
-      const activeOpen = document.getElementById("places-route-active-open") as HTMLAnchorElement | null;
-
-      const nearbyToggle = document.getElementById("places-route-nearby") as HTMLButtonElement | null;
-
-      function syncNearbyToggle(overlay: Overlay | null) {
-        if (!nearbyToggle) return;
-        if (!overlay || overlay.nearbyIds.length === 0) {
-          nearbyToggle.hidden = true;
-          return;
-        }
-        const on = fRoute?.dataset.nearby === "1";
-        const contextWord = overlay.detourCount > 0 ? mapCfg.words.nearDetours : mapCfg.words.near;
-        nearbyToggle.hidden = false;
-        nearbyToggle.textContent = on
-          ? `${mapCfg.words.hideNear} ✕`
-          : `+${overlay.nearbyIds.length} ${contextWord}`;
-        nearbyToggle.setAttribute("aria-label", nearbyToggle.textContent);
-        nearbyToggle.setAttribute("aria-pressed", String(on));
-      }
-
-      function syncRouteUi(overlay: Overlay | null) {
-        if (fRoute) fRoute.value = overlay?.id ?? "";
-        syncNearbyToggle(overlay);
-        if (!activeChip) return;
-        if (!overlay) {
-          activeChip.hidden = true;
-          return;
-        }
-        const stats = [
-          overlay.km ? `${overlay.km} km` : null,
-          `~${overlay.minutes} ${mapCfg.words.minutes}`,
-          `${overlay.stops.length} ${mapCfg.words.stops}`
-        ]
-          .filter(Boolean)
-          .join(" · ");
-        activeChip.hidden = false;
-        activeChip.style.setProperty("--route-accent", overlay.accent);
-        if (activeTitle) activeTitle.textContent = overlay.title;
-        if (activeStats) activeStats.textContent = stats;
-        if (activeOpen) activeOpen.href = overlay.href;
-      }
-
-      nearbyToggle?.addEventListener("click", () => {
-        if (!fRoute || !activeRouteId) return;
-        const on = fRoute.dataset.nearby === "1";
-        if (on) delete fRoute.dataset.nearby;
-        else fRoute.dataset.nearby = "1";
-        syncNearbyToggle(overlays.get(activeRouteId)?.data ?? null);
-        applyMap(false);
-        document.dispatchEvent(new Event("places:nearby-toggle"));
-      });
-
-      function selectRoute(id: string | null) {
-        const previous = activeRouteId ? overlays.get(activeRouteId) : null;
-        if (previous) routeLayer.removeLayer(previous.group);
-        const next = id ? overlays.get(id) : null;
-        activeRouteId = next ? id : null;
-        if (fRoute) delete fRoute.dataset.nearby;
-        if (next) {
-          next.group.addTo(routeLayer);
-          mapEl?.scrollIntoView({ behavior: "smooth", block: "center" });
-        } else {
-          const sheetEl = document.getElementById("places-sheet");
-          if (sheetEl) sheetEl.hidden = true;
-        }
-        syncRouteUi(next ? next.data : null);
-        applyMap(true);
-      }
-
-      // Clearing routes through the select keeps the cards script in sync:
-      // both scripts listen to the same #places-route change event.
-      document.getElementById("places-route-clear")?.addEventListener("click", () => {
-        if (!fRoute) {
-          selectRoute(null);
-          return;
-        }
-        fRoute.value = "";
-        fRoute.dispatchEvent(new Event("change"));
-      });
-
-      function applyMap(refit: boolean) {
-        const q = (fSearch?.value ?? "").trim();
-        const era = fEra?.value ?? "all";
-        const cat = fCat?.value ?? "all";
-        const evi = fEvi?.value ?? "all";
-        const overlay = activeRouteId ? overlays.get(activeRouteId) : null;
-        // In route focus mode the numbered stop markers stand for the stops
-        // themselves; regular pins appear only for the capped nearby context,
-        // and only once the chip toggle reveals it.
-        const nearbyOn = fRoute?.dataset.nearby === "1";
-        const focusNearby = overlay ? new Set(nearbyOn ? overlay.data.nearbyIds : []) : null;
-        const matchesSubfilters = (it: PlaceMapItem) =>
-          matchesSearchText(it.search, q) &&
-          (era === "all" || it.era === era) &&
-          (cat === "all" || it.category === cat) &&
-          (evi === "all" || (evi === "archive" ? it.archive : evi === "then-now" ? it.thenNow : true));
-        const visible: [number, number][] = [];
-        currentEntries = markers.filter(({ it }) => {
-          const ok = (!focusNearby || focusNearby.has(placeIdOf(it))) && matchesSubfilters(it);
-          if (ok) visible.push([it.lat, it.lng]);
-          return ok;
-        });
-        // The same predicate the card list uses also controls the numbered stop
-        // markers. The route line stays visible, but filtered-out stops leave
-        // the overlay so the map and list agree.
-        if (overlay) {
-          for (const { marker, id } of overlay.stopMarkers) {
-            const item = placeItemById.get(id);
-            const match = !item || matchesSubfilters(item);
-            if (match) {
-              if (!overlay.group.hasLayer(marker)) marker.addTo(overlay.group);
-            } else {
-              overlay.group.removeLayer(marker);
-            }
-          }
-        }
-        if (overlay) {
-          if (refit) map.fitBounds(overlay.data.line, { padding: [36, 36], maxZoom: 16 });
-        } else if (refit && visible.length) {
-          map.fitBounds(visible, { padding: [30, 30], maxZoom: 15 });
-        }
-        renderMarkers();
-      }
-
-      applyMap(true);
-      fSearch?.addEventListener("input", () => applyMap(false));
-      [fEra, fCat, fEvi].forEach((el) => el?.addEventListener("change", () => applyMap(true)));
-      fRoute?.addEventListener("change", () => selectRoute(fRoute.value || null));
-
-      return { selectRoute };
-    }
-
-    // The map initialises lazily (scroll into view), but a route toggle click
-    // forces initialisation and applies the toggle once ready.
-    let mapPromise: Promise<PlacesMapApi | null> | null = null;
-    function ensurePlacesMap(): Promise<PlacesMapApi | null> {
-      if (!mapPromise) mapPromise = initPlacesMap().catch(() => null);
-      return mapPromise;
-    }
-
-    // The route picker initialises the lazy map on first use; once the map is
-    // live its own #places-route listener takes over (registered inside
-    // initPlacesMap), so this bootstrap only forwards the very first choice.
-    const routeSelectEl = document.querySelector<HTMLSelectElement>("#places-route");
-    let mapReady = false;
-    routeSelectEl?.addEventListener("change", function bootstrapRoute() {
-      if (mapReady) {
-        routeSelectEl.removeEventListener("change", bootstrapRoute);
-        return;
-      }
-      void ensurePlacesMap().then((api) => {
-        if (api && !mapReady) {
-          mapReady = true;
-          api.selectRoute(routeSelectEl.value || null);
-        }
-      });
-    });
-
-    function schedulePlacesMap() {
-      if (!mapEl) return;
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            if (entries.some((entry) => entry.isIntersecting)) {
-              observer.disconnect();
-              void ensurePlacesMap();
-            }
-          },
-          { rootMargin: "60px 0px" }
-        );
-        observer.observe(mapEl);
-        return;
-      }
-      window.setTimeout(() => void ensurePlacesMap(), 1600);
-    }
-
-    schedulePlacesMap();
+    import { initPlaces } from "@lib/placesExplorer";
+    initPlaces();
   </script>
 </Layout>

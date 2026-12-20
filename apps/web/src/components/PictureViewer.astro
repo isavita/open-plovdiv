@@ -1,0 +1,95 @@
+---
+import GuideIcon from "./GuideIcon.astro";
+import { ui, type Lang } from "@i18n/ui";
+import { visitor } from "@i18n/visitor";
+
+type Props = { lang: Lang };
+const { lang } = Astro.props;
+const v = visitor[lang];
+const t = ui[lang];
+---
+<template id="picture-trigger">
+  <button class="picture-open" type="button" aria-haspopup="dialog" title={v.viewImage}>
+    <span><GuideIcon name="expand" /></span>
+  </button>
+</template>
+<dialog class="picture-viewer" aria-label={v.viewImage}>
+  <div class="picture-toolbar">
+    <button type="button" aria-label={v.prevImage} data-previous><GuideIcon name="down" /></button>
+    <span class="picture-count"></span>
+    <button type="button" aria-label={v.nextImage} data-next><GuideIcon name="down" /></button>
+    <button type="button" data-zoom aria-label={t.common.zoomIn} aria-pressed="false"><GuideIcon name="search" /></button>
+    <button type="button" aria-label={t.site.close} data-dismiss autofocus><GuideIcon name="close" /></button>
+  </div>
+  <div class="picture-stage" tabindex="0"></div>
+  <div class="picture-caption" aria-live="polite"></div>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>(".picture-viewer")!;
+  const stage = dialog.querySelector<HTMLElement>(".picture-stage")!;
+  const caption = dialog.querySelector<HTMLElement>(".picture-caption")!;
+  const count = dialog.querySelector<HTMLElement>(".picture-count")!;
+  const previous = dialog.querySelector<HTMLButtonElement>("[data-previous]")!;
+  const next = dialog.querySelector<HTMLButtonElement>("[data-next]")!;
+  const zoom = dialog.querySelector<HTMLButtonElement>("[data-zoom]")!;
+  const template = document.querySelector<HTMLTemplateElement>("#picture-trigger")!;
+  const images = Array.from(document.querySelectorAll<HTMLImageElement>("figure[data-viewable] img"));
+  let index = 0;
+
+  function magnify(on: boolean, x = 0.5, y = 0.5) {
+    stage.classList.toggle("magnified", on);
+    zoom.setAttribute("aria-pressed", String(on));
+    stage.scrollLeft = stage.scrollWidth * x - stage.clientWidth / 2;
+    stage.scrollTop = stage.scrollHeight * y - stage.clientHeight / 2;
+  }
+
+  function show(target: number) {
+    index = (target + images.length) % images.length;
+    const image = images[index];
+    const full = new Image();
+    full.alt = image.alt;
+    full.src = image.dataset.fullSize || image.src;
+    stage.replaceChildren(full);
+    count.textContent = `${index + 1} / ${images.length}`;
+    caption.replaceChildren();
+    const credit = image.closest("figure")?.querySelector("figcaption");
+    if (credit) caption.append(...Array.from(credit.childNodes, (node) => node.cloneNode(true)));
+    if (!dialog.open) dialog.showModal();
+    magnify(false);
+  }
+
+  if (typeof dialog.showModal === "function") {
+    for (const [i, image] of images.entries()) {
+      const open = template.content.firstElementChild!.cloneNode(true) as HTMLButtonElement;
+      open.setAttribute("aria-label", `${open.title} · ${image.alt}`);
+      const source = image.closest("picture") ?? image;
+      source.after(open);
+      open.addEventListener("click", () => show(i));
+    }
+  }
+  previous.hidden = next.hidden = images.length < 2;
+  previous.addEventListener("click", () => show(index - 1));
+  next.addEventListener("click", () => show(index + 1));
+  dialog.querySelector("[data-dismiss]")!.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => { if (dialog === event.target) dialog.close(); });
+  dialog.addEventListener("keydown", (event) => {
+    if (stage.classList.contains("magnified")) return;
+    if (event.key === "ArrowRight") show(index + 1);
+    if (event.key === "ArrowLeft") show(index - 1);
+  });
+  zoom.addEventListener("click", () => {
+    magnify(!stage.classList.contains("magnified"));
+    stage.focus({ preventScroll: true });
+  });
+  stage.addEventListener("click", (event) => {
+    if (!(event.target instanceof HTMLImageElement)) return;
+    const image = event.target;
+    const box = image.getBoundingClientRect();
+    // The fitted image can have empty space on either axis. Centre the
+    // magnified view on the chosen detail rather than the padded box.
+    const scale = Math.min(box.width / image.naturalWidth, box.height / image.naturalHeight);
+    const x = .5 + (event.clientX - box.x - box.width / 2) / (image.naturalWidth * scale);
+    const y = .5 + (event.clientY - box.y - box.height / 2) / (image.naturalHeight * scale);
+    magnify(!stage.classList.contains("magnified"), x, y);
+  });
+</script>

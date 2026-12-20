@@ -1,9 +1,14 @@
 ---
 import LinkIcon from "@components/LinkIcon.astro";
+import GuideImage from "@components/GuideImage.astro";
 import Layout from "@layouts/Layout.astro";
 import { field, localeForLang, localizePath, type Lang } from "@i18n/utils";
 import { placeImageUrl as commonsImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
-import { sectionMotifs } from "@lib/motifs";
+import { displayWalkTime } from "@lib/geo";
+import CoverCredit from "@components/CoverCredit.astro";
+import GuideIcon from "@components/GuideIcon.astro";
+import SaveButton from "@components/SaveButton.astro";
+import { visitor } from "@i18n/visitor";
 import { historyKnowledgePlaces } from "@lib/data";
 import {
   formatKm,
@@ -17,8 +22,7 @@ import {
   routeCategoryLabels,
   routeDifficultyLabels,
   routeDurationBandLabels,
-  routeLabels,
-  routeWheelchairLabels
+  routeLabels
 } from "@lib/routeLabels";
 
 type Props = {
@@ -31,7 +35,7 @@ const t = routeLabels(lang);
 const categoryLabels = routeCategoryLabels(lang);
 const bandLabels = routeDurationBandLabels(lang);
 const difficultyLabels = routeDifficultyLabels(lang);
-const wheelchairLabels = routeWheelchairLabels(lang);
+const v = visitor[lang];
 
 const placesById = new Map(historyKnowledgePlaces.map((place) => [place.id, place]));
 
@@ -40,30 +44,29 @@ const localized = (record: Record<string, unknown> | null | undefined, base: str
 const localizedAny = (record: unknown, base: string): string =>
   localized(record as Record<string, unknown>, base);
 
-// One display card per route: localized text, computed distance from the
-// committed walking geometry, and the first stop photo as card media.
+// Choose a representative stop so walks sharing a starting point are distinct.
+const photoStops: Record<string, string> = {
+  "first-day-plovdiv": "place-ancient-theatre",
+  "roman-plovdiv-90": "place-ancient-stadium",
+  "old-town-revival-houses": "place-hindliyan-house-q19810343",
+  "filibe-ottoman-layer": "place-dzhumaya-mosque",
+  "kapana-creative-hour": "place-kapana-q12282547",
+  "hills-and-sunsets": "place-dzhendem-tepe-q5319673",
+  "step-free-plovdiv": "place-stefan-stambolov-square-plovdiv-q59441964",
+  "kapana-parks-rowing-canal": "place-rowing-canal-plovdiv"
+};
 const cards = walkingRoutes.map((route) => {
   const geometry = routeGeometry(route.id);
-  const media = route.stops
+  const media = placesById.get(photoStops[route.id])?.media[0] ?? route.stops
     .map((stop) => placesById.get(stop.place_id))
     .find((place) => place && place.media.length > 0)?.media[0];
-  const startPlace = placesById.get(route.stops[0].place_id);
-  const endPlace = placesById.get(route.stops[route.stops.length - 1].place_id);
   return {
     route,
     href: localizePath(`/routes/${route.id}`, lang),
     title: localizedAny(route, "title"),
     tagline: localizedAny(route, "tagline"),
-    summary: localizedAny(route, "summary"),
     km: geometry ? formatKm(geometry.distance_m, locale) : null,
-    ascent: geometry?.elevation.ascent_m ?? null,
-    media,
-    startName: startPlace ? localizedAny(startPlace, "name") : "",
-    endName: endPlace ? localizedAny(endPlace, "name") : "",
-    stopNames: route.stops.map((stop) => {
-      const place = placesById.get(stop.place_id);
-      return place ? localizedAny(place, "name") : stop.place_id;
-    })
+    media
   };
 });
 
@@ -78,30 +81,81 @@ for (const route of walkingRoutes) {
 }
 const bandOrder: RouteDurationBand[] = ["short", "half-day", "full-day"];
 
-const filterConfig = {
-  noMatchesId: "routes-no-matches"
-};
+const flags = { stepfree: t.toggleStepFree, family: t.toggleFamily, rainy: t.toggleRainy, transit: t.toggleTransit };
 ---
 
-<Layout lang={lang} path="/routes" title={t.indexTitle} description={t.indexLead}>
-  <section class="section hero hero-compact routes-hero" data-section="routes">
-    <div class="container">
-      <div class="section-plate compact" aria-hidden="true" set:html={sectionMotifs.routes} />
-      <p class="eyebrow">{t.indexEyebrow}</p>
-      <h1>{t.indexTitle}</h1>
-      <p class="lead">{t.indexIntro}</p>
-    </div>
-  </section>
-
-  <section class="section routes-picker" id="routes">
-    <div class="container">
-      <div class="section-head routes-section-head">
-        <div>
-          <h2>{t.filterTitle}</h2>
-          <p class="meta">{t.filterLead}</p>
-        </div>
-        <a href={localizePath("/places", lang)}>{t.allPlaces} <LinkIcon /></a>
+<Layout lang={lang} path="/routes" title={t.indexTitle} description={t.indexLead}
+  image={cards[0].media && commonsImageUrl(cards[0].media.url, 1200)} imageAlt={cards[0].title}>
+  <section class="container explorer walks-guide" id="routes" data-section="routes">
+    <header class="guide-heading">
+      <div>
+        <h1>{t.indexTitle}</h1>
+        <p class="lead">{t.indexIntro}</p>
       </div>
+      <a class="visitor-text-link" href={localizePath("/places", lang)}>{t.allPlaces} <LinkIcon /></a>
+    </header>
+
+    <div class="walk-filters" id="route-filters" role="group" aria-label={t.filterTitle}>
+      <div class="guide-chips" role="group" aria-label={t.filterLength}>
+        <button type="button" data-band="" aria-pressed="true">{v.all}</button>
+        {bandOrder.map(band => <button type="button" data-band={band} aria-pressed="false">{bandLabels[band]}</button>)}
+      </div>
+      <div class="explorer-controls">
+        <select id="walk-theme" aria-label={t.filterTheme}>
+          <option value="">{t.filterTheme} · {v.all}</option>
+          {routeCategoryOrder.map(category =>
+            <option value={category}>{categoryLabels[category]} ({categoryCounts.get(category)})</option>
+          )}
+        </select>
+      </div>
+      <details class="walk-options">
+        <summary>{v.filters} <span id="extra-count"></span><GuideIcon name="down" /></summary>
+        <div class="guide-chips">
+          {Object.entries(flags).map(([key, label]) =>
+            <button type="button" data-filter-flag={key} aria-pressed="false">{label}</button>
+          )}
+        </div>
+      </details>
+    </div>
+    <div class="explorer-info">
+      <span role="status">{v.results} <strong id="walk-count">{cards.length}</strong></span>
+      <button type="button" id="walk-reset" hidden>{v.reset}</button>
+    </div>
+    <p class="notice" id="routes-no-matches" hidden>{t.noMatches}</p>
+
+    <div class="visitor-walk-grid" id="route-card-grid">
+      {cards.map(({ route, href, title, tagline, km, media }, index) => (
+          <article
+            class="guide-card walk-card"
+            id={`route-${route.id}`}
+            style={`--route-accent:${route.accent}`}
+            data-route-card
+            data-category={route.category}
+            data-band={route.duration_band}
+            data-stepfree={route.wheelchair === "good" ? "true" : "false"}
+            data-family={route.family_friendly ? "true" : "false"}
+            data-rainy={route.rainy_day_ok ? "true" : "false"}
+            data-transit={route.transit_required ? "true" : "false"}
+          >
+            {media && (
+              <div class="guide-cover">
+                <GuideImage url={media.url} sizes="(max-width: 640px) 94vw, (max-width: 980px) 46vw, 395px"
+                  width={480} height={320} alt="" priority={index === 0} />
+                <span class="walk-duration"><GuideIcon name="clock" />{displayWalkTime(route.duration_minutes, locale)}</span>
+                <CoverCredit lang={lang} photo={media} />
+              </div>
+            )}
+            <SaveButton lang={lang} title={title} path={"/routes/" + route.id} />
+            <h2><a href={href}>{title}</a></h2>
+            <p class="walk-card-caption">{tagline}</p>
+            <div class="walk-card-facts">
+              {km && <span><GuideIcon name="route" /> {km} {t.km}</span>}
+              <span><GuideIcon name="pin" /> {t.stops} · {route.stops.length}</span>
+              <span>{difficultyLabels[route.difficulty]}</span>
+            </div>
+          </article>
+      ))}
+    </div>
 
       <details class="summer-routes">
         <summary class="summer-routes-summary">
@@ -133,294 +187,88 @@ const filterConfig = {
         </div>
       </details>
 
-      <details class="route-filter-panel" id="route-filter-panel">
-        <summary><span>{t.filterRoutes} <span class="route-filter-count" id="route-filter-count" hidden></span></span><span class="route-filter-toggle" aria-hidden="true"></span></summary>
-        <form class="route-filters" id="route-filters" aria-label={t.filterTitle}>
-        <fieldset class="route-filter-group" data-filter-group="category">
-          <legend>{t.filterTheme}</legend>
-          <div class="route-filter-chips">
-            <button type="button" class="route-chip" data-filter-value="" aria-pressed="true">
-              {t.filterAll} <span class="route-chip-count">{walkingRoutes.length}</span>
-            </button>
-            {routeCategoryOrder.map((category) => (
-              <button type="button" class="route-chip" data-filter-value={category} aria-pressed="false">
-                {categoryLabels[category]}
-                <span class="route-chip-count">{categoryCounts.get(category) ?? 0}</span>
-              </button>
-            ))}
-          </div>
-        </fieldset>
-        <fieldset class="route-filter-group" data-filter-group="band">
-          <legend>{t.filterLength}</legend>
-          <div class="route-filter-chips">
-            <button type="button" class="route-chip" data-filter-value="" aria-pressed="true">{t.filterAll}</button>
-            {bandOrder.map((band) => (
-              <button type="button" class="route-chip" data-filter-value={band} aria-pressed="false">
-                {bandLabels[band]}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-        <fieldset class="route-filter-group" data-filter-group="flags">
-          <legend>{t.filterMore}</legend>
-          <div class="route-filter-chips">
-            <button type="button" class="route-chip" data-filter-flag="stepfree" aria-pressed="false">
-              {t.toggleStepFree}
-            </button>
-            <button type="button" class="route-chip" data-filter-flag="family" aria-pressed="false">
-              {t.toggleFamily}
-            </button>
-            <button type="button" class="route-chip" data-filter-flag="rainy" aria-pressed="false">
-              {t.toggleRainy}
-            </button>
-            <button type="button" class="route-chip" data-filter-flag="transit" aria-pressed="false">
-              {t.toggleTransit}
-            </button>
-          </div>
-        </fieldset>
-        </form>
-      </details>
-
-      <p class="notice routes-no-matches" id={filterConfig.noMatchesId} hidden>
-        <span class="notice-icon" aria-hidden="true">i</span>
-        <span>
-          {t.noMatches}{" "}
-          <button type="button" class="route-reset-inline" data-route-filter-reset>{t.resetFilters}</button>
-        </span>
-      </p>
-
-      <div class="route-card-grid" id="route-card-grid">
-        {cards.map(({ route, href, title, tagline, summary, km, media, stopNames }) => (
-          <article
-            class="route-card"
-            id={`route-${route.id}`}
-            style={`--route-accent:${route.accent}`}
-            data-route-card
-            data-category={route.category}
-            data-band={route.duration_band}
-            data-stepfree={route.wheelchair === "good" ? "true" : "false"}
-            data-family={route.family_friendly ? "true" : "false"}
-            data-rainy={route.rainy_day_ok ? "true" : "false"}
-            data-transit={route.transit_required ? "true" : "false"}
-          >
-            {media && (
-              <a class="route-card-media" href={href} aria-label={title} tabindex="-1">
-                <img
-                  src={commonsImageUrl(media.url, 640)}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  crossorigin={isCommonsUploadImageUrl(media.url) ? "anonymous" : undefined}
-                  referrerpolicy="no-referrer"
-                />
-              </a>
-            )}
-            <div class="route-card-body">
-              <p class="route-card-kicker">
-                <span class="route-card-cat">{categoryLabels[route.category]}</span>
-                <span class="route-card-band">{bandLabels[route.duration_band]}</span>
-              </p>
-              <h3><a href={href}>{title}</a></h3>
-              <p class="route-card-tagline">{tagline}</p>
-              <p class="route-card-summary">{summary}</p>
-              <dl class="route-quick-facts">
-                {km && (
-                  <div>
-                    <dt>{t.distance}</dt>
-                    <dd>{km} {t.km}</dd>
-                  </div>
-                )}
-                <div>
-                  <dt>{t.suggestedTime}</dt>
-                  <dd>~{route.duration_minutes} {t.minutes}</dd>
-                </div>
-                <div>
-                  <dt>{t.stops}</dt>
-                  <dd>{route.stops.length}</dd>
-                </div>
-                <div>
-                  <dt>{t.difficulty}</dt>
-                  <dd>{difficultyLabels[route.difficulty]}</dd>
-                </div>
-              </dl>
-              <p class="tag-row route-card-badges">
-                {route.wheelchair === "good" && <span class="route-badge">{t.toggleStepFree}</span>}
-                {route.family_friendly && <span class="route-badge">{t.toggleFamily}</span>}
-                {route.rainy_day_ok && <span class="route-badge">{t.toggleRainy}</span>}
-                {route.transit_required && <span class="route-badge">{t.toggleTransit}</span>}
-                {route.wheelchair !== "good" && (
-                  <span class="route-badge route-badge-muted">{wheelchairLabels[route.wheelchair]}</span>
-                )}
-              </p>
-              <p class="route-card-itinerary meta">
-                {stopNames.slice(0, 3).join(" → ")}
-                {stopNames.length > 3 ? ` → +${stopNames.length - 3}` : ""}
-              </p>
-              <div class="route-card-actions">
-                <a class="button" href={href}>{t.openRoute}</a>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      <p class="notice route-boundary">
-        <span class="notice-icon" aria-hidden="true">i</span>
-        <span>{t.dataBoundary}</span>
-      </p>
-    </div>
+    <p class="meta">{t.dataBoundary}</p>
   </section>
 
   <script>
-    // Client-side filtering over the server-rendered cards. Single-select for
-    // theme and length, AND-combined toggles for the "good for" flags. State
-    // round-trips through the query string so filtered views are shareable;
-    // without JS every card simply stays visible.
-    const grid = document.getElementById("route-card-grid");
-    const form = document.getElementById("route-filters");
-    const noMatches = document.getElementById("routes-no-matches");
+    import { setPressed, updateQuery } from "@lib/explorer";
+    const panel = document.getElementById("route-filters")!;
+    const category = panel.querySelector<HTMLSelectElement>("#walk-theme")!;
+    const lengths = [...panel.querySelectorAll<HTMLButtonElement>("[data-band]")];
+    const extras = [...panel.querySelectorAll<HTMLButtonElement>("[data-filter-flag]")];
     const cards = [...document.querySelectorAll<HTMLElement>("[data-route-card]")];
+    const reset = document.getElementById("walk-reset")!;
+    const params = new URLSearchParams(location.search);
+    category.value = params.get("theme") ?? "";
+    if (!category.value) category.value = "";
+    let band = lengths.find(b => b.dataset.band === params.get("length"))?.dataset.band ?? "";
+    const flags = new Set(extras.map(b => b.dataset.filterFlag!).filter(item => params.get("good")?.split(",").includes(item)));
+    if (flags.size) panel.querySelector("details")!.open = true;
 
-    type FilterState = { category: string; band: string; flags: Set<string> };
-    const state: FilterState = { category: "", band: "", flags: new Set() };
-    const flagToDataKey: Record<string, string> = {
-      stepfree: "stepfree",
-      family: "family",
-      rainy: "rainy",
-      transit: "transit"
-    };
-
-    function applyState(): void {
-      let visible = 0;
+    function render() {
+      let count = 0;
       for (const card of cards) {
-        const matchesCategory = !state.category || card.dataset.category === state.category;
-        const matchesBand = !state.band || card.dataset.band === state.band;
-        let matchesFlags = true;
-        for (const flag of state.flags) {
-          if (card.dataset[flagToDataKey[flag]] !== "true") matchesFlags = false;
-        }
-        const show = matchesCategory && matchesBand && matchesFlags;
-        card.hidden = !show;
-        if (show) visible += 1;
+        card.hidden = Boolean(
+          (category.value && category.value !== card.dataset.category) ||
+          (band && band !== card.dataset.band) ||
+          [...flags].some(key => card.dataset[key] !== "true")
+        );
+        if (!card.hidden) count++;
       }
-      if (noMatches) noMatches.hidden = visible > 0;
-      syncButtons();
-      syncUrl();
+      lengths.forEach(b => setPressed(b, b.dataset.band === band));
+      extras.forEach(b => setPressed(b, flags.has(b.dataset.filterFlag!)));
+      document.getElementById("walk-count")!.textContent = String(count);
+      document.getElementById("extra-count")!.textContent = flags.size ? "(" + flags.size + ")" : "";
+      document.getElementById("routes-no-matches")!.hidden = count > 0;
+      reset.hidden = !flags.size && !band && !category.value;
+      updateQuery({ theme: category.value, length: band, good: [...flags].join(",") });
     }
-
-    function syncButtons(): void {
-      const count = Number(Boolean(state.category)) + Number(Boolean(state.band)) + state.flags.size;
-      const filterCount = document.getElementById("route-filter-count");
-      if (filterCount) {
-        filterCount.hidden = count === 0;
-        filterCount.textContent = count ? `(${count})` : "";
-      }
-      form?.querySelectorAll<HTMLButtonElement>("[data-filter-value]").forEach((button) => {
-        const group = button.closest<HTMLElement>("[data-filter-group]")?.dataset.filterGroup;
-        const current = group === "category" ? state.category : state.band;
-        button.setAttribute("aria-pressed", String((button.dataset.filterValue ?? "") === current));
-      });
-      form?.querySelectorAll<HTMLButtonElement>("[data-filter-flag]").forEach((button) => {
-        button.setAttribute("aria-pressed", String(state.flags.has(button.dataset.filterFlag ?? "")));
-      });
-    }
-
-    function syncUrl(): void {
-      const params = new URLSearchParams();
-      if (state.category) params.set("theme", state.category);
-      if (state.band) params.set("length", state.band);
-      if (state.flags.size) params.set("good", [...state.flags].join(","));
-      const query = params.toString();
-      history.replaceState(null, "", query ? `?${query}` : window.location.pathname);
-    }
-
-    form?.addEventListener("click", (event) => {
-      const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button");
-      if (!button) return;
-      if (button.dataset.filterValue !== undefined) {
-        const group = button.closest<HTMLElement>("[data-filter-group]")?.dataset.filterGroup;
-        const value = button.dataset.filterValue ?? "";
-        if (group === "category") state.category = value;
-        if (group === "band") state.band = value;
-      } else if (button.dataset.filterFlag) {
-        const flag = button.dataset.filterFlag;
-        if (state.flags.has(flag)) state.flags.delete(flag);
-        else state.flags.add(flag);
-      }
-      applyState();
+    category.addEventListener("change", render);
+    lengths.forEach(button => button.addEventListener("click", () => {
+      band = button.dataset.band!;
+      render();
+    }));
+    extras.forEach(button => button.addEventListener("click", () => {
+      const key = button.dataset.filterFlag!;
+      if (flags.has(key)) flags.delete(key);
+      else flags.add(key);
+      render();
+    }));
+    reset.addEventListener("click", () => {
+      band = category.value = "";
+      flags.clear();
+      render();
+      lengths[0].focus({ preventScroll: true });
     });
-
-    document.querySelectorAll("[data-route-filter-reset]").forEach((button) => {
-      button.addEventListener("click", () => {
-        state.category = "";
-        state.band = "";
-        state.flags.clear();
-        applyState();
-      });
-    });
-
-    // Restore shared filter state from the query string.
-    if (grid && form) {
-      const params = new URLSearchParams(window.location.search);
-      state.category = params.get("theme") ?? "";
-      state.band = params.get("length") ?? "";
-      for (const flag of (params.get("good") ?? "").split(",")) {
-        if (flag in flagToDataKey) state.flags.add(flag);
-      }
-      if (state.category || state.band || state.flags.size) {
-        const filterPanel = document.querySelector<HTMLDetailsElement>("#route-filter-panel");
-        if (filterPanel) filterPanel.open = true;
-        applyState();
-      } else syncButtons();
-    }
+    render();
   </script>
 
   <style>
-    .routes-picker {
-      --section-accent: var(--data-geo);
-      --section-soft: var(--brand-soft);
-    }
-
-    .routes-section-head .meta {
-      max-width: 74ch;
-      margin-top: 8px;
-    }
-
-    .route-filter-panel {
-      margin: 20px 0 24px;
-      border: 1px solid var(--line);
-      border-radius: var(--r-md);
-      background: var(--surface);
-      overflow: hidden;
-    }
-    .route-filter-panel > summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      min-height: 56px;
-      padding: 12px 18px;
-      color: var(--ink);
-      font-weight: 700;
-      cursor: pointer;
-      list-style: none;
-    }
-    .route-filter-panel > summary::-webkit-details-marker { display: none; }
-    .route-filter-panel > summary:focus-visible { outline: 3px solid var(--brand); outline-offset: -4px; }
-    .route-filter-toggle { flex: none; width: 9px; height: 9px; margin-right: 5px; border-right: 2px solid var(--brand); border-bottom: 2px solid var(--brand); transform: rotate(45deg) translateY(-2px); }
-    .route-filter-panel[open] .route-filter-toggle { transform: rotate(225deg) translateY(-2px); }
-    .route-filters {
-      display: grid;
-      gap: 16px;
-      margin: 0;
-      padding: clamp(16px, 2.5vw, 22px);
-      background: var(--surface);
-      border: 0;
-      border-top: 1px solid var(--line);
-      border-radius: 0;
-      box-shadow: none;
-    }
-
+    .walks-guide { padding-top: clamp(32px, 3.6vw, 54px); }
+    .guide-heading .lead { margin-top: 12px; font-size: 1.12rem; }
+    .walk-filters { display: flex; align-items: center; gap: 12px 30px; flex-wrap: wrap; }
+    .walk-filters .guide-chips { margin: 0; }
+    .walk-filters select { min-height: 44px; padding-block: 9px; }
+    .walk-options summary { display: flex; align-items: center; min-height: 44px; font-weight: 660; gap: 6px; color: var(--brand); cursor: pointer; list-style: none; }
+    .walk-options summary::-webkit-details-marker { display: none; }
+    .walk-options[open] { width: 100%; }
+    .walk-options[open] :global(.guide-icon) { transform: rotate(180deg); }
+    .walk-options .guide-chips { flex-wrap: wrap; gap: 8px; }
+    .walk-options button { white-space: normal; }
+    .walks-guide .explorer-info { margin-block: 17px; }
+    .visitor-walk-grid { row-gap: 38px; }
+    .walk-card { display: flex; flex-direction: column; }
+    .walk-card[hidden] { display: none; }
+    .walk-card h2 { margin: 15px 0 7px; font: 610 clamp(1.4rem, 1.9vw, 1.72rem)/1.14 var(--font-serif); letter-spacing: -.022em; }
+    .walk-card h2 a { text-decoration: none; color: inherit; }
+    .walk-card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 16px; z-index: 1; }
+    .walk-card h2 a:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+    .walk-card h2 a:focus-visible::after { outline: 3px solid var(--brand); outline-offset: 4px; }
+    .walk-card-caption { padding-bottom: 14px; }
+    .walk-card-caption::first-letter { text-transform: uppercase; }
+    .walk-card-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font: 590 .95rem/1.3 var(--font-ui); color: var(--ink-2); margin-top: auto; border-top: 1px solid var(--line); padding-top: 13px; }
+    .walk-card-facts span { display: inline-flex; align-items: center; gap: 6px; }
+    .walk-card-facts :global(.guide-icon) { color: var(--brand); }
     .summer-routes {
       margin: 20px 0 24px;
       background: linear-gradient(135deg, var(--gold-soft), var(--surface) 70%);
@@ -496,332 +344,26 @@ const filterConfig = {
       line-height: 1.35;
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      .summer-route-card {
-        transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
-      }
 
-      .summer-route-card:hover,
-      .summer-route-card:focus-visible {
-        background: color-mix(in srgb, var(--surface) 90%, var(--gold-soft));
-        box-shadow: var(--shadow-card-hover);
-        color: var(--ink);
-        transform: translateY(-3px);
-      }
+    @media (max-width: 980px) {
+      .visitor-walk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .walk-filters > .guide-chips { width: 100%; }
     }
-
-    .route-filter-group {
-      border: 0;
-      margin: 0;
-      padding: 0;
-      min-width: 0;
+    @media (max-width: 760px) {
+      .guide-heading { display: block; margin-bottom: 18px; }
+      .guide-heading > a { display: none; }
+      .walk-filters { gap: 7px 14px; }
+      .walk-filters .explorer-controls { flex: 1; min-width: 40%; }
+      .walk-filters select { width: 100%; text-overflow: ellipsis; }
+      .summer-route-grid { grid-template-columns: 1fr; }
     }
-
-    .route-filter-group legend {
-      color: var(--muted);
-      font-family: var(--font-ui);
-      font-size: 0.78rem;
-      font-weight: 780;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      padding: 0;
+    @media (max-width: 520px) {
+      .walk-filters > .guide-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .walk-filters > .guide-chips button { white-space: normal; padding-inline: 6px; }
     }
-
-    .route-filter-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .route-chip {
-      appearance: none;
-      min-height: 44px;
-      max-width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 9px 14px;
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--r-pill);
-      color: var(--ink);
-      cursor: pointer;
-      font-family: var(--font-ui);
-      font-size: 0.88rem;
-      font-weight: 680;
-      line-height: 1.2;
-      overflow-wrap: anywhere;
-      text-align: center;
-      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
-    }
-
-    .route-chip:hover,
-    .route-chip:focus-visible {
-      background: var(--section-soft);
-      border-color: var(--section-accent);
-      color: var(--section-accent);
-    }
-
-    .route-chip[aria-pressed="true"] {
-      background: var(--section-accent);
-      border-color: var(--section-accent);
-      color: var(--brand-ink);
-    }
-
-    .route-chip-count {
-      opacity: 0.72;
-      font-size: 0.8rem;
-      margin-left: 4px;
-    }
-
-    .routes-no-matches {
-      margin-bottom: 18px;
-    }
-
-    .route-reset-inline {
-      appearance: none;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      padding: 0 4px;
-      border: 0;
-      border-radius: var(--r-xs);
-      background: none;
-      color: var(--brand);
-      cursor: pointer;
-      font-family: var(--font-ui);
-      font-size: inherit;
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 0.18em;
-    }
-
-    .route-card-grid {
-      display: grid;
-      /* min(100%, …) keeps single-column cards inside containers narrower
-         than the ideal card width (320px phones minus gutters). */
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-      gap: clamp(16px, 2.5vw, 22px);
-    }
-
-    .route-card {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-top: 5px solid var(--route-accent);
-      border-radius: var(--r);
-      box-shadow: var(--shadow-card);
-    }
-
-    .route-card-media {
-      display: block;
-      background: var(--surface-2);
-    }
-
-    .route-card-media img {
-      display: block;
-      width: 100%;
-      height: 184px;
-      object-fit: cover;
-    }
-
-    .route-card-body {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 12px;
-      padding: 20px;
-    }
-
-    .route-card-kicker {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin: 0;
-      font-family: var(--font-ui);
-      font-size: 0.78rem;
-      font-weight: 780;
-      letter-spacing: 0.055em;
-      text-transform: uppercase;
-    }
-
-    .route-card-cat {
-      color: var(--section-accent);
-    }
-
-    .route-card-band::before {
-      content: "·";
-      margin-right: 8px;
-      color: var(--muted);
-    }
-
-    .route-card-band {
-      color: var(--muted);
-    }
-
-    .route-card h3 {
-      margin: 0;
-      font-size: clamp(1.34rem, 2vw, 1.56rem);
-      line-height: 1.08;
-    }
-
-    .route-card h3 a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .route-card h3 a:hover,
-    .route-card h3 a:focus-visible {
-      color: var(--brand);
-    }
-
-    .route-card-tagline {
-      margin: 0;
-      color: var(--ink-2);
-      font-size: 0.96rem;
-      font-style: italic;
-      line-height: 1.45;
-    }
-
-    .route-card-summary {
-      display: -webkit-box;
-      margin: 0;
-      overflow: hidden;
-      color: var(--ink-2);
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-    }
-
-    .route-quick-facts {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin: 4px 0 0;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-    }
-
-    .route-quick-facts div {
-      min-width: 0;
-    }
-
-    .route-quick-facts dt {
-      color: var(--muted);
-      font-family: var(--font-ui);
-      font-size: 0.72rem;
-      font-weight: 680;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .route-quick-facts dd {
-      margin: 3px 0 0;
-      font-weight: 800;
-      color: var(--ink);
-      font-size: 0.95rem;
-    }
-
-    .route-card-badges {
-      margin: 0;
-      gap: 6px;
-    }
-
-    .route-badge {
-      background: var(--badge-ok-bg);
-      border: 1px solid color-mix(in srgb, var(--badge-ok-fg) 28%, var(--line));
-      border-radius: var(--r-pill);
-      color: var(--badge-ok-fg);
-      font-family: var(--font-ui);
-      font-size: 0.78rem;
-      font-weight: 680;
-      padding: 7px 11px;
-    }
-
-    .route-badge-muted {
-      background: var(--badge-neutral-bg);
-      border-color: var(--line);
-      color: var(--badge-neutral-fg);
-    }
-
-    .route-card-itinerary {
-      margin: 0;
-      font-size: 0.9rem;
-      line-height: 1.45;
-    }
-
-    .route-card-actions {
-      margin-top: auto;
-      padding-top: 6px;
-    }
-
-    .route-boundary {
-      margin-top: 22px;
-    }
-
-    @media (max-width: 680px) {
-      .hero.hero-compact.routes-hero { padding-block: 26px 24px; }
-      .routes-picker { padding-top: 30px; }
-      .routes-section-head { margin-bottom: 16px; padding-bottom: 12px; }
-      .route-filters {
-        padding: 16px;
-      }
-
-      .summer-route-grid {
-        display: flex;
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
-        scroll-snap-type: x mandatory;
-        padding-bottom: 6px;
-        scrollbar-width: none;
-      }
-
-      .summer-route-grid::-webkit-scrollbar {
-        display: none;
-      }
-
-      .summer-route-card {
-        flex: 0 0 min(78vw, 270px);
-        scroll-snap-align: start;
-      }
-
-      .route-card-media img {
-        height: 152px;
-      }
-
-      .route-card-body {
-        gap: 10px;
-        padding: 16px;
-      }
-
-      .route-quick-facts {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 7px 12px;
-      }
-
-      .route-card-actions .button {
-        width: 100%;
-        justify-content: center;
-      }
-    }
-
-    @media (max-width: 370px) {
-      .route-filters,
-      .summer-routes,
-      .route-card-body {
-        padding: 14px;
-      }
-
-      .route-filter-chips {
-        gap: 7px;
-      }
-
-      .route-chip {
-        padding-inline: 12px;
-      }
+    @media (max-width: 630px) {
+      .visitor-walk-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+      .walks-guide .explorer-info { margin-block: 8px 12px; }
     }
   </style>
 </Layout>

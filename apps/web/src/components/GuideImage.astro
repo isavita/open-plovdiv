@@ -1,0 +1,28 @@
+---
+import { placeImageUrl } from "@lib/commons";
+import { mobileCoverUrl } from "@lib/guideCovers";
+
+type Props = {
+  url: string;
+  alt: string;
+  sizes: string;
+  priority?: boolean | "low";
+  width?: number;
+  height?: number;
+};
+
+const { url, alt, sizes, priority = false, width, height } = Astro.props;
+const small = placeImageUrl(url, 480);
+const large = placeImageUrl(url, 960);
+const avif = mobileCoverUrl(large);
+const original = placeImageUrl(url, 1600);
+---
+<picture>
+  {avif && <source type="image/avif" media="(max-width: 760px)" srcset={avif} />}
+  <img src={large} srcset={`${small} 480w, ${large} 960w`} sizes={sizes}
+    width={width} height={height} alt={alt}
+    data-full-size={original === large ? undefined : original}
+    loading={priority === true ? "eager" : "lazy"}
+    fetchpriority={priority === true ? "high" : priority || undefined}
+    decoding="async" referrerpolicy="no-referrer" />
+</picture>

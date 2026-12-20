@@ -1,6 +1,8 @@
 # Open Plovdiv
 
-Open Plovdiv is an informational, source-backed website about Plovdiv: its history, places, people, neighbourhoods, walking routes, governance, public projects and community initiatives.
+Open Plovdiv is a multilingual guide to the city. Visitors can pick a walk, see sights and places to eat on a map, save stops on their device and read stories about the streets around them. The site also documents Plovdiv’s history, people, neighbourhoods, governance, public projects and community initiatives.
+
+See [Maintaining the visitor guide](docs/visitor-guide.md) for routes, food and sight records, translations, map updates, photography and checks before publishing.
 
 The public site is deliberately read-only. It has no user accounts, comments, complaint forms, initiative submissions, moderation dashboard or public administration area. Community pages are an editorial directory of existing initiatives and link visitors directly to organisers and public sources.
 

@@ -1,0 +1,45 @@
+---
+import { field, localeForLang, localizePath, type Lang } from "@i18n/utils";
+import { visitor } from "@i18n/visitor";
+import { describeFood, foodIcon, nearbyFood } from "@lib/food";
+import { displayDistance } from "@lib/geo";
+import type { KnowledgePlace } from "@lib/data";
+import GuideIcon from "./GuideIcon.astro";
+import LinkIcon from "./LinkIcon.astro";
+
+type Props = { lang: Lang; place: KnowledgePlace; onRoute?: boolean };
+const { lang, place, onRoute } = Astro.props;
+const v = visitor[lang];
+const locale = localeForLang(lang);
+const rows = place.coordinates ? nearbyFood(place.coordinates) : [];
+const guideUrl = localizePath("/food?near=" + place.id, lang);
+const nearby = place.coordinates && "https://www.google.com/maps/search/?api=1&query=" +
+  encodeURIComponent(`restaurants near ${place.coordinates.lat},${place.coordinates.lng}`);
+---
+{nearby && (
+  <section class="nearby-food" id="nearby-food">
+    <h2>{onRoute ? v.restStop : v.nearFood}</h2>
+    {onRoute && <p class="meta">{v.from} <a href={localizePath("/places/" + place.id, lang)}>{field(place, "name", lang)}</a></p>}
+    {rows.length > 0 && (
+      <>
+        <ul>
+          {rows.map(({ stop, metres }) => {
+            const food = describeFood(stop, lang);
+            return (
+              <li>
+                <a href={guideUrl + "#" + stop.id}>
+                  <span class="food-stop-icon"><GuideIcon name={foodIcon(stop.tags[0])} /></span>
+                  <span><strong>{food.title}</strong><small>{food.tagLabels[0]}</small></span>
+                  <small>{displayDistance(metres, locale)}</small>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+        <p class="meta">{v.straight}</p>
+      </>
+    )}
+    <a class="visitor-text-link" href={guideUrl}>{v.food} <LinkIcon /></a>
+    <a class="meta" href={nearby} target="_blank" rel="noreferrer">{v.findFood} <LinkIcon direction="up-right" /></a>
+  </section>
+)}

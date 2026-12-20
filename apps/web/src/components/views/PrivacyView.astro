@@ -2,6 +2,8 @@
 import { withZhLocale } from "@i18n/zhUiTranslations";
 import Layout from "@layouts/Layout.astro";
 import { ui, type Lang } from "@i18n/utils";
+import { visitor } from "@i18n/visitor";
+import { visitorPrivacy } from "@i18n/visitorPrivacy";
 
 type Props = { lang: Lang };
 const { lang } = Astro.props;
@@ -92,26 +94,32 @@ const readOnlyCopy = withZhLocale({
     secondText: "Links para organizações, páginas de donativos e fontes públicas abrem sites externos com as suas próprias regras de privacidade. O Open Plovdiv não recebe informações que partilhe lá."
   }}) satisfies Record<Lang, { firstTitle: string; firstText: string; secondTitle: string; secondText: string }>;
 const copy = readOnlyCopy[lang];
+const guide = visitor[lang];
+const privacy = visitorPrivacy[lang];
 ---
 
-<Layout lang={lang} path="/privacy" title={t.privacy.title} description={t.privacy.lead}>
+<Layout lang={lang} path="/privacy" title={t.privacy.title} description={copy.firstText}>
   <section class="page-head" data-section="privacy">
     <div class="container">
-      <p class="eyebrow">{t.privacy.eyebrow}</p>
+      <p class="eyebrow">Open Plovdiv</p>
       <h1>{t.privacy.title}</h1>
-      <p class="lead">{t.privacy.lead}</p>
+      <p class="lead">{copy.firstText}</p>
     </div>
   </section>
 
   <section class="section" style="padding-top:0">
     <div class="container grid grid-2">
       <article class="card">
-        <h2 style="font-size:1.3rem">{copy.firstTitle}</h2>
-        <p class="meta">{copy.firstText}</p>
+        <h2 style="font-size:1.3rem">{guide.saved}</h2>
+        <p>{privacy.saved}</p>
+      </article>
+      <article class="card">
+        <h2 style="font-size:1.3rem">{guide.nearMe}</h2>
+        <p>{privacy.nearby}</p>
       </article>
       <article class="card">
         <h2 style="font-size:1.3rem">{copy.secondTitle}</h2>
-        <p class="meta">{copy.secondText}</p>
+        <p>{copy.secondText}</p>
       </article>
     </div>
   </section>

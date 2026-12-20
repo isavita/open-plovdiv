@@ -3,13 +3,20 @@ import LinkIcon from "@components/LinkIcon.astro";
 import { mediaAttribution } from "@lib/format";
 import { ptText } from "@i18n/ptUiTranslations";
 import { zhText } from "@i18n/zhUiTranslations";
+import GuideImage from "@components/GuideImage.astro";
 import Layout from "@layouts/Layout.astro";
 import VisitorPractical from "@components/VisitorPractical.astro";
 import { ui, type Lang } from "@i18n/ui";
 import { field, localizePath, localeForLang } from "@i18n/utils";
 import { placeImageUrl } from "@lib/commons";
-import { historyKnowledgePlaces } from "@lib/data";
+import { historicalArchiveItems, historyKnowledgePlaces, storyLongreads } from "@lib/data";
+import { discoveryKeys, discoveryGroups } from "@lib/placeDiscovery";
+import { sightIntro } from "@lib/visitorSights";
+import GuideIcon from "@components/GuideIcon.astro";
+import SaveButton from "@components/SaveButton.astro";
+import { visitor } from "@i18n/visitor";
 import { walkingRoutes, routeGeometry, formatKm } from "@lib/routes";
+import { displayWalkTime } from "@lib/geo";
 import { routeLabels } from "@lib/routeLabels";
 import { visitorGuide } from "@lib/visitorGuide";
 import { llmsLabels } from "@lib/llmsLabels";
@@ -67,100 +74,7 @@ const labels = {
     "«Айляк» — это спокойное настроение Пловдива. Знакомьтесь с городом без спешки — пласт за пластом.",
     "„Ajlak” to pełne spokoju usposobienie Plovdivu. Poznawaj miasto bez pośpiechu — warstwa po warstwie."
   ),
-  paceEyebrow: tr(
-    "Вашият айляк",
-    "Your ailyak pace",
-    "Ihr Ailyak-Rhythmus",
-    "Votre rythme aïlyak",
-    "Il vostro ritmo ailyak",
-    "Aylak ritminiz",
-    "Su ritmo ailyak",
-    "Ο δικός σας ρυθμός αϊλιάκ",
-    "自分らしいアイリャク",
-    "Sarili mong ailyak",
-    "Ваш ритм айляк",
-    "Ваш ритм айляк",
-    "Twój ajlak"
-  ),
-  paceTitle: tr(
-    "Дайте на града времето, с което разполагате",
-    "Give the city the time you have",
-    "Geben Sie der Stadt die Zeit, die Sie haben",
-    "Donnez à la ville le temps dont vous disposez",
-    "Dedicate alla città il tempo che avete",
-    "Şehre ayırabildiğiniz kadar zaman verin",
-    "Dedique a la ciudad el tiempo que tenga",
-    "Δώστε στην πόλη τον χρόνο που έχετε",
-    "街に、いま持っている時間を",
-    "Ilaan sa lungsod ang oras na mayroon ka",
-    "Віддайте місту стільки часу, скільки маєте",
-    "Подарите городу столько времени, сколько у вас есть",
-    "Daj miastu tyle czasu, ile masz"
-  ),
-  paceLead: tr(
-    "Без списък за отметки. Изберете ритъм и оставете място за кафе, сянка и неочаквана отбивка.",
-    "No checklist. Choose a rhythm and leave room for coffee, shade and an unexpected turn.",
-    "Keine Checkliste. Wählen Sie Ihren Rhythmus und lassen Sie Raum für Kaffee, Schatten und einen ungeplanten Abstecher.",
-    "Pas de liste à cocher. Choisissez un rythme et gardez du temps pour un café, un coin d'ombre et un détour imprévu.",
-    "Niente lista da spuntare. Scegliete un ritmo e lasciate spazio a un caffè, un po' d'ombra e una deviazione inattesa.",
-    "Kontrol listesi yok. Bir ritim seçin; kahveye, gölgeye ve beklenmedik bir sapmaya yer bırakın.",
-    "Sin lista de tareas. Elija un ritmo y deje espacio para un café, un poco de sombra y un desvío inesperado.",
-    "Χωρίς λίστα. Διαλέξτε ρυθμό και αφήστε χώρο για καφέ, σκιά και μια απρόσμενη παράκαμψη.",
-    "チェックリストは不要。自分のペースを選び、コーヒーや木陰、思いがけない寄り道の時間も残しておきましょう。",
-    "Walang checklist. Pumili ng ritmo at maglaan ng oras para sa kape, lilim, at biglaang pagliko.",
-    "Без списку справ. Оберіть ритм і залиште час на каву, затінок та несподіваний поворот.",
-    "Без списка дел. Выберите ритм и оставьте время на кофе, тень и неожиданный поворот.",
-    "Żadnej listy do odhaczenia. Wybierz rytm i zostaw miejsce na kawę, cień i nieoczekiwany zakręt."
-  ),
   historyPath: tr("Разгледай историята", "Explore the history", "Geschichte erkunden", "Explorer l'histoire", "Esplora la storia", "Tarihi keşfet", "Explorar la historia", "Εξερεύνηση ιστορίας", "歴史を探る", "Galugarin ang kasaysayan", "Досліджуйте історію", "Изучите историю", "Poznaj historię"),
-  historyPathText: tr(
-    "Хронология, личности, разкази и източници от праисторията до днес.",
-    "Timeline, people, stories and sources from prehistory to today.",
-    "Zeitleiste, Personen, Geschichten und Quellen von der Vorgeschichte bis heute.",
-    "Chronologie, personnes, récits et sources de la préhistoire à aujourd'hui.",
-    "Cronologia, persone, racconti e fonti dalla preistoria a oggi.",
-    "Tarih öncesinden bugüne zaman çizelgesi, kişiler, anlatılar ve kaynaklar.",
-    "Cronología, personas, relatos y fuentes desde la prehistoria hasta hoy.",
-    "Χρονολόγιο, πρόσωπα, αφηγήσεις και πηγές από την προϊστορία έως σήμερα.",
-    "先史時代から現在までの年表、人物、ストーリー、出典。",
-    "Talaan ng kasaysayan, tao, kuwento, at pinagmulan mula sa panahong prehistoriko hanggang ngayon.",
-    "Хронологія, постаті, розповіді та джерела від прадавніх часів до сьогодення.",
-    "Хронология, персоналии, рассказы и источники от праистории до наших дней.",
-    "Oś czasu, postacie, opowieści i źródła od prehistorii po dziś."
-  ),
-  routesPath: tr("Тръгни по маршрутите", "Walk the routes", "Die Routen ablaufen", "Suivre les parcours", "Percorri gli itinerari", "Rotalarda yürü", "Recorrer las rutas", "Περπατήστε τις διαδρομές", "ルートを歩く", "Lakarin ang mga ruta", "Пройдіть маршрутами", "Пройдите маршрутами", "Przejdź trasy"),
-  storiesPath: tr("Прочети разказите", "Read the stories", "Die Geschichten lesen", "Lire les récits", "Leggi i racconti", "Anlatıları oku", "Leer los relatos", "Διαβάστε τις αφηγήσεις", "物語を読む", "Basahin ang mga kuwento", "Читайте розповіді", "Читайте истории", "Przeczytaj opowieści"),
-  storiesPathText: tr(
-    "Дълги разкази с архивни снимки — земетресението от 1928 г., панаирният град, тепетата и още.",
-    "Long reads with archive photographs — the 1928 earthquake, the fair city, the hills and more.",
-    "Lange Lesestücke mit Archivfotos — das Erdbeben von 1928, die Messestadt, die Hügel und mehr.",
-    "De longs récits avec photos d'archives — le séisme de 1928, la ville de foire, les collines et plus encore.",
-    "Racconti lunghi con foto d'archivio — il terremoto del 1928, la città della fiera, le colline e altro.",
-    "Arşiv fotoğraflı uzun anlatılar — 1928 depremi, fuar şehri, tepeler ve daha fazlası.",
-    "Relatos largos con fotos de archivo: el terremoto de 1928, la ciudad ferial, las colinas y más.",
-    "Εκτενείς αφηγήσεις με αρχειακές φωτογραφίες — ο σεισμός του 1928, η πόλη της έκθεσης, οι λόφοι και άλλα.",
-    "アーカイブ写真とともに読む長編 — 1928年の地震、見本市の街、丘の物語など。",
-    "Mahahabang artikulo na may larawan mula sa arkibo — ang lindol noong 1928, ang lungsod ng piyesta, ang mga burol, at marami pa.",
-    "Розлогі розповіді з архівними фотографіями — землетрус 1928 року, ярмаркове місто, пагорби та інше.",
-    "Подробные рассказы с архивными фотографиями — землетрясение 1928 года, ярмарочный город, холмы и многое другое.",
-    "Dłuższe teksty z archiwalnymi zdjęciami — trzęsienie ziemi z 1928 roku, miasto targów, wzgórza i więcej."
-  ),
-  essentialsLead: tr(
-    "Ако сте в града за първи път, започнете оттук — четири места на кратко пешеходно разстояние едно от друго.",
-    "If it is your first time in the city, start here — four places within a short walk of one another.",
-    "Wenn Sie zum ersten Mal in der Stadt sind, beginnen Sie hier — vier Orte, jeweils nur einen kurzen Spaziergang voneinander entfernt.",
-    "Si c'est votre première visite, commencez ici — quatre lieux à quelques minutes de marche les uns des autres.",
-    "Se è la vostra prima volta in città, iniziate da qui — quattro luoghi a pochi passi l'uno dall'altro.",
-    "Şehre ilk kez geliyorsanız buradan başlayın — birbirine kısa yürüyüş mesafesinde dört yer.",
-    "Si es su primera vez en la ciudad, empiece aquí: cuatro lugares a poca distancia a pie entre sí.",
-    "Αν είναι η πρώτη σας φορά στην πόλη, ξεκινήστε από εδώ — τέσσερα μέρη σε μικρή απόσταση με τα πόδια μεταξύ τους.",
-    "初めて訪れるなら、ここから。歩いてすぐの距離に並ぶ4つの場所です。",
-    "Kung unang beses mo sa lungsod, magsimula rito — apat na lugar na magkakalapit at madaling lakarin.",
-    "Якщо ви вперше в місті, почніть звідси — чотири місця на короткій пішій відстані одне від одного.",
-    "Если вы впервые в городе, начните отсюда — четыре места на небольшом расстоянии пешком друг от друга.",
-    "Jeśli jesteś w mieście po raz pierwszy, zacznij tutaj — cztery miejsca w niewielkiej odległości spacerem od siebie."
-  ),
-  oldTownEyebrow: tr("Възраждане", "Revival", "Wiedergeburt", "Renaissance bulgare", "Rinascita", "Uyanış", "Renacimiento", "Αναγέννηση", "民族復興期", "Pambansang Muling Pagsilang", "Відродження", "Возрождение", "Odrodzenie"),
   oldTownTitle: tr("Старият град", "The Old Town", "Die Altstadt", "La vieille ville", "La città vecchia", "Eski Şehir", "El casco antiguo", "Η Παλιά Πόλη", "旧市街", "Ang Lumang Bayan", "Старе місто", "Старый город", "Stare Miasto"),
   oldTownText: tr(
     "Възрожденски къщи и калдъръмени улици по трите хълма — без план, просто се изкачвайте.",
@@ -177,7 +91,6 @@ const labels = {
     "Дома эпохи Возрождения и мощёные улочки на трёх холмах — без плана, просто поднимайтесь вверх.",
     "Domy z czasów odrodzenia i brukowane uliczki na trzech wzgórzach — bez planu, po prostu idź pod górę."
   ),
-  theatreEyebrow: tr("Римска епоха", "Roman", "Römisch", "Époque romaine", "Epoca romana", "Roma dönemi", "Época romana", "Ρωμαϊκή εποχή", "ローマ時代", "Panahong Romano", "Римська епоха", "Римская эпоха", "Epoka rzymska"),
   theatreTitle: tr("Античният театър", "The Ancient Theatre", "Das antike Theater", "Le théâtre antique", "Il teatro antico", "Antik Tiyatro", "El teatro antiguo", "Το αρχαίο θέατρο", "古代劇場", "Ang Sinaunang Teatro", "Античний театр", "Античный театр", "Teatr Antyczny"),
   theatreText: tr(
     "Римски театър от I век, все още действаща сцена. Най-добре е привечер, с изглед към Родопите.",
@@ -194,7 +107,6 @@ const labels = {
     "Римский театр I века, до сих пор действующая сцена. Лучше всего под вечер, с видом на Родопы на горизонте.",
     "Rzymski teatr z I wieku, wciąż działająca scena. Najlepiej pod wieczór, z Rodopami na horyzoncie."
   ),
-  kapanaEyebrow: tr("Кварталът на изкуствата", "Arts district", "Kunstviertel", "Quartier des arts", "Quartiere delle arti", "Sanat semti", "Barrio de las artes", "Συνοικία τεχνών", "アート地区", "Distrito ng sining", "Квартал мистецтв", "Квартал искусств", "Dzielnica sztuki"),
   kapanaTitle: tr("Капана", "Kapana", "Kapana", "Kapana", "Kapana", "Kapana", "Kapana", "Καπάνα", "カパナ", "Kapana", "Kapana", "Капана", "Kapana"),
   kapanaText: tr(
     "„Капанът“ — стари занаятчийски улички, днес квартал на изкуствата, кафенета и бавни следобеди.",
@@ -211,7 +123,6 @@ const labels = {
     "«Капана» (ловушка) — старые ремесленные улочки, сегодня квартал искусств, кафе и неспешных вечеров.",
     "„Pułapka” — dawne uliczki rzemieślnicze, dziś dzielnica sztuki, kawiarni i powolnych popołudni."
   ),
-  nebetEyebrow: tr("Праистория", "Prehistory", "Vorgeschichte", "Préhistoire", "Preistoria", "Tarih öncesi", "Prehistoria", "Προϊστορία", "先史時代", "Prehistorya", "Праісторія", "Праистория", "Prehistoria"),
   nebetTitle: tr("Небет тепе", "Nebet Tepe", "Nebet Tepe", "Nebet Tepe", "Nebet Tepe", "Nebet Tepe", "Nebet Tepe", "Νεμπέτ Τεπέ", "ネベト・テペ", "Nebet Tepe", "Nebet Tepe", "Небет-тепе", "Nebet Tepe"),
   nebetText: tr(
     "Реставриран през 2025 г., древният хълм разкрива панорама над покривите на Пловдив.",
@@ -229,92 +140,124 @@ const labels = {
     "Odrestaurowane w 2025 roku starożytne wzgórze oferuje panoramę dachów Płowdiwu."
   ),
   allPlaces: tr("Всички места", "All places", "Alle Orte", "Tous les lieux", "Tutti i luoghi", "Tüm yerler", "Todos los lugares", "Όλα τα μέρη", "すべての場所", "Lahat ng lugar", "Усі місця", "Все места", "Wszystkie miejsca"),
-  openRoutes: tr("Маршрутите", "Walking routes", "Routen", "Parcours", "Percorsi", "Rotalar", "Rutas", "Διαδρομές", "散策ルート", "Mga ruta na lalakaran", "Пішохідні маршрути", "Пешеходные маршруты", "Trasy spacerowe"),
-  evidenceLabel: tr("с източници", "with sources", "mit Quellen", "avec sources", "con fonti", "kaynaklı", "con fuentes", "με πηγές", "出典付き", "may pinagmulan", "із джерелами", "с источниками", "ze źródłami")
 };
-
-const placeMedia = (id: string) => {
-  const place = historyKnowledgePlaces.find((p) => p.id === id)!;
-  const media = place.media[0];
-  return { ...media, name: field(place as unknown as Record<string, unknown>, "name", lang), src: placeImageUrl(media.url, 960), medium: placeImageUrl(media.url, 768), small: placeImageUrl(media.url, 480) };
-};
-const essentials = [
-  { id: "place-kapana-q12282547", title: labels.kapanaTitle, eyebrow: labels.kapanaEyebrow, text: labels.kapanaText },
-  { id: "place-old-town", title: labels.oldTownTitle, eyebrow: labels.oldTownEyebrow, text: labels.oldTownText },
-  { id: "place-ancient-theatre", title: labels.theatreTitle, eyebrow: labels.theatreEyebrow, text: labels.theatreText },
-  { id: "place-nebet-tepe", title: labels.nebetTitle, eyebrow: labels.nebetEyebrow, text: labels.nebetText }
-].map(place => ({ ...place, media: placeMedia(place.id), href: localizePath(`/places/${place.id}`, lang) }));
-const hero = placeMedia("place-ancient-theatre");
-// Each walk shows a stop the places strip above does not, so the page never
-// repeats a photograph: the art-filled bathhouse, the Odeon, Dzhendem Tepe.
+const v = visitor[lang];
+const places = new Map(historyKnowledgePlaces.map(p => [p.id, p]));
+const namedHighlights = new Map([
+  ["place-ancient-theatre", { title: labels.theatreTitle, text: labels.theatreText }],
+  ["place-old-town", { title: labels.oldTownTitle, text: labels.oldTownText }],
+  ["place-nebet-tepe", { title: labels.nebetTitle, text: labels.nebetText }],
+  ["place-kapana-q12282547", { title: labels.kapanaTitle, text: labels.kapanaText }]
+]);
+const selections = discoveryKeys.map(key => ({
+  key,
+  cards: discoveryGroups[key].slice(0, 4).map(id => {
+    const place = places.get(id)!;
+    const entry = namedHighlights.get(id);
+    return {
+      path: `/places/${id}`,
+      title: entry?.title ?? field(place, "name", lang),
+      text: entry?.text ?? sightIntro(place, lang),
+      photo: place.media[0]
+    };
+  })
+}));
+const hero = places.get("place-ancient-theatre")!.media[0];
 const routePhotos = ["place-chifte-hamam", "place-odeon-of-philippopolis-q26046109", "place-dzhendem-tepe-q5319673"];
 const routes = ["kapana-creative-hour", "roman-plovdiv-90", "hills-and-sunsets"].map((id, index) => {
   const route = walkingRoutes.find(route => route.id === id)!;
   const geometry = routeGeometry(id);
   return {
-    href: localizePath(`/routes/${id}`, lang),
-    title: field(route as unknown as Record<string, unknown>, "short_title", lang),
-    text: field(route as unknown as Record<string, unknown>, "tagline", lang),
+    path: `/routes/${id}`,
+    title: field(route, "short_title", lang),
+    text: field(route, "tagline", lang),
     minutes: route.duration_minutes,
     distance: geometry ? formatKm(geometry.distance_m, localeForLang(lang)) : null,
-    photo: placeMedia(routePhotos[index])
+    photo: places.get(routePhotos[index])!.media[0]
   };
 });
-const eras = ["prehistory", "roman", "ottoman"] as const;
-// Every photograph on the page, credited once, in the order it appears.
-const photoCredits = [
-  ...essentials.map((place) => ({ ...place.media, label: place.title })),
-  ...routes.map((route) => ({ ...route.photo, label: route.photo.name }))
-];
+const stories = ["story-1928-earthquake", "story-maritsa-bridges", "story-railway-1873"].map(id => {
+  const story = storyLongreads.find(story => story.id === id)!;
+  return {
+    path: `/stories/${id}`,
+    title: field(story, "title", lang),
+    text: field(story, "dek", lang),
+    minutes: story.reading_minutes,
+    photo: historicalArchiveItems.find(item => item.id === story.hero.ref_id)!.media
+  };
+});
+const photoCredits = Array.from(new Map(
+  [...selections.flatMap(section => section.cards), ...routes, ...stories].map(card => [card.photo.url, { ...card.photo, label: card.title }])
+).values());
+const path = (url: string) => localizePath(url, lang);
 ---
 
 <Layout lang={lang} loadJapaneseWebfont={false} path="/" title={homePageTitles[lang]} description={guide.intro} image={placeImageUrl(hero.url, 1600)} imageAlt={labels.theatreTitle}>
   <div class="visitor-home">
     <section class="visitor-hero" aria-labelledby="welcome-title">
-      <div class="container visitor-hero-layout">
+      <picture>
+        <source data-night media="(prefers-color-scheme: dark) and (max-width: 760px)" type="image/avif" srcset="/images/plovdiv/night-mobile.avif" />
+        <source data-night media="(prefers-color-scheme: dark) and (max-width: 760px)" srcset="/images/plovdiv/night-1080.webp" />
+        <source data-night id="night-panorama" media="(prefers-color-scheme: dark)" srcset="/images/plovdiv/night-1080.webp 1080w, /images/plovdiv/night-1520.webp 1520w, /images/plovdiv/night-2040.webp 2040w" sizes="(max-width: 760px) 760px, 100vw" />
+        <source media="(max-width: 760px)" type="image/avif" srcset="/images/plovdiv/panorama-mobile.avif" />
+        <source media="(max-width: 760px)" srcset="/images/plovdiv/panorama-1080.webp" />
+        <img class="visitor-panorama" src="/images/plovdiv/panorama-1520.webp" srcset="/images/plovdiv/panorama-1080.webp 1080w, /images/plovdiv/panorama-1520.webp 1520w, /images/plovdiv/panorama-2040.webp 2040w" alt="" sizes="(max-width: 760px) 760px, 100vw" width="2040" height="770" decoding="async" fetchpriority="high" />
+      </picture>
+      <script is:inline>
+        // Honour a manual theme even when the OS has a different preference.
+        (() => {
+          const sources = document.querySelectorAll("source[data-night]");
+          const update = () => {
+            const theme = document.documentElement.dataset.theme;
+            const dark = theme ? (theme === "dark" ? "all" : "not all") : "(prefers-color-scheme: dark)";
+            for (const source of sources) {
+              const mobile = source.id !== "night-panorama";
+              source.media = dark === "not all" || !mobile ? dark : dark + " and (max-width: 760px)";
+            }
+          };
+          update();
+          new MutationObserver(update).observe(document.documentElement, { attributeFilter: ["data-theme"] });
+        })();
+      </script>
+      <div class="container">
         <div class="visitor-hero-copy">
-          <p class="eyebrow">{guide.welcome}</p>
-          <h1 id="welcome-title">{guide.city}<span>.</span></h1>
-          <p class="visitor-headline">{guide.headline}</p>
-          <p class="visitor-intro">{guide.intro}</p>
-          <div class="actions">
-            <a class="button" href={localizePath("/routes/first-day-plovdiv", lang)}>{guide.firstDay}<span aria-hidden="true"><LinkIcon direction="right" /></span></a>
+          <p class="guide-kicker"><GuideIcon name="pin" />{v.country} <span>·</span> {v.guide}</p>
+          <h1 id="welcome-title">{guide.city}</h1>
+          <p class="visitor-intro">{v.intro}</p>
+          <div class="guide-actions">
+            <a class="guide-action" href={path("/routes/first-day-plovdiv")}><GuideIcon name="route" />{v.firstDay}</a>
+            <a class="guide-action outline" href={path("/places#places-map-section")}><GuideIcon name="map" />{v.map}</a>
           </div>
         </div>
-        <figure class="visitor-hero-photo">
-          <picture>
-            <source media="(max-width: 760px)" type="image/avif" srcset="/images/plovdiv/place-ancient-theatre-480.avif 480w, /images/plovdiv/place-ancient-theatre-768.avif 768w" sizes="calc(100vw - 36px)" />
-            <source media="(max-width: 760px)" srcset={`${hero.small} 480w, ${hero.medium} 768w, ${hero.src} 960w`} sizes="calc(100vw - 36px)" />
-          <img src={hero.src} srcset={`${hero.small} 480w, ${hero.medium} 768w, ${hero.src} 960w, ${placeImageUrl(hero.url, 1600)} 1500w`} sizes="(max-width: 760px) calc(100vw - 36px), 58vw" alt={labels.theatreTitle} width="1500" height="940" fetchpriority="high" decoding="async" />
-          </picture>
-          <figcaption><span>{labels.theatreTitle}</span><a href={hero.page_url} target="_blank" rel="noreferrer">© {mediaAttribution(hero.credit, lang)} · {mediaAttribution(hero.license, lang)} <LinkIcon direction="up-right" /></a></figcaption>
-        </figure>
       </div>
     </section>
-
-    <nav class="visitor-quick-nav container" aria-label={guide.firstVisit}>
-      <span>{guide.firstVisit}</span>
-      <a href="#discover">{t.nav.places} <span aria-hidden="true"><LinkIcon direction="right" /></span></a>
-      <a href="#choose-a-walk">{labels.openRoutes} <span aria-hidden="true"><LinkIcon direction="right" /></span></a>
-      <a href="#city-stories">{t.nav.history} <span aria-hidden="true"><LinkIcon direction="right" /></span></a>
-      <a href="#plan-your-visit">{guide.plan} <span aria-hidden="true"><LinkIcon direction="right" /></span></a>
-    </nav>
 
     <section class="section visitor-discover" id="discover" aria-labelledby="discover-title">
       <div class="container">
         <div class="visitor-section-heading">
-          <div><p class="eyebrow">{t.nav.places}</p><h2 id="discover-title">{guide.essentials}</h2></div>
-          <a class="visitor-text-link" href={localizePath("/places", lang)}>{labels.allPlaces} <span aria-hidden="true"><LinkIcon direction="right" /></span></a>
+          <h2 id="discover-title">{v.discover}</h2>
+          <a class="visitor-text-link" href={path("/places")}><span>{labels.allPlaces}</span><LinkIcon direction="right" /></a>
         </div>
-        <div class="visitor-place-grid">
-          {essentials.map((place, index) => (
-            <article class:list={["visitor-place", { "visitor-place-feature": index === 0 }]}>
-              <a class="visitor-place-image" href={place.href} tabindex="-1" aria-hidden="true">
-                <img src={place.media.src} srcset={`${place.media.small} 480w, ${place.media.medium} 768w, ${place.media.src} 960w`} sizes="(max-width: 600px) calc(100vw - 36px), (max-width: 1000px) 50vw, 25vw" alt="" width="640" height="480" loading="lazy" fetchpriority="low" decoding="async" />
-                <span class="visitor-place-number">0{index + 1}</span>
-              </a>
-              <div class="visitor-place-body"><p class="eyebrow">{place.eyebrow}</p><h3><a href={place.href}>{place.title} <span aria-hidden="true"><LinkIcon direction="right" /></span></a></h3><p>{place.text}</p>{place.id === "place-nebet-tepe" && <a class="visitor-place-source" href="https://www.plovdiv.bg/20250320/" target="_blank" rel="noreferrer">{t.footer.sources} <LinkIcon direction="up-right" /></a>}</div>
-            </article>
+        <div class="guide-chips" data-home-filters role="group" aria-labelledby="discover-title">
+          {discoveryKeys.map(key => (
+            <button type="button" data-group={key} data-browse={key === "highlights" ? labels.allPlaces : v.all + " (" + discoveryGroups[key].length + ")"}
+              aria-pressed={key === "highlights"} aria-controls="visitor-picks"><GuideIcon name={key} />{v[key]}</button>
+          ))}
+        </div>
+        <div id="visitor-picks" aria-live="polite">
+          {selections.map(({ key, cards }) => (
+            <div class="visitor-place-grid" data-selection={key} hidden={key !== "highlights"}>
+              {cards.map(card => (
+                <article class="guide-card">
+                  <div class="guide-cover">
+                    <GuideImage url={card.photo.url} sizes="(max-width: 620px) 45vw, (max-width: 980px) 50vw, 300px" alt="" width={480} height={360} />
+                  </div>
+                  <SaveButton lang={lang} path={card.path} title={card.title} />
+                  <h3><a href={path(card.path)}>{card.title}</a></h3>
+                  <p>{card.text}</p>
+                </article>
+              ))}
+            </div>
           ))}
         </div>
       </div>
@@ -323,37 +266,59 @@ const photoCredits = [
     <section class="section visitor-walks" id="choose-a-walk" aria-labelledby="walk-title">
       <div class="container">
         <div class="visitor-section-heading">
-          <div><p class="eyebrow">{labels.paceEyebrow}</p><h2 id="walk-title">{labels.paceTitle}</h2></div>
-          <p>{labels.paceLead}</p>
+          <h2 id="walk-title">{v.walks}</h2>
+          <a class="visitor-text-link" href={path("/routes")}>{v.allWalks}<LinkIcon direction="right" /></a>
         </div>
         <div class="visitor-walk-grid">
-          {routes.map((route) => (
-            <a class="visitor-walk" href={route.href}>
-              <img src={route.photo.src} srcset={`${route.photo.small} 480w, ${route.photo.medium} 768w, ${route.photo.src} 960w`} sizes="(max-width: 760px) 100vw, 33vw" alt="" width="600" height="420" loading="lazy" fetchpriority="low" decoding="async" />
-              <span class="visitor-walk-duration">{route.minutes} {routeT.minutes}{route.distance && ` · ${route.distance} km`}</span>
-              <div><h3>{route.title}</h3><p>{route.text}</p><span class="visitor-walk-arrow" aria-hidden="true"><LinkIcon direction="right" /></span></div>
-            </a>
+          {routes.map(route => (
+            <article class="guide-card">
+              <div class="guide-cover">
+                <GuideImage url={route.photo.url} sizes="(max-width: 760px) 92vw, 400px" alt="" width={600} height={420} />
+                <span class="walk-duration"><GuideIcon name="clock" />{displayWalkTime(route.minutes, localeForLang(lang))}{route.distance && ` · ${route.distance} ${routeT.km}`}</span>
+              </div>
+              <SaveButton lang={lang} path={route.path} title={route.title} />
+              <h3><a href={path(route.path)}>{route.title}</a></h3>
+              <p>{route.text}</p>
+            </article>
           ))}
         </div>
-        <a class="visitor-text-link visitor-all-routes" href={localizePath("/routes", lang)}>{labels.routesPath} <span aria-hidden="true"><LinkIcon direction="right" /></span></a>
+      </div>
+    </section>
+
+    <section class="section container" id="food" aria-labelledby="eat-title">
+      <div class="visitor-food">
+        <picture>
+          <source media="(max-width: 760px)" type="image/avif" srcset="/images/plovdiv/table-mobile.avif" />
+          <img src="/images/plovdiv/table-1220.webp" srcset="/images/plovdiv/table-800.webp 800w, /images/plovdiv/table-1220.webp 1220w, /images/plovdiv/table-1660.webp 1660w" sizes="(max-width: 760px) 540px, 840px" alt="" width="1220" height="480" loading="lazy" decoding="async" />
+        </picture>
+        <div>
+          <h2 id="eat-title">{v.eat}</h2>
+          <p>{v.foodLead}</p>
+          <a class="guide-action" href={path("/food")}><GuideIcon name="food" />{v.food}<LinkIcon direction="right" /></a>
+        </div>
       </div>
     </section>
 
     <section class="section visitor-history" id="city-stories" aria-labelledby="city-stories-title">
-      <div class="container visitor-history-layout">
-        <div>
-          <p class="eyebrow">{t.nav.history} · {labels.evidenceLabel}</p>
-          <h2 id="city-stories-title">{guide.history}</h2>
-          <p>{labels.historyPathText}</p>
-          <a class="button" href={localizePath("/history", lang)}>{labels.historyPath} <span aria-hidden="true"><LinkIcon direction="right" /></span></a>
+      <div class="container">
+        <div class="visitor-section-heading">
+          <h2 id="city-stories-title">{t.nav.stories}</h2>
+          <a class="visitor-text-link" href={path("/stories")}>{v.allStories}<LinkIcon direction="right" /></a>
         </div>
-        <div class="visitor-era-list">
-          {eras.map((era, index) => (
-            <a href={`${localizePath("/history", lang)}#chapter-${era}`}><span class="visitor-era-number">0{index + 1}</span><span><strong>{t.history.eraLabels[era]}</strong><small>{t.history.eraBlurbs[era]}</small></span><span aria-hidden="true"><LinkIcon direction="right" /></span></a>
+        <div class="visitor-walk-grid">
+          {stories.map(story => (
+            <article class="guide-card">
+              <div class="guide-cover">
+                <GuideImage url={story.photo.url} sizes="(max-width: 760px) 92vw, 400px" alt="" width={600} height={420} />
+              </div>
+              <SaveButton lang={lang} path={story.path} title={story.title} />
+              <h3><a href={path(story.path)}>{story.title}</a></h3>
+              <p>{story.text}</p>
+            </article>
           ))}
         </div>
+        <a class="visitor-text-link" href={path("/history")}><GuideIcon name="book" />{labels.historyPath}<LinkIcon direction="right" /></a>
       </div>
-      <div class="container visitor-story-link"><span>{labels.storiesPathText}</span><a href={localizePath("/stories", lang)}>{labels.storiesPath} <span aria-hidden="true"><LinkIcon direction="right" /></span></a></div>
     </section>
 
     <VisitorPractical lang={lang} />
@@ -370,3 +335,18 @@ const photoCredits = [
     </section>
   </div>
 </Layout>
+
+<script>
+  import { setPressed } from "@lib/explorer";
+  const filters = document.querySelectorAll<HTMLButtonElement>("[data-home-filters] button");
+  const selections = document.querySelectorAll<HTMLElement>("[data-selection]");
+  const link = document.querySelector<HTMLAnchorElement>("#discover .visitor-text-link")!;
+  const base = link.pathname;
+  filters.forEach(button => button.addEventListener("click", () => {
+    const group = button.dataset.group;
+    filters.forEach(chip => setPressed(chip, chip === button));
+    selections.forEach(section => section.hidden = section.dataset.selection !== group);
+    link.href = group === "highlights" ? base : base + "?group=" + group;
+    link.querySelector("span")!.textContent = button.dataset.browse!;
+  }));
+</script>

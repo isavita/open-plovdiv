@@ -1,8 +1,9 @@
 ---
 import { mediaAttribution } from "@lib/format";
+import { visitor } from "@i18n/visitor";
 import Layout from "@layouts/Layout.astro";
 import { field, localeForLang, localizePath, type Lang } from "@i18n/utils";
-import { commonsImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
+import { placeImageUrl as commonsImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
 import { sectionMotifs } from "@lib/motifs";
 import { historyKnowledgePlaces } from "@lib/data";
 import {
@@ -52,6 +53,7 @@ const sortedCards = [...cards].sort((a, b) => a.name.localeCompare(b.name, local
 
 // Map config: era-coloured approximate markers, one per quarter.
 const mapConfig = {
+  fit: visitor[lang].fit,
   approxNote: t.approxNote,
   markers: cards.map(({ neighbourhood, name, href }) => ({
     id: neighbourhood.id,
@@ -78,7 +80,7 @@ const mapConfig = {
   <section class="section nb-picker" id="neighbourhoods">
     <div class="container">
       <figure class="card map-card nb-map-card">
-        <div class="nb-index-map" id="nb-index-map" aria-label={t.mapTitle}></div>
+        <div class="nb-index-map" id="nb-index-map" data-map-canvas aria-label={t.mapTitle}></div>
         <figcaption class="meta">{t.approxNote}</figcaption>
       </figure>
 
@@ -138,10 +140,10 @@ const mapConfig = {
             style={`--nb-accent:${neighbourhoodEraColors[neighbourhood.era_tags[0]]}`}
           >
             {media && (
-              <a class="nb-card-media" href={href} aria-label={name} tabindex="-1">
+              <a class="nb-card-media" href={href} tabindex="-1">
                 <img
                   src={commonsImageUrl(media.url, 560)}
-                  alt=""
+                  alt={name}
                   loading="lazy"
                   decoding="async"
                   crossorigin={isCommonsUploadImageUrl(media.url) ? "anonymous" : undefined}
@@ -189,7 +191,9 @@ const mapConfig = {
 
   <script type="application/json" id="nb-map-config" set:html={JSON.stringify(mapConfig)}></script>
   <script>
-    import "leaflet/dist/leaflet.css";
+    import { mapWhenVisible } from "@lib/mapLoading";
+    import type { NeighbourhoodPin } from "@lib/neighbourhoodMap";
+    import { updateQuery } from "@lib/explorer";
     import { matchesSearchText } from "@lib/searchCore";
 
     // --- filters: search + era + area over the server-rendered cards -------
@@ -197,7 +201,15 @@ const mapConfig = {
     const form = document.getElementById("nb-filters");
     const searchInput = document.getElementById("nb-search-input") as HTMLInputElement | null;
     const noMatches = document.getElementById("nb-no-matches");
-    const state = { era: "", area: "", q: "" };
+    const params = new URLSearchParams(location.search);
+    const initial = (key: string) => {
+      const options = form?.querySelectorAll<HTMLButtonElement>(`[data-nb-group="${key}"] button`) ?? [];
+      return [...options].some(b => b.dataset.nbValue === params.get(key)) ? params.get(key)! : "";
+    };
+    const state = { era: initial("era"), area: initial("area"), q: params.get("q") ?? "" };
+    if (searchInput) searchInput.value = state.q;
+    let drawMap: ((pins: NeighbourhoodPin[]) => void) | undefined;
+    const pins = () => config.markers.filter(place => !document.getElementById("nb-" + place.id)?.hidden);
 
     function applyFilters(): void {
       const query = state.q.trim();
@@ -212,6 +224,8 @@ const mapConfig = {
         if (matches) visible += 1;
       }
       if (noMatches) noMatches.hidden = visible > 0;
+      drawMap?.(pins());
+      updateQuery(state);
       form?.querySelectorAll<HTMLButtonElement>("[data-nb-value]").forEach((button) => {
         const group = button.closest<HTMLElement>("[data-nb-group]")?.dataset.nbGroup;
         const current = group === "era" ? state.era : state.area;
@@ -244,70 +258,21 @@ const mapConfig = {
     });
 
     // --- map: era-coloured approximate markers ------------------------------
-    type NbMarker = { id: string; name: string; href: string; lat: number; lng: number; color: string; era: string };
+
     const mapEl = document.getElementById("nb-index-map");
-    const config: { markers: NbMarker[] } = JSON.parse(
+    const config: { markers: NeighbourhoodPin[]; fit: string } = JSON.parse(
       document.getElementById("nb-map-config")?.textContent ?? "{}"
     );
-    const esc = (v: unknown) =>
-      String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    applyFilters();
 
     async function initNbMap(): Promise<void> {
       if (!mapEl || !config.markers?.length) return;
-      const leaflet = await import("leaflet");
-      const L = leaflet.default;
-      const map = L.map(mapEl, { scrollWheelZoom: false });
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: "&copy; OpenStreetMap contributors"
-      }).addTo(map);
-      const points: Array<[number, number]> = [];
-      for (const marker of config.markers) {
-        points.push([marker.lat, marker.lng]);
-        const pin = L.marker([marker.lat, marker.lng], {
-          title: marker.name,
-          icon: L.divIcon({
-            className: "",
-            html: `<span class="nb-map-marker" style="--nb-era:${esc(marker.color)}" title="${esc(marker.name)}"></span>`,
-            iconSize: [18, 18],
-            iconAnchor: [9, 9]
-          })
-        }).addTo(map);
-        pin.bindTooltip(marker.name, { direction: "top", offset: [0, -8] });
-        pin.on("click", () => {
-          const card = document.getElementById(`nb-${marker.id}`);
-          if (!card || card.hidden) {
-            window.location.href = marker.href;
-            return;
-          }
-          const heading = card.querySelector<HTMLElement>("h3") ?? card;
-          heading.scrollIntoView({ behavior: "smooth", block: "start" });
-          card.classList.remove("nb-card-flash");
-          void card.offsetWidth;
-          card.classList.add("nb-card-flash");
-        });
-      }
-      map.fitBounds(points, { padding: [24, 24], maxZoom: 13 });
+      const { neighbourhoodMap } = await import("@lib/neighbourhoodMap");
+      drawMap = neighbourhoodMap(mapEl, config.fit);
+      drawMap(pins());
     }
 
-    if (mapEl) {
-      if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                io.disconnect();
-                void initNbMap();
-              }
-            }
-          },
-          { rootMargin: "200px 0px" }
-        );
-        io.observe(mapEl);
-      } else {
-        void initNbMap();
-      }
-    }
+    mapWhenVisible(mapEl, initNbMap);
   </script>
 
   <style>
@@ -671,26 +636,6 @@ const mapConfig = {
   </style>
 
   <style is:global>
-    /* Neighbourhood map marker (injected via Leaflet divIcon). */
-    .nb-map-marker {
-      position: relative;
-      display: block;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--nb-era, var(--brand));
-      border: 3px solid var(--surface);
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      box-sizing: border-box;
-    }
-
-    .nb-map-marker::after {
-      position: absolute;
-      inset: -17px;
-      content: "";
-    }
-
     .nb-index-map .leaflet-control-zoom a {
       width: 44px;
       height: 44px;

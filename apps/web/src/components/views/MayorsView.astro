@@ -671,7 +671,7 @@ const sectionNavLabel = localizeChineseUi(lang, (lang === "bg" ? "Раздели
 
         <div class="grid grid-2 birth-layout">
           <div class="card map-card" style="padding:0;overflow:hidden">
-            <div id="mayor-birth-map" class="birth-map"></div>
+            <div id="mayor-birth-map" data-map-canvas class="birth-map"></div>
           </div>
           <div class="card">
             <h3>{t.mayors.birthByTown}</h3>
@@ -989,8 +989,8 @@ const sectionNavLabel = localizeChineseUi(lang, (lang === "bg" ? "Раздели
 
   <script type="application/json" id="mayor-birth-config" set:html={JSON.stringify(birthConfig)}></script>
   <script>
+    import { streetTiles } from "@lib/cityMap";
     import L from "leaflet";
-    import "leaflet/dist/leaflet.css";
 
     const cfg = JSON.parse(document.getElementById("mayor-birth-config")?.textContent ?? "{}");
     const el = document.getElementById("mayor-birth-map");
@@ -1011,10 +1011,7 @@ const sectionNavLabel = localizeChineseUi(lang, (lang === "bg" ? "Раздели
 
     if (el && markers.length) {
       const map = L.map(el, { scrollWheelZoom: false }).setView([42.4, 24.4], 7);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: "&copy; OpenStreetMap contributors"
-      }).addTo(map);
+      streetTiles(L).addTo(map);
 
       const maxCount = Math.max(1, ...markers.map((m) => m.people.length));
       const points: [number, number][] = [];

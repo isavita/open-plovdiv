@@ -1,13 +1,13 @@
 {
-  "version": "2026.11.08",
-  "generated_at": "2026-11-08T00:00:00.000Z",
+  "version": "2026.12.20",
+  "generated_at": "2026-12-20T00:00:00.000Z",
   "acceptance_requirement": "Independent editorial sign-off must be logged for 100% of published content before the history platform is complete.",
   "status": "incomplete",
   "summary": {
-    "total_tracked_records": 1012,
+    "total_tracked_records": 1016,
     "signed_off_records": 0,
-    "records_needing_review": 1012,
-    "records_with_blockers": 1012,
+    "records_needing_review": 1016,
+    "records_with_blockers": 1016,
     "signed_off_percent": 0,
     "tracking_gap_collections": 0
   },
@@ -43,10 +43,10 @@
       "label_bg": "Места",
       "label_en": "Places",
       "role": "primary_entity",
-      "total_records": 151,
+      "total_records": 155,
       "signed_off_records": 0,
-      "records_needing_review": 151,
-      "records_with_blockers": 151
+      "records_needing_review": 155,
+      "records_with_blockers": 155
     },
     "organizations": {
       "label_bg": "Организации",
@@ -44369,6 +44369,19 @@
           "claim_en": "Description and historical context for House of Nikola Nedkovich."
         },
         {
+          "source_id": "source-openstreetmap-kashta-nedkovich",
+          "title_bg": "OpenStreetMap — Къща Недкович",
+          "title_en": "OpenStreetMap — Къща Недкович",
+          "url": "https://www.openstreetmap.org/way/205197320",
+          "accessed_at": "2026-12-20",
+          "license_status": "open_license",
+          "license_label": "Open Database License 1.0",
+          "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "evidence_type": "map_reference",
+          "claim_bg": "Координати за Къща на Никола Недкович.",
+          "claim_en": "Coordinates for House of Nikola Nedkovich."
+        },
+        {
           "source_id": "source-wikimedia-commons-casa-nedkovich-1-5640619087-jpg",
           "title_bg": "Wikimedia Commons — Casa Nedkovich - 1 (5640619087).jpg",
           "title_en": "Wikimedia Commons — Casa Nedkovich - 1 (5640619087).jpg",
@@ -44384,16 +44397,18 @@
       ],
       "source_ids": [
         "source-wikidata-house-of-nikola-nedkovich",
+        "source-openstreetmap-kashta-nedkovich",
         "source-wikimedia-commons-casa-nedkovich-1-5640619087-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q29961368",
+        "https://www.openstreetmap.org/way/205197320",
         "https://commons.wikimedia.org/wiki/File:Casa_Nedkovich_-_1_(5640619087).jpg"
       ],
       "license_statuses": [
         "open_license"
       ],
-      "source_count": 2,
+      "source_count": 3,
       "has_license_or_reuse_status": true,
       "blockers": [
         "needs_independent_editorial_signoff"
@@ -48527,6 +48542,322 @@
       ]
     },
     {
+      "id": "place-childrens-railway",
+      "collection": "places",
+      "role": "primary_entity",
+      "title_bg": "Детска железница „Знаме на мира“",
+      "title_en": "Banner of Peace Children’s Railway",
+      "editorial_status": "needs_editorial_signoff",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "signoff_id": null,
+      "reviewer_affiliation": null,
+      "review_scope": [],
+      "review_artifact_url": null,
+      "review_notes_bg": null,
+      "review_notes_en": null,
+      "review_url_bg": "/places/place-childrens-railway/",
+      "review_url_en": "/en/places/place-childrens-railway/",
+      "api_url": "/api/history/places.json",
+      "review_sources": [
+        {
+          "source_id": "source-obshtina-plovdiv-detska-zheleznitsa-zname-na-mira",
+          "title_bg": "Община Пловдив — Детска железница „Знаме на мира“",
+          "title_en": "Община Пловдив — Детска железница „Знаме на мира“",
+          "url": "https://www.plovdiv.bg/administration/municipal-enterprises/mladezhki-centar/",
+          "accessed_at": "2026-12-20",
+          "license_status": "public_reference_terms_unverified",
+          "license_label": "Public web reference; reuse terms not verified",
+          "license_url": "https://www.plovdiv.bg/administration/municipal-enterprises/mladezhki-centar/",
+          "evidence_type": "public_source",
+          "claim_bg": "Описание и исторически контекст за Детска железница „Знаме на мира“.",
+          "claim_en": "Description and historical context for Banner of Peace Children’s Railway."
+        },
+        {
+          "source_id": "source-openstreetmap-node-2727810594",
+          "title_bg": "OpenStreetMap — node 2727810594",
+          "title_en": "OpenStreetMap — node 2727810594",
+          "url": "https://www.openstreetmap.org/node/2727810594",
+          "accessed_at": "2026-12-20",
+          "license_status": "open_license",
+          "license_label": "Open Database License 1.0",
+          "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "evidence_type": "map_reference",
+          "claim_bg": "Координати за Детска железница „Знаме на мира“.",
+          "claim_en": "Coordinates for Banner of Peace Children’s Railway."
+        },
+        {
+          "source_id": "source-wikimedia-commons-children-s-railway-plovdiv-01-01-jpg",
+          "title_bg": "Wikimedia Commons — Children's Railway Plovdiv 01-01.jpg",
+          "title_en": "Wikimedia Commons — Children's Railway Plovdiv 01-01.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Children%27s_Railway_Plovdiv_01-01.jpg",
+          "accessed_at": "2026-12-20",
+          "license_status": "open_license",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "evidence_type": "media_reference",
+          "claim_bg": "Медия и лиценз за Детска железница „Знаме на мира“: Children's Railway Plovdiv 01-01.jpg.",
+          "claim_en": "Media and license for Banner of Peace Children’s Railway: Children's Railway Plovdiv 01-01.jpg."
+        }
+      ],
+      "source_ids": [
+        "source-obshtina-plovdiv-detska-zheleznitsa-zname-na-mira",
+        "source-openstreetmap-node-2727810594",
+        "source-wikimedia-commons-children-s-railway-plovdiv-01-01-jpg"
+      ],
+      "source_urls": [
+        "https://www.plovdiv.bg/administration/municipal-enterprises/mladezhki-centar/",
+        "https://www.openstreetmap.org/node/2727810594",
+        "https://commons.wikimedia.org/wiki/File:Children%27s_Railway_Plovdiv_01-01.jpg"
+      ],
+      "license_statuses": [
+        "public_reference_terms_unverified",
+        "open_license"
+      ],
+      "source_count": 3,
+      "has_license_or_reuse_status": true,
+      "blockers": [
+        "needs_independent_editorial_signoff"
+      ]
+    },
+    {
+      "id": "place-natural-history-museum",
+      "collection": "places",
+      "role": "primary_entity",
+      "title_bg": "Регионален природонаучен музей",
+      "title_en": "Regional Natural History Museum",
+      "editorial_status": "needs_editorial_signoff",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "signoff_id": null,
+      "reviewer_affiliation": null,
+      "review_scope": [],
+      "review_artifact_url": null,
+      "review_notes_bg": null,
+      "review_notes_en": null,
+      "review_url_bg": "/places/place-natural-history-museum/",
+      "review_url_en": "/en/places/place-natural-history-museum/",
+      "api_url": "/api/history/places.json",
+      "review_sources": [
+        {
+          "source_id": "source-regional-natural-history-museum",
+          "title_bg": "Regional Natural History Museum",
+          "title_en": "Regional Natural History Museum",
+          "url": "https://rnhm.org/en/",
+          "accessed_at": "2026-12-20",
+          "license_status": "public_reference_terms_unverified",
+          "license_label": "Public web reference; reuse terms not verified",
+          "license_url": "https://rnhm.org/en/",
+          "evidence_type": "public_source",
+          "claim_bg": "Описание и исторически контекст за Регионален природонаучен музей.",
+          "claim_en": "Description and historical context for Regional Natural History Museum."
+        },
+        {
+          "source_id": "source-openstreetmap-way-98818605",
+          "title_bg": "OpenStreetMap — way 98818605",
+          "title_en": "OpenStreetMap — way 98818605",
+          "url": "https://www.openstreetmap.org/way/98818605",
+          "accessed_at": "2026-12-20",
+          "license_status": "open_license",
+          "license_label": "Open Database License 1.0",
+          "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "evidence_type": "map_reference",
+          "claim_bg": "Координати за Регионален природонаучен музей.",
+          "claim_en": "Coordinates for Regional Natural History Museum."
+        },
+        {
+          "source_id": "source-wikimedia-commons-mmmuzey-jpg",
+          "title_bg": "Wikimedia Commons — Мммузей.jpg",
+          "title_en": "Wikimedia Commons — Мммузей.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BC%D0%BC%D1%83%D0%B7%D0%B5%D0%B9.jpg",
+          "accessed_at": "2026-12-20",
+          "license_status": "open_license",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "evidence_type": "media_reference",
+          "claim_bg": "Медия и лиценз за Регионален природонаучен музей: Мммузей.jpg.",
+          "claim_en": "Media and license for Regional Natural History Museum: Мммузей.jpg."
+        }
+      ],
+      "source_ids": [
+        "source-regional-natural-history-museum",
+        "source-openstreetmap-way-98818605",
+        "source-wikimedia-commons-mmmuzey-jpg"
+      ],
+      "source_urls": [
+        "https://rnhm.org/en/",
+        "https://www.openstreetmap.org/way/98818605",
+        "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BC%D0%BC%D1%83%D0%B7%D0%B5%D0%B9.jpg"
+      ],
+      "license_statuses": [
+        "public_reference_terms_unverified",
+        "open_license"
+      ],
+      "source_count": 3,
+      "has_license_or_reuse_status": true,
+      "blockers": [
+        "needs_independent_editorial_signoff"
+      ]
+    },
+    {
+      "id": "place-regional-archaeological-museum",
+      "collection": "places",
+      "role": "primary_entity",
+      "title_bg": "Регионален археологически музей",
+      "title_en": "Regional Archaeological Museum",
+      "editorial_status": "needs_editorial_signoff",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "signoff_id": null,
+      "reviewer_affiliation": null,
+      "review_scope": [],
+      "review_artifact_url": null,
+      "review_notes_bg": null,
+      "review_notes_en": null,
+      "review_url_bg": "/places/place-regional-archaeological-museum/",
+      "review_url_en": "/en/places/place-regional-archaeological-museum/",
+      "api_url": "/api/history/places.json",
+      "review_sources": [
+        {
+          "source_id": "source-regionalen-arheologicheski-muzey-postoyanna-ekspozitsiya",
+          "title_bg": "Регионален археологически музей — постоянна експозиция",
+          "title_en": "Регионален археологически музей — постоянна експозиция",
+          "url": "https://ramplovdiv.com/%D0%BF%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%BD%D0%B0-%D0%B5%D0%BA%D1%81%D0%BF%D0%BE%D0%B7%D0%B8%D1%86%D0%B8%D1%8F/",
+          "accessed_at": "2026-12-20",
+          "license_status": "public_reference_terms_unverified",
+          "license_label": "Public web reference; reuse terms not verified",
+          "license_url": "https://ramplovdiv.com/%D0%BF%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%BD%D0%B0-%D0%B5%D0%BA%D1%81%D0%BF%D0%BE%D0%B7%D0%B8%D1%86%D0%B8%D1%8F/",
+          "evidence_type": "public_source",
+          "claim_bg": "Описание и исторически контекст за Регионален археологически музей.",
+          "claim_en": "Description and historical context for Regional Archaeological Museum."
+        },
+        {
+          "source_id": "source-openstreetmap-way-1264975217",
+          "title_bg": "OpenStreetMap — way 1264975217",
+          "title_en": "OpenStreetMap — way 1264975217",
+          "url": "https://www.openstreetmap.org/way/1264975217",
+          "accessed_at": "2026-12-20",
+          "license_status": "open_license",
+          "license_label": "Open Database License 1.0",
+          "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "evidence_type": "map_reference",
+          "claim_bg": "Координати за Регионален археологически музей.",
+          "claim_en": "Coordinates for Regional Archaeological Museum."
+        },
+        {
+          "source_id": "source-wikimedia-commons-clay-figure-in-the-regional-archaeological-museum-plovdiv-02-j",
+          "title_bg": "Wikimedia Commons — Clay figure in the Regional archaeological museum, Plovdiv 02.jpg",
+          "title_en": "Wikimedia Commons — Clay figure in the Regional archaeological museum, Plovdiv 02.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Clay_figure_in_the_Regional_archaeological_museum,_Plovdiv_02.jpg",
+          "accessed_at": "2026-12-20",
+          "license_status": "open_license",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "evidence_type": "media_reference",
+          "claim_bg": "Медия и лиценз за Регионален археологически музей: Clay figure in the Regional archaeological museum, Plovdiv 02.jpg.",
+          "claim_en": "Media and license for Regional Archaeological Museum: Clay figure in the Regional archaeological museum, Plovdiv 02.jpg."
+        }
+      ],
+      "source_ids": [
+        "source-regionalen-arheologicheski-muzey-postoyanna-ekspozitsiya",
+        "source-openstreetmap-way-1264975217",
+        "source-wikimedia-commons-clay-figure-in-the-regional-archaeological-museum-plovdiv-02-j"
+      ],
+      "source_urls": [
+        "https://ramplovdiv.com/%D0%BF%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%BD%D0%B0-%D0%B5%D0%BA%D1%81%D0%BF%D0%BE%D0%B7%D0%B8%D1%86%D0%B8%D1%8F/",
+        "https://www.openstreetmap.org/way/1264975217",
+        "https://commons.wikimedia.org/wiki/File:Clay_figure_in_the_Regional_archaeological_museum,_Plovdiv_02.jpg"
+      ],
+      "license_statuses": [
+        "public_reference_terms_unverified",
+        "open_license"
+      ],
+      "source_count": 3,
+      "has_license_or_reuse_status": true,
+      "blockers": [
+        "needs_independent_editorial_signoff"
+      ]
+    },
+    {
+      "id": "place-singing-fountains",
+      "collection": "places",
+      "role": "primary_entity",
+      "title_bg": "Пеещите фонтани",
+      "title_en": "Singing Fountains",
+      "editorial_status": "needs_editorial_signoff",
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "signoff_id": null,
+      "reviewer_affiliation": null,
+      "review_scope": [],
+      "review_artifact_url": null,
+      "review_notes_bg": null,
+      "review_notes_en": null,
+      "review_url_bg": "/places/place-singing-fountains/",
+      "review_url_en": "/en/places/place-singing-fountains/",
+      "api_url": "/api/history/places.json",
+      "review_sources": [
+        {
+          "source_id": "source-visit-plovdiv-the-tsar-simeon-s-garden-and-the-singing-fountains",
+          "title_bg": "Visit Plovdiv — The Tsar Simeon’s Garden and the Singing Fountains",
+          "title_en": "Visit Plovdiv — The Tsar Simeon’s Garden and the Singing Fountains",
+          "url": "https://visitplovdiv.com/en/node/2982",
+          "accessed_at": "2026-12-20",
+          "license_status": "public_reference_terms_unverified",
+          "license_label": "Public web reference; reuse terms not verified",
+          "license_url": "https://visitplovdiv.com/en/node/2982",
+          "evidence_type": "public_source",
+          "claim_bg": "Описание и исторически контекст за Пеещите фонтани.",
+          "claim_en": "Description and historical context for Singing Fountains."
+        },
+        {
+          "source_id": "source-openstreetmap-way-79173495",
+          "title_bg": "OpenStreetMap — way 79173495",
+          "title_en": "OpenStreetMap — way 79173495",
+          "url": "https://www.openstreetmap.org/way/79173495",
+          "accessed_at": "2026-12-20",
+          "license_status": "open_license",
+          "license_label": "Open Database License 1.0",
+          "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "evidence_type": "map_reference",
+          "claim_bg": "Координати за Пеещите фонтани.",
+          "claim_en": "Coordinates for Singing Fountains."
+        },
+        {
+          "source_id": "source-wikimedia-commons-peeshtite-fontani-jpg",
+          "title_bg": "Wikimedia Commons — Пеещите фонтани.jpg",
+          "title_en": "Wikimedia Commons — Пеещите фонтани.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D0%B5%D1%89%D0%B8%D1%82%D0%B5_%D1%84%D0%BE%D0%BD%D1%82%D0%B0%D0%BD%D0%B8.jpg",
+          "accessed_at": "2026-12-20",
+          "license_status": "open_license",
+          "license_label": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "evidence_type": "media_reference",
+          "claim_bg": "Медия и лиценз за Пеещите фонтани: Пеещите фонтани.jpg.",
+          "claim_en": "Media and license for Singing Fountains: Пеещите фонтани.jpg."
+        }
+      ],
+      "source_ids": [
+        "source-visit-plovdiv-the-tsar-simeon-s-garden-and-the-singing-fountains",
+        "source-openstreetmap-way-79173495",
+        "source-wikimedia-commons-peeshtite-fontani-jpg"
+      ],
+      "source_urls": [
+        "https://visitplovdiv.com/en/node/2982",
+        "https://www.openstreetmap.org/way/79173495",
+        "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D0%B5%D1%89%D0%B8%D1%82%D0%B5_%D1%84%D0%BE%D0%BD%D1%82%D0%B0%D0%BD%D0%B8.jpg"
+      ],
+      "license_statuses": [
+        "public_reference_terms_unverified",
+        "open_license"
+      ],
+      "source_count": 3,
+      "has_license_or_reuse_status": true,
+      "blockers": [
+        "needs_independent_editorial_signoff"
+      ]
+    },
+    {
       "id": "org-plovdiv-municipality",
       "collection": "organizations",
       "role": "primary_entity",
@@ -52370,8 +52701,8 @@
       "id": "story-1928-earthquake",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "1928: земетресението, щетите и визуалната памет",
-      "title_en": "1928: The Earthquake, Damage and Visual Memory",
+      "title_bg": "Книгите след земетресението",
+      "title_en": "Putting the library back together",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -52395,8 +52726,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://www.ngdc.noaa.gov/hazel/view/hazards/earthquake/event-more-info/3363",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"1928: земетресението, щетите и визуалната памет\".",
-          "claim_en": "Sources and editorial claims for story longread \"1928: The Earthquake, Damage and Visual Memory\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Книгите след земетресението\".",
+          "claim_en": "Sources and editorial claims for story longread \"Putting the library back together\"."
         },
         {
           "source_id": "source-journal-of-geophysical-research-paleoseismologic-investigation-of-the-14-april-1",
@@ -52408,8 +52739,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/2005JB003814",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"1928: земетресението, щетите и визуалната памет\".",
-          "claim_en": "Sources and editorial claims for story longread \"1928: The Earthquake, Damage and Visual Memory\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Книгите след земетресението\".",
+          "claim_en": "Sources and editorial claims for story longread \"Putting the library back together\"."
         },
         {
           "source_id": "source-wikimedia-commons-historical-images-plovdiv",
@@ -52421,8 +52752,8 @@
           "license_label": "Wikimedia Commons file license, verify per file",
           "license_url": "https://commons.wikimedia.org/wiki/Category:Historical_images_of_Plovdiv",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"1928: земетресението, щетите и визуалната памет\".",
-          "claim_en": "Sources and editorial claims for story longread \"1928: The Earthquake, Damage and Visual Memory\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Книгите след земетресението\".",
+          "claim_en": "Sources and editorial claims for story longread \"Putting the library back together\"."
         },
         {
           "source_id": "source-wikimedia-commons-bulgarian-archives-state-agency",
@@ -52434,8 +52765,8 @@
           "license_label": "Wikimedia Commons file license, verify per file",
           "license_url": "https://commons.wikimedia.org/wiki/Commons:Bulgarian_Archives_State_Agency",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"1928: земетресението, щетите и визуалната памет\".",
-          "claim_en": "Sources and editorial claims for story longread \"1928: The Earthquake, Damage and Visual Memory\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Книгите след земетресението\".",
+          "claim_en": "Sources and editorial claims for story longread \"Putting the library back together\"."
         },
         {
           "source_id": "source-ivan-vazov-library-building",
@@ -52447,8 +52778,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://www.libplovdiv.com/index.php/en/sgradata-en",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"1928: земетресението, щетите и визуалната памет\".",
-          "claim_en": "Sources and editorial claims for story longread \"1928: The Earthquake, Damage and Visual Memory\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Книгите след земетресението\".",
+          "claim_en": "Sources and editorial claims for story longread \"Putting the library back together\"."
         }
       ],
       "source_ids": [
@@ -52479,8 +52810,8 @@
       "id": "story-deep-time-seven-hills",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Преди Пловдив: следи из хълмовете и равнината",
-      "title_en": "Before Plovdiv: Traces Across the Hills and Plain",
+      "title_bg": "Къде е седмото тепе на Пловдив?",
+      "title_en": "Where did Plovdiv’s seventh hill go?",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -52504,8 +52835,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Преди Пловдив: следи из хълмовете и равнината\".",
-          "claim_en": "Sources and editorial claims for story longread \"Before Plovdiv: Traces Across the Hills and Plain\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Къде е седмото тепе на Пловдив?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Where did Plovdiv’s seventh hill go?\"."
         },
         {
           "source_id": "source-visit-plovdiv-prehistory",
@@ -52517,8 +52848,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://www.visitplovdiv.com/en/node/293",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Преди Пловдив: следи из хълмовете и равнината\".",
-          "claim_en": "Sources and editorial claims for story longread \"Before Plovdiv: Traces Across the Hills and Plain\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Къде е седмото тепе на Пловдив?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Where did Plovdiv’s seventh hill go?\"."
         },
         {
           "source_id": "source-plovdiv-municipality-ancient-plovdiv",
@@ -52530,8 +52861,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://www.plovdiv.bg/en/tourists/sight-seeing/ancient-plovdiv/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Преди Пловдив: следи из хълмовете и равнината\".",
-          "claim_en": "Sources and editorial claims for story longread \"Before Plovdiv: Traces Across the Hills and Plain\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Къде е седмото тепе на Пловдив?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Where did Plovdiv’s seventh hill go?\"."
         },
         {
           "source_id": "source-plovdiv-municipality-history",
@@ -52543,8 +52874,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://www.plovdiv.bg/en/about-plovdiv/history/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Преди Пловдив: следи из хълмовете и равнината\".",
-          "claim_en": "Sources and editorial claims for story longread \"Before Plovdiv: Traces Across the Hills and Plain\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Къде е седмото тепе на Пловдив?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Where did Plovdiv’s seventh hill go?\"."
         },
         {
           "source_id": "source-visit-plovdiv-antiquity",
@@ -52556,8 +52887,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://www.visitplovdiv.com/en/node/145",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Преди Пловдив: следи из хълмовете и равнината\".",
-          "claim_en": "Sources and editorial claims for story longread \"Before Plovdiv: Traces Across the Hills and Plain\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Къде е седмото тепе на Пловдив?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Where did Plovdiv’s seventh hill go?\"."
         },
         {
           "source_id": "source-wikipedia-nebet-tepe",
@@ -52569,8 +52900,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Преди Пловдив: следи из хълмовете и равнината\".",
-          "claim_en": "Sources and editorial claims for story longread \"Before Plovdiv: Traces Across the Hills and Plain\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Къде е седмото тепе на Пловдив?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Where did Plovdiv’s seventh hill go?\"."
         },
         {
           "source_id": "source-wikipedia-old-town-plovdiv",
@@ -52582,8 +52913,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Преди Пловдив: следи из хълмовете и равнината\".",
-          "claim_en": "Sources and editorial claims for story longread \"Before Plovdiv: Traces Across the Hills and Plain\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Къде е седмото тепе на Пловдив?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Where did Plovdiv’s seventh hill go?\"."
         },
         {
           "source_id": "source-wikipedia-philippopolis",
@@ -52595,8 +52926,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Преди Пловдив: следи из хълмовете и равнината\".",
-          "claim_en": "Sources and editorial claims for story longread \"Before Plovdiv: Traces Across the Hills and Plain\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Къде е седмото тепе на Пловдив?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Where did Plovdiv’s seventh hill go?\"."
         },
         {
           "source_id": "source-wikidata-nebet-tepe-coordinates",
@@ -52608,8 +52939,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Преди Пловдив: следи из хълмовете и равнината\".",
-          "claim_en": "Sources and editorial claims for story longread \"Before Plovdiv: Traces Across the Hills and Plain\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Къде е седмото тепе на Пловдив?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Where did Plovdiv’s seventh hill go?\"."
         },
         {
           "source_id": "source-wikimedia-commons-dzhambaztepe-1892-jpg",
@@ -52621,8 +52952,8 @@
           "license_label": "Public domain",
           "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Преди Пловдив: следи из хълмовете и равнината\".",
-          "claim_en": "Sources and editorial claims for story longread \"Before Plovdiv: Traces Across the Hills and Plain\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Къде е седмото тепе на Пловдив?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Where did Plovdiv’s seventh hill go?\"."
         },
         {
           "source_id": "source-regional-archaeological-museum-plovdiv-the-fortress-of-nebet-tepe",
@@ -52634,8 +52965,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://ramplovdiv.com/%D0%BA%D1%80%D0%B5%D0%BF%D0%BE%D1%81%D1%82%D1%82%D0%B0-%D0%BD%D0%B0-%D0%BD%D0%B5%D0%B1%D0%B5%D1%82-%D1%82%D0%B5%D0%BF%D0%B5/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Преди Пловдив: следи из хълмовете и равнината\".",
-          "claim_en": "Sources and editorial claims for story longread \"Before Plovdiv: Traces Across the Hills and Plain\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Къде е седмото тепе на Пловдив?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Where did Plovdiv’s seventh hill go?\"."
         }
       ],
       "source_ids": [
@@ -52678,8 +53009,8 @@
       "id": "story-european-capital-culture",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Двайсет години на сцена: от Пловдив '99 до Европейска столица на културата",
-      "title_en": "Twenty Years on Stage: From Plovdiv '99 to European Capital of Culture",
+      "title_bg": "Месецът, който продължи 65 дни",
+      "title_en": "The month that lasted 65 days",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -52703,8 +53034,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://plovdiv2019.eu/en",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Двайсет години на сцена: от Пловдив '99 до Европейска столица на културата\".",
-          "claim_en": "Sources and editorial claims for story longread \"Twenty Years on Stage: From Plovdiv '99 to European Capital of Culture\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Месецът, който продължи 65 дни\".",
+          "claim_en": "Sources and editorial claims for story longread \"The month that lasted 65 days\"."
         },
         {
           "source_id": "source-podtepeto-plovdiv-1999-month-culture-archive",
@@ -52716,8 +53047,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://podtepeto.com/aktualno/arhivite-razkazvat-plovdiv-99-evropejski-mesec-na-kulturata/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Двайсет години на сцена: от Пловдив '99 до Европейска столица на културата\".",
-          "claim_en": "Sources and editorial claims for story longread \"Twenty Years on Stage: From Plovdiv '99 to European Capital of Culture\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Месецът, който продължи 65 дни\".",
+          "claim_en": "Sources and editorial claims for story longread \"The month that lasted 65 days\"."
         },
         {
           "source_id": "source-european-commission-ecoc-2019",
@@ -52729,8 +53060,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://culture.ec.europa.eu/whats-new/news/2019-european-capitals-of-culture-plovdiv-and-matera",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Двайсет години на сцена: от Пловдив '99 до Европейска столица на културата\".",
-          "claim_en": "Sources and editorial claims for story longread \"Twenty Years on Stage: From Plovdiv '99 to European Capital of Culture\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Месецът, който продължи 65 дни\".",
+          "claim_en": "Sources and editorial claims for story longread \"The month that lasted 65 days\"."
         },
         {
           "source_id": "source-obshtinski-savet-plovdiv-reshenie-o4-za-byudzhet-2014",
@@ -52742,8 +53073,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://plovdiv.bg/obs/%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B0%D1%89%D0%B8-%D0%B0%D0%BA%D1%82%D0%BE%D0%B2%D0%B5/%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5-4-3/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Двайсет години на сцена: от Пловдив '99 до Европейска столица на културата\".",
-          "claim_en": "Sources and editorial claims for story longread \"Twenty Years on Stage: From Plovdiv '99 to European Capital of Culture\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Месецът, който продължи 65 дни\".",
+          "claim_en": "Sources and editorial claims for story longread \"The month that lasted 65 days\"."
         },
         {
           "source_id": "source-obshtinski-savet-plovdiv-reshenie-33-za-byudzhet-2018",
@@ -52755,8 +53086,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://plovdiv.bg/obs/%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B0%D1%89%D0%B8-%D0%B0%D0%BA%D1%82%D0%BE%D0%B2%D0%B5/%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5-33-7/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Двайсет години на сцена: от Пловдив '99 до Европейска столица на културата\".",
-          "claim_en": "Sources and editorial claims for story longread \"Twenty Years on Stage: From Plovdiv '99 to European Capital of Culture\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Месецът, който продължи 65 дни\".",
+          "claim_en": "Sources and editorial claims for story longread \"The month that lasted 65 days\"."
         },
         {
           "source_id": "source-wikidata-kapana",
@@ -52768,8 +53099,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Двайсет години на сцена: от Пловдив '99 до Европейска столица на културата\".",
-          "claim_en": "Sources and editorial claims for story longread \"Twenty Years on Stage: From Plovdiv '99 to European Capital of Culture\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Месецът, който продължи 65 дни\".",
+          "claim_en": "Sources and editorial claims for story longread \"The month that lasted 65 days\"."
         },
         {
           "source_id": "source-plovdiv-2019-kapana-creative-district",
@@ -52781,8 +53112,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://plovdiv2019.eu/en/platform/transforms/130-urban-dreams/418-kapana-creative-district",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Двайсет години на сцена: от Пловдив '99 до Европейска столица на културата\".",
-          "claim_en": "Sources and editorial claims for story longread \"Twenty Years on Stage: From Plovdiv '99 to European Capital of Culture\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Месецът, който продължи 65 дни\".",
+          "claim_en": "Sources and editorial claims for story longread \"The month that lasted 65 days\"."
         }
       ],
       "source_ids": [
@@ -52817,8 +53148,8 @@
       "id": "story-international-fair-modernity",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Панаирният град: изложение, индустрия и модерност",
-      "title_en": "The Fair City: Exhibition, Industry and Modernity",
+      "title_bg": "Изложението си тръгна, градината остана",
+      "title_en": "The fair packed up. The garden stayed.",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -52842,8 +53173,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://www.fair.bg/uploads/event/form/file/5d15dd4f521c7017390091.pdf",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Панаирният град: изложение, индустрия и модерност\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Fair City: Exhibition, Industry and Modernity\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Изложението си тръгна, градината остана\".",
+          "claim_en": "Sources and editorial claims for story longread \"The fair packed up. The garden stayed.\"."
         },
         {
           "source_id": "source-visit-plovdiv-tsar-simeon-garden-history",
@@ -52855,8 +53186,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://www.visitplovdiv.com/en/node/3118",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Панаирният град: изложение, индустрия и модерност\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Fair City: Exhibition, Industry and Modernity\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Изложението си тръгна, градината остана\".",
+          "claim_en": "Sources and editorial claims for story longread \"The fair packed up. The garden stayed.\"."
         },
         {
           "source_id": "source-basa-3k-7-327-1-international-fair-plovdiv-1892-jpg",
@@ -52868,8 +53199,8 @@
           "license_label": "Public domain",
           "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Панаирният град: изложение, индустрия и модерност\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Fair City: Exhibition, Industry and Modernity\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Изложението си тръгна, градината остана\".",
+          "claim_en": "Sources and editorial claims for story longread \"The fair packed up. The garden stayed.\"."
         },
         {
           "source_id": "source-basa-3k-7-327-10-international-fair-plovdiv-1892-jpg",
@@ -52881,8 +53212,8 @@
           "license_label": "Public domain",
           "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Панаирният град: изложение, индустрия и модерност\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Fair City: Exhibition, Industry and Modernity\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Изложението си тръгна, градината остана\".",
+          "claim_en": "Sources and editorial claims for story longread \"The fair packed up. The garden stayed.\"."
         },
         {
           "source_id": "source-wikipedia-international-fair-plovdiv",
@@ -52894,8 +53225,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Панаирният град: изложение, индустрия и модерност\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Fair City: Exhibition, Industry and Modernity\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Изложението си тръгна, градината остана\".",
+          "claim_en": "Sources and editorial claims for story longread \"The fair packed up. The garden stayed.\"."
         },
         {
           "source_id": "source-basa-1318k-1-5896-2-opening-of-1939-plovdiv-fair-jpg",
@@ -52907,8 +53238,8 @@
           "license_label": "Public domain",
           "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Панаирният град: изложение, индустрия и модерност\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Fair City: Exhibition, Industry and Modernity\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Изложението си тръгна, градината остана\".",
+          "claim_en": "Sources and editorial claims for story longread \"The fair packed up. The garden stayed.\"."
         },
         {
           "source_id": "source-rim-plovdiv-infrastructure-1944-1990",
@@ -52920,8 +53251,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://rimplovdiv.com/wp-content/uploads/2025/12/infrastruktura.pdf",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Панаирният град: изложение, индустрия и модерност\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Fair City: Exhibition, Industry and Modernity\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Изложението си тръгна, градината остана\".",
+          "claim_en": "Sources and editorial claims for story longread \"The fair packed up. The garden stayed.\"."
         }
       ],
       "source_ids": [
@@ -52956,8 +53287,8 @@
       "id": "story-kapana-crafts-creative",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Капана: уличната мрежа, която оцеля два пъти",
-      "title_en": "Kapana: The Street Grid That Survived Twice",
+      "title_bg": "Двата пъти, когато Капана едва не изчезна",
+      "title_en": "The two times Kapana nearly vanished",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -52981,8 +53312,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Капана: уличната мрежа, която оцеля два пъти\".",
-          "claim_en": "Sources and editorial claims for story longread \"Kapana: The Street Grid That Survived Twice\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Двата пъти, когато Капана едва не изчезна\".",
+          "claim_en": "Sources and editorial claims for story longread \"The two times Kapana nearly vanished\"."
         },
         {
           "source_id": "source-european-commission-ecoc-2019",
@@ -52994,8 +53325,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://culture.ec.europa.eu/whats-new/news/2019-european-capitals-of-culture-plovdiv-and-matera",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Капана: уличната мрежа, която оцеля два пъти\".",
-          "claim_en": "Sources and editorial claims for story longread \"Kapana: The Street Grid That Survived Twice\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Двата пъти, когато Капана едва не изчезна\".",
+          "claim_en": "Sources and editorial claims for story longread \"The two times Kapana nearly vanished\"."
         },
         {
           "source_id": "source-plovdiv-2019-official",
@@ -53007,8 +53338,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://plovdiv2019.eu/en",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Капана: уличната мрежа, която оцеля два пъти\".",
-          "claim_en": "Sources and editorial claims for story longread \"Kapana: The Street Grid That Survived Twice\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Двата пъти, когато Капана едва не изчезна\".",
+          "claim_en": "Sources and editorial claims for story longread \"The two times Kapana nearly vanished\"."
         },
         {
           "source_id": "source-wikipedia-plovdiv",
@@ -53020,8 +53351,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Капана: уличната мрежа, която оцеля два пъти\".",
-          "claim_en": "Sources and editorial claims for story longread \"Kapana: The Street Grid That Survived Twice\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Двата пъти, когато Капана едва не изчезна\".",
+          "claim_en": "Sources and editorial claims for story longread \"The two times Kapana nearly vanished\"."
         },
         {
           "source_id": "source-wikipedia-bg-kapana",
@@ -53033,8 +53364,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Капана: уличната мрежа, която оцеля два пъти\".",
-          "claim_en": "Sources and editorial claims for story longread \"Kapana: The Street Grid That Survived Twice\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Двата пъти, когато Капана едва не изчезна\".",
+          "claim_en": "Sources and editorial claims for story longread \"The two times Kapana nearly vanished\"."
         },
         {
           "source_id": "source-visit-kapana-history-1890-1995",
@@ -53046,8 +53377,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://visitkapana.bg/2017/04/10/%D1%80%D0%B0%D0%B7%D0%B2%D0%B8%D1%82%D0%B8%D0%B5%D1%82%D0%BE-%D0%BD%D0%B0-%D0%BA%D0%B0%D0%BF%D0%B0%D0%BD%D0%B0-1890-1995/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Капана: уличната мрежа, която оцеля два пъти\".",
-          "claim_en": "Sources and editorial claims for story longread \"Kapana: The Street Grid That Survived Twice\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Двата пъти, когато Капана едва не изчезна\".",
+          "claim_en": "Sources and editorial claims for story longread \"The two times Kapana nearly vanished\"."
         },
         {
           "source_id": "source-plovdiv-2019-kapana-creative-district",
@@ -53059,8 +53390,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://plovdiv2019.eu/en/platform/transforms/130-urban-dreams/418-kapana-creative-district",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Капана: уличната мрежа, която оцеля два пъти\".",
-          "claim_en": "Sources and editorial claims for story longread \"Kapana: The Street Grid That Survived Twice\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Двата пъти, когато Капана едва не изчезна\".",
+          "claim_en": "Sources and editorial claims for story longread \"The two times Kapana nearly vanished\"."
         }
       ],
       "source_ids": [
@@ -53095,8 +53426,8 @@
       "id": "story-maritsa-bridges",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Марица след потопа: мостове към „отсрещния бряг“",
-      "title_en": "The Maritsa After the Flood: Bridges to the 'Opposite Shore'",
+      "title_bg": "От коя страна е „отсреща“?",
+      "title_en": "Which bank is the other side?",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -53120,8 +53451,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Марица след потопа: мостове към „отсрещния бряг“\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Maritsa After the Flood: Bridges to the 'Opposite Shore'\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"От коя страна е „отсреща“?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Which bank is the other side?\"."
         },
         {
           "source_id": "source-wikipedia-eastern-district",
@@ -53133,8 +53464,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Марица след потопа: мостове към „отсрещния бряг“\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Maritsa After the Flood: Bridges to the 'Opposite Shore'\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"От коя страна е „отсреща“?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Which bank is the other side?\"."
         },
         {
           "source_id": "source-wikipedia-northern-district",
@@ -53146,8 +53477,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Марица след потопа: мостове към „отсрещния бряг“\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Maritsa After the Flood: Bridges to the 'Opposite Shore'\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"От коя страна е „отсреща“?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Which bank is the other side?\"."
         },
         {
           "source_id": "source-wikidata-gerdzhika-bridge",
@@ -53159,8 +53490,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Марица след потопа: мостове към „отсрещния бряг“\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Maritsa After the Flood: Bridges to the 'Opposite Shore'\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"От коя страна е „отсреща“?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Which bank is the other side?\"."
         },
         {
           "source_id": "source-wikidata-fairground-bridge",
@@ -53172,8 +53503,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Марица след потопа: мостове към „отсрещния бряг“\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Maritsa After the Flood: Bridges to the 'Opposite Shore'\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"От коя страна е „отсреща“?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Which bank is the other side?\"."
         },
         {
           "source_id": "source-wikidata-green-bridge-in-plovdiv",
@@ -53185,8 +53516,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Марица след потопа: мостове към „отсрещния бряг“\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Maritsa After the Flood: Bridges to the 'Opposite Shore'\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"От коя страна е „отсреща“?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Which bank is the other side?\"."
         },
         {
           "source_id": "source-rim-plovdiv-infrastructure-1944-1990",
@@ -53198,8 +53529,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://rimplovdiv.com/wp-content/uploads/2025/12/infrastruktura.pdf",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Марица след потопа: мостове към „отсрещния бряг“\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Maritsa After the Flood: Bridges to the 'Opposite Shore'\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"От коя страна е „отсреща“?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Which bank is the other side?\"."
         },
         {
           "source_id": "source-gerdjica-1931-jpg",
@@ -53211,8 +53542,8 @@
           "license_label": "CC BY 4.0",
           "license_url": "https://creativecommons.org/licenses/by/4.0",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Марица след потопа: мостове към „отсрещния бряг“\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Maritsa After the Flood: Bridges to the 'Opposite Shore'\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"От коя страна е „отсреща“?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Which bank is the other side?\"."
         },
         {
           "source_id": "source-plovdiv-old-bridge-and-gerdjika-bridge-1930s-jpg",
@@ -53224,8 +53555,8 @@
           "license_label": "Public domain",
           "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Марица след потопа: мостове към „отсрещния бряг“\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Maritsa After the Flood: Bridges to the 'Opposite Shore'\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"От коя страна е „отсреща“?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Which bank is the other side?\"."
         },
         {
           "source_id": "source-wikimedia-commons-maritsa-panoramio-jpg",
@@ -53237,8 +53568,8 @@
           "license_label": "CC BY 3.0",
           "license_url": "https://creativecommons.org/licenses/by/3.0",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Марица след потопа: мостове към „отсрещния бряг“\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Maritsa After the Flood: Bridges to the 'Opposite Shore'\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"От коя страна е „отсреща“?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Which bank is the other side?\"."
         },
         {
           "source_id": "source-pod-tepeto-plovdiv-1957-flood",
@@ -53250,8 +53581,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://podtepeto.com/besedka-za-grada/navodnenieto-prez-1957-g-ostavilo-10500-plovdivchani-bez-pokriv/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Марица след потопа: мостове към „отсрещния бряг“\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Maritsa After the Flood: Bridges to the 'Opposite Shore'\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"От коя страна е „отсреща“?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Which bank is the other side?\"."
         },
         {
           "source_id": "source-pod-tepeto-stolipinovo-history",
@@ -53263,8 +53594,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://podtepeto.com/aktualno/kak-se-e-rodilo-stolipinovo/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Марица след потопа: мостове към „отсрещния бряг“\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Maritsa After the Flood: Bridges to the 'Opposite Shore'\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"От коя страна е „отсреща“?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Which bank is the other side?\"."
         }
       ],
       "source_ids": [
@@ -53309,8 +53640,8 @@
       "id": "story-medieval-crossroads",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Средновековният Пловдив: градът зад Хисар капия",
-      "title_en": "Medieval Plovdiv: The City Behind Hisar Kapia",
+      "title_bg": "На кого принадлежи портата?",
+      "title_en": "Who held the keys to Hisar Kapia?",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -53334,8 +53665,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Средновековният Пловдив: градът зад Хисар капия\".",
-          "claim_en": "Sources and editorial claims for story longread \"Medieval Plovdiv: The City Behind Hisar Kapia\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"На кого принадлежи портата?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Who held the keys to Hisar Kapia?\"."
         },
         {
           "source_id": "source-wikipedia-hisar-kapia",
@@ -53347,8 +53678,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Средновековният Пловдив: градът зад Хисар капия\".",
-          "claim_en": "Sources and editorial claims for story longread \"Medieval Plovdiv: The City Behind Hisar Kapia\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"На кого принадлежи портата?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Who held the keys to Hisar Kapia?\"."
         },
         {
           "source_id": "source-wikimedia-commons-file-pli-hisarkapija001-jpg",
@@ -53360,8 +53691,8 @@
           "license_label": "CC BY-SA 4.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Средновековният Пловдив: градът зад Хисар капия\".",
-          "claim_en": "Sources and editorial claims for story longread \"Medieval Plovdiv: The City Behind Hisar Kapia\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"На кого принадлежи портата?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Who held the keys to Hisar Kapia?\"."
         },
         {
           "source_id": "source-wikipedia-old-town-plovdiv",
@@ -53373,8 +53704,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Средновековният Пловдив: градът зад Хисар капия\".",
-          "claim_en": "Sources and editorial claims for story longread \"Medieval Plovdiv: The City Behind Hisar Kapia\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"На кого принадлежи портата?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Who held the keys to Hisar Kapia?\"."
         },
         {
           "source_id": "source-visit-plovdiv-dzhumaya-mosque",
@@ -53386,8 +53717,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://www.visitplovdiv.com/en/node/598",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Средновековният Пловдив: градът зад Хисар капия\".",
-          "claim_en": "Sources and editorial claims for story longread \"Medieval Plovdiv: The City Behind Hisar Kapia\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"На кого принадлежи портата?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Who held the keys to Hisar Kapia?\"."
         },
         {
           "source_id": "source-wikipedia-dzhumaya-mosque",
@@ -53399,8 +53730,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Средновековният Пловдив: градът зад Хисар капия\".",
-          "claim_en": "Sources and editorial claims for story longread \"Medieval Plovdiv: The City Behind Hisar Kapia\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"На кого принадлежи портата?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Who held the keys to Hisar Kapia?\"."
         },
         {
           "source_id": "source-wikimedia-commons-plovdiv-hills-jpg",
@@ -53412,8 +53743,21 @@
           "license_label": "Public domain",
           "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Средновековният Пловдив: градът зад Хисар капия\".",
-          "claim_en": "Sources and editorial claims for story longread \"Medieval Plovdiv: The City Behind Hisar Kapia\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"На кого принадлежи портата?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Who held the keys to Hisar Kapia?\"."
+        },
+        {
+          "source_id": "source-visit-plovdiv-middle-ages",
+          "title_bg": "Visit Plovdiv — Средновековие",
+          "title_en": "Visit Plovdiv — The Middle Ages",
+          "url": "https://www.visitplovdiv.com/en/node/294",
+          "accessed_at": "2026-12-20",
+          "license_status": "public_reference_terms_unverified",
+          "license_label": "Public web reference; reuse terms not verified",
+          "license_url": "https://www.visitplovdiv.com/en/node/294",
+          "evidence_type": "story_longread_source",
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"На кого принадлежи портата?\".",
+          "claim_en": "Sources and editorial claims for story longread \"Who held the keys to Hisar Kapia?\"."
         }
       ],
       "source_ids": [
@@ -53423,7 +53767,8 @@
         "source-wikipedia-old-town-plovdiv",
         "source-visit-plovdiv-dzhumaya-mosque",
         "source-wikipedia-dzhumaya-mosque",
-        "source-wikimedia-commons-plovdiv-hills-jpg"
+        "source-wikimedia-commons-plovdiv-hills-jpg",
+        "source-visit-plovdiv-middle-ages"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Plovdiv",
@@ -53432,13 +53777,14 @@
         "https://en.wikipedia.org/wiki/Old_Town_(Plovdiv)",
         "https://www.visitplovdiv.com/en/node/598",
         "https://en.wikipedia.org/wiki/Dzhumaya_Mosque",
-        "https://commons.wikimedia.org/wiki/File:Plovdiv_Hills.jpg"
+        "https://commons.wikimedia.org/wiki/File:Plovdiv_Hills.jpg",
+        "https://www.visitplovdiv.com/en/node/294"
       ],
       "license_statuses": [
         "open_license",
         "public_reference_terms_unverified"
       ],
-      "source_count": 7,
+      "source_count": 8,
       "has_license_or_reuse_status": true,
       "blockers": [
         "needs_independent_editorial_signoff"
@@ -53448,8 +53794,8 @@
       "id": "story-old-plovdiv-restoration",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Старинен Пловдив като проект: реставрация, администрация и памет",
-      "title_en": "Old Plovdiv as Project: Restoration, Administration and Memory",
+      "title_bg": "Старият град отвътре",
+      "title_en": "Old Plovdiv with the walls off",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -53473,8 +53819,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://rimplovdiv.com/wp-content/uploads/2025/12/infrastruktura.pdf",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Старинен Пловдив като проект: реставрация, администрация и памет\".",
-          "claim_en": "Sources and editorial claims for story longread \"Old Plovdiv as Project: Restoration, Administration and Memory\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Старият град отвътре\".",
+          "claim_en": "Sources and editorial claims for story longread \"Old Plovdiv with the walls off\"."
         },
         {
           "source_id": "source-wikipedia-old-town-plovdiv",
@@ -53486,8 +53832,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Старинен Пловдив като проект: реставрация, администрация и памет\".",
-          "claim_en": "Sources and editorial claims for story longread \"Old Plovdiv as Project: Restoration, Administration and Memory\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Старият град отвътре\".",
+          "claim_en": "Sources and editorial claims for story longread \"Old Plovdiv with the walls off\"."
         },
         {
           "source_id": "source-wikidata-lamartine-house-q12284656",
@@ -53499,8 +53845,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Старинен Пловдив като проект: реставрация, администрация и памет\".",
-          "claim_en": "Sources and editorial claims for story longread \"Old Plovdiv as Project: Restoration, Administration and Memory\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Старият град отвътре\".",
+          "claim_en": "Sources and editorial claims for story longread \"Old Plovdiv with the walls off\"."
         },
         {
           "source_id": "source-wikimedia-commons-historical-images-plovdiv",
@@ -53512,8 +53858,8 @@
           "license_label": "Wikimedia Commons file license, verify per file",
           "license_url": "https://commons.wikimedia.org/wiki/Category:Historical_images_of_Plovdiv",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Старинен Пловдив като проект: реставрация, администрация и памет\".",
-          "claim_en": "Sources and editorial claims for story longread \"Old Plovdiv as Project: Restoration, Administration and Memory\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Старият град отвътре\".",
+          "claim_en": "Sources and editorial claims for story longread \"Old Plovdiv with the walls off\"."
         },
         {
           "source_id": "source-plovdiv-blick-vom-zimmer-im-trimontium-58-046-44-jpg",
@@ -53525,8 +53871,8 @@
           "license_label": "CC BY-SA 4.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Старинен Пловдив като проект: реставрация, администрация и памет\".",
-          "claim_en": "Sources and editorial claims for story longread \"Old Plovdiv as Project: Restoration, Administration and Memory\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Старият град отвътре\".",
+          "claim_en": "Sources and editorial claims for story longread \"Old Plovdiv with the walls off\"."
         }
       ],
       "source_ids": [
@@ -53557,8 +53903,8 @@
       "id": "story-ottoman-filibe-city",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Османското Филибе: град на молитва, вода и споделено време",
-      "title_en": "Ottoman Filibe: A City of Worship, Water and Shared Time",
+      "title_bg": "Звезди посред бял ден в Чифте баня",
+      "title_en": "Daylight stars in the bathhouse",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -53582,8 +53928,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Османското Филибе: град на молитва, вода и споделено време\".",
-          "claim_en": "Sources and editorial claims for story longread \"Ottoman Filibe: A City of Worship, Water and Shared Time\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Звезди посред бял ден в Чифте баня\".",
+          "claim_en": "Sources and editorial claims for story longread \"Daylight stars in the bathhouse\"."
         },
         {
           "source_id": "source-visit-plovdiv-dzhumaya-mosque",
@@ -53595,8 +53941,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://www.visitplovdiv.com/en/node/598",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Османското Филибе: град на молитва, вода и споделено време\".",
-          "claim_en": "Sources and editorial claims for story longread \"Ottoman Filibe: A City of Worship, Water and Shared Time\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Звезди посред бял ден в Чифте баня\".",
+          "claim_en": "Sources and editorial claims for story longread \"Daylight stars in the bathhouse\"."
         },
         {
           "source_id": "source-wikipedia-dzhumaya-mosque",
@@ -53608,8 +53954,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Османското Филибе: град на молитва, вода и споделено време\".",
-          "claim_en": "Sources and editorial claims for story longread \"Ottoman Filibe: A City of Worship, Water and Shared Time\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Звезди посред бял ден в Чифте баня\".",
+          "claim_en": "Sources and editorial claims for story longread \"Daylight stars in the bathhouse\"."
         },
         {
           "source_id": "source-wikidata-dzhumaya-square",
@@ -53621,8 +53967,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Османското Филибе: град на молитва, вода и споделено време\".",
-          "claim_en": "Sources and editorial claims for story longread \"Ottoman Filibe: A City of Worship, Water and Shared Time\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Звезди посред бял ден в Чифте баня\".",
+          "claim_en": "Sources and editorial claims for story longread \"Daylight stars in the bathhouse\"."
         },
         {
           "source_id": "source-dzhumaya-square-on-old-postcard-2-jpg",
@@ -53634,8 +53980,8 @@
           "license_label": "Public domain",
           "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Османското Филибе: град на молитва, вода и споделено време\".",
-          "claim_en": "Sources and editorial claims for story longread \"Ottoman Filibe: A City of Worship, Water and Shared Time\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Звезди посред бял ден в Чифте баня\".",
+          "claim_en": "Sources and editorial claims for story longread \"Daylight stars in the bathhouse\"."
         },
         {
           "source_id": "source-wikidata-chifte-hamam-q60169037",
@@ -53647,8 +53993,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Османското Филибе: град на молитва, вода и споделено време\".",
-          "claim_en": "Sources and editorial claims for story longread \"Ottoman Filibe: A City of Worship, Water and Shared Time\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Звезди посред бял ден в Чифте баня\".",
+          "claim_en": "Sources and editorial claims for story longread \"Daylight stars in the bathhouse\"."
         },
         {
           "source_id": "source-wikidata-dervish-monastery-plovdiv-q37813757",
@@ -53660,8 +54006,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Османското Филибе: град на молитва, вода и споделено време\".",
-          "claim_en": "Sources and editorial claims for story longread \"Ottoman Filibe: A City of Worship, Water and Shared Time\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Звезди посред бял ден в Чифте баня\".",
+          "claim_en": "Sources and editorial claims for story longread \"Daylight stars in the bathhouse\"."
         },
         {
           "source_id": "source-wikidata-sahat-hill-in-plovdiv",
@@ -53673,8 +54019,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Османското Филибе: град на молитва, вода и споделено време\".",
-          "claim_en": "Sources and editorial claims for story longread \"Ottoman Filibe: A City of Worship, Water and Shared Time\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Звезди посред бял ден в Чифте баня\".",
+          "claim_en": "Sources and editorial claims for story longread \"Daylight stars in the bathhouse\"."
         },
         {
           "source_id": "source-ottoman-clock-tower-in-plovdiv-on-old-photo-jpg",
@@ -53686,8 +54032,8 @@
           "license_label": "Public domain",
           "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Османското Филибе: град на молитва, вода и споделено време\".",
-          "claim_en": "Sources and editorial claims for story longread \"Ottoman Filibe: A City of Worship, Water and Shared Time\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Звезди посред бял ден в Чифте баня\".",
+          "claim_en": "Sources and editorial claims for story longread \"Daylight stars in the bathhouse\"."
         },
         {
           "source_id": "source-wikimedia-commons-tower-from-old-town-plovdiv-jpg",
@@ -53699,8 +54045,8 @@
           "license_label": "CC BY-SA 3.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Османското Филибе: град на молитва, вода и споделено време\".",
-          "claim_en": "Sources and editorial claims for story longread \"Ottoman Filibe: A City of Worship, Water and Shared Time\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Звезди посред бял ден в Чифте баня\".",
+          "claim_en": "Sources and editorial claims for story longread \"Daylight stars in the bathhouse\"."
         },
         {
           "source_id": "source-wikimedia-commons-historical-images-plovdiv",
@@ -53712,8 +54058,8 @@
           "license_label": "Wikimedia Commons file license, verify per file",
           "license_url": "https://commons.wikimedia.org/wiki/Category:Historical_images_of_Plovdiv",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Османското Филибе: град на молитва, вода и споделено време\".",
-          "claim_en": "Sources and editorial claims for story longread \"Ottoman Filibe: A City of Worship, Water and Shared Time\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Звезди посред бял ден в Чифте баня\".",
+          "claim_en": "Sources and editorial claims for story longread \"Daylight stars in the bathhouse\"."
         },
         {
           "source_id": "source-u-s-commission-muslim-historic-sites-in-bulgaria",
@@ -53725,8 +54071,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://www.heritageabroad.gov/wp-content/uploads/2022/10/Muslim_Historic_Sites_in_Bulgaria_FINAL_Web-3.11.10.pdf",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Османското Филибе: град на молитва, вода и споделено време\".",
-          "claim_en": "Sources and editorial claims for story longread \"Ottoman Filibe: A City of Worship, Water and Shared Time\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Звезди посред бял ден в Чифте баня\".",
+          "claim_en": "Sources and editorial claims for story longread \"Daylight stars in the bathhouse\"."
         }
       ],
       "source_ids": [
@@ -53771,8 +54117,8 @@
       "id": "story-plovdiv-painters",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Пловдив върху платно: как картините се върнаха у дома",
-      "title_en": "Plovdiv on Canvas: How the Paintings Came Home",
+      "title_bg": "Малкото черно куче на пазара",
+      "title_en": "The little black dog at the market",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -53796,8 +54142,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Пловдив върху платно: как картините се върнаха у дома\".",
-          "claim_en": "Sources and editorial claims for story longread \"Plovdiv on Canvas: How the Paintings Came Home\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Малкото черно куче на пазара\".",
+          "claim_en": "Sources and editorial claims for story longread \"The little black dog at the market\"."
         },
         {
           "source_id": "source-wikipedia-atanas-samokovliev",
@@ -53809,8 +54155,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Пловдив върху платно: как картините се върнаха у дома\".",
-          "claim_en": "Sources and editorial claims for story longread \"Plovdiv on Canvas: How the Paintings Came Home\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Малкото черно куче на пазара\".",
+          "claim_en": "Sources and editorial claims for story longread \"The little black dog at the market\"."
         },
         {
           "source_id": "source-wikipedia-ivan-mrkvichka",
@@ -53822,8 +54168,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Пловдив върху платно: как картините се върнаха у дома\".",
-          "claim_en": "Sources and editorial claims for story longread \"Plovdiv on Canvas: How the Paintings Came Home\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Малкото черно куче на пазара\".",
+          "claim_en": "Sources and editorial claims for story longread \"The little black dog at the market\"."
         },
         {
           "source_id": "source-wikipedia-tsanko-lavrenov",
@@ -53835,8 +54181,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Пловдив върху платно: как картините се върнаха у дома\".",
-          "claim_en": "Sources and editorial claims for story longread \"Plovdiv on Canvas: How the Paintings Came Home\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Малкото черно куче на пазара\".",
+          "claim_en": "Sources and editorial claims for story longread \"The little black dog at the market\"."
         },
         {
           "source_id": "source-wikidata-tsanko-lavrenov-national-high-school-of-art-plovdiv",
@@ -53848,8 +54194,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Пловдив върху платно: как картините се върнаха у дома\".",
-          "claim_en": "Sources and editorial claims for story longread \"Plovdiv on Canvas: How the Paintings Came Home\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Малкото черно куче на пазара\".",
+          "claim_en": "Sources and editorial claims for story longread \"The little black dog at the market\"."
         },
         {
           "source_id": "source-wikipedia-zlatyu-boyadzhiev",
@@ -53861,8 +54207,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Пловдив върху платно: как картините се върнаха у дома\".",
-          "claim_en": "Sources and editorial claims for story longread \"Plovdiv on Canvas: How the Paintings Came Home\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Малкото черно куче на пазара\".",
+          "claim_en": "Sources and editorial claims for story longread \"The little black dog at the market\"."
         },
         {
           "source_id": "source-wikidata-zlatyu-boyadzhiev-exposition",
@@ -53874,8 +54220,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Пловдив върху платно: как картините се върнаха у дома\".",
-          "claim_en": "Sources and editorial claims for story longread \"Plovdiv on Canvas: How the Paintings Came Home\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Малкото черно куче на пазара\".",
+          "claim_en": "Sources and editorial claims for story longread \"The little black dog at the market\"."
         },
         {
           "source_id": "source-wikidata-encho-pironkov-gallery",
@@ -53887,8 +54233,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Пловдив върху платно: как картините се върнаха у дома\".",
-          "claim_en": "Sources and editorial claims for story longread \"Plovdiv on Canvas: How the Paintings Came Home\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Малкото черно куче на пазара\".",
+          "claim_en": "Sources and editorial claims for story longread \"The little black dog at the market\"."
         },
         {
           "source_id": "source-wikipedia-old-town-plovdiv",
@@ -53900,8 +54246,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Пловдив върху платно: как картините се върнаха у дома\".",
-          "claim_en": "Sources and editorial claims for story longread \"Plovdiv on Canvas: How the Paintings Came Home\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Малкото черно куче на пазара\".",
+          "claim_en": "Sources and editorial claims for story longread \"The little black dog at the market\"."
         },
         {
           "source_id": "source-old-plovdiv-zlatyu-boyadzhiev-exposition",
@@ -53913,8 +54259,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://oldplovdiv.bg/en/sights/10",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Пловдив върху платно: как картините се върнаха у дома\".",
-          "claim_en": "Sources and editorial claims for story longread \"Plovdiv on Canvas: How the Paintings Came Home\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Малкото черно куче на пазара\".",
+          "claim_en": "Sources and editorial claims for story longread \"The little black dog at the market\"."
         }
       ],
       "source_ids": [
@@ -53955,8 +54301,8 @@
       "id": "story-railway-1873",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Влакът от 1874: новият вход към Пловдив",
-      "title_en": "The Train of 1874: Plovdiv's New Gateway",
+      "title_bg": "Следваща гара Филипопол",
+      "title_en": "Next stop, Philippopolis",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -53980,8 +54326,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Влакът от 1874: новият вход към Пловдив\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Train of 1874: Plovdiv's New Gateway\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Следваща гара Филипопол\".",
+          "claim_en": "Sources and editorial claims for story longread \"Next stop, Philippopolis\"."
         },
         {
           "source_id": "source-wikipedia-plovdiv-central-railway-station",
@@ -53993,8 +54339,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Влакът от 1874: новият вход към Пловдив\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Train of 1874: Plovdiv's New Gateway\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Следваща гара Филипопол\".",
+          "claim_en": "Sources and editorial claims for story longread \"Next stop, Philippopolis\"."
         }
       ],
       "source_ids": [
@@ -54018,8 +54364,8 @@
       "id": "story-revival-houses-schools",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Възрожденският Пловдив: когато домовете, училищата и храмовете променят града",
-      "title_en": "Revival Plovdiv: When Homes, Schools and Churches Changed the City",
+      "title_bg": "Коледата, която Пловдив чу на български",
+      "title_en": "The Christmas Plovdiv heard in Bulgarian",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -54043,8 +54389,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Възрожденският Пловдив: когато домовете, училищата и храмовете променят града\".",
-          "claim_en": "Sources and editorial claims for story longread \"Revival Plovdiv: When Homes, Schools and Churches Changed the City\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Коледата, която Пловдив чу на български\".",
+          "claim_en": "Sources and editorial claims for story longread \"The Christmas Plovdiv heard in Bulgarian\"."
         },
         {
           "source_id": "source-wikipedia-old-town-plovdiv",
@@ -54056,8 +54402,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Възрожденският Пловдив: когато домовете, училищата и храмовете променят града\".",
-          "claim_en": "Sources and editorial claims for story longread \"Revival Plovdiv: When Homes, Schools and Churches Changed the City\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Коледата, която Пловдив чу на български\".",
+          "claim_en": "Sources and editorial claims for story longread \"The Christmas Plovdiv heard in Bulgarian\"."
         },
         {
           "source_id": "source-wikipedia-church-of-the-holy-mother-of-god-plovdiv",
@@ -54069,8 +54415,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Възрожденският Пловдив: когато домовете, училищата и храмовете променят града\".",
-          "claim_en": "Sources and editorial claims for story longread \"Revival Plovdiv: When Homes, Schools and Churches Changed the City\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Коледата, която Пловдив чу на български\".",
+          "claim_en": "Sources and editorial claims for story longread \"The Christmas Plovdiv heard in Bulgarian\"."
         },
         {
           "source_id": "source-wikidata-church-of-the-holy-mother-of-god-q966311",
@@ -54082,8 +54428,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Възрожденският Пловдив: когато домовете, училищата и храмовете променят града\".",
-          "claim_en": "Sources and editorial claims for story longread \"Revival Plovdiv: When Homes, Schools and Churches Changed the City\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Коледата, която Пловдив чу на български\".",
+          "claim_en": "Sources and editorial claims for story longread \"The Christmas Plovdiv heard in Bulgarian\"."
         },
         {
           "source_id": "source-wikidata-lamartine-house-q12284656",
@@ -54095,8 +54441,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Възрожденският Пловдив: когато домовете, училищата и храмовете променят града\".",
-          "claim_en": "Sources and editorial claims for story longread \"Revival Plovdiv: When Homes, Schools and Churches Changed the City\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Коледата, която Пловдив чу на български\".",
+          "claim_en": "Sources and editorial claims for story longread \"The Christmas Plovdiv heard in Bulgarian\"."
         },
         {
           "source_id": "source-wikimedia-commons-file-old-town3-jpg",
@@ -54108,8 +54454,8 @@
           "license_label": "CC BY 2.0",
           "license_url": "https://creativecommons.org/licenses/by/2.0",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Възрожденският Пловдив: когато домовете, училищата и храмовете променят града\".",
-          "claim_en": "Sources and editorial claims for story longread \"Revival Plovdiv: When Homes, Schools and Churches Changed the City\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Коледата, която Пловдив чу на български\".",
+          "claim_en": "Sources and editorial claims for story longread \"The Christmas Plovdiv heard in Bulgarian\"."
         },
         {
           "source_id": "source-1972feb-150-lamartine-ffloor-jpeg",
@@ -54121,8 +54467,8 @@
           "license_label": "CC BY-SA 3.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Възрожденският Пловдив: когато домовете, училищата и храмовете променят града\".",
-          "claim_en": "Sources and editorial claims for story longread \"Revival Plovdiv: When Homes, Schools and Churches Changed the City\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Коледата, която Пловдив чу на български\".",
+          "claim_en": "Sources and editorial claims for story longread \"The Christmas Plovdiv heard in Bulgarian\"."
         },
         {
           "source_id": "source-wikimedia-commons-historical-images-plovdiv",
@@ -54134,8 +54480,8 @@
           "license_label": "Wikimedia Commons file license, verify per file",
           "license_url": "https://commons.wikimedia.org/wiki/Category:Historical_images_of_Plovdiv",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Възрожденският Пловдив: когато домовете, училищата и храмовете променят града\".",
-          "claim_en": "Sources and editorial claims for story longread \"Revival Plovdiv: When Homes, Schools and Churches Changed the City\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Коледата, която Пловдив чу на български\".",
+          "claim_en": "Sources and editorial claims for story longread \"The Christmas Plovdiv heard in Bulgarian\"."
         }
       ],
       "source_ids": [
@@ -54171,8 +54517,8 @@
       "id": "story-roman-philippopolis",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Римският Филипопол: как работи една провинциална столица",
-      "title_en": "Roman Philippopolis: How a Provincial Capital Worked",
+      "title_bg": "Стадионът под Главната",
+      "title_en": "The stadium under Plovdiv’s main street",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -54196,8 +54542,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Римският Филипопол: как работи една провинциална столица\".",
-          "claim_en": "Sources and editorial claims for story longread \"Roman Philippopolis: How a Provincial Capital Worked\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Стадионът под Главната\".",
+          "claim_en": "Sources and editorial claims for story longread \"The stadium under Plovdiv’s main street\"."
         },
         {
           "source_id": "source-wikipedia-philippopolis",
@@ -54209,8 +54555,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Римският Филипопол: как работи една провинциална столица\".",
-          "claim_en": "Sources and editorial claims for story longread \"Roman Philippopolis: How a Provincial Capital Worked\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Стадионът под Главната\".",
+          "claim_en": "Sources and editorial claims for story longread \"The stadium under Plovdiv’s main street\"."
         },
         {
           "source_id": "source-wikipedia-roman-forum-of-philippopolis",
@@ -54222,8 +54568,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Римският Филипопол: как работи една провинциална столица\".",
-          "claim_en": "Sources and editorial claims for story longread \"Roman Philippopolis: How a Provincial Capital Worked\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Стадионът под Главната\".",
+          "claim_en": "Sources and editorial claims for story longread \"The stadium under Plovdiv’s main street\"."
         },
         {
           "source_id": "source-plovdiv-municipality-archaeological-sight-seeing",
@@ -54235,8 +54581,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://www.plovdiv.bg/en/tourists/sight-seeing/archaeological-sight-seeing/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Римският Филипопол: как работи една провинциална столица\".",
-          "claim_en": "Sources and editorial claims for story longread \"Roman Philippopolis: How a Provincial Capital Worked\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Стадионът под Главната\".",
+          "claim_en": "Sources and editorial claims for story longread \"The stadium under Plovdiv’s main street\"."
         },
         {
           "source_id": "source-visit-plovdiv-ancient-theatre",
@@ -54248,8 +54594,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://www.visitplovdiv.com/en/node/522",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Римският Филипопол: как работи една провинциална столица\".",
-          "claim_en": "Sources and editorial claims for story longread \"Roman Philippopolis: How a Provincial Capital Worked\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Стадионът под Главната\".",
+          "claim_en": "Sources and editorial claims for story longread \"The stadium under Plovdiv’s main street\"."
         },
         {
           "source_id": "source-ancient-stadium-of-philippopolis-site-history",
@@ -54261,8 +54607,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://ancient-stadium-plovdiv.eu/?l=2&p=12",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Римският Филипопол: как работи една провинциална столица\".",
-          "claim_en": "Sources and editorial claims for story longread \"Roman Philippopolis: How a Provincial Capital Worked\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Стадионът под Главната\".",
+          "claim_en": "Sources and editorial claims for story longread \"The stadium under Plovdiv’s main street\"."
         },
         {
           "source_id": "source-wikidata-dzhumaya-square",
@@ -54274,8 +54620,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Римският Филипопол: как работи една провинциална столица\".",
-          "claim_en": "Sources and editorial claims for story longread \"Roman Philippopolis: How a Provincial Capital Worked\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Стадионът под Главната\".",
+          "claim_en": "Sources and editorial claims for story longread \"The stadium under Plovdiv’s main street\"."
         },
         {
           "source_id": "source-wikidata-ancient-theatre-coordinates",
@@ -54287,8 +54633,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Римският Филипопол: как работи една провинциална столица\".",
-          "claim_en": "Sources and editorial claims for story longread \"Roman Philippopolis: How a Provincial Capital Worked\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Стадионът под Главната\".",
+          "claim_en": "Sources and editorial claims for story longread \"The stadium under Plovdiv’s main street\"."
         },
         {
           "source_id": "source-wikidata-ancient-stadium-coordinates",
@@ -54300,8 +54646,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Римският Филипопол: как работи една провинциална столица\".",
-          "claim_en": "Sources and editorial claims for story longread \"Roman Philippopolis: How a Provincial Capital Worked\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Стадионът под Главната\".",
+          "claim_en": "Sources and editorial claims for story longread \"The stadium under Plovdiv’s main street\"."
         },
         {
           "source_id": "source-wikimedia-commons-antique-theater-plovdiv-jpg",
@@ -54313,8 +54659,8 @@
           "license_label": "CC BY-SA 3.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Римският Филипопол: как работи една провинциална столица\".",
-          "claim_en": "Sources and editorial claims for story longread \"Roman Philippopolis: How a Provincial Capital Worked\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Стадионът под Главната\".",
+          "claim_en": "Sources and editorial claims for story longread \"The stadium under Plovdiv’s main street\"."
         }
       ],
       "source_ids": [
@@ -54355,8 +54701,8 @@
       "id": "story-socialist-infrastructure",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Следвоенният град: инфраструктура, жилища и общински програми",
-      "title_en": "The Postwar City: Infrastructure, Housing and Municipal Programmes",
+      "title_bg": "Градът под града",
+      "title_en": "The city beneath the city",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -54380,8 +54726,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://rimplovdiv.com/wp-content/uploads/2025/12/infrastruktura.pdf",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Следвоенният град: инфраструктура, жилища и общински програми\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Postwar City: Infrastructure, Housing and Municipal Programmes\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Градът под града\".",
+          "claim_en": "Sources and editorial claims for story longread \"The city beneath the city\"."
         },
         {
           "source_id": "source-wikimedia-commons-historical-images-plovdiv",
@@ -54393,8 +54739,8 @@
           "license_label": "Wikimedia Commons file license, verify per file",
           "license_url": "https://commons.wikimedia.org/wiki/Category:Historical_images_of_Plovdiv",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Следвоенният град: инфраструктура, жилища и общински програми\".",
-          "claim_en": "Sources and editorial claims for story longread \"The Postwar City: Infrastructure, Housing and Municipal Programmes\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Градът под града\".",
+          "claim_en": "Sources and editorial claims for story longread \"The city beneath the city\"."
         }
       ],
       "source_ids": [
@@ -54419,8 +54765,8 @@
       "id": "story-unification-civic-memory",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Градът на Съединението: събитие, институция, площад",
-      "title_en": "The City of the Unification: Event, Institution, Square",
+      "title_bg": "Нощта, в която Пловдив престана да бъде столица",
+      "title_en": "The night Plovdiv gave up being a capital",
       "editorial_status": "needs_editorial_signoff",
       "reviewed_by": null,
       "reviewed_at": null,
@@ -54444,8 +54790,8 @@
           "license_label": "Creative Commons Attribution-ShareAlike 4.0 International",
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Градът на Съединението: събитие, институция, площад\".",
-          "claim_en": "Sources and editorial claims for story longread \"The City of the Unification: Event, Institution, Square\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Нощта, в която Пловдив престана да бъде столица\".",
+          "claim_en": "Sources and editorial claims for story longread \"The night Plovdiv gave up being a capital\"."
         },
         {
           "source_id": "source-museu-ms-the-unification-of-bulgaria-of-1885",
@@ -54457,8 +54803,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://museu.ms/museum/details/16378/the-unification-of-bulgaria-of-1885",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Градът на Съединението: събитие, институция, площад\".",
-          "claim_en": "Sources and editorial claims for story longread \"The City of the Unification: Event, Institution, Square\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Нощта, в която Пловдив престана да бъде столица\".",
+          "claim_en": "Sources and editorial claims for story longread \"The night Plovdiv gave up being a capital\"."
         },
         {
           "source_id": "source-plovdiv-mayor-archive",
@@ -54470,8 +54816,8 @@
           "license_label": "Public web reference; reuse terms not verified",
           "license_url": "https://www.plovdiv.bg/administration/mayor/mayors-of-plovdiv/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Градът на Съединението: събитие, институция, площад\".",
-          "claim_en": "Sources and editorial claims for story longread \"The City of the Unification: Event, Institution, Square\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Нощта, в която Пловдив престана да бъде столица\".",
+          "claim_en": "Sources and editorial claims for story longread \"The night Plovdiv gave up being a capital\"."
         },
         {
           "source_id": "source-wikidata-unification-square-plovdiv",
@@ -54483,8 +54829,8 @@
           "license_label": "Creative Commons CC0 1.0 Universal",
           "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Градът на Съединението: събитие, институция, площад\".",
-          "claim_en": "Sources and editorial claims for story longread \"The City of the Unification: Event, Institution, Square\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Нощта, в която Пловдив престана да бъде столица\".",
+          "claim_en": "Sources and editorial claims for story longread \"The night Plovdiv gave up being a capital\"."
         },
         {
           "source_id": "source-wikimedia-commons-monument-of-the-unification-jpg",
@@ -54496,8 +54842,8 @@
           "license_label": "CC BY-SA 3.0",
           "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
           "evidence_type": "story_longread_source",
-          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Градът на Съединението: събитие, институция, площад\".",
-          "claim_en": "Sources and editorial claims for story longread \"The City of the Unification: Event, Institution, Square\"."
+          "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Нощта, в която Пловдив престана да бъде столица\".",
+          "claim_en": "Sources and editorial claims for story longread \"The night Plovdiv gave up being a capital\"."
         }
       ],
       "source_ids": [

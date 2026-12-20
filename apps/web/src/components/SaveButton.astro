@@ -1,0 +1,12 @@
+---
+import GuideIcon from "./GuideIcon.astro";
+import { visitor } from "@i18n/visitor";
+import type { Lang } from "@i18n/ui";
+
+type Props = { lang: Lang; path: string; title: string; inline?: boolean };
+const { lang, path, title, inline } = Astro.props;
+const label = visitor[lang].save;
+---
+<button type="button" class:list={["save-button", { "save-inline": inline }]} data-save={path} data-name={title} aria-pressed="false" aria-label={`${label} · ${title}`} title={label}>
+  <GuideIcon name="bookmark" />{inline && <span>{label}</span>}
+</button>

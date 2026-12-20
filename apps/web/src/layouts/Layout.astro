@@ -1,8 +1,14 @@
 ---
 import "@fontsource-variable/source-sans-3/wght.css";
+import "@fontsource-variable/source-serif-4/wght.css";
+import GuideIcon from "@components/GuideIcon.astro";
+import SavedGuide from "@components/SavedGuide.astro";
+import { visitor } from "@i18n/visitor";
 import "@fontsource-variable/source-sans-3/wght-italic.css";
 import latinTextFont from "@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url";
 import cyrillicTextFont from "@fontsource-variable/source-sans-3/files/source-sans-3-cyrillic-wght-normal.woff2?url";
+import latinHeadingFont from "@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url";
+import cyrillicHeadingFont from "@fontsource-variable/source-serif-4/files/source-serif-4-cyrillic-wght-normal.woff2?url";
 import notoSansJpCssUrl from "@fontsource-variable/noto-sans-jp/wght.css?url";
 import "../styles/global.css";
 import "../styles/identity.css";
@@ -60,6 +66,11 @@ const {
 } = Astro.props;
 const t = ui[lang];
 const searchT = siteSearchUi[lang];
+const guide = visitor[lang];
+const cyrillic = ["bg", "uk", "ru"].includes(lang);
+// On the sights list, prioritise the local alphabet and the first photograph.
+const cyrillicPlaces = cyrillic && path === "/places";
+const preloadHeadings = ["/history", "/people"].includes(path) || (cyrillic && path === "/food");
 
 const pageTitle = title ? `${title} · ${t.site.name}` : t.site.name;
 const fullPageDescription = description ?? t.site.tagline;
@@ -93,15 +104,14 @@ const ailyakMottos = {
 , pt: "Ailyak — o ritmo tranquilo de Plovdiv."} satisfies Record<Lang, string>;
 const ailyakMotto = ailyakMottos[lang];
 
-// Primary nav is visitor-first: history, walking routes, places and stories
-// lead alongside neighbourhoods. Civic and reference links live in the
-// grouped menu and footer.
+// Keep the most common visitor tasks in the masthead. Neighbourhoods
+// and the reference collections remain in the grouped menu and footer.
 const navItems = [
-  { href: localizePath("/history", lang), base: "/history", label: t.nav.history },
-  { href: localizePath("/routes", lang), base: "/routes", label: routesLabel },
   { href: localizePath("/places", lang), base: "/places", label: t.nav.places },
+  { href: localizePath("/routes", lang), base: "/routes", label: routesLabel },
+  { href: localizePath("/food", lang), base: "/food", label: guide.food },
   { href: localizePath("/stories", lang), base: "/stories", label: t.nav.stories },
-  { href: localizePath("/neighbourhoods", lang), base: "/neighbourhoods", label: neighbourhoodsLabel }
+  { href: localizePath("/history", lang), base: "/history", label: t.nav.history }
 ];
 
 function isActive(base: string): boolean {
@@ -142,6 +152,7 @@ const structuredDataJson = serializeJsonLd(
       governance: governanceLabel,
       people: t.nav.people,
       places: t.nav.places,
+      food: guide.food,
       stories: t.nav.stories,
       archive: t.nav.archive,
       overview: t.nav.overview,
@@ -154,6 +165,7 @@ const structuredDataJson = serializeJsonLd(
 );
 
 const footerHistory = [
+  { href: localizePath("/food", lang), label: guide.food, key: "food" },
   { href: localizePath("/history", lang), label: t.nav.history, key: "history" },
   { href: localizePath("/routes", lang), label: routesLabel, key: "routes" },
   { href: localizePath("/places", lang), label: t.nav.places, key: "places" },
@@ -177,6 +189,7 @@ const footerAbout = [
 // Secondary destinations shown only inside the mobile menu, grouped so the
 // phone nav reaches every page without duplicating the 5 primary links.
 const menuExplore = [
+  { href: localizePath("/neighbourhoods", lang), base: "/neighbourhoods", label: neighbourhoodsLabel },
   { href: localizePath("/governance", lang), base: "/governance", label: governanceLabel },
   { href: localizePath("/mayors", lang), base: "/mayors", label: t.nav.mayors },
   { href: localizePath("/people", lang), base: "/people", label: t.nav.people },
@@ -218,7 +231,10 @@ const chromeI18n = localeDetect
             langSwitchAria: l.site.langSwitch,
             themeAria: l.site.theme,
             homeAria: l.nav.home,
+            more: visitor[code].more,
+            foodShort: visitor[code].foodShort,
             nav: {
+              food: visitor[code].food,
               history: l.nav.history,
               routes: routesLabels[code],
               neighbourhoods: neighbourhoodsLabels[code],
@@ -249,10 +265,16 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
 <html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <link rel="preload" as="font" type="font/woff2" href={latinTextFont} crossorigin="anonymous" />
-    {["bg", "uk", "ru"].includes(lang) && <link rel="preload" as="font" type="font/woff2" href={cyrillicTextFont} crossorigin="anonymous" />}
-    {path === "/history" && <link rel="preload" as="font" type="font/woff2" href="/fonts/PlovdivDisplay-Bold.woff2" crossorigin="anonymous" />}
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <slot name="preload" />
+    {!cyrillicPlaces && <link rel="preload" as="font" type="font/woff2" href={latinTextFont} crossorigin="anonymous" />}
+    {cyrillic && <link rel="preload" as="font" type="font/woff2" href={cyrillicTextFont} crossorigin="anonymous" />}
+    {(preloadHeadings || cyrillicPlaces) && cyrillic && (
+      <link rel="preload" as="font" type="font/woff2" href={cyrillicHeadingFont} crossorigin="anonymous" />
+    )}
+    {preloadHeadings && !["zh", "ja", "el"].includes(lang) && (
+      <link rel="preload" as="font" type="font/woff2" href={latinHeadingFont} crossorigin="anonymous" />
+    )}
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     {robots && <meta name="robots" content={robots} />}
@@ -272,11 +294,11 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#173f62" />
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#103938" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="application-name" content={t.site.name} />
     <meta name="apple-mobile-web-app-title" content={t.site.name} />
-    <meta name="msapplication-TileColor" content="#173f62" />
+    <meta name="msapplication-TileColor" content="#103938" />
     <meta name="msapplication-config" content="/browserconfig.xml" />
     {lang === "ja" && loadJapaneseWebfont && <link rel="stylesheet" href={notoSansJpCssUrl} />}
     {localeDetect && (
@@ -289,8 +311,8 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
         }
       </script>
     )}
-    <meta name="theme-color" content="#173f62" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d1820" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fffdf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#102325" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={t.site.name} />
@@ -330,7 +352,8 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
       })();
     </script>
   </head>
-  <body data-map-zoom-in={t.common.zoomIn} data-map-zoom-out={t.common.zoomOut}>
+  <body data-map-old-town={guide.oldTown} data-map-zoom-in={t.common.zoomIn} data-map-zoom-out={t.common.zoomOut}
+    data-map-layers={guide.mapLayers} data-map-close={t.site.close} data-map-error={guide.mapError} data-reload={guide.reload}>
     <div class="site-shell">
       <a class="skip-link" href="#main" data-skip-link>{t.site.skip}</a>
 
@@ -350,8 +373,8 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
 
             <details class="nav-more" id="nav-more">
               <summary>
-                <span>{t.footer.explore}</span>
-                <span class="nav-more-caret" aria-hidden="true">▾</span>
+                <span data-nav-more>{guide.more}</span>
+                <GuideIcon name="down" class="nav-more-caret" />
               </summary>
               <div class="nav-more-panel">
                 {menuGroups.map((group) => (
@@ -382,11 +405,17 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
           </div>
 
           <div class="nav-right">
-            <SiteSearch lang={lang} />
+            <SiteSearch lang={lang} localeDetect={localeDetect} />
+            {!localeDetect && (
+              <button type="button" class="icon-btn saved-trigger" data-saved-open aria-label={guide.saved} title={guide.saved} aria-haspopup="dialog" aria-controls="saved-guide">
+                <GuideIcon name="bookmark" /><span hidden></span>
+              </button>
+            )}
             <details class="lang-menu" id="lang-menu">
               <summary class="icon-btn lang-switch" aria-label={`${lang.toUpperCase()} · ${t.site.langSwitch}`} title={t.site.langSwitch} data-lang-switch-aria>
+                <GuideIcon name="globe" />
                 <span class="flag" aria-hidden="true" data-flag>{lang.toUpperCase()}</span>
-                <span class="lang-caret" aria-hidden="true">▾</span>
+                <GuideIcon name="down" class="lang-caret" />
               </summary>
               <ul class="lang-options">
                 {localeCodes.map((code) => (
@@ -413,8 +442,8 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
               title={t.site.theme}
               data-theme-aria
             >
-              <span class="sun" aria-hidden="true">☀</span>
-              <span class="moon" aria-hidden="true">☾</span>
+              <GuideIcon name="moon" class="to-dark" />
+              <GuideIcon name="sun" class="to-light" />
             </button>
             <button
               type="button"
@@ -426,11 +455,16 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
               data-menu-aria
               data-nav-toggle
             >
-              <span aria-hidden="true">☰</span>
+              <GuideIcon name="menu" />
             </button>
+            <a href="#footer-menu" class="icon-btn nav-toggle guide-fallback" aria-label={t.site.menu}>
+              <GuideIcon name="menu" />
+            </a>
           </div>
         </nav>
       </header>
+
+      {!localeDetect && <SavedGuide lang={lang} />}
 
       <main class="main" id="main">
         <slot />
@@ -438,17 +472,14 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
       </main>
 
       <nav class="mobile-dock" aria-label={t.footer.explore}>
-        <a href={localizePath("/", lang)} aria-current={isActive("/") ? "page" : undefined}>
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" /></svg>
-          <span>{t.nav.home}</span>
+        <a href={localizePath("/places", lang)} aria-current={isActive("/places") ? "page" : undefined}>
+          <GuideIcon name="map" /><span>{t.nav.places}</span>
         </a>
         <a href={localizePath("/routes", lang)} aria-current={isActive("/routes") ? "page" : undefined}>
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h4v4H5zM15 16h4v4h-4zM9 6h3a4 4 0 0 1 4 4v6M12 10H8a4 4 0 0 0-4 4v2" /></svg>
-          <span>{routesLabel}</span>
+          <GuideIcon name="route" /><span>{routesLabel}</span>
         </a>
-        <a href={localizePath("/places", lang)} aria-current={isActive("/places") ? "page" : undefined}>
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z" /><path d="M9 3v15M15 6v15" /></svg>
-          <span>{t.nav.places}</span>
+        <a href={localizePath("/food", lang)} aria-current={isActive("/food") ? "page" : undefined}>
+          <GuideIcon name="food" /><span>{guide.foodShort}</span>
         </a>
         <button type="button" aria-label={searchT.open} title={searchT.shortcut} data-site-search-open>
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
@@ -458,6 +489,10 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           <span>{t.site.menu}</span>
         </button>
+        <a class="guide-fallback" href={localizePath("/stories", lang)}>
+          <GuideIcon name="book" /><span>{t.nav.stories}</span>
+        </a>
+        <a class="guide-fallback" href="#footer-menu"><GuideIcon name="menu" /><span>{t.site.menu}</span></a>
       </nav>
 
       <footer class="site-footer">
@@ -472,7 +507,7 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
               <p data-footer-blurb>{t.footer.blurb}</p>
               <p class="footer-motto" data-footer-motto>{ailyakMotto}</p>
             </div>
-            <div class="footer-col">
+            <div class="footer-col" id="footer-menu">
               <h2 data-footer-group="explore">{t.footer.explore}</h2>
               <ul>
                 {footerHistory.map((item) => (
@@ -521,8 +556,24 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
           });
         }
 
+        // Switching language keeps a selected route, map filter or chapter.
+        // Read the URL when opening the menu so client-side changes are included.
+        function syncLanguageLinks() {
+          if (!langMenu) return;
+          langMenu.querySelectorAll("[data-lang-option]").forEach(function (link) {
+            link.search = window.location.search;
+            link.hash = window.location.hash;
+          });
+        }
+
         // Close the language dropdown when clicking outside it.
         if (langMenu) {
+          syncLanguageLinks();
+          langMenu.addEventListener("toggle", function () {
+            if (!langMenu.open) return;
+            setNavOpen(false);
+            syncLanguageLinks();
+          });
           document.addEventListener("click", function (e) {
             if (langMenu.open && !langMenu.contains(e.target)) {
               langMenu.open = false;
@@ -536,8 +587,9 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
         if (navToggles.length && header) {
           navToggles.forEach(function (navToggle) {
             navToggle.addEventListener("click", function () {
-            var open = header.getAttribute("data-open") === "true";
+              var open = header.getAttribute("data-open") === "true";
               setNavOpen(!open);
+              if (!open) header.querySelector("#nav-links a")?.focus();
             });
           });
         }
@@ -550,11 +602,21 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
           if (e.key === "Escape") {
             if (header && header.getAttribute("data-open") === "true") {
               setNavOpen(false);
+              Array.from(navToggles).find(function (button) { return button.offsetWidth; })?.focus();
             }
-            if (langMenu && langMenu.open) langMenu.open = false;
-            if (navMore && navMore.open) navMore.open = false;
+            [langMenu, navMore].forEach(function (menu) {
+              if (menu && menu.open) {
+                menu.open = false;
+                menu.querySelector("summary")?.focus();
+              }
+            });
           }
         });
+
+        document.querySelectorAll("[data-site-search-open], [data-saved-open]").forEach(function (button) {
+          button.addEventListener("click", function () { setNavOpen(false); });
+        });
+        window.matchMedia("(max-width: 1120px)").addEventListener("change", function () { setNavOpen(false); });
 
         if (themeToggle) {
           themeToggle.addEventListener("click", function () {
@@ -625,43 +687,31 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
           updateChartFade();
         });
 
-        // Leaflet ships English-only defaults for its zoom controls. Maps are
-        // initialized lazily across several pages, so localize the controls
-        // centrally whenever their buttons enter the page rather than letting
-        // every map implementation drift from the current locale.
-        var mapZoomIn = document.body.getAttribute("data-map-zoom-in") || "Zoom in";
-        var mapZoomOut = document.body.getAttribute("data-map-zoom-out") || "Zoom out";
-        var localizeMapZoomControl = function (control, label) {
-          if (!control) return;
-          control.setAttribute("title", label);
-          control.setAttribute("aria-label", label);
+        // New map controls and popups are created as visitors explore.
+        var labels = {
+          "leaflet-control-zoom-in": document.body.dataset.mapZoomIn,
+          "leaflet-control-zoom-out": document.body.dataset.mapZoomOut,
+          "leaflet-control-layers-toggle": document.body.dataset.mapLayers,
+          "leaflet-popup-close-button": document.body.dataset.mapClose
         };
-        var localizeMapZoomControls = function (root) {
-          if (!root || root.nodeType !== 1 && root.nodeType !== 9) return;
-          if (root.nodeType === 1 && root.matches && root.matches(".leaflet-control-zoom-in")) {
-            localizeMapZoomControl(root, mapZoomIn);
-          }
-          if (root.nodeType === 1 && root.matches && root.matches(".leaflet-control-zoom-out")) {
-            localizeMapZoomControl(root, mapZoomOut);
-          }
-          if (root.querySelectorAll) {
-            root.querySelectorAll(".leaflet-control-zoom-in").forEach(function (control) {
-              localizeMapZoomControl(control, mapZoomIn);
-            });
-            root.querySelectorAll(".leaflet-control-zoom-out").forEach(function (control) {
-              localizeMapZoomControl(control, mapZoomOut);
-            });
-          }
-        };
-        localizeMapZoomControls(document);
-        var mapZoomObserver = new MutationObserver(function (records) {
-          records.forEach(function (record) {
-            record.addedNodes.forEach(function (node) {
-              localizeMapZoomControls(node);
-            });
-          });
+        var selector = Object.keys(labels).map(function (name) { return "." + name; }).join(",");
+        function labelControl(el) {
+          var name = Object.keys(labels).find(function (k) { return el.classList.contains(k); });
+          el.setAttribute("title", labels[name]);
+          el.setAttribute("aria-label", labels[name]);
+        }
+        function labelControls(root) {
+          if (root.nodeType !== 1) return;
+          if (root.matches(selector)) labelControl(root);
+          root.querySelectorAll(selector).forEach(labelControl);
+        }
+        var mapObserver = new MutationObserver(function (records) {
+          records.forEach(function (record) { record.addedNodes.forEach(labelControls); });
         });
-        mapZoomObserver.observe(document.body, { childList: true, subtree: true });
+        document.querySelectorAll("[data-map-canvas]").forEach(function (canvas) {
+          labelControls(canvas);
+          mapObserver.observe(canvas, { childList: true, subtree: true });
+        });
       })();
     </script>
 
@@ -707,7 +757,6 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
               el.setAttribute("aria-label", c.themeAria);
               el.setAttribute("title", c.themeAria);
             });
-            document.querySelectorAll("[data-menu-aria]").forEach(function (el) { el.setAttribute("aria-label", c.menuAria); });
             document.querySelectorAll("[data-flag]").forEach(function (el) { setText(el, loc.toUpperCase()); });
             document.querySelectorAll("[data-lang-option]").forEach(function (el) {
               var isCurrent = el.getAttribute("data-lang-option") === loc;
@@ -715,6 +764,19 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
               else el.removeAttribute("aria-current");
             });
 
+            setText(document.querySelector("[data-nav-more]"), c.more);
+            document.querySelector(".mobile-dock")?.setAttribute("aria-label", c.groups.explore);
+            document.querySelectorAll("[data-menu-aria]").forEach(function (el) { el.setAttribute("aria-label", c.menuAria); });
+            document.querySelectorAll(".mobile-dock a").forEach(function (link) {
+              var key = link.getAttribute("href").slice(1);
+              link.setAttribute("href", lp("/" + key));
+              setText(link.querySelector("span"), key === "food" ? c.foodShort : c.nav[key] || c.homeAria);
+            });
+            var dockMenu = document.querySelector(".mobile-dock [data-nav-toggle]");
+            if (dockMenu) {
+              dockMenu.setAttribute("aria-label", c.menuAria);
+              setText(dockMenu.querySelector("span"), c.menuAria);
+            }
             document.querySelectorAll("[data-nav-key]").forEach(function (el) {
               var key = el.getAttribute("data-nav-key");
               if (c.nav[key]) {

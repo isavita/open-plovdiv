@@ -1,318 +1,90 @@
 ---
-import { withZhLocale } from "@i18n/zhUiTranslations";
+import CoverCredit from "@components/CoverCredit.astro";
+import GuideIcon from "@components/GuideIcon.astro";
+import SaveButton from "@components/SaveButton.astro";
 import LinkIcon from "@components/LinkIcon.astro";
+import GuideImage from "@components/GuideImage.astro";
 import Layout from "@layouts/Layout.astro";
-import { localizePath, ui, type Lang } from "@i18n/utils";
-import { commonsImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
-import {
-  historicalArchiveItems,
-  historyKnowledgePlaces,
-  storyLongreads,
-  thenNowPairs,
-  type StoryLongread
-} from "@lib/data";
-import { sectionMotifs } from "@lib/motifs";
+import { field, localizePath, type Lang } from "@i18n/utils";
+import { storyLabels } from "@i18n/discoveryLabels";
+import { visitor } from "@i18n/visitor";
+import { storyLongreads } from "@lib/data";
+import { storyCover, storyTopics, storyVisit } from "@lib/storyGuide";
+import { placeImageUrl } from "@lib/commons";
 
 type Props = {
   lang: Lang;
 };
 
 const { lang } = Astro.props;
-const t = ui[lang];
+const v = visitor[lang];
 
-const labels = (withZhLocale({
-  bg: {
-    title: "Исторически разкази",
-    eyebrow: "Пловдив, разказ след разказ",
-    lead:
-      "Слезте под римските улици, минете през следите на земетресението и влезте в ателиетата на пловдивските художници. Това е историята на един град, който никога не спира да се променя.",
-    stories: "разказа",
-    sources: "източника",
-    archive: "архивни образа",
-    minutes: "мин четене",
-    read: "Чети",
-    evidence: "Свързани записи",
-    editorialNote:
-      "Всеки разказ събира проверени места, събития, изображения и източници в четим маршрут през историята на града."
-  },
-  en: {
-    title: "Historical Stories",
-    eyebrow: "Plovdiv, one story at a time",
-    lead:
-      "Step beneath Roman streets, follow the traces of an earthquake and enter the studios of Plovdiv’s painters. This is the history of a city that never stops remaking itself.",
-    stories: "stories",
-    sources: "sources",
-    archive: "archive visuals",
-    minutes: "min read",
-    read: "Read",
-    evidence: "Linked records",
-    editorialNote:
-      "Each story connects verified places, events, images and sources into a readable route through the city’s history."
-  },
-  de: {
-    title: "Historische Geschichten",
-    eyebrow: "Plovdiv, Geschichte für Geschichte",
-    lead:
-      "Steigen Sie hinab unter römische Straßen, folgen Sie den Spuren eines Erdbebens und betreten Sie die Ateliers der Plovdiver Maler. Dies ist die Geschichte einer Stadt, die sich immer wieder neu erfindet.",
-    stories: "Geschichten",
-    sources: "Quellen",
-    archive: "Archivbilder",
-    minutes: "Min. Lesezeit",
-    read: "Lesen",
-    evidence: "Verknüpfte Datensätze",
-    editorialNote:
-      "Jede Geschichte verbindet geprüfte Orte, Ereignisse, Bilder und Quellen zu einem lesbaren Weg durch die Geschichte der Stadt."
-  },
-  fr: {
-    title: "Récits historiques",
-    eyebrow: "Plovdiv, un récit à la fois",
-    lead:
-      "Descendez sous les rues romaines, suivez les traces d’un séisme et entrez dans les ateliers des peintres de Plovdiv. Voici l’histoire d’une ville qui ne cesse de se réinventer.",
-    stories: "récits",
-    sources: "sources",
-    archive: "visuels d'archives",
-    minutes: "min de lecture",
-    read: "Lire",
-    evidence: "Fiches liées",
-    editorialNote:
-      "Chaque récit relie des lieux, événements, images et sources vérifiés en un parcours lisible à travers l'histoire de la ville."
-  },
-  it: {
-    title: "Racconti storici",
-    eyebrow: "Plovdiv, un racconto alla volta",
-    lead:
-      "Scendete sotto le strade romane, seguite le tracce di un terremoto ed entrate negli studi dei pittori di Plovdiv. Questa è la storia di una città che continua a reinventarsi.",
-    stories: "racconti",
-    sources: "fonti",
-    archive: "immagini d'archivio",
-    minutes: "min di lettura",
-    read: "Leggi",
-    evidence: "Schede collegate",
-    editorialNote:
-      "Ogni racconto collega luoghi, eventi, immagini e fonti verificate in un percorso leggibile attraverso la storia della città."
-  },
-  tr: {
-    title: "Tarihsel anlatılar",
-    eyebrow: "Hikâye hikâye Plovdiv",
-    lead:
-      "Roma sokaklarının altına inin, bir depremin izlerini takip edin ve Plovdivli ressamların atölyelerine girin. Bu, kendini durmadan yeniden kuran bir şehrin tarihidir.",
-    stories: "anlatı",
-    sources: "kaynak",
-    archive: "arşiv görseli",
-    minutes: "dk okuma",
-    read: "Oku",
-    evidence: "Bağlantılı kayıtlar",
-    editorialNote:
-      "Her anlatı, doğrulanmış yerleri, etkinlikleri, görselleri ve kaynakları şehrin tarihinde okunabilir bir güzergâhta birleştirir."
-  },
-  es: {
-    title: "Relatos históricos",
-    eyebrow: "Plovdiv, relato a relato",
-    lead:
-      "Baje bajo las calles romanas, siga las huellas de un terremoto y entre en los talleres de los pintores de Plovdiv. Esta es la historia de una ciudad que nunca deja de reinventarse.",
-    stories: "relatos",
-    sources: "fuentes",
-    archive: "imágenes de archivo",
-    minutes: "min de lectura",
-    read: "Leer",
-    evidence: "Registros relacionados",
-    editorialNote:
-      "Cada relato conecta lugares, eventos, imágenes y fuentes verificadas en un recorrido legible por la historia de la ciudad."
-  },
-  el: {
-    title: "Ιστορικές αφηγήσεις",
-    eyebrow: "Το Plovdiv, μία ιστορία τη φορά",
-    lead:
-      "Κατεβείτε κάτω από τους ρωμαϊκούς δρόμους, ακολουθήστε τα ίχνη ενός σεισμού και μπείτε στα εργαστήρια των ζωγράφων του Plovdiv. Αυτή είναι η ιστορία μιας πόλης που δεν σταματά να ξαναφτιάχνει τον εαυτό της.",
-    stories: "αφηγήσεις",
-    sources: "πηγές",
-    archive: "εικόνες αρχείου",
-    minutes: "λεπτά ανάγνωσης",
-    read: "Διαβάστε",
-    evidence: "Συνδεδεμένες καρτέλες",
-    editorialNote:
-      "Κάθε αφήγηση συνδέει επαληθευμένες τοποθεσίες, γεγονότα, εικόνες και πηγές σε μια ευανάγνωστη διαδρομή μέσα από την ιστορία της πόλης."
-  },
-  ja: {
-    title: "歴史ストーリー",
-    eyebrow: "物語でたどるPlovdiv",
-    lead:
-      "ローマ時代の通りの下へ降り、地震の痕跡をたどり、Plovdivの画家たちのアトリエを訪ねます。これは、変わり続ける都市の物語です。",
-    stories: "ストーリー",
-    sources: "出典",
-    archive: "アーカイブ画像",
-    minutes: "分で読める",
-    read: "読む",
-    evidence: "関連記録",
-    editorialNote:
-      "各ストーリーは、確認済みの場所、出来事、画像、出典を結び、街の歴史を読みやすいルートとして示します。"
-  },
-  uk: {
-    title: "Історичні розповіді",
-    eyebrow: "Plovdiv, розповідь за розповіддю",
-    lead:
-      "Спустіться під римські вулиці, простежте сліди землетрусу й увійдіть до майстерень художників Plovdiv. Це історія міста, яке ніколи не перестає змінювати себе.",
-    stories: "розповідей",
-    sources: "джерел",
-    archive: "архівних зображень",
-    minutes: "хв читання",
-    read: "Читати",
-    evidence: "Пов'язані записи",
-    editorialNote:
-      "Кожна розповідь поєднує перевірені місця, події, зображення та джерела в цілісний маршрут крізь історію міста."
-  },
-  ru: {
-    title: "Исторические рассказы",
-    eyebrow: "Plovdiv, рассказ за рассказом",
-    lead:
-      "Спуститесь под римские улицы, проследите следы землетрясения и загляните в мастерские художников Plovdiv. Это история города, который никогда не перестаёт меняться.",
-    stories: "рассказов",
-    sources: "источников",
-    archive: "архивных изображений",
-    minutes: "мин чтения",
-    read: "Читать",
-    evidence: "Связанные записи",
-    editorialNote:
-      "Каждый рассказ объединяет проверенные места, события, изображения и источники в цельный маршрут по истории города."
-  },
-  pl: {
-    title: "Opowieści historyczne",
-    eyebrow: "Plovdiv, opowieść po opowieści",
-    lead:
-      "Zejdź pod rzymskie ulice, prześledź ślady trzęsienia ziemi i zajrzyj do pracowni artystów Plovdivu. To historia miasta, które nigdy nie przestaje się zmieniać.",
-    stories: "opowieści",
-    sources: "źródeł",
-    archive: "obrazów archiwalnych",
-    minutes: "min czytania",
-    read: "Czytaj",
-    evidence: "Powiązane wpisy",
-    editorialNote:
-      "Każda opowieść łączy zweryfikowane miejsca, wydarzenia, obrazy i źródła w spójną trasę przez historię miasta."
-  },
-  tl: {
-    title: "Mga Makasaysayang Kuwento",
-    eyebrow: "Plovdiv, kuwento sa bawat hakbang",
-    lead:
-      "Bumaba sa ilalim ng mga lansangang Romano, sundan ang mga bakas ng lindol, at pumasok sa mga atelier ng mga pintor ng Plovdiv. Ito ang kasaysayan ng lungsod na hindi tumitigil sa pagbabago.",
-    stories: "kuwento",
-    sources: "pinagmulan",
-    archive: "larawan mula sa arkibo",
-    minutes: "minutong babasahin",
-    read: "Basahin",
-    evidence: "Kaugnay na talaan",
-    editorialNote:
-      "Iniuugnay ng bawat kuwento ang beripikadong lugar, pangyayari, larawan, at pinagmulan sa isang mababasang ruta sa kasaysayan ng lungsod."
-  }
-, pt: {
-    title: "Histórias do passado",
-    eyebrow: "Plovdiv, uma história de cada vez",
-    lead:
-      "Passe pelas ruas romanas, siga os vestígios de um terramoto e entre nos ateliers dos pintores de Plovdiv. Esta é a história de uma cidade que não para de se reinventar.",
-    stories: "histórias",
-    sources: "fontes",
-    archive: "imagens de arquivo",
-    minutes: "minutos de leitura",
-    read: "Leia",
-    evidence: "Registos associados",
-    editorialNote:
-      "Cada história reúne lugares, acontecimentos, imagens e fontes verificados num percurso pela história da cidade."
-  }}) satisfies Record<Lang, Record<string, string>>)[lang];
+const labels = storyLabels[lang];
 
-const archiveById = new Map(historicalArchiveItems.map((item) => [item.id, item]));
-const pairById = new Map(thenNowPairs.map((pair) => [pair.id, pair]));
-const placeById = new Map(historyKnowledgePlaces.map((place) => [place.id, place]));
-
-const storyOrder = [
-  "story-deep-time-seven-hills",
-  "story-roman-philippopolis",
-  "story-medieval-crossroads",
-  "story-ottoman-filibe-city",
-  "story-revival-houses-schools",
-  "story-unification-civic-memory",
-  "story-railway-1873",
-  "story-international-fair-modernity",
-  "story-1928-earthquake",
-  "story-socialist-infrastructure",
-  "story-old-plovdiv-restoration",
-  "story-kapana-crafts-creative",
-  "story-european-capital-culture",
-  "story-maritsa-bridges",
-  "story-plovdiv-painters"
-];
-const storyOrderById = new Map(storyOrder.map((id, index) => [id, index]));
-const stories = [...storyLongreads].sort(
-  (a, b) => (storyOrderById.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (storyOrderById.get(b.id) ?? Number.MAX_SAFE_INTEGER)
+const stories = [...storyLongreads].sort((a, b) =>
+  Number(b.id === "story-plovdiv-painters") - Number(a.id === "story-plovdiv-painters")
 );
-
-function localized(record: Record<string, unknown>, field: string): string {
-  return String(
-    (lang === "zh" ? (record[`${field}_zh`] || record[`${field}_en`] || "") : (record[`${field}_${lang}`] ?? record[`${field}_en`] ?? record[`${field}_bg`] ?? ""))
-  );
-}
-
-function heroMedia(story: StoryLongread) {
-  if (story.hero.kind === "archive_item") return archiveById.get(story.hero.ref_id)?.media;
-  if (story.hero.kind === "then_now_pair") return pairById.get(story.hero.ref_id)?.then_media;
-  return placeById.get(story.hero.ref_id)?.media[0];
-}
-
+const firstCover = storyCover(stories[0], lang);
 ---
 
-<Layout lang={lang} path="/stories" title={labels.title} description={labels.lead}>
-  <section class="section hero hero-compact stories-hero" data-section="stories">
-    <div class="container hero-grid">
+<Layout lang={lang} path="/stories" title={labels.title} description={labels.lead}
+  image={firstCover && placeImageUrl(firstCover.url, 1200)} imageAlt={firstCover?.caption}>
+  <section class="container reading-room" id="stories" data-section="stories">
+    <header class="guide-heading">
       <div>
-        <div class="section-plate compact" aria-hidden="true" set:html={sectionMotifs.stories} />
-        <p class="eyebrow">{labels.eyebrow}</p>
-        <h1>{labels.title}</h1>
-        <p class="lead">{labels.lead}</p>
+        <p class="guide-kicker">{labels.title}</p>
+        <h1>{labels.eyebrow}</h1>
       </div>
+    </header>
+    <div class="guide-chips" role="group" aria-label={labels.title}>
+      {(["all", ...storyTopics] as const).map((topic) => (
+        <button type="button" data-story-topic={topic} aria-pressed={topic === "all"}>{v[topic]}</button>
+      ))}
     </div>
-  </section>
-
-  <section class="section" id="stories">
-    <div class="container">
-      <div class="story-grid">
-        {stories.map((story, index) => {
-          const media = heroMedia(story);
-          const commonsMedia = media ? isCommonsUploadImageUrl(media.url) : false;
-          return (
-            <article class={`story-card${index === 0 ? " featured" : ""}`} data-story-card>
-              {media && (
-                <a class="story-card-media" href={localizePath(`/stories/${story.id}`, lang)} aria-label={localized(story, "title")}>
-                  <picture>
-                    {commonsMedia && <source media="(max-width: 760px)" srcset={commonsImageUrl(media.url, 500)} />}
-                    <img
-                      src={commonsImageUrl(media.url, 960)}
-                      srcset={commonsMedia ? `${commonsImageUrl(media.url, 960)} 960w, ${commonsImageUrl(media.url, 1280)} 1280w` : undefined}
-                      sizes="(max-width: 1180px) 50vw, 560px"
-                      alt={localized(story.hero, "caption")}
-                      width="960"
-                      height="600"
-                      loading={index === 0 ? "eager" : "lazy"}
-                      fetchpriority={index === 0 ? "high" : undefined}
-                      decoding="async"
-                      crossorigin={commonsMedia ? "anonymous" : undefined}
-                      referrerpolicy="no-referrer"
-                    />
-                  </picture>
-                </a>
-              )}
-              <div class="story-card-body">
-                <p class="eyebrow">
-                  {story.reading_minutes} {labels.minutes}
-                  {story.era_tags[0] && ` · ${t.history.eraLabels[story.era_tags[0]]}`}
-                </p>
-                <h2><a href={localizePath(`/stories/${story.id}`, lang)}>{localized(story, "title")}</a></h2>
-                <p class="story-card-dek">{localized(story, "dek")}</p>
-                <a class="text-link" href={localizePath(`/stories/${story.id}`, lang)}>
-                  {labels.read}<span class="arrow" aria-hidden="true"><LinkIcon direction="right" /></span>
-                </a>
+    <div class="story-grid">
+      {stories.map((story, index) => {
+        const media = storyCover(story, lang);
+        const { topic } = storyVisit(story.id);
+        const title = field(story, "title", lang);
+        const path = `/stories/${story.id}`;
+        return (
+          <article class="guide-card story-choice" data-story-card={topic}>
+            {media && (
+              <div class="guide-cover">
+                <GuideImage url={media.url} alt={media.caption} width={960} height={610} priority={index === 0}
+                  sizes={index === 0 ? "(max-width: 760px) 100vw, 610px" : "(max-width: 640px) 100vw, 410px"} />
+                <CoverCredit lang={lang} photo={media} />
+                <SaveButton lang={lang} path={path} title={title} />
               </div>
-            </article>
-          );
-        })}
-      </div>
+            )}
+            <div class="story-choice-copy">
+              <p class="reading-time"><GuideIcon name="clock" />{story.reading_minutes} {labels.minutes}{topic && ` · ${v[topic]}`}</p>
+              <h2><a href={localizePath(path, lang)}>{title}</a></h2>
+              <p>{field(story, "dek", lang)}</p>
+              {index === 0 && <span class="visitor-text-link" aria-hidden="true">{labels.read} <LinkIcon direction="right" /></span>}
+            </div>
+          </article>
+        );
+      })}
     </div>
   </section>
 </Layout>
+
+<script>
+  import { setPressed, updateQuery } from "@lib/explorer";
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-story-topic]"));
+  const choices = document.querySelectorAll<HTMLElement>("[data-story-card]");
+  function select(topic: string) {
+    for (const button of buttons) setPressed(button, button.dataset.storyTopic === topic);
+    for (const card of choices) card.hidden = topic !== "all" && card.dataset.storyCard !== topic;
+  }
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const topic = button.dataset.storyTopic!;
+      select(topic);
+      updateQuery({ topic: topic === "all" ? undefined : topic });
+    });
+  }
+  const topic = new URLSearchParams(location.search).get("topic");
+  if (topic && buttons.some((button) => button.dataset.storyTopic === topic)) select(topic);
+</script>

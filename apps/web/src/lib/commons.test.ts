@@ -1,8 +1,23 @@
+import localPhotos from "./localPhotos.json";
 import { describe, expect, it } from "vitest";
 import { commonsImageUrl, isCommonsUploadImageUrl, placeImageUrl } from "./commons";
-import { existsSync } from "node:fs";
+import { mobileCoverUrl } from "./guideCovers";
+import { existsSync, readdirSync } from "node:fs";
 
 describe("commons image URLs", () => {
+  it("pairs compact phone covers with their full photo and keeps a fallback for all other photos", () => {
+    const directory = new URL("../../public/images/plovdiv/", import.meta.url);
+    const covers = readdirSync(directory).filter(name => name.endsWith("-768.avif"));
+    expect(covers).toContain("place-old-town-768.avif");
+    for (const cover of covers) {
+      const large = cover.replace("-768.avif", "-960.webp");
+      expect(existsSync(new URL(large, directory))).toBe(true);
+      expect(mobileCoverUrl("/images/plovdiv/" + large)).toBe("/images/plovdiv/" + cover);
+    }
+    expect(mobileCoverUrl("/images/plovdiv/unknown-960.webp")).toBeUndefined();
+    expect(mobileCoverUrl("https://example.com/place-old-town-960.webp")).toBeUndefined();
+  });
+
   it("serves the featured city photographs from existing local derivatives, including thumb inputs", () => {
     const original = "https://upload.wikimedia.org/wikipedia/commons/7/72/View_from_Nebet_hill%2C_Plovdiv%2C_Bulgaria.jpg";
     for (const width of [320, 480, 640, 960, 1500]) {
@@ -13,8 +28,19 @@ describe("commons image URLs", () => {
     }
   });
 
+  it("has a small and a large derivative of every guide photo including non-Latin filenames", () => {
+    for (const [file, stem] of Object.entries(localPhotos)) {
+      const original = "https://upload.wikimedia.org/wikipedia/commons/d/d6/" + encodeURIComponent(file);
+      for (const width of [480, 960]) {
+        const src = placeImageUrl(original, width);
+        expect(src).toBe(`/images/plovdiv/${stem}-${width}.webp`);
+        expect(existsSync(new URL(`../../public${src}`, import.meta.url))).toBe(true);
+      }
+    }
+  });
+
   it("keeps unbundled archive media and other hosts on their original image pipeline", () => {
-    const archive = "https://upload.wikimedia.org/wikipedia/commons/d/d6/Dzhumayata.jpg";
+    const archive = "https://upload.wikimedia.org/wikipedia/commons/9/9f/Example.jpg";
     expect(placeImageUrl(archive, 640)).toBe(commonsImageUrl(archive, 640));
     expect(placeImageUrl("https://example.com/Antique-theater-plovdiv.jpg", 640)).toBe("https://example.com/Antique-theater-plovdiv.jpg");
   });

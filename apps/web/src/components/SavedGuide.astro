@@ -1,0 +1,218 @@
+---
+import GuideIcon from "./GuideIcon.astro";
+import { visitor } from "@i18n/visitor";
+import { ui, localizePath, type Lang } from "@i18n/utils";
+const { lang } = Astro.props as { lang: Lang };
+const v = visitor[lang];
+---
+<dialog class="saved-guide" id="saved-guide" aria-labelledby="saved-title" data-lang={lang}
+  data-save-label={v.save} data-remove-label={v.remove} data-temporary={v.temporary}>
+  <div>
+    <header>
+      <h2 id="saved-title">{v.saved}</h2>
+      <button type="button" aria-label={ui[lang].site.close} data-saved-close><GuideIcon name="close" /></button>
+    </header>
+    <p class="meta" data-storage>{v.local}</p>
+    <button type="button" class="saved-map-toggle" aria-expanded="false" aria-controls="saved-places" hidden>
+      <GuideIcon name="map" />{v.savedMap}<GuideIcon name="down" />
+    </button>
+    <div id="saved-places" data-map-canvas class="saved-map" hidden role="region" aria-label={v.savedMap}
+      data-fit={v.fit} data-directions={v.directions} data-details={v.details} data-title={v.results}></div>
+    <div data-saved-empty>
+      <p>{v.emptySaved}</p>
+      <div class="actions">
+        <a href={localizePath("/places", lang)}><GuideIcon name="pin" />{ui[lang].nav.places}</a>
+        <a href={localizePath("/food", lang)}><GuideIcon name="food" />{v.food}</a>
+        <a href={localizePath("/routes", lang)}><GuideIcon name="route" />{v.walks}</a>
+      </div>
+    </div>
+    <ul data-saved-list></ul>
+    <template data-saved-row>
+      <li>
+        <a>
+          <GuideIcon name="pin" class="places" /><GuideIcon name="route" class="routes" />
+          <GuideIcon name="food" class="food" /><GuideIcon name="book" class="stories" />
+          <span>{v.saved}</span>
+        </a>
+        <button type="button" aria-label={v.remove}><GuideIcon name="close" /></button>
+      </li>
+    </template>
+  </div>
+</dialog>
+<script>
+  import { readBookmarks, storageKey, type Bookmark } from "@lib/savedGuide";
+  import type { GuideEntry } from "@lib/guideDirectory";
+  import type { createGuideMap, GuidePin } from "@lib/guideMap";
+  import { showMapError } from "@lib/mapLoading";
+
+  const dialog = document.querySelector<HTMLDialogElement>("#saved-guide");
+  if (dialog) {
+    const trigger = document.querySelector<HTMLButtonElement>("[data-saved-open]")!;
+    const badge = trigger.querySelector<HTMLElement>("span")!;
+    const list = dialog.querySelector<HTMLUListElement>("[data-saved-list]")!;
+    const empty = dialog.querySelector<HTMLElement>("[data-saved-empty]")!;
+    const close = dialog.querySelector<HTMLButtonElement>("[data-saved-close]")!;
+    const template = dialog.querySelector<HTMLTemplateElement>("[data-saved-row]")!;
+    const toggle = dialog.querySelector<HTMLButtonElement>(".saved-map-toggle")!;
+    const canvas = dialog.querySelector<HTMLElement>("#saved-places")!;
+    const { lang, removeLabel, saveLabel } = dialog.dataset;
+    const prefix = lang === "bg" ? "" : "/" + lang;
+    let saved = new Map<string, Bookmark>();
+    let directory: Promise<Map<string, GuideEntry>> | undefined;
+    let map: ReturnType<typeof createGuideMap> | undefined;
+    let drawId = 0;
+    let temporary = false;
+
+    function entries() {
+      if (!directory) {
+        directory = fetch("/api/guide/" + lang + ".json").then(async response => {
+          if (!response.ok) throw new Error("Guide unavailable");
+          const data: GuideEntry[] = await response.json();
+          return new Map(data.map(entry => [entry.path, entry]));
+        }).catch(error => {
+          directory = undefined;
+          throw error;
+        });
+      }
+      return directory;
+    }
+
+    function highlight(path: string) {
+      for (const row of list.querySelectorAll("li")) {
+        row.classList.toggle("saved-selected", row.dataset.path === path);
+      }
+    }
+
+    async function drawMap() {
+      const id = ++drawId;
+      if (canvas.hidden) {
+        canvas.removeAttribute("aria-busy");
+        return;
+      }
+      canvas.setAttribute("aria-busy", "true");
+      try {
+        const [all, maps] = await Promise.all([entries(), import("@lib/guideMap")]);
+        if (!dialog!.open || id !== drawId) return;
+        const pins: GuidePin[] = [];
+        for (const path of saved.keys()) {
+          const entry = all.get(path);
+          if (entry?.point) pins.push({ ...entry.point, name: entry.title, id: path, href: prefix + path });
+        }
+        if (!pins.length) {
+          setMap(false);
+          toggle.hidden = true;
+          return;
+        }
+        const { title, fit, directions, details } = canvas.dataset;
+        canvas.querySelector(".map-retry")?.remove();
+        map ??= maps.createGuideMap(canvas, { title: title!, fit: fit!, directions: directions!, details: details! }, highlight);
+        map.render(pins);
+      } catch {
+        if (id === drawId) showMapError(canvas);
+      } finally {
+        if (id === drawId) canvas.removeAttribute("aria-busy");
+      }
+    }
+    function setMap(visible: boolean) {
+      canvas.hidden = !visible;
+      toggle.setAttribute("aria-expanded", String(visible));
+      if (!visible) highlight("");
+      void drawMap();
+    }
+    toggle.addEventListener("click", () => setMap(canvas.hidden));
+    dialog.addEventListener("close", () => setMap(false));
+    function warn() {
+      temporary = true;
+      dialog!.querySelector<HTMLElement>("[data-storage]")!.textContent = dialog!.dataset.temporary!;
+    }
+    function syncButtons() {
+      badge.hidden = !saved.size;
+      badge.textContent = String(saved.size);
+      trigger.setAttribute("aria-label", dialog!.querySelector("h2")!.textContent + " (" + saved.size + ")");
+      for (const button of document.querySelectorAll<HTMLButtonElement>("button[data-save]")) {
+        const active = saved.has(button.dataset.save!);
+        const label = active ? removeLabel! : saveLabel!;
+        button.setAttribute("aria-pressed", String(active));
+        button.setAttribute("aria-label", label + " · " + button.dataset.name);
+        button.title = label;
+        const caption = button.querySelector("span");
+        if (caption) caption.textContent = active ? dialog!.querySelector("h2")!.textContent : saveLabel!;
+      }
+    }
+    function drawList() {
+      empty.hidden = saved.size > 0;
+      toggle.hidden = ![...saved.keys()].some(path => path.startsWith("/places/") || path.startsWith("/food#"));
+      list.replaceChildren(...Array.from(saved.values(), ({ path, title }) => {
+        const row = template.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
+        row.dataset.path = path;
+        const a = row.querySelector("a")!;
+        a.href = prefix + path;
+        a.className = path.slice(1).split(/[\/#]/)[0];
+        a.querySelector("span")!.textContent = title;
+        const remove = row.querySelector("button")!;
+        remove.setAttribute("aria-label", removeLabel + " · " + title);
+        remove.addEventListener("click", () => {
+          const index = [...list.children].indexOf(row);
+          saved.delete(path);
+          persist();
+          drawList();
+          (list.children[Math.min(index, list.childElementCount - 1)]?.querySelector("button") ?? close).focus();
+        });
+        return row;
+      }));
+      if (!canvas.hidden) setMap(!toggle.hidden);
+    }
+    function read() {
+      if (!temporary) {
+        try { saved = readBookmarks(localStorage.getItem(storageKey)); }
+        catch { warn(); }
+      }
+      syncButtons();
+      if (dialog!.open) drawList();
+    }
+    function persist() {
+      try { localStorage.setItem(storageKey, JSON.stringify([...saved.values()])); }
+      catch { warn(); }
+      syncButtons();
+    }
+    document.addEventListener("click", (e) => {
+      const button = e.target instanceof Element ? e.target.closest<HTMLButtonElement>("button[data-save]") : null;
+      if (!button) return;
+      const path = button.dataset.save!;
+      if (!saved.delete(path)) saved.set(path, { path, lang: lang!, title: button.dataset.name! });
+      persist();
+    });
+    trigger.addEventListener("click", async () => {
+      drawList();
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      // Only public directory data crosses the network. Keep saved IDs here.
+      if (![...saved.values()].some(item => item.lang !== lang)) return;
+      try {
+        const all = await entries();
+        for (const item of saved.values()) {
+          const title = all.get(item.path)?.title;
+          if (title) { item.title = title; item.lang = lang!; }
+        }
+        if (dialog.open) {
+          for (const row of list.querySelectorAll("li")) {
+            const title = saved.get(row.dataset.path!)?.title;
+            if (!title) continue;
+            row.querySelector("a span")!.textContent = title;
+            row.querySelector("button")!.setAttribute("aria-label", removeLabel + " · " + title);
+          }
+        }
+      } catch { /* The original labels and localized links also work offline. */ }
+    });
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", e => {
+      // An anchor to another restaurant on this same page does not reload it.
+      if (e.target === dialog || (e.target instanceof Element &&
+        e.target.closest("[data-saved-list] a, [data-saved-empty] a, .guide-popup a:not([target])"))) dialog.close();
+    });
+    document.addEventListener("guide:cards", syncButtons);
+    window.addEventListener("storage", e => { if (!e.key || e.key === storageKey) read(); });
+    window.addEventListener("pageshow", read);
+    read();
+  }
+</script>

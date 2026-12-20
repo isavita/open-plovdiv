@@ -769,7 +769,7 @@ const labelTable = {
     "Mapa trasy"
   ),
   mapHint: tr(
-    "Кликнете върху номерирана спирка, за да отидете на описанието ѝ. Пунктираната линия следва реални пешеходни улици.",
+    "Кликнете върху номерирана спирка, за да отидете на описанието ѝ. Линията следва пешеходния маршрут.",
     "Click a numbered stop to jump to its description. The line follows real walking streets.",
     "Klicken Sie auf eine nummerierte Station, um zu ihrer Beschreibung zu springen. Die Linie folgt echten Fußwegen.",
     "Cliquez sur une étape numérotée pour voir sa description. Le tracé suit de vraies rues piétonnes.",

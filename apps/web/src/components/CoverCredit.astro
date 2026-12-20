@@ -1,0 +1,17 @@
+---
+import { ui, type Lang } from "@i18n/ui";
+import { mediaAttribution } from "@lib/format";
+
+type Props = {
+  lang: Lang;
+  photo: { page_url: string; license_url: string; credit: string; license: string };
+};
+const { lang, photo } = Astro.props;
+---
+<details class="cover-credit">
+  <summary title={ui[lang].footer.sources} aria-label={ui[lang].footer.sources}>i</summary>
+  <span>
+    <a href={photo.page_url} target="_blank" rel="noreferrer">{mediaAttribution(photo.credit, lang)}</a>
+    {photo.license && <> · <a href={photo.license_url || photo.page_url} target="_blank" rel="noreferrer">{mediaAttribution(photo.license, lang)}</a></>}
+  </span>
+</details>

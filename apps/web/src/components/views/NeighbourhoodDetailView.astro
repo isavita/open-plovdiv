@@ -2,9 +2,10 @@
 import { zhText } from "@i18n/zhUiTranslations";
 import LinkIcon from "@components/LinkIcon.astro";
 import { mediaAttribution } from "@lib/format";
+import { visitor } from "@i18n/visitor";
 import Layout from "@layouts/Layout.astro";
 import { field, localeForLang, localizePath, type Lang } from "@i18n/utils";
-import { commonsImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
+import { placeImageUrl as commonsImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
 import { districtLabel, knownHistoryLabel, sourceTitle } from "@lib/format";
 import { contextualEntitySeoTitle } from "@lib/detailSeo";
 import { publicThenNowPairs } from "@lib/thenNow";
@@ -140,6 +141,7 @@ const heroCaption = heroMedia ? localizedAny(heroMedia, "caption") : "";
 
 // Map: approximate quarter anchor + key place pins.
 const mapConfig = {
+  fit: visitor[lang].fit,
   accent,
   center: neighbourhood.center,
   name,
@@ -333,7 +335,7 @@ const structuredData = {
 
           {mapConfig.places.length > 0 || neighbourhood.center ? (
             <figure class="card map-card nb-map-card">
-              <div class="nb-detail-map" id="nb-detail-map" aria-label={t.mapTitle}></div>
+              <div class="nb-detail-map" id="nb-detail-map" data-map-canvas aria-label={t.mapTitle}></div>
               <figcaption class="meta">{t.approxNote}</figcaption>
             </figure>
           ) : null}
@@ -512,90 +514,29 @@ const structuredData = {
 
   <script type="application/json" id="nb-detail-config" set:html={JSON.stringify(mapConfig)}></script>
   <script>
-    import "leaflet/dist/leaflet.css";
+    import { mapWhenVisible } from "@lib/mapLoading";
+    import type { NeighbourhoodPin } from "@lib/neighbourhoodMap";
 
-    type NbPlacePin = { name: string; href: string; lat: number; lng: number };
+
     type NbDetailConfig = {
       accent: string;
       name: string;
       center: { lat: number; lng: number };
-      places: NbPlacePin[];
+      places: NeighbourhoodPin[];
+      fit: string;
     };
 
     const mapEl = document.getElementById("nb-detail-map");
     const config: NbDetailConfig = JSON.parse(
       document.getElementById("nb-detail-config")?.textContent ?? "{}"
     );
-    const esc = (v: unknown) =>
-      String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-
     async function initNbDetailMap(): Promise<void> {
       if (!mapEl || !config.center) return;
-      const leaflet = await import("leaflet");
-      const L = leaflet.default;
-      const map = L.map(mapEl, { scrollWheelZoom: false });
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: "&copy; OpenStreetMap contributors"
-      }).addTo(map);
-
-      // Approximate quarter anchor: dashed circle, deliberately not a boundary.
-      L.circle([config.center.lat, config.center.lng], {
-        radius: 420,
-        color: config.accent,
-        weight: 2,
-        dashArray: "6 7",
-        fillColor: config.accent,
-        fillOpacity: 0.07
-      }).addTo(map);
-      L.marker([config.center.lat, config.center.lng], {
-        title: config.name,
-        icon: L.divIcon({
-          className: "",
-          html: `<span class="nb-map-marker" style="--nb-era:${esc(config.accent)}"></span>`,
-          iconSize: [18, 18],
-          iconAnchor: [9, 9]
-        })
-      }).addTo(map);
-
-      const points: Array<[number, number]> = [[config.center.lat, config.center.lng]];
-      for (const pin of config.places) {
-        points.push([pin.lat, pin.lng]);
-        const marker = L.marker([pin.lat, pin.lng], {
-          title: pin.name,
-          icon: L.divIcon({
-            className: "",
-            html: `<span class="nb-place-pin" style="--nb-era:${esc(config.accent)}"></span>`,
-            iconSize: [12, 12],
-            iconAnchor: [6, 6]
-          })
-        }).addTo(map);
-        marker.bindTooltip(pin.name, { direction: "top", offset: [0, -6] });
-        marker.on("click", () => {
-          window.location.href = pin.href;
-        });
-      }
-      map.fitBounds(points, { padding: [30, 30], maxZoom: 15 });
+      const { neighbourhoodMap } = await import("@lib/neighbourhoodMap");
+      neighbourhoodMap(mapEl, config.fit, config)(config.places);
     }
 
-    if (mapEl) {
-      if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                io.disconnect();
-                void initNbDetailMap();
-              }
-            }
-          },
-          { rootMargin: "200px 0px" }
-        );
-        io.observe(mapEl);
-      } else {
-        void initNbDetailMap();
-      }
-    }
+    mapWhenVisible(mapEl, initNbDetailMap);
   </script>
 
   <style>
@@ -1346,45 +1287,6 @@ const structuredData = {
   </style>
 
   <style is:global>
-    /* Quarter and key-place pins on the neighbourhood context map. */
-    .nb-map-marker,
-    .nb-place-pin {
-      position: relative;
-      display: block;
-      box-sizing: border-box;
-      border-radius: 50%;
-      cursor: pointer;
-    }
-
-    .nb-map-marker {
-      width: 16px;
-      height: 16px;
-      background: var(--nb-era, var(--brand));
-      border: 3px solid var(--surface);
-      box-shadow: var(--shadow);
-    }
-
-    .nb-place-pin {
-      width: 11px;
-      height: 11px;
-      background: var(--surface);
-      border: 3px solid var(--nb-era, var(--brand));
-    }
-
-    .nb-map-marker::after,
-    .nb-place-pin::after {
-      position: absolute;
-      content: "";
-    }
-
-    .nb-map-marker::after {
-      inset: -17px;
-    }
-
-    .nb-place-pin::after {
-      inset: -19px;
-    }
-
     .nb-detail-map .leaflet-control-zoom a {
       width: 44px;
       height: 44px;

@@ -34,7 +34,7 @@ describe("Open Plovdiv icon family", () => {
 
   it("declares regular and maskable PWA icons", async () => {
     const manifest = JSON.parse(await readFile(new URL("site.webmanifest", publicUrl), "utf8"));
-    expect(manifest.theme_color).toBe("#173f62");
+    expect(manifest.theme_color).toBe("#103938");
     expect(manifest.icons).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ sizes: "192x192", purpose: "any" }),

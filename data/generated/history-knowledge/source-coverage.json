@@ -1,20 +1,20 @@
 {
-  "version": "2026.11.08",
-  "generated_at": "2026-11-08T00:00:00.000Z",
+  "version": "2026.12.20",
+  "generated_at": "2026-12-20T00:00:00.000Z",
   "purpose": "Public source and license/reuse-status coverage report for every editorially tracked history record. Single-source rows are a review queue for stronger evidence, not automatic publication blockers.",
   "source_traceability_status": "complete",
   "multi_source_review_status": "needs_review",
   "summary": {
-    "total_records": 1012,
-    "records_with_sources": 1012,
+    "total_records": 1016,
+    "records_with_sources": 1016,
     "records_without_sources": 0,
-    "records_with_license_or_reuse_status": 1012,
+    "records_with_license_or_reuse_status": 1016,
     "records_missing_license_or_reuse_status": 0,
     "single_source_records": 731,
-    "multi_source_records": 281,
+    "multi_source_records": 285,
     "needs_multi_source_review_records": 731,
-    "open_license_records": 739,
-    "public_reference_terms_records": 349
+    "open_license_records": 743,
+    "public_reference_terms_records": 353
   },
   "collections": {
     "events": {
@@ -66,16 +66,16 @@
       "label_bg": "Места",
       "label_en": "Places",
       "role": "primary_entity",
-      "total_records": 151,
-      "records_with_sources": 151,
+      "total_records": 155,
+      "records_with_sources": 155,
       "records_without_sources": 0,
-      "records_with_license_or_reuse_status": 151,
+      "records_with_license_or_reuse_status": 155,
       "records_missing_license_or_reuse_status": 0,
       "single_source_records": 0,
-      "multi_source_records": 151,
+      "multi_source_records": 155,
       "needs_multi_source_review_records": 0,
-      "open_license_records": 151,
-      "public_reference_terms_records": 3
+      "open_license_records": 155,
+      "public_reference_terms_records": 7
     },
     "organizations": {
       "label_bg": "Организации",
@@ -169,8 +169,8 @@
     }
   },
   "license_statuses": {
-    "public_reference_terms_unverified": 349,
-    "open_license": 739
+    "public_reference_terms_unverified": 353,
+    "open_license": 743
   },
   "records": [
     {
@@ -24577,13 +24577,15 @@
       "review_url_bg": "/places/place-house-of-nikola-nedkovich-q29961368/",
       "review_url_en": "/en/places/place-house-of-nikola-nedkovich-q29961368/",
       "api_url": "/api/history/places.json",
-      "source_count": 2,
+      "source_count": 3,
       "source_ids": [
         "source-wikidata-house-of-nikola-nedkovich",
+        "source-openstreetmap-kashta-nedkovich",
         "source-wikimedia-commons-casa-nedkovich-1-5640619087-jpg"
       ],
       "source_urls": [
         "https://www.wikidata.org/wiki/Q29961368",
+        "https://www.openstreetmap.org/way/205197320",
         "https://commons.wikimedia.org/wiki/File:Casa_Nedkovich_-_1_(5640619087).jpg"
       ],
       "license_statuses": [
@@ -26540,6 +26542,138 @@
         "https://www.plovdiv.bg/item/ecology/wate/%D0%BF%D0%BE%D0%B2%D1%8A%D1%80%D1%85%D0%BD%D0%BE%D1%81%D1%82%D0%BD%D0%B8-%D0%B2%D0%BE%D0%B4%D0%B8/%D0%B3%D1%80%D0%B5%D0%B1%D0%BD%D0%B0-%D0%B1%D0%B0%D0%B7%D0%B0/",
         "https://www.plovdivrowing.com/about/about-regatta-venue",
         "https://commons.wikimedia.org/wiki/File:Grebna_baza_Plovdiv.jpg"
+      ],
+      "license_statuses": [
+        "public_reference_terms_unverified",
+        "open_license"
+      ],
+      "has_open_license": true,
+      "has_public_reference_terms": true,
+      "has_license_or_reuse_status": true,
+      "needs_multi_source_review": false,
+      "editorial_status": "needs_editorial_signoff",
+      "blockers": [
+        "needs_independent_editorial_signoff"
+      ]
+    },
+    {
+      "id": "place-childrens-railway",
+      "collection": "places",
+      "role": "primary_entity",
+      "title_bg": "Детска железница „Знаме на мира“",
+      "title_en": "Banner of Peace Children’s Railway",
+      "review_url_bg": "/places/place-childrens-railway/",
+      "review_url_en": "/en/places/place-childrens-railway/",
+      "api_url": "/api/history/places.json",
+      "source_count": 3,
+      "source_ids": [
+        "source-obshtina-plovdiv-detska-zheleznitsa-zname-na-mira",
+        "source-openstreetmap-node-2727810594",
+        "source-wikimedia-commons-children-s-railway-plovdiv-01-01-jpg"
+      ],
+      "source_urls": [
+        "https://www.plovdiv.bg/administration/municipal-enterprises/mladezhki-centar/",
+        "https://www.openstreetmap.org/node/2727810594",
+        "https://commons.wikimedia.org/wiki/File:Children%27s_Railway_Plovdiv_01-01.jpg"
+      ],
+      "license_statuses": [
+        "public_reference_terms_unverified",
+        "open_license"
+      ],
+      "has_open_license": true,
+      "has_public_reference_terms": true,
+      "has_license_or_reuse_status": true,
+      "needs_multi_source_review": false,
+      "editorial_status": "needs_editorial_signoff",
+      "blockers": [
+        "needs_independent_editorial_signoff"
+      ]
+    },
+    {
+      "id": "place-natural-history-museum",
+      "collection": "places",
+      "role": "primary_entity",
+      "title_bg": "Регионален природонаучен музей",
+      "title_en": "Regional Natural History Museum",
+      "review_url_bg": "/places/place-natural-history-museum/",
+      "review_url_en": "/en/places/place-natural-history-museum/",
+      "api_url": "/api/history/places.json",
+      "source_count": 3,
+      "source_ids": [
+        "source-regional-natural-history-museum",
+        "source-openstreetmap-way-98818605",
+        "source-wikimedia-commons-mmmuzey-jpg"
+      ],
+      "source_urls": [
+        "https://rnhm.org/en/",
+        "https://www.openstreetmap.org/way/98818605",
+        "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BC%D0%BC%D1%83%D0%B7%D0%B5%D0%B9.jpg"
+      ],
+      "license_statuses": [
+        "public_reference_terms_unverified",
+        "open_license"
+      ],
+      "has_open_license": true,
+      "has_public_reference_terms": true,
+      "has_license_or_reuse_status": true,
+      "needs_multi_source_review": false,
+      "editorial_status": "needs_editorial_signoff",
+      "blockers": [
+        "needs_independent_editorial_signoff"
+      ]
+    },
+    {
+      "id": "place-regional-archaeological-museum",
+      "collection": "places",
+      "role": "primary_entity",
+      "title_bg": "Регионален археологически музей",
+      "title_en": "Regional Archaeological Museum",
+      "review_url_bg": "/places/place-regional-archaeological-museum/",
+      "review_url_en": "/en/places/place-regional-archaeological-museum/",
+      "api_url": "/api/history/places.json",
+      "source_count": 3,
+      "source_ids": [
+        "source-regionalen-arheologicheski-muzey-postoyanna-ekspozitsiya",
+        "source-openstreetmap-way-1264975217",
+        "source-wikimedia-commons-clay-figure-in-the-regional-archaeological-museum-plovdiv-02-j"
+      ],
+      "source_urls": [
+        "https://ramplovdiv.com/%D0%BF%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%BD%D0%B0-%D0%B5%D0%BA%D1%81%D0%BF%D0%BE%D0%B7%D0%B8%D1%86%D0%B8%D1%8F/",
+        "https://www.openstreetmap.org/way/1264975217",
+        "https://commons.wikimedia.org/wiki/File:Clay_figure_in_the_Regional_archaeological_museum,_Plovdiv_02.jpg"
+      ],
+      "license_statuses": [
+        "public_reference_terms_unverified",
+        "open_license"
+      ],
+      "has_open_license": true,
+      "has_public_reference_terms": true,
+      "has_license_or_reuse_status": true,
+      "needs_multi_source_review": false,
+      "editorial_status": "needs_editorial_signoff",
+      "blockers": [
+        "needs_independent_editorial_signoff"
+      ]
+    },
+    {
+      "id": "place-singing-fountains",
+      "collection": "places",
+      "role": "primary_entity",
+      "title_bg": "Пеещите фонтани",
+      "title_en": "Singing Fountains",
+      "review_url_bg": "/places/place-singing-fountains/",
+      "review_url_en": "/en/places/place-singing-fountains/",
+      "api_url": "/api/history/places.json",
+      "source_count": 3,
+      "source_ids": [
+        "source-visit-plovdiv-the-tsar-simeon-s-garden-and-the-singing-fountains",
+        "source-openstreetmap-way-79173495",
+        "source-wikimedia-commons-peeshtite-fontani-jpg"
+      ],
+      "source_urls": [
+        "https://visitplovdiv.com/en/node/2982",
+        "https://www.openstreetmap.org/way/79173495",
+        "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D0%B5%D1%89%D0%B8%D1%82%D0%B5_%D1%84%D0%BE%D0%BD%D1%82%D0%B0%D0%BD%D0%B8.jpg"
       ],
       "license_statuses": [
         "public_reference_terms_unverified",
@@ -28568,8 +28702,8 @@
       "id": "story-1928-earthquake",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "1928: земетресението, щетите и визуалната памет",
-      "title_en": "1928: The Earthquake, Damage and Visual Memory",
+      "title_bg": "Книгите след земетресението",
+      "title_en": "Putting the library back together",
       "review_url_bg": "/stories/story-1928-earthquake/",
       "review_url_en": "/en/stories/story-1928-earthquake/",
       "api_url": "/api/history/story-longreads.json",
@@ -28605,8 +28739,8 @@
       "id": "story-deep-time-seven-hills",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Преди Пловдив: следи из хълмовете и равнината",
-      "title_en": "Before Plovdiv: Traces Across the Hills and Plain",
+      "title_bg": "Къде е седмото тепе на Пловдив?",
+      "title_en": "Where did Plovdiv’s seventh hill go?",
       "review_url_bg": "/stories/story-deep-time-seven-hills/",
       "review_url_en": "/en/stories/story-deep-time-seven-hills/",
       "api_url": "/api/history/story-longreads.json",
@@ -28654,8 +28788,8 @@
       "id": "story-european-capital-culture",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Двайсет години на сцена: от Пловдив '99 до Европейска столица на културата",
-      "title_en": "Twenty Years on Stage: From Plovdiv '99 to European Capital of Culture",
+      "title_bg": "Месецът, който продължи 65 дни",
+      "title_en": "The month that lasted 65 days",
       "review_url_bg": "/stories/story-european-capital-culture/",
       "review_url_en": "/en/stories/story-european-capital-culture/",
       "api_url": "/api/history/story-longreads.json",
@@ -28695,8 +28829,8 @@
       "id": "story-international-fair-modernity",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Панаирният град: изложение, индустрия и модерност",
-      "title_en": "The Fair City: Exhibition, Industry and Modernity",
+      "title_bg": "Изложението си тръгна, градината остана",
+      "title_en": "The fair packed up. The garden stayed.",
       "review_url_bg": "/stories/story-international-fair-modernity/",
       "review_url_en": "/en/stories/story-international-fair-modernity/",
       "api_url": "/api/history/story-longreads.json",
@@ -28736,8 +28870,8 @@
       "id": "story-kapana-crafts-creative",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Капана: уличната мрежа, която оцеля два пъти",
-      "title_en": "Kapana: The Street Grid That Survived Twice",
+      "title_bg": "Двата пъти, когато Капана едва не изчезна",
+      "title_en": "The two times Kapana nearly vanished",
       "review_url_bg": "/stories/story-kapana-crafts-creative/",
       "review_url_en": "/en/stories/story-kapana-crafts-creative/",
       "api_url": "/api/history/story-longreads.json",
@@ -28777,8 +28911,8 @@
       "id": "story-maritsa-bridges",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Марица след потопа: мостове към „отсрещния бряг“",
-      "title_en": "The Maritsa After the Flood: Bridges to the 'Opposite Shore'",
+      "title_bg": "От коя страна е „отсреща“?",
+      "title_en": "Which bank is the other side?",
       "review_url_bg": "/stories/story-maritsa-bridges/",
       "review_url_en": "/en/stories/story-maritsa-bridges/",
       "api_url": "/api/history/story-longreads.json",
@@ -28828,12 +28962,12 @@
       "id": "story-medieval-crossroads",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Средновековният Пловдив: градът зад Хисар капия",
-      "title_en": "Medieval Plovdiv: The City Behind Hisar Kapia",
+      "title_bg": "На кого принадлежи портата?",
+      "title_en": "Who held the keys to Hisar Kapia?",
       "review_url_bg": "/stories/story-medieval-crossroads/",
       "review_url_en": "/en/stories/story-medieval-crossroads/",
       "api_url": "/api/history/story-longreads.json",
-      "source_count": 7,
+      "source_count": 8,
       "source_ids": [
         "source-wikipedia-plovdiv",
         "source-wikipedia-hisar-kapia",
@@ -28841,7 +28975,8 @@
         "source-wikipedia-old-town-plovdiv",
         "source-visit-plovdiv-dzhumaya-mosque",
         "source-wikipedia-dzhumaya-mosque",
-        "source-wikimedia-commons-plovdiv-hills-jpg"
+        "source-wikimedia-commons-plovdiv-hills-jpg",
+        "source-visit-plovdiv-middle-ages"
       ],
       "source_urls": [
         "https://en.wikipedia.org/wiki/Plovdiv",
@@ -28850,7 +28985,8 @@
         "https://en.wikipedia.org/wiki/Old_Town_(Plovdiv)",
         "https://www.visitplovdiv.com/en/node/598",
         "https://en.wikipedia.org/wiki/Dzhumaya_Mosque",
-        "https://commons.wikimedia.org/wiki/File:Plovdiv_Hills.jpg"
+        "https://commons.wikimedia.org/wiki/File:Plovdiv_Hills.jpg",
+        "https://www.visitplovdiv.com/en/node/294"
       ],
       "license_statuses": [
         "open_license",
@@ -28869,8 +29005,8 @@
       "id": "story-old-plovdiv-restoration",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Старинен Пловдив като проект: реставрация, администрация и памет",
-      "title_en": "Old Plovdiv as Project: Restoration, Administration and Memory",
+      "title_bg": "Старият град отвътре",
+      "title_en": "Old Plovdiv with the walls off",
       "review_url_bg": "/stories/story-old-plovdiv-restoration/",
       "review_url_en": "/en/stories/story-old-plovdiv-restoration/",
       "api_url": "/api/history/story-longreads.json",
@@ -28906,8 +29042,8 @@
       "id": "story-ottoman-filibe-city",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Османското Филибе: град на молитва, вода и споделено време",
-      "title_en": "Ottoman Filibe: A City of Worship, Water and Shared Time",
+      "title_bg": "Звезди посред бял ден в Чифте баня",
+      "title_en": "Daylight stars in the bathhouse",
       "review_url_bg": "/stories/story-ottoman-filibe-city/",
       "review_url_en": "/en/stories/story-ottoman-filibe-city/",
       "api_url": "/api/history/story-longreads.json",
@@ -28957,8 +29093,8 @@
       "id": "story-plovdiv-painters",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Пловдив върху платно: как картините се върнаха у дома",
-      "title_en": "Plovdiv on Canvas: How the Paintings Came Home",
+      "title_bg": "Малкото черно куче на пазара",
+      "title_en": "The little black dog at the market",
       "review_url_bg": "/stories/story-plovdiv-painters/",
       "review_url_en": "/en/stories/story-plovdiv-painters/",
       "api_url": "/api/history/story-longreads.json",
@@ -29004,8 +29140,8 @@
       "id": "story-railway-1873",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Влакът от 1874: новият вход към Пловдив",
-      "title_en": "The Train of 1874: Plovdiv's New Gateway",
+      "title_bg": "Следваща гара Филипопол",
+      "title_en": "Next stop, Philippopolis",
       "review_url_bg": "/stories/story-railway-1873/",
       "review_url_en": "/en/stories/story-railway-1873/",
       "api_url": "/api/history/story-longreads.json",
@@ -29034,8 +29170,8 @@
       "id": "story-revival-houses-schools",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Възрожденският Пловдив: когато домовете, училищата и храмовете променят града",
-      "title_en": "Revival Plovdiv: When Homes, Schools and Churches Changed the City",
+      "title_bg": "Коледата, която Пловдив чу на български",
+      "title_en": "The Christmas Plovdiv heard in Bulgarian",
       "review_url_bg": "/stories/story-revival-houses-schools/",
       "review_url_en": "/en/stories/story-revival-houses-schools/",
       "api_url": "/api/history/story-longreads.json",
@@ -29076,8 +29212,8 @@
       "id": "story-roman-philippopolis",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Римският Филипопол: как работи една провинциална столица",
-      "title_en": "Roman Philippopolis: How a Provincial Capital Worked",
+      "title_bg": "Стадионът под Главната",
+      "title_en": "The stadium under Plovdiv’s main street",
       "review_url_bg": "/stories/story-roman-philippopolis/",
       "review_url_en": "/en/stories/story-roman-philippopolis/",
       "api_url": "/api/history/story-longreads.json",
@@ -29123,8 +29259,8 @@
       "id": "story-socialist-infrastructure",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Следвоенният град: инфраструктура, жилища и общински програми",
-      "title_en": "The Postwar City: Infrastructure, Housing and Municipal Programmes",
+      "title_bg": "Градът под града",
+      "title_en": "The city beneath the city",
       "review_url_bg": "/stories/story-socialist-infrastructure/",
       "review_url_en": "/en/stories/story-socialist-infrastructure/",
       "api_url": "/api/history/story-longreads.json",
@@ -29154,8 +29290,8 @@
       "id": "story-unification-civic-memory",
       "collection": "story_longreads",
       "role": "editorial_feature",
-      "title_bg": "Градът на Съединението: събитие, институция, площад",
-      "title_en": "The City of the Unification: Event, Institution, Square",
+      "title_bg": "Нощта, в която Пловдив престана да бъде столица",
+      "title_en": "The night Plovdiv gave up being a capital",
       "review_url_bg": "/stories/story-unification-civic-memory/",
       "review_url_en": "/en/stories/story-unification-civic-memory/",
       "api_url": "/api/history/story-longreads.json",

@@ -35,11 +35,40 @@ describe("universal site search", () => {
     expect(index.items.filter((item) => item.kind === "event").map((item) => item.id).sort()).toEqual(
       historyKnowledgeEvents.map((event) => `event:${event.id}`).sort()
     );
+    for (const item of index.items.filter(item => item.kind === "event")) {
+      expect(item.href).toBe(`/history?event=${item.id.slice("event:".length)}#timeline`);
+    }
+  });
+
+  it("finds food, local signage and the same venue across languages", () => {
+    const index = buildSiteSearchIndex("en");
+    expect(rankSiteSearch(index.items, "restaurants", 5).map(item => item.href)).toContain("/en/food");
+    expect(rankSiteSearch(index.items, "Паваж", 1)[0].href).toBe("/en/food#pavaj");
+    expect(rankSiteSearch(index.items, "Zlatarska 9", 4).map(item => item.href)).toContain("/en/food#veggic");
+    const bg = buildSiteSearchIndex("bg");
+    expect(rankSiteSearch(bg.items, "Dzhumaya", 6).map(item => item.href)).toContain("/food#dzhumaya");
+  });
+
+  it("finds family activities by the attraction and the station name", () => {
+    const index = buildSiteSearchIndex("en");
+    const top = (query: string) => rankSiteSearch(index.items, query, 5).map(item => item.href);
+    expect(top("with kids")).toContain("/en/places?group=family");
+    expect(top("planetarium")).toContain("/en/places/place-natural-history-museum");
+    expect(top("гара Пионер")).toContain("/en/places/place-childrens-railway");
+    expect(top("musical fountains")).toContain("/en/places/place-singing-fountains");
   });
 
   it("makes every suggested query productive in every locale", () => {
+    const dining: Record<string, string> = {
+      bg: "къде да хапнем", en: "where to eat", de: "Essen gehen", fr: "où manger",
+      it: "dove mangiare", tr: "nerede yemek yenir", es: "dónde comer", el: "πού να φάμε",
+      ja: "レストラン", zh: "美食", tl: "saan kakain", uk: "де поїсти", ru: "где поесть",
+      pl: "gdzie zjeść", pt: "onde comer"
+    };
     for (const lang of localeCodes) {
       const index = buildSiteSearchIndex(lang);
+      expect(rankSiteSearch(index.items, dining[lang], 1)[0].href, lang).toBe(localizePath("/food", lang));
+      expect(rankSiteSearch(index.items, "with kids", 1)[0].href, lang).toBe(localizePath("/places?group=family", lang));
       expect(index.suggestions.length, lang).toBeGreaterThanOrEqual(4);
       for (const suggestion of index.suggestions) {
         expect(rankSiteSearch(index.items, suggestion, 3).length, `${lang}: ${suggestion}`).toBeGreaterThan(0);

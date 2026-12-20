@@ -1,0 +1,16 @@
+---
+import GuideIcon from "./GuideIcon.astro";
+import { visitor } from "@i18n/visitor";
+import type { Lang } from "@i18n/ui";
+const { lang, id } = Astro.props as { lang: Lang; id: string };
+const v = visitor[lang];
+---
+<div class="explorer-actions">
+  <button type="button" data-near-me aria-label={v.nearMe} title={v.nearMe} aria-pressed="false"
+    data-locating={v.locating} data-error={v.geoError} data-origin={v.yourLocation}>
+    <GuideIcon name="locate" /><span>{v.nearMe}</span>
+  </button>
+  <button type="button" data-map-toggle aria-label={v.map} title={v.map} aria-pressed="false" aria-controls={id + "-section"}>
+    <GuideIcon name="map" /><span class="action-wide">{v.map}</span><span class="action-narrow">{v.shortMap}</span>
+  </button>
+</div>

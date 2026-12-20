@@ -1,11 +1,16 @@
 ---
 import { withZhLocale } from "@i18n/zhUiTranslations";
 import LinkIcon from "@components/LinkIcon.astro";
-import { mediaAttribution } from "@lib/format";
+import PictureViewer from "@components/PictureViewer.astro";
+import GuideIcon from "@components/GuideIcon.astro";
+import SaveButton from "@components/SaveButton.astro";
+import { mediaAttribution, sourceTitle } from "@lib/format";
+import { storyCover, storyVisit } from "@lib/storyGuide";
+import { visitor } from "@i18n/visitor";
+import GuideImage from "@components/GuideImage.astro";
 import Layout from "@layouts/Layout.astro";
-import { localizePath, ui, type Lang } from "@i18n/utils";
-import { commonsImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
-import { sourceTitle } from "@lib/format";
+import { field, localizePath, ui, type Lang } from "@i18n/utils";
+import { placeImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
 import { publicThenNowPairs } from "@lib/thenNow";
 import {
   historicalArchiveItems,
@@ -243,20 +248,15 @@ const sourceById = new Map(historyKnowledgeSources.map((source) => [source.id, s
 const archiveById = new Map(historicalArchiveItems.map((item) => [item.id, item]));
 const pairById = new Map(thenNowPairs.map((pair) => [pair.id, pair]));
 
-function localized(record: Record<string, unknown>, field: string): string {
-  return String(
-    (lang === "zh" ? (record[`${field}_zh`] || record[`${field}_en`] || "") : (record[`${field}_${lang}`] ?? record[`${field}_en`] ?? record[`${field}_bg`] ?? ""))
-  );
+const v = visitor[lang];
+const { place, walk } = storyVisit(story.id);
+
+function localized(record: Record<string, unknown>, base: string): string {
+  return field(record, base, lang);
 }
 
 function sourceLabel(source: Record<string, unknown>): string {
   return sourceTitle(localized(source, "title"), lang);
-}
-
-function heroMedia(item: StoryLongread) {
-  if (item.hero.kind === "archive_item") return archiveById.get(item.hero.ref_id)?.media;
-  if (item.hero.kind === "then_now_pair") return pairById.get(item.hero.ref_id)?.then_media;
-  return placeById.get(item.hero.ref_id)?.media[0];
 }
 
 function paragraphs(record: Record<string, unknown>): string[] {
@@ -266,8 +266,7 @@ function paragraphs(record: Record<string, unknown>): string[] {
     .filter(Boolean);
 }
 
-const media = heroMedia(story);
-const mediaCommons = media ? isCommonsUploadImageUrl(media.url) : false;
+const cover = storyCover(story, lang);
 const storyThenNowPairs = publicThenNowPairs(
   story.linked_then_now_pair_ids.map((id) => pairById.get(id)).filter(Boolean),
   { preferredPairIds: new Set(story.linked_then_now_pair_ids) }
@@ -295,43 +294,40 @@ const relatedStories = storyLongreads
   path={`/stories/${story.id}`}
   title={localized(story, "title")}
   description={localized(story, "dek")}
+  image={cover && placeImageUrl(cover.url, 1200)}
+  imageAlt={cover?.caption}
   loadJapaneseWebfont={false}
 >
   <article class="story-detail" data-story-detail data-section="stories">
     <header class="section story-detail-hero">
+      <div class="container story-actions">
+        <a class="guide-back" href={localizePath("/stories", lang)}><LinkIcon />{labels.back}</a>
+        <SaveButton lang={lang} path={`/stories/${story.id}`} title={localized(story, "title")} inline />
+      </div>
       <div class="container story-detail-grid">
         <div>
-          <a class="text-link" href={localizePath("/stories", lang)}>{labels.back}</a>
-          <p class="eyebrow">{`${story.reading_minutes} ${labels.minutes}`}</p>
+          <p class="reading-time"><GuideIcon name="clock" />{story.reading_minutes} {labels.minutes} · {story.era_tags.map((tag) => t.history.eraLabels[tag]).join(" · ")}</p>
           <h1>{localized(story, "title")}</h1>
           <p class="lead">{localized(story, "dek")}</p>
-          <div class="tag-row">
-            {story.era_tags.map((tag) => <span>{t.history.eraLabels[tag]}</span>)}
-          </div>
+          {place && (
+            <div class="visit-links">
+              <a href={localizePath(`/places/${place.id}`, lang)}>
+                <GuideIcon name="pin" /><span>{v.visitStory} · {localized(place, "name")}</span><LinkIcon />
+              </a>
+              {walk && <a href={localizePath(`/routes/${walk.id}`, lang)}>
+                <GuideIcon name="route" /><span>{localized(walk, "title")}</span><LinkIcon />
+              </a>}
+            </div>
+          )}
         </div>
-        {media && (
-          <figure class="story-detail-media">
-            <picture>
-              {mediaCommons && <source media="(max-width: 760px)" srcset={commonsImageUrl(media.url, 960)} />}
-              <img
-                src={mediaCommons ? commonsImageUrl(media.url, 1280) : media.url}
-                srcset={mediaCommons ? `${commonsImageUrl(media.url, 960)} 960w, ${commonsImageUrl(media.url, 1280)} 1280w` : undefined}
-                sizes="(max-width: 760px) calc(100vw - 36px), 42vw"
-                alt={localized(story.hero, "caption")}
-                width="1280"
-                height="1600"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-                crossorigin={mediaCommons ? "anonymous" : undefined}
-                referrerpolicy="no-referrer"
-              />
-            </picture>
+        {cover && (
+          <figure class="story-detail-media" data-viewable>
+            <GuideImage url={cover.url} sizes="(max-width: 960px) calc(100vw - 36px), 46vw" alt={cover.caption} priority />
             <figcaption>
-              {localized(story.hero, "caption")}
+              {cover.caption}
               <span class="story-detail-media-credit">
-                <a href={media.page_url} target="_blank" rel="noreferrer">{mediaAttribution(media.credit, lang)}</a>
-                {media.license && <> · <a href={media.license_url || media.page_url} target="_blank" rel="noreferrer">{mediaAttribution(media.license, lang)}</a></>}
+                <a href={cover.page_url} target="_blank" rel="noreferrer">{mediaAttribution(cover.credit, lang)}</a>
+                {cover.license && <> · <a href={cover.license_url || cover.page_url} target="_blank" rel="noreferrer">{mediaAttribution(cover.license, lang)}</a></>}
               </span>
             </figcaption>
           </figure>
@@ -374,7 +370,7 @@ const relatedStories = storyLongreads
 
         <div class="story-narrative">
           {story.sections.map((section, index) => {
-            const media = section.media;
+            const media = section.media?.url === cover?.url ? undefined : section.media;
             const mediaCommons = media ? isCommonsUploadImageUrl(media.url) : false;
             const gallery = section.gallery ?? [];
             return (
@@ -384,11 +380,11 @@ const relatedStories = storyLongreads
                   <h2>{localized(section, "heading")}</h2>
                 </header>
                 {media && (
-                  <figure class="story-section-figure">
+                  <figure class="story-section-figure" data-viewable>
                     <picture>
-                      {mediaCommons && <source media="(max-width: 760px)" srcset={commonsImageUrl(media.url, 500)} />}
+                      {mediaCommons && <source media="(max-width: 760px)" srcset={placeImageUrl(media.url, 480)} />}
                       <img
-                        src={mediaCommons ? commonsImageUrl(media.url, 960) : media.url}
+                        src={mediaCommons ? placeImageUrl(media.url, 960) : media.url}
                         alt={localized(media, "caption")}
                         width={media.width}
                         height={media.height}
@@ -421,44 +417,20 @@ const relatedStories = storyLongreads
                       {gallery.map((artwork) => {
                         const artworkCommons = isCommonsUploadImageUrl(artwork.url);
                         return (
-                          <figure class="story-artwork">
-                            <picture>
-                              {artworkCommons && (
-                                <source
-                                  media="(max-width: 760px)"
-                                  data-story-gallery-source
-                                  data-srcset={commonsImageUrl(artwork.url, 500)}
-                                />
-                              )}
-                              <img
-                                src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
-                                data-story-gallery-image
-                                data-src={artworkCommons ? commonsImageUrl(artwork.url, 960) : artwork.url}
-                                data-srcset={artworkCommons ? `${commonsImageUrl(artwork.url, 500)} 500w, ${commonsImageUrl(artwork.url, 960)} 960w` : undefined}
-                                sizes="(max-width: 760px) calc(100vw - 58px), 347px"
-                                alt={localized(artwork, "caption")}
-                                width={artwork.width}
-                                height={artwork.height}
-                                style={`aspect-ratio: ${artwork.width} / ${artwork.height}`}
-                                loading="lazy"
-                                fetchpriority="low"
-                                decoding="async"
-                                crossorigin={artworkCommons ? "anonymous" : undefined}
-                                referrerpolicy="no-referrer"
-                              />
-                            </picture>
-                            <noscript>
-                              <img
-                                src={artworkCommons ? commonsImageUrl(artwork.url, 960) : artwork.url}
-                                alt={localized(artwork, "caption")}
-                                width={artwork.width}
-                                height={artwork.height}
-                                loading="lazy"
-                                decoding="async"
-                                crossorigin={artworkCommons ? "anonymous" : undefined}
-                                referrerpolicy="no-referrer"
-                              />
-                            </noscript>
+                          <figure class="story-artwork" data-viewable>
+                            <img
+                              data-story-gallery-image
+                              src={placeImageUrl(artwork.url, 960)}
+                              srcset={artworkCommons ? `${placeImageUrl(artwork.url, 480)} 480w, ${placeImageUrl(artwork.url, 960)} 960w` : undefined}
+                              sizes="(max-width: 760px) 46vw, 355px"
+                              alt={localized(artwork, "caption")}
+                              width={artwork.width}
+                              height={artwork.height}
+                              style={`aspect-ratio: ${artwork.width} / ${artwork.height}`}
+                              loading="lazy"
+                              fetchpriority="low"
+                              decoding="async"
+                            />
                             <figcaption>
                               <span>{localized(artwork, "caption")}</span>
                               {artwork.page_url ? (
@@ -503,7 +475,7 @@ const relatedStories = storyLongreads
                       const event = eventById.get(id);
                       if (!event) return null;
                       const title = localized(event, "title");
-                      return <li><a href={`${localizePath("/history", lang)}?q=${encodeURIComponent(title)}#timeline`}>{title}</a></li>;
+                      return <li><a href={`${localizePath("/history", lang)}?event=${encodeURIComponent(id)}#timeline`}>{title}</a></li>;
                     })}
                   </ul>
                 </section>
@@ -587,44 +559,23 @@ const relatedStories = storyLongreads
       </section>
     )}
   </article>
-
-  <script>
-    const galleryImages = Array.from(
-      document.querySelectorAll<HTMLImageElement>("[data-story-gallery-image]")
-    );
-
-    function loadGalleryImage(image: HTMLImageElement) {
-      const picture = image.closest("picture");
-      const source = picture?.querySelector<HTMLSourceElement>("[data-story-gallery-source]");
-      if (source?.dataset.srcset) {
-        source.srcset = source.dataset.srcset;
-        delete source.dataset.srcset;
-      }
-      if (image.dataset.srcset) {
-        image.srcset = image.dataset.srcset;
-        delete image.dataset.srcset;
-      }
-      if (image.dataset.src) {
-        image.src = image.dataset.src;
-        delete image.dataset.src;
-      }
-    }
-
-    if (!("IntersectionObserver" in window)) {
-      galleryImages.forEach(loadGalleryImage);
-    } else {
-      const galleryObserver = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            const image = entry.target as HTMLImageElement;
-            loadGalleryImage(image);
-            galleryObserver.unobserve(image);
-          }
-        },
-        { rootMargin: "320px 0px" }
-      );
-      galleryImages.forEach((image) => galleryObserver.observe(image));
-    }
-  </script>
+  <PictureViewer lang={lang} />
 </Layout>
+
+<script>
+  const chapters = Array.from(document.querySelectorAll<HTMLElement>(".story-chapter"));
+  const links = document.querySelectorAll(".story-contents a");
+  const visible = new Set<Element>();
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    const current = chapters.findIndex((chapter) => visible.has(chapter));
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }, {rootMargin: "-15% 0px -35% 0px"});
+  chapters.forEach((chapter) => observer.observe(chapter));
+</script>

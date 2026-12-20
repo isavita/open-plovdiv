@@ -219,7 +219,7 @@ const dataHref = "/data/bus-stop-fixes.json";
               </div>
             </div>
             <p class="bs-tool-status" id="bs-tool-status" role="status" aria-live="polite"></p>
-            <div class="bs-tool-map" id="bs-tool-map" role="region" aria-label={t.mapTitle}></div>
+            <div class="bs-tool-map" id="bs-tool-map" data-map-canvas role="region" aria-label={t.mapTitle}></div>
             <p class="meta bs-map-credit">
               {t.locatePrivacy}
               <br />
@@ -673,7 +673,8 @@ const dataHref = "/data/bus-stop-fixes.json";
 
   <script type="application/json" id="bs-tool-config" set:html={JSON.stringify(toolConfig)}></script>
   <script>
-    import "leaflet/dist/leaflet.css";
+    import { addCityMap } from "@lib/cityMap";
+    import { showMapError } from "@lib/mapLoading";
     import type { CircleMarker } from "leaflet";
     import { PROBLEM_PHRASES_BG, buildReportDraft, mailtoHref, type ProblemKind } from "@lib/busStopDraft";
     import { romanizeBulgarian } from "@lib/bulgarianTransliteration";
@@ -1223,10 +1224,7 @@ const dataHref = "/data/bus-stop-fixes.json";
 
       const L = leaflet.default;
       const map = L.map(mapEl, { scrollWheelZoom: false, preferCanvas: true, zoomSnap: 0.5 });
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: "&copy; OpenStreetMap contributors"
-      }).addTo(map);
+      void addCityMap(L, map);
       const renderer = L.canvas({ tolerance: 10 });
 
       const palette = () => ({
@@ -1374,7 +1372,11 @@ const dataHref = "/data/bus-stop-fixes.json";
     }
 
     const stopsReady = loadStops();
-    initMap(stopsReady).catch(() => mapEl?.removeAttribute("aria-busy"));
+    initMap(stopsReady).catch(() => {
+      if (!mapEl) return;
+      mapEl.removeAttribute("aria-busy");
+      showMapError(mapEl);
+    });
   </script>
 
   <style>

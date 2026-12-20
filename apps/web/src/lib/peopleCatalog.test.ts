@@ -22,6 +22,7 @@ describe("compact localized people catalogue", () => {
       const expectedName = lang === "zh" ? (raw.name_zh || raw.name_en || "") : (raw[`name_${lang}`] ?? raw.name_en ?? raw.name_bg ?? "");
       const expectedSummary = lang === "zh" ? (raw.summary_zh || raw.summary_en || "") : (raw[`summary_${lang}`] ?? raw.summary_en ?? raw.summary_bg ?? "");
       expect(card.name, original.id).toBe(expectedName);
+      expect([card.name, ...card.aliases], original.id).toEqual(expect.arrayContaining([original.name_bg, original.name_en]));
       expect(card.summary, original.id).toBe(expectedSummary);
       expect(card.relationships, original.id).toEqual(original.relationships);
       expect(card.roles, original.id).toEqual(original.roles);

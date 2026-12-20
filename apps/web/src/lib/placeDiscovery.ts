@@ -1,3 +1,4 @@
+import type { guideIcons } from "./guideIcons";
 import type { KnowledgePlace } from "./data";
 import { walkingRoutes } from "./routes";
 
@@ -45,4 +46,59 @@ export function sortPlacesForDiscovery(
     const score = placeDiscoveryScore(b) - placeDiscoveryScore(a);
     return score || localizedName(a).localeCompare(localizedName(b), locale);
   });
+}
+
+// The first four make up the photographic selection on the home page. The
+// same groups filter the whole catalogue and its map. A stop may suit more
+// than one visit, unlike the historical classification of the underlying data.
+export const discoveryGroups = {
+  highlights: featuredPlaceIds,
+  antiquity: [
+    "place-ancient-theatre", "place-ancient-stadium", "place-odeon-of-philippopolis-q26046109",
+    "place-forum-philippopolis", "place-bishop-s-basilica-of-philippopolis-q20500169",
+    "place-small-basilica-q16744679", "place-eastern-gate-of-philippopolis-q20500154",
+    "place-eirene-residence-q26898191", "place-nebet-tepe"
+  ],
+  oldTown: [
+    "place-hisar-kapia", "place-balabanov-house-q12272873", "place-hindliyan-house-q19810343",
+    "place-lamartine-house", "place-old-town", "place-house-of-nikola-nedkovich-q29961368",
+    "place-klianti-house-q50073497", "place-plovdiv-regional-ethnographic-museum-q876619",
+    "place-hippocrates-pharmacy-plovdiv-q113632624", "place-ancient-theatre", "place-nebet-tepe",
+    "place-holy-mother-of-god", "place-church-of-st-constantine-and-helena-q5117391",
+    "place-zlatyu-boyadzhiev-exposition-q12291130", "place-house-of-hristo-g-danov-q29961385",
+    "place-encho-pironkov-gallery-q12287461", "place-georgi-bojilov-house-museum-q20497770"
+  ],
+  museums: [
+    "place-plovdiv-regional-ethnographic-museum-q876619", "place-regional-archaeological-museum",
+    "place-natural-history-museum", "place-house-of-nikola-nedkovich-q29961368",
+    "place-zlatyu-boyadzhiev-exposition-q12291130", "place-plovdiv-regional-history-museum-q1501330",
+    "place-hippocrates-pharmacy-plovdiv-q113632624", "place-house-of-hristo-g-danov-q29961385",
+    "place-encho-pironkov-gallery-q12287461", "place-georgi-bojilov-house-museum-q20497770",
+    "place-klianti-house-q50073497", "place-hindliyan-house-q19810343", "place-balabanov-house-q12272873",
+    "place-bishop-s-basilica-of-philippopolis-q20500169", "place-small-basilica-q16744679"
+  ],
+  family: [
+    "place-childrens-railway", "place-natural-history-museum", "place-singing-fountains",
+    "place-regional-archaeological-museum", "place-tzar-simeon-garden-q12298697",
+    "place-bishop-s-basilica-of-philippopolis-q20500169", "place-rowing-canal-plovdiv"
+  ],
+  outdoors: [
+    "place-tzar-simeon-garden-q12298697", "place-dzhendem-tepe-q5319673", "place-rowing-canal-plovdiv",
+    "place-nebet-tepe", "place-sahat-hill-in-plovdiv-q12293012", "place-bunardzhik-q12274023",
+    "place-singing-fountains", "place-childrens-railway",
+    "place-city-garden-dondukova-garden-q12279001", "place-dzhambaz-hill-in-plovdiv-q12277962"
+  ]
+};
+export type DiscoveryGroup = keyof typeof discoveryGroups;
+export const discoveryKeys = Object.keys(discoveryGroups) as DiscoveryGroup[];
+
+export function placeIcon(place: KnowledgePlace): keyof typeof guideIcons {
+  if (place.id === "place-childrens-railway") return "family";
+  if (discoveryGroups.outdoors.includes(place.id) || place.category === "hill") return "outdoors";
+  if (discoveryGroups.museums.includes(place.id)) return "museums";
+  if (place.category === "roman" || place.category === "thracian") return "antiquity";
+  if (place.category === "religious") return "church";
+  if (place.category === "monument") return "monument";
+  if (discoveryGroups.oldTown.includes(place.id)) return "oldTown";
+  return "pin";
 }
