@@ -132,7 +132,7 @@
   --font-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
   --font-display: "Plovdiv Display", "Source Sans 3 Variable", "Noto Sans JP Variable", sans-serif;
   --font-editorial: var(--font-display);
-  --paper-grain: none;
+  --paper-grain: var(--paper-texture);
 
   --section-accent: var(--brand);
   --section-soft: var(--brand-soft);
@@ -337,7 +337,12 @@ body {
   line-height: 1.58;
 }
 
-body::before,
+/* Keep the faintest paper grain: the guide should feel printed and painted,
+   not like another perfectly flat dashboard. Global styles keep it subtle. */
+body::before {
+  display: block;
+}
+
 .section-plate,
 .ornament,
 .card::before,
@@ -564,7 +569,19 @@ small {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
-.site-header::before, .site-header::after, .brand::before { display: none; }
+.site-header::before, .brand::before { display: none; }
+.site-header::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  height: 3px;
+  background: var(--facade-ribbon);
+  content: "";
+  opacity: 0.72;
+  pointer-events: none;
+}
 .nav {
   width: min(100% - (var(--gutter) * 2), var(--maxw));
   min-height: 76px;
@@ -582,6 +599,10 @@ small {
 .brand:hover { color: var(--brand); }
 .brand > span[data-brand-name] { white-space: normal; text-wrap: balance; }
 .plovdiv-mark { width: 47px; height: 41px; display: block; flex: none; color: var(--ink-deep); }
+.brand .plovdiv-mark { transition: transform 180ms ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .brand:hover .plovdiv-mark { transform: rotate(-5deg) translateY(-1px); }
+}
 .site-footer .plovdiv-mark { color: var(--plovdiv-whitewash); }
 .nav-links { align-self: stretch; gap: clamp(0px, .55vw, 10px); }
 .nav-links > a, .nav-more > summary {
@@ -601,9 +622,11 @@ small {
   color: var(--brand);
 }
 .nav-links > a::after, .nav-links > a[aria-current="page"]::after, .nav-links > a:hover::after {
-  inset: auto 10px 13px;
-  height: 2px;
+  inset: auto 10px 12px;
+  height: 4px;
   background: var(--accent);
+  border-radius: 70% 30% 65% 35% / 55% 70% 30% 45%;
+  opacity: 0.82;
 }
 .nav-more-panel {
   top: calc(100% + 5px);
@@ -2277,10 +2300,25 @@ a.mayor-frieze-more:focus-visible {
 }
 
 .footer-motto {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 9px;
   color: #e8b35f !important;
   /* Keep the short sign-off off the critical path on every page. */
   font-family: Georgia, "Times New Roman", serif;
   font-style: italic;
+}
+.footer-motto::after {
+  position: absolute;
+  bottom: 1px;
+  left: 1px;
+  width: 88px;
+  height: 4px;
+  background: linear-gradient(90deg, #e8b35f, #e98996 58%, #78c9c0);
+  border-radius: 70% 30% 65% 35%;
+  content: "";
+  opacity: 0.72;
+  transform: rotate(-1deg);
 }
 
 .footer-bottom {
@@ -2831,6 +2869,7 @@ a.mayor-frieze-more:focus-visible {
 @media (forced-colors: active) {
   .site-header::after,
   .site-footer::before,
+  .footer-motto::after,
   .mobile-dock::before,
   .hero::after,
   .page-head::after,
@@ -2847,6 +2886,8 @@ a.mayor-frieze-more:focus-visible {
 }
 
 @media print {
+  body::before,
+  .footer-motto::after,
   .site-header,
   .mobile-dock,
   .site-footer,

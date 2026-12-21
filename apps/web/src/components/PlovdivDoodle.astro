@@ -1,0 +1,37 @@
+---
+type Props = { class?: string };
+const { class: className = "" } = Astro.props;
+---
+
+<!-- A small, imperfect travel-sketch of a Revival house, Plovdiv's hills and
+     the sun from the site mark. Decorative only: it adds no readable copy. -->
+<svg
+  class={className}
+  viewBox="0 0 250 94"
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 78c22-20 42-19 62-4 19 14 37 9 54-4 20-16 39-15 57-1 17 12 35 9 61-8" opacity=".42" />
+    <path d="M13 86c30-12 52-4 76 2 26 7 46-5 67-10 24-6 45-1 80-12" stroke="#b56f12" opacity=".58" />
+  </g>
+
+  <g transform="translate(64 18)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 50V25h50v25" fill="#d79a36" fill-opacity=".14" stroke="#8e3043" stroke-width="2" />
+    <path d="m3 26 27-21 29 21" stroke="#8e3043" stroke-width="2.2" />
+    <path d="M14 25V12h36v13" fill="#4b98b5" fill-opacity=".13" stroke="#173f62" stroke-width="1.8" />
+    <path d="M9 12 31 0l23 12" stroke="#173f62" stroke-width="2" />
+    <path d="M18 42V31a5 5 0 0 1 10 0v11M38 42V31a5 5 0 0 1 10 0v11" stroke="#173f62" stroke-width="1.7" />
+    <path d="M28 50V37a4 4 0 0 1 8 0v13" fill="#8e3043" fill-opacity=".16" stroke="#8e3043" stroke-width="1.7" />
+    <path d="M5 51c17-2 36-2 56 0" stroke="#8e3043" stroke-width="2.2" />
+  </g>
+
+  <g transform="translate(190 3)" stroke="#b56f12" stroke-width="2" stroke-linecap="round">
+    <circle cx="18" cy="18" r="10" fill="#ef652e" stroke="none" opacity=".92" />
+    <path d="M18 1v5M18 30v5M1 18h5M30 18h5M6 6l4 4M26 26l4 4M30 6l-4 4M10 26l-4 4" />
+  </g>
+
+  <path d="M96 88c-3-12 13-15 9-27" stroke="#1e6a62" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 5" opacity=".72" />
+</svg>

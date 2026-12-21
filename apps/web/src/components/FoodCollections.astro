@@ -41,7 +41,8 @@ const icons = {
     color: var(--ink);
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 13px;
+    border-radius: 15px 12px 16px 11px;
+    box-shadow: 2px 3px 0 var(--gold-soft);
     cursor: pointer;
     font: 630 .98rem/1.22 var(--font-ui);
     text-align: start;
@@ -49,7 +50,7 @@ const icons = {
     text-wrap: balance;
     overflow-wrap: anywhere;
     hyphens: auto;
-    transition: background-color .16s ease, border-color .16s ease;
+    transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
   }
   .food-collections :global(svg) {
     width: 1.65rem;
@@ -59,7 +60,7 @@ const icons = {
   }
   .food-collections :nth-child(2) :global(svg), .food-collections :nth-child(6) :global(svg) { color: var(--gold); }
   .food-collections :nth-child(3) :global(svg), .food-collections :nth-child(4) :global(svg) { color: var(--brand); }
-  .food-collections :is(button, a):hover { border-color: var(--brand); background: var(--brand-soft); }
+  .food-collections :is(button, a):hover { border-color: var(--brand); background: var(--brand-soft); box-shadow: 3px 5px 0 var(--gold-soft); }
   .food-collections button[aria-pressed="true"] {
     background: var(--brand);
     color: var(--brand-ink);

@@ -1,9 +1,11 @@
-/* Visitor guide: generous photographs, quiet surfaces, clear reading order. */
-.main h1 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -.045em; }
+/* Visitor guide: generous photographs, quiet surfaces, clear reading order.
+   Plovdiv's own display face gives headings a local voice; longform reading
+   keeps the quieter serif below. */
+.main h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.038em; }
 :where(.section-head, .places-map-head, .community-directory-head, .route-main > section, .nb-main > section) h2 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -.035em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -.032em;
 }
 /* Use the preloaded Cyrillic subset. Occasional Latin names can use a
    system serif without competing with the first photo on mobile. */
@@ -247,7 +249,17 @@ body:has(.saved-guide[open]) { overflow: hidden; }
   text-decoration: none;
   text-align: center;
   cursor: pointer;
-  transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.visitor-home .guide-action {
+  border-radius: 14px 17px 13px 16px;
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--gold) 24%, transparent);
+}
+.visitor-home .guide-action.outline {
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--brand) 15%, transparent);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .visitor-home .guide-action:hover { transform: translateY(-2px) rotate(-.35deg); }
 }
 .guide-action:hover { background: var(--brand-strong); color: var(--brand-ink); text-decoration: none; }
 .guide-action.outline { border-color: var(--brand); color: var(--brand-strong); background: color-mix(in srgb, var(--surface) 62%, transparent); }
@@ -343,9 +355,21 @@ body:has(.saved-guide[open]) { overflow: hidden; }
   margin: 12px 0 18px -.038em;
   max-width: none;
   color: inherit;
-  font: 620 min(8.2vw, 7.5rem)/.98 var(--font-serif);
+  font: 700 min(8.2vw, 7.5rem)/.98 var(--font-display);
   letter-spacing: -.059em;
   white-space: nowrap;
+}
+.visitor-hero-doodle { display: none; }
+@media (min-width: 1200px) {
+  .visitor-hero-doodle {
+    display: block;
+    width: 224px;
+    height: auto;
+    margin-top: 28px;
+    color: var(--brand);
+    opacity: .68;
+    transform: rotate(-1.25deg);
+  }
 }
 :is(:lang(ja), :lang(zh)) .visitor-hero h1 { font-size: min(6.5vw, 5.625rem); margin-block: 24px; }
 .visitor-intro {
@@ -358,13 +382,34 @@ body:has(.saved-guide[open]) { overflow: hidden; }
 .visitor-hero .guide-action { min-height: 50px; }
 .visitor-hero .guide-action.outline { color: var(--sky-ink); border-color: currentColor; }
 .visitor-home h2 {
-  font: 600 clamp(2.1rem, 3.1vw, 3rem)/1.07 var(--font-serif);
+  font: 700 clamp(2.1rem, 3.1vw, 3rem)/1.04 var(--font-display);
   letter-spacing: -.042em;
   margin: 0;
   text-wrap: balance;
 }
-.visitor-home .visitor-discover { padding-top: clamp(30px, 3vw, 50px); }
+.visitor-home .visitor-discover {
+  padding-top: clamp(30px, 3vw, 50px);
+  background:
+    radial-gradient(ellipse 480px 300px at 0% 45%, color-mix(in srgb, var(--accent-soft) 48%, transparent), transparent 72%),
+    radial-gradient(ellipse 420px 280px at 100% 70%, color-mix(in srgb, var(--brand-soft) 42%, transparent), transparent 74%);
+}
 .visitor-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 24px; }
+.visitor-section-heading h2 { position: relative; padding-bottom: 12px; }
+.visitor-section-heading h2::after {
+  position: absolute;
+  bottom: 1px;
+  left: 1px;
+  width: 104px;
+  max-width: 62%;
+  height: 6px;
+  background: linear-gradient(90deg, var(--brush, var(--accent)) 0 72%, var(--plovdiv-ochre-bright) 72% 88%, var(--plovdiv-teal) 88%);
+  border-radius: 70% 30% 65% 35% / 55% 70% 30% 45%;
+  clip-path: polygon(0 30%, 12% 12%, 31% 25%, 48% 5%, 69% 22%, 86% 9%, 100% 38%, 96% 78%, 77% 66%, 57% 94%, 35% 72%, 13% 90%);
+  content: "";
+  opacity: .78;
+  transform: rotate(-1deg);
+  pointer-events: none;
+}
 .visitor-section-heading > p { max-width: 44ch; margin: 0; color: var(--muted); }
 .visitor-section-heading .eyebrow { margin: 0 0 12px; }
 .visitor-text-link {
@@ -383,9 +428,31 @@ body:has(.saved-guide[open]) { overflow: hidden; }
 .guide-card { position: relative; min-width: 0; overflow-wrap: anywhere; }
 .guide-card .save-button:not(.save-inline) { position: absolute; z-index: 2; top: 12px; right: 12px; }
 .guide-cover { position: relative; border-radius: 15px; overflow: hidden; aspect-ratio: 1.27; background: var(--surface-3); }
+.visitor-home .guide-card .guide-cover {
+  border: 4px solid color-mix(in srgb, var(--surface) 94%, var(--gold-soft));
+  outline: 1px solid color-mix(in srgb, var(--line-strong) 62%, transparent);
+  box-shadow: 4px 5px 0 color-mix(in srgb, var(--gold) 17%, transparent);
+  transition: box-shadow .2s ease;
+}
+.visitor-home .guide-card:nth-child(3n + 2) .guide-cover {
+  box-shadow: 4px 5px 0 color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.visitor-home .guide-card:nth-child(3n) .guide-cover {
+  box-shadow: 4px 5px 0 color-mix(in srgb, var(--brand) 16%, transparent);
+}
+@media (min-width: 761px) {
+  .visitor-home .guide-card:nth-child(odd) .guide-cover { border-radius: 18px 18px 18px 7px; }
+  .visitor-home .guide-card:nth-child(even) .guide-cover { border-radius: 18px 18px 7px 18px; }
+  .visitor-home .guide-card:nth-child(3n) .guide-cover { border-radius: 22px 8px 18px 18px; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .visitor-home .guide-card { transition: transform .2s ease; }
+  .visitor-home .guide-card:has(h3 a:hover) { transform: translateY(-3px); }
+  .visitor-home .guide-card:has(h3 a:hover) .guide-cover { box-shadow: 6px 8px 0 color-mix(in srgb, var(--gold) 22%, transparent); }
+}
 .guide-cover picture { display: block; height: 100%; }
 .guide-cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .38s ease; }
-.guide-card h3 { margin: 16px 0 6px; font: 620 clamp(1.32rem, 1.65vw, 1.6rem)/1.15 var(--font-serif); letter-spacing: -.026em; }
+.guide-card h3 { margin: 16px 0 6px; font: 700 clamp(1.32rem, 1.65vw, 1.6rem)/1.12 var(--font-display); letter-spacing: -.03em; }
 .guide-card h3 a { color: inherit; text-decoration: none; }
 .guide-card h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 15px; }
 .guide-card h3 a:focus-visible { outline: none; }
@@ -395,7 +462,13 @@ body:has(.saved-guide[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .guide-card:has(h3 a:hover) .guide-cover img { transform: scale(1.045); }
 }
-.visitor-walks { border-block: 1px solid var(--line); background: var(--surface-2); }
+.visitor-walks {
+  --brush: var(--brand);
+  border-block: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 540px 260px at 92% 0%, color-mix(in srgb, var(--gold-soft) 58%, transparent), transparent 76%),
+    color-mix(in srgb, var(--gold-soft) 20%, var(--surface-2));
+}
 .visitor-walk-grid .guide-cover { aspect-ratio: 1.72; }
 .walk-duration {
   display: inline-flex;
@@ -410,13 +483,36 @@ body:has(.saved-guide[open]) { overflow: hidden; }
   color: white;
   font: 600 .93rem/1.5 var(--font-ui);
 }
-.visitor-food { border-radius: 22px; padding: clamp(30px, 4vw, 56px); }
+.visitor-food {
+  border: 1px solid color-mix(in srgb, var(--gold) 20%, var(--line));
+  border-radius: 28px 22px 30px 20px;
+  padding: clamp(30px, 4vw, 56px);
+  box-shadow: 7px 8px 0 color-mix(in srgb, var(--plovdiv-ochre-bright) 24%, transparent);
+}
 .visitor-food img { filter: brightness(var(--sky-shade)); width: auto; max-width: 100%; object-fit: cover; object-position: right bottom; mask-image: linear-gradient(90deg, transparent, black 21%); }
 .visitor-food::before { background: linear-gradient(95deg, var(--sky) 29%, transparent 55%); }
 .visitor-food > div { width: 44%; }
 .visitor-food h2, .visitor-food p { color: inherit; }
 .visitor-food p { margin: 15px 0 21px; font-size: 1.14rem; line-height: 1.5; text-wrap: pretty; }
-.visitor-history { background: #103938; }
+.visitor-history {
+  --brush: #e8b35f;
+  isolation: isolate;
+  position: relative;
+  background:
+    radial-gradient(ellipse 620px 360px at 0% 0%, rgb(40 105 94 / 42%), transparent 72%),
+    radial-gradient(ellipse 520px 320px at 100% 100%, rgb(181 111 18 / 13%), transparent 74%),
+    #103938;
+}
+.visitor-history::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--paper-texture);
+  content: "";
+  opacity: .045;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
 .visitor-history h2, .visitor-history h3 { color: #fff9eb; }
 .visitor-history .guide-card > p { color: #d3e5df; }
 .visitor-history .visitor-text-link { color: #ffcd98; }
@@ -424,13 +520,45 @@ body:has(.saved-guide[open]) { overflow: hidden; }
 .visitor-history :focus-visible, .visitor-history .guide-card h3 a:focus-visible::after { outline-color: #ffcd98; }
 .visitor-practical-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 32px; }
 .visitor-tip { display: flex; gap: 15px; border-top: 1px solid var(--line); padding-top: 24px; }
-.visitor-tip-icon { flex: 0 0 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: var(--brand); background: color-mix(in srgb, var(--brand) 9%, var(--surface)); }
+.visitor-tip-icon {
+  flex: 0 0 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 48% 52% 45% 55% / 55% 45% 52% 48%;
+  color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 9%, var(--surface));
+  transform: rotate(-2deg);
+}
+.visitor-tip:nth-child(3n + 2) .visitor-tip-icon { color: var(--accent); background: var(--accent-soft); transform: rotate(3deg); }
+.visitor-tip:nth-child(3n) .visitor-tip-icon { color: var(--gold-deep); background: var(--gold-soft); transform: rotate(-3deg); }
 .visitor-tip-icon svg { width: 21px; height: 21px; }
 .visitor-tip h3 { font-size: 1.12rem; margin: 3px 0 10px; line-height: 1.3; }
 .visitor-tip p { color: var(--muted); font-size: .95rem; line-height: 1.6; margin: 0 0 10px; }
 .visitor-tip a { display: flex; align-items: center; gap: 8px; min-height: 44px; width: fit-content; font-size: .88rem; font-weight: 650; text-underline-offset: 4px; }
 .visitor-signoff { border-top: 1px solid var(--line); padding-block: 32px; display: flex; align-items: start; justify-content: space-between; gap: 28px; }
-.visitor-signoff > p { max-width: 60ch; font-family: var(--font-serif); font-style: italic; font-size: 1.2rem; margin: 0; color: var(--muted); }
+.visitor-signoff > p {
+  position: relative;
+  max-width: 60ch;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+}
+.visitor-signoff > p::before {
+  position: absolute;
+  top: .18em;
+  bottom: .18em;
+  left: 0;
+  width: 5px;
+  background: linear-gradient(to bottom, var(--accent), var(--plovdiv-ochre-bright) 55%, var(--plovdiv-teal));
+  border-radius: 70% 30% 65% 35%;
+  content: "";
+  opacity: .72;
+  transform: rotate(1.5deg);
+}
 .visitor-signoff-links { display: flex; flex-wrap: wrap; align-items: start; justify-content: end; gap: 0 28px; max-width: 45ch; }
 .visitor-signoff-links .home-llms-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--muted); font-size: .78rem; text-underline-offset: 3px; }
 .visitor-signoff-links .home-llms-link:hover { color: var(--brand); }
@@ -481,6 +609,10 @@ body:has(.saved-guide[open]) { overflow: hidden; }
   .visitor-section-heading > a { max-width: 38%; text-align: right; }
   .visitor-text-link { font-size: .94rem; gap: 6px; }
   .visitor-home h2 { font-size: clamp(1.65rem, 7.3vw, 2.12rem); }
+  .visitor-section-heading h2 { padding-bottom: 10px; }
+  .visitor-section-heading h2::after { width: 78px; height: 5px; }
+  .visitor-food { box-shadow: 4px 5px 0 color-mix(in srgb, var(--plovdiv-ochre-bright) 22%, transparent); }
+  .visitor-home .guide-card .guide-cover { border-width: 3px; box-shadow: 3px 4px 0 color-mix(in srgb, var(--gold) 16%, transparent); }
   .visitor-home .guide-chips {
     overflow-x: auto;
     flex-wrap: nowrap;
@@ -516,12 +648,23 @@ body:has(.saved-guide[open]) { overflow: hidden; }
   .visitor-discover .visitor-section-heading > a { max-width: 35%; }
 }
 @media print {
-  .save-button, .guide-chips { display: none !important; }
+  .save-button, .guide-chips, .visitor-hero-doodle { display: none !important; }
+  .visitor-home .guide-card .guide-cover, .visitor-food { box-shadow: none; }
+  .visitor-section-heading h2::after, .visitor-signoff > p::before { display: none; }
   .visitor-home .section { padding-block: 24px; }
   .visitor-hero { min-height: 330px; }
   .visitor-history, .visitor-history h2, .visitor-history h3, .visitor-history .guide-card p, .visitor-history a { color: #111; background: #fff; }
   .visitor-place-grid { grid-template-columns: repeat(2, 1fr); }
   .guide-card, .visitor-tip { break-inside: avoid; }
+}
+
+@media (forced-colors: active) {
+  .visitor-hero-doodle,
+  .visitor-section-heading h2::after,
+  .visitor-history::before,
+  .visitor-signoff > p::before { display: none; }
+  .visitor-home .guide-card .guide-cover,
+  .visitor-food { box-shadow: none; }
 }
 
 /* Map controls are legible over the paper map and the optional street tiles. */
@@ -675,8 +818,8 @@ html:not(.js) :is(.explorer-tools, .explorer-actions, .food-collections) { displ
 }
 .food-intro h1, .guide-heading h1 {
   margin: 12px 0 14px;
-  font: 610 clamp(2.7rem, 4.5vw, 4.4rem)/1.05 var(--font-serif);
-  letter-spacing: -.047em;
+  font: 700 clamp(2.7rem, 4.5vw, 4.4rem)/1.04 var(--font-display);
+  letter-spacing: -.042em;
   color: inherit;
 }
 .food-intro div > p:last-child, .guide-heading .lead { max-width: 54ch; margin-bottom: 0; color: inherit; font-size: 1.18rem; line-height: 1.48; text-wrap: pretty; }
