@@ -1,5 +1,6 @@
 import type { Lang } from "../i18n/ui";
 import { romanizeBulgarian } from "./bulgarianTransliteration";
+import { mediaAttribution } from "./format";
 import {
   historyKnowledgeEvents,
   historyKnowledgePeople,
@@ -35,6 +36,10 @@ export function buildPeopleCatalog(lang: Lang) {
       birth_year: person.birth_year,
       death_year: person.death_year,
       image: person.image,
+      ...(person.image?.startsWith("/mayors/") && person.image_credit && person.image_page_url && {
+        image_credit: mediaAttribution(person.image_credit, lang),
+        image_page_url: person.image_page_url
+      }),
       term_events: person.term_events,
       source_ids: person.source_ids.slice(0, 1),
       relationships: person.relationships

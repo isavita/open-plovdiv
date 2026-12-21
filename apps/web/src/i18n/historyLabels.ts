@@ -100,92 +100,122 @@ export const coordinateLabels: Record<string, Record<Lang, string>> = {
 export const sourceTerms = {
   bg: {
     profilePhoto: "официална профилна снимка", owner: "Собственик",
+    ministryCrop: "Министерство на транспорта и съобщенията · изрязана снимка",
+    attributionChanges: "При повторно използване посочете източника и промените",
     publicReference: "Публично достъпен уеб източник. Условията за повторно използване не са проверени.",
     author: "Неизвестен автор", photographer: "Неизвестен фотограф", artist: "Неизвестен художник",
     publicDomain: "Обществено достояние", node: "точка", way: "линия"
   },
   en: {
     profilePhoto: "official profile photo", owner: "Owner",
+    ministryCrop: "Ministry of Transport and Communications · cropped photo",
+    attributionChanges: "Reuse with attribution and notice of changes",
     publicReference: "Public web reference; reuse terms not verified",
     author: "Unknown author", photographer: "Unknown photographer", artist: "Unknown artist",
     publicDomain: "Public domain", node: "node", way: "way"
   },
   de: {
     profilePhoto: "offizielles Profilfoto", owner: "Eigentümer",
+    ministryCrop: "Ministerium für Verkehr und Kommunikation · Bildausschnitt",
+    attributionChanges: "Bei Weiterverwendung Quelle und Änderungen angeben",
     publicReference: "Öffentlich zugängliche Internetquelle. Bedingungen für die Weiterverwendung nicht geprüft.",
     author: "Autor unbekannt", photographer: "Fotograf unbekannt", artist: "Künstler unbekannt",
     publicDomain: "Gemeinfrei", node: "Knoten", way: "Weg"
   },
   fr: {
     profilePhoto: "photo de profil officielle", owner: "Propriétaire",
+    ministryCrop: "Ministère des Transports et des Communications · photo recadrée",
+    attributionChanges: "Réutilisation avec mention de la source et des modifications",
     publicReference: "Source publique en ligne. Conditions de réutilisation non vérifiées.",
     author: "Auteur inconnu", photographer: "Photographe inconnu", artist: "Artiste inconnu",
     publicDomain: "Domaine public", node: "nœud", way: "chemin"
   },
   it: {
     profilePhoto: "foto ufficiale del profilo", owner: "Proprietario",
+    ministryCrop: "Ministero dei trasporti e delle comunicazioni · foto ritagliata",
+    attributionChanges: "Per il riutilizzo indicare la fonte e le modifiche",
     publicReference: "Fonte online pubblica. Condizioni di riutilizzo non verificate.",
     author: "Autore sconosciuto", photographer: "Fotografo sconosciuto", artist: "Artista sconosciuto",
     publicDomain: "Pubblico dominio", node: "nodo", way: "percorso"
   },
   tr: {
     profilePhoto: "resmî profil fotoğrafı", owner: "Sahibi",
+    ministryCrop: "Ulaştırma ve Haberleşme Bakanlığı · kırpılmış fotoğraf",
+    attributionChanges: "Yeniden kullanımda kaynağı ve değişiklikleri belirtin",
     publicReference: "Herkese açık internet kaynağı. Yeniden kullanım koşulları doğrulanmadı.",
     author: "Eser sahibi bilinmiyor", photographer: "Fotoğrafçı bilinmiyor", artist: "Sanatçı bilinmiyor",
     publicDomain: "Kamu malı", node: "düğüm", way: "yol"
   },
   es: {
     profilePhoto: "foto oficial de perfil", owner: "Propietario",
+    ministryCrop: "Ministerio de Transportes y Comunicaciones · foto recortada",
+    attributionChanges: "Para reutilizarla, indique la fuente y los cambios",
     publicReference: "Fuente pública en línea. No se han verificado las condiciones de reutilización.",
     author: "Autor desconocido", photographer: "Fotógrafo desconocido", artist: "Artista desconocido",
     publicDomain: "Dominio público", node: "nodo", way: "vía"
   },
   el: {
     profilePhoto: "επίσημη φωτογραφία προφίλ", owner: "Ιδιοκτήτης",
+    ministryCrop: "Υπουργείο Μεταφορών και Επικοινωνιών · τμήμα φωτογραφίας",
+    attributionChanges: "Για επαναχρησιμοποίηση αναφέρετε την πηγή και τις αλλαγές",
     publicReference: "Δημόσια διαδικτυακή πηγή. Οι όροι επαναχρησιμοποίησης δεν έχουν επαληθευτεί.",
     author: "Άγνωστος δημιουργός", photographer: "Άγνωστος φωτογράφος", artist: "Άγνωστος καλλιτέχνης",
     publicDomain: "Κοινό κτήμα", node: "κόμβος", way: "γραμμή"
   },
   ja: {
     profilePhoto: "公式プロフィール写真", owner: "所有者",
+    ministryCrop: "ブルガリア運輸通信省 · 写真の一部を切り抜き",
+    attributionChanges: "再利用時は出典と変更内容を明記してください",
     publicReference: "公開ウェブ資料。再利用条件は未確認です。",
     author: "作者不明", photographer: "撮影者不明", artist: "作者不明",
     publicDomain: "パブリックドメイン", node: "ノード", way: "ウェイ"
   },
   zh: {
     profilePhoto: "官方个人照", owner: "所有者",
+    ministryCrop: "保加利亚交通和通信部 · 照片已裁剪",
+    attributionChanges: "再使用时请注明来源和修改内容",
     publicReference: "公开网络资料。尚未核实再利用条款。",
     author: "作者不详", photographer: "摄影师不详", artist: "艺术家不详",
     publicDomain: "公有领域", node: "节点", way: "路径"
   },
   tl: {
     profilePhoto: "opisyal na larawan sa profile", owner: "May-ari",
+    ministryCrop: "Ministeryo ng Transportasyon at Komunikasyon · bahagi ng larawan",
+    attributionChanges: "Sa muling paggamit, banggitin ang pinagmulan at mga pagbabago",
     publicReference: "Pampublikong sanggunian sa internet. Hindi pa nasusuri ang mga tuntunin sa muling paggamit.",
     author: "Hindi kilala ang may-akda", photographer: "Hindi kilala ang potograpo", artist: "Hindi kilala ang pintor",
     publicDomain: "Pampublikong dominyo", node: "punto", way: "daan"
   },
   uk: {
     profilePhoto: "офіційне фото профілю", owner: "Власник",
+    ministryCrop: "Міністерство транспорту та зв’язку · кадроване фото",
+    attributionChanges: "У разі повторного використання вкажіть джерело та зміни",
     publicReference: "Загальнодоступне вебджерело. Умови повторного використання не перевірено.",
     author: "Автор невідомий", photographer: "Фотограф невідомий", artist: "Художник невідомий",
     publicDomain: "Суспільне надбання", node: "вузол", way: "лінія"
   },
   ru: {
     profilePhoto: "официальная фотография профиля", owner: "Владелец",
+    ministryCrop: "Министерство транспорта и связи · фрагмент фотографии",
+    attributionChanges: "При повторном использовании укажите источник и изменения",
     publicReference: "Общедоступный интернет-источник. Условия повторного использования не проверены.",
     author: "Автор неизвестен", photographer: "Фотограф неизвестен", artist: "Художник неизвестен",
     publicDomain: "Общественное достояние", node: "узел", way: "линия"
   },
   pl: {
     profilePhoto: "oficjalne zdjęcie profilowe", owner: "Właściciel",
+    ministryCrop: "Ministerstwo Transportu i Łączności · wykadrowane zdjęcie",
+    attributionChanges: "Przy ponownym użyciu należy podać źródło i wskazać zmiany",
     publicReference: "Publicznie dostępne źródło internetowe. Nie zweryfikowano warunków ponownego wykorzystania.",
     author: "Autor nieznany", photographer: "Fotograf nieznany", artist: "Artysta nieznany",
     publicDomain: "Domena publiczna", node: "węzeł", way: "linia"
   },
   pt: {
     profilePhoto: "fotografia oficial de perfil", owner: "Proprietário",
+    ministryCrop: "Ministério dos Transportes e das Comunicações · fotografia recortada",
+    attributionChanges: "Ao reutilizar, indique a fonte e as alterações",
     publicReference: "Fonte pública na Internet. As condições de reutilização não foram verificadas.",
     author: "Autor desconhecido", photographer: "Fotógrafo desconhecido", artist: "Artista desconhecido",
     publicDomain: "Domínio público", node: "nó", way: "via"
   }
-} satisfies Record<Lang, Record<"profilePhoto" | "owner" | "publicReference" | "author" | "photographer" | "artist" | "publicDomain" | "node" | "way", string>>;
+} satisfies Record<Lang, Record<"profilePhoto" | "ministryCrop" | "attributionChanges" | "owner" | "publicReference" | "author" | "photographer" | "artist" | "publicDomain" | "node" | "way", string>>;

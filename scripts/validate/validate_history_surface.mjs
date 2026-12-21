@@ -652,9 +652,18 @@ for (const story of stories) {
 const cityArchive = collectionFromPayload(readJson("/data/city-archive.json")) ?? [];
 const mayorTerms = cityArchive.filter((record) => record.kind === "mayor_term");
 for (const term of mayorTerms) {
+  const portrait = term.image && people.find((person) => person.image === term.image && person.roles.includes("mayor"));
   for (const prefix of localePrefixes) {
     const url = `${prefix}/mayors/${term.id}/`;
     const html = readBuilt(url);
+    if (portrait?.image_page_url && portrait.image_license_url) {
+      assertContains(url, html, [
+        `src="${term.image}"`,
+        "data-mayor-portrait-source",
+        `href="${portrait.image_page_url}"`,
+        `href="${portrait.image_license_url}"`
+      ]);
+    }
     assertContains(url, html, [
       `data-mayor-story="${term.id}"`,
       'class="mayor-story-prose"',

@@ -12,6 +12,11 @@ const landmarks = readJson("data/curated/plovdiv-landmarks.json");
 const notablePeople = readJson("data/curated/notable-people.json");
 const personRelationships = readJson("data/curated/person-relationships.json");
 const cityArchive = readJson("data/curated/city-archive.json");
+const mayorPortraits = new Map(
+  readJson("data/curated/mayor-image-credits.json")
+    .filter((credit) => credit.license_url)
+    .map((credit) => [credit.image, credit])
+);
 const historicalArchiveItems = normalizePublishedEditorialNotices(
   readJson("data/curated/historical-archive-items.json"),
   "archive"
@@ -912,6 +917,7 @@ const mayorPersonRecords = [...personGroups.values()]
     }
 
     const lifeYears = extractLifeYears(first.bio_bg, first.bio_en);
+    const portrait = mayorPortraits.get(first.image);
 
     return {
       id: personId,
@@ -930,10 +936,10 @@ const mayorPersonRecords = [...personGroups.values()]
       death_year: lifeYears.death_year,
       image: first.image ?? null,
       image_credit: first.image_credit ?? null,
-      image_page_url: null,
-      image_license: null,
-      image_license_url: null,
-      image_accessed_at: null,
+      image_page_url: portrait?.source_page ?? null,
+      image_license: portrait?.license ?? null,
+      image_license_url: portrait?.license_url ?? null,
+      image_accessed_at: portrait?.accessed_at ?? null,
       term_events: terms.map((term) => `event-${term.id.replace(/^archive-plovdiv-/, "")}`),
       event_ids: [],
       place_ids: [],

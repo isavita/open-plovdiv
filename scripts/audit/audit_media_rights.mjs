@@ -1,6 +1,8 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { parseHTML } from "linkedom";
 
 const root = process.cwd();
 const args = new Set(process.argv.slice(2));
@@ -148,9 +150,18 @@ function collectRecords() {
       source_type: "local_mayor_portrait",
       title: commonsFileTitle(credit.source_page),
       page_url: credit.source_page,
-      direct_url: null,
+      direct_url: credit.original_url ?? null,
       listed_license: credit.license,
       listed_credit: credit.artist,
+      ...(credit.original_url && {
+        license_url: credit.license_url,
+        accessed_at: credit.accessed_at,
+        crop: credit.crop,
+        article_sha256: credit.article_sha256,
+        original_sha256: credit.original_sha256,
+        portrait_sha256: credit.portrait_sha256,
+        caption: cityArchive.find((term) => term.kind === "mayor_term" && term.image === credit.image)?.image_credit
+      }),
       local_path: path.join(root, "apps/web/public", credit.image.replace(/^\//, ""))
     });
   }
@@ -233,16 +244,79 @@ function auditPairDuplicates(thenNowPairs) {
     }));
 }
 
-function auditRecord(record, page) {
+// The ministry permits changes with attribution and disclosure unless an item
+// says otherwise. Pin both the reviewed policy and each article's photo context.
+const ministryOrigin = "https://www.mtc.government.bg";
+const termsHash = "a20e3c521933d564912b22812763a89d5980fdbdd723f799739a25adc5fb0f1c";
+const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
+
+async function ministryResponse(url) {
+  const response = await fetch(url, {
+    headers: { "User-Agent": userAgent },
+    redirect: "error",
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!response.ok) throw new Error(`Ministry returned ${response.status}`);
+  return response;
+}
+
+async function checkMinistryPortrait(record, issues) {
+  const termsId = "block-plan-b-strategma-block-6";
+  if (record.listed_credit !== "Ministry of Transport and Communications" ||
+      record.caption !== `${record.listed_credit} · cropped photo` ||
+      record.listed_license !== "Reuse with attribution and notice of changes" ||
+      record.license_url !== `${record.page_url}#${termsId}` ||
+      !record.accessed_at || !record.crop) {
+    issues.push("ministry_credit_or_reuse_terms_incomplete");
+  }
+  if (fs.existsSync(record.local_path) && sha256(fs.readFileSync(record.local_path)) !== record.portrait_sha256) {
+    issues.push("ministry_portrait_changed");
+  }
+  try {
+    const page = await ministryResponse(record.page_url);
+    const { document } = parseHTML(await page.text());
+    const text = (element) => element?.textContent.trim().replace(/\s+/g, " ");
+    const footer = document.getElementById(termsId);
+    const permission = footer?.querySelector('a[href="#collapseMoreText"]');
+    const conditions = footer?.querySelector("#collapseMoreText");
+    if (sha256([text(permission), text(conditions)].join("\n")) !== termsHash) {
+      issues.push("ministry_reuse_policy_changed");
+    }
+    const article = document.querySelector("main article");
+    const link = [...(article?.querySelectorAll('a[href^="/sites/default/files/images/"]') ?? [])]
+      .find((a) => ministryOrigin + a.getAttribute("href") === record.direct_url);
+    const image = link?.querySelector("img");
+    if (!image || image.getAttribute("src") !== link.getAttribute("href")) {
+      issues.push("ministry_photo_missing_from_article");
+      return;
+    }
+    if (sha256([text(article), link.title, image.alt, image.title].join("\n")) !== record.article_sha256) {
+      issues.push("ministry_article_or_photo_caption_changed");
+    }
+    const original = await ministryResponse(record.direct_url);
+    if (sha256(new Uint8Array(await original.arrayBuffer())) !== record.original_sha256) {
+      issues.push("ministry_original_photo_changed");
+    }
+  } catch (error) {
+    console.warn(`${record.scope}: ${error.message}`);
+    issues.push("ministry_source_unavailable");
+  }
+}
+
+async function auditRecord(record, page) {
   const issues = [];
   const localFilePresent = !record.local_path || fs.existsSync(record.local_path);
   if (!localFilePresent) issues.push("local_file_missing");
 
   if (!record.title) {
-    issues.push("rights_source_is_not_a_commons_file");
+    if (record.source_type === "local_mayor_portrait" && record.page_url?.startsWith(`${ministryOrigin}/bg/category/`)) {
+      await checkMinistryPortrait(record, issues);
+    } else {
+      issues.push("rights_source_is_not_a_commons_file");
+    }
     return {
       ...record,
-      status: "requires_manual_rights_confirmation",
+      status: issues.length ? "requires_manual_rights_confirmation" : "verified",
       local_file_present: localFilePresent,
       commons: null,
       issues
@@ -294,7 +368,7 @@ const { records, thenNowPairs, mayorImagesWithoutCredit } = collectRecords();
 const commonsTitles = [...new Set(records.map((record) => record.title).filter(Boolean))];
 const pagesByTitle = await queryCommonsFiles(commonsTitles);
 const pairDuplicateIssues = auditPairDuplicates(thenNowPairs);
-const auditedRecords = records.map((record) => auditRecord(record, record.title ? pagesByTitle.get(record.title) : null));
+const auditedRecords = await Promise.all(records.map((record) => auditRecord(record, pagesByTitle.get(record.title))));
 const issues = [
   ...pairDuplicateIssues,
   ...mayorImagesWithoutCredit.map((image) => ({
@@ -319,7 +393,7 @@ const summary = {
 const report = {
   generated_at: new Date().toISOString(),
   policy:
-    "Checks Wikimedia Commons files, primary licence labels, direct image URLs, food covers and local mayor portraits. Non-Commons sources require manual confirmation.",
+    "Checks Wikimedia Commons metadata, local files and reviewed ministry portraits against the published terms, article and original photo. Other sources require manual confirmation.",
   summary,
   issues,
   records: auditedRecords

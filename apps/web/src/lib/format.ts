@@ -281,6 +281,8 @@ export function districtLabel(value: string | null, lang: Lang = "bg"): string {
 export function mediaAttribution(value: string, lang: Lang): string {
   const labels = sourceTerms[lang];
   if (value === sourceTerms.en.publicReference) return labels.publicReference;
+  if (value === sourceTerms.en.ministryCrop) return labels.ministryCrop;
+  if (value === sourceTerms.en.attributionChanges) return labels.attributionChanges;
   return value
     .replace(/^Община Пловдив(?= · )/, () => sourceTitle("Municipality of Plovdiv", lang))
     .replace(/official profile photo/gi, labels.profilePhoto)

@@ -1,0 +1,35 @@
+---
+import { ui, type Lang } from "@i18n/ui";
+import { historyKnowledgePeople } from "@lib/data";
+import { mediaAttribution } from "@lib/format";
+
+type Props = { image: string; lang: Lang; detail?: boolean; subject?: string };
+const { image, lang, detail, subject } = Astro.props;
+const portrait = historyKnowledgePeople.find((person) => person.image === image && person.roles.includes("mayor"));
+const credit = portrait?.image_credit && mediaAttribution(portrait.image_credit, lang);
+---
+
+{credit && portrait?.image_page_url ? (
+  <span data-mayor-portrait-source class:list={{ compact: !detail }}>
+    {subject ?? ui[lang].mayors.imageCredit}: <a href={portrait.image_page_url} target="_blank" rel="noreferrer">{credit}</a>
+    {detail && portrait.image_license && portrait.image_license_url && (
+      <a class="terms" href={portrait.image_license_url} target="_blank" rel="noreferrer">
+        {mediaAttribution(portrait.image_license, lang)}
+      </a>
+    )}
+  </span>
+) : detail && credit && <Fragment>{ui[lang].mayors.imageCredit}: {credit}</Fragment>}
+
+<style>
+  .compact {
+    display: block;
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+  .terms {
+    display: block;
+    margin-top: 0.45em;
+  }
+</style>

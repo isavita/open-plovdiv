@@ -2,6 +2,7 @@
 import { localizeChineseUi } from "@i18n/zhUiTranslations";
 import { withZhLocale } from "@i18n/zhUiTranslations";
 import LinkIcon from "@components/LinkIcon.astro";
+import MayorPortraitCredit from "@components/MayorPortraitCredit.astro";
 import { ptText } from "@i18n/ptUiTranslations";
 import { zhText, withChineseUi } from "@i18n/zhUiTranslations";
 import Layout from "@layouts/Layout.astro";
@@ -917,6 +918,7 @@ const sectionNavLabel = localizeChineseUi(lang, (lang === "bg" ? "Раздели
                             {t.mayors.openSource}: {sourceTitle(term.source_document.title, lang)}
                           </a>
                         </div>
+                        {term.image && <MayorPortraitCredit image={term.image} lang={lang} />}
                       </article>
                     );
                   })}

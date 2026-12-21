@@ -1,6 +1,7 @@
 ---
 import { withZhLocale } from "@i18n/zhUiTranslations";
 import LinkIcon from "@components/LinkIcon.astro";
+import MayorPortraitCredit from "@components/MayorPortraitCredit.astro";
 import { mediaAttribution } from "@lib/format";
 import SectionNav from "@components/SectionNav.astro";
 import Layout from "@layouts/Layout.astro";
@@ -934,8 +935,8 @@ const mayorGroups = [
             <img
               src={currentMayor.image}
               alt={field(currentMayor, "actor", lang)}
-              width="233"
-              height="300"
+              width="88"
+              height="88"
               loading="eager"
             />
           )}
@@ -948,6 +949,7 @@ const mayorGroups = [
               aria-label={`${l.detail}: ${field(currentMayor, "actor", lang)}`}
             >{l.detail} <LinkIcon direction="right" /></a>
           </div>
+          {currentMayor.image && <MayorPortraitCredit image={currentMayor.image} lang={lang} />}
         </aside>
       )}
     </div>

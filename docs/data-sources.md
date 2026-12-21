@@ -80,6 +80,14 @@ The same list is shown to visitors at `/data-sources` (and `/en/data-sources`).
 - **No per-project completion list.** The municipality does not publish a single, citable "completed in 2025" status per project. Statuses here reflect what is sourced and each project page shows a source-backed timeline where available: started/continuing, new for 2026, or postponed (frozen with BGN 0 for 2025–2026).
 - **Locations are approximate**, placed by street/district and marked as such on each project.
 
+### Kostadin Dimitrov’s portrait
+
+The [Ministry of Transport and Communications](https://www.mtc.government.bg/bg/category/1/vicepremiert-karadzhov-napredkt-po-izgrazhdaneto-na-zhp-vzel-plovdiv-e-85-proektt-sche-bde-gotov-2026-g) published the [original group photo](https://www.mtc.government.bg/sites/default/files/images/2025-11/11-11-25-G.Karadjov-inspekcia-jp-vazel-Plovdiv-1.JPG) on 11 November 2025 during the Plovdiv railway inspection. Dimitrov is second from the left, in a navy coat and white helmet. [A captioned photograph from the same visit](https://www.24plovdiv.bg/novini/article/21691820) helped identify him.
+
+The [ministry’s reuse terms](https://www.mtc.government.bg/bg/category/1/vicepremiert-karadzhov-napredkt-po-izgrazhdaneto-na-zhp-vzel-plovdiv-e-85-proektt-sche-bde-gotov-2026-g#block-plan-b-strategma-block-6) permit reproduction, modification and distribution, including commercial use, unless a specific item states otherwise. They require attribution and disclosure of changes. No separate restriction or individual photographer was specified for this image when checked on 21 December 2026. The site credits the ministry and identifies the crop.
+
+The crop uses `jpegtran -copy none -crop 256x320+736+224` on the original JPEG. The credit record in `data/curated/mayor-image-credits.json` identifies the original, crop and reviewed article. Review the article, gallery and footer again if the media audit reports a change.
+
 ### Bulgarian place-name references
 
 The following Bulgarian labels supplement the Wikidata records, whose Bulgarian labels were unavailable when checked on 8 November 2026. The Wikidata coordinates and existing image sources remain unchanged.
