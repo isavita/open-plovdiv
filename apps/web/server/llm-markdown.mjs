@@ -80,9 +80,9 @@ export function htmlToMarkdown(html, fallbackCanonical) {
     .forEach((node) => node.remove());
   // Empty-alt images are decorative, but retain nearby visible attribution.
   main.querySelectorAll('img[alt=""]').forEach((node) => node.remove());
-  // Replace the credit toggle's standalone "i" with a space so the date and
-  // photographer remain readable immediately after the image.
-  main.querySelectorAll("details.cover-credit:not(.has-label) > summary")
+  // Omit the toggle icon and the home banner's abbreviated byline.
+  // The expanded credit already includes the photographer's full name.
+  main.querySelectorAll("details.cover-credit:not(.has-label) > summary, .visitor-hero .cover-credit > summary")
     .forEach((node) => node.replaceWith(document.createTextNode(" ")));
   for (const node of main.querySelectorAll("a[href], img[src]")) {
     const attribute = node.localName === "a" ? "href" : "src";

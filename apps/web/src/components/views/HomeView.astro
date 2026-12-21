@@ -4,6 +4,7 @@ import { mediaAttribution } from "@lib/format";
 import { ptText } from "@i18n/ptUiTranslations";
 import { zhText } from "@i18n/zhUiTranslations";
 import GuideImage from "@components/GuideImage.astro";
+import TheatrePanorama from "@components/TheatrePanorama.astro";
 import DayTripImage from "@components/DayTripImage.astro";
 import { dayTripText } from "@i18n/dayTrips";
 import { dayTrips } from "@lib/dayTrips";
@@ -203,30 +204,6 @@ const path = (url: string) => localizePath(url, lang);
 <Layout lang={lang} loadJapaneseWebfont={false} path="/" title={homePageTitles[lang]} description={guide.intro} image={placeImageUrl(hero.url, 1600)} imageAlt={labels.theatreTitle}>
   <div class="visitor-home">
     <section class="visitor-hero" aria-labelledby="welcome-title">
-      <picture>
-        <source data-night media="(prefers-color-scheme: dark) and (max-width: 760px)" type="image/avif" srcset="/images/plovdiv/night-mobile.avif" />
-        <source data-night media="(prefers-color-scheme: dark) and (max-width: 760px)" srcset="/images/plovdiv/night-1080.webp" />
-        <source data-night id="night-panorama" media="(prefers-color-scheme: dark)" srcset="/images/plovdiv/night-1080.webp 1080w, /images/plovdiv/night-1520.webp 1520w, /images/plovdiv/night-2040.webp 2040w" sizes="(max-width: 760px) 760px, 100vw" />
-        <source media="(max-width: 760px)" type="image/avif" srcset="/images/plovdiv/panorama-mobile.avif" />
-        <source media="(max-width: 760px)" srcset="/images/plovdiv/panorama-1080.webp" />
-        <img class="visitor-panorama" src="/images/plovdiv/panorama-1520.webp" srcset="/images/plovdiv/panorama-1080.webp 1080w, /images/plovdiv/panorama-1520.webp 1520w, /images/plovdiv/panorama-2040.webp 2040w" alt="" sizes="(max-width: 760px) 760px, 100vw" width="2040" height="770" decoding="async" fetchpriority="high" />
-      </picture>
-      <script is:inline>
-        // Honour a manual theme even when the OS has a different preference.
-        (() => {
-          const sources = document.querySelectorAll("source[data-night]");
-          const update = () => {
-            const theme = document.documentElement.dataset.theme;
-            const dark = theme ? (theme === "dark" ? "all" : "not all") : "(prefers-color-scheme: dark)";
-            for (const source of sources) {
-              const mobile = source.id !== "night-panorama";
-              source.media = dark === "not all" || !mobile ? dark : dark + " and (max-width: 760px)";
-            }
-          };
-          update();
-          new MutationObserver(update).observe(document.documentElement, { attributeFilter: ["data-theme"] });
-        })();
-      </script>
       <div class="container">
         <div class="visitor-hero-copy">
           <p class="guide-kicker"><GuideIcon name="pin" />{v.country} <span>·</span> {v.guide}</p>
@@ -238,6 +215,7 @@ const path = (url: string) => localizePath(url, lang);
           </div>
         </div>
       </div>
+      <TheatrePanorama lang={lang} />
     </section>
 
     <section class="section visitor-discover" id="discover" aria-labelledby="discover-title">

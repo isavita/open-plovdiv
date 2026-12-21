@@ -268,10 +268,10 @@ body:has(.saved-guide[open]) { overflow: hidden; }
 .guide-chips [aria-pressed="true"], .guide-chips [aria-current="true"] { color: var(--brand-ink); background: var(--brand); border-color: var(--brand); }
 
 /* Paper sky with a readable space for longer translated introductions. */
-:root { --sky: #fff0d2; --sky-blend: #fff0d258; --sky-ink: #103938; --sky-shade: 1; }
-:root[data-theme="dark"] { --sky: #062532; --sky-blend: #09283320; --sky-ink: #fff7df; --sky-shade: .78; }
+:root { --sky: #fff0d2; --sky-ink: #103938; --sky-shade: 1; }
+:root[data-theme="dark"] { --sky: #062532; --sky-ink: #fff7df; --sky-shade: .78; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --sky: #062532; --sky-blend: #09283320; --sky-ink: #fff7df; --sky-shade: .78; }
+  :root:not([data-theme="light"]) { --sky: #062532; --sky-ink: #fff7df; --sky-shade: .78; }
 }
 .visitor-home [id] { scroll-margin-top: 100px; }
 .visitor-home .section { padding-block: clamp(38px, 4.25vw, 68px); }
@@ -285,8 +285,9 @@ body:has(.saved-guide[open]) { overflow: hidden; }
 .visitor-hero {
   display: flex;
   align-items: center;
-  min-height: clamp(445px, 37.7vw, 648px);
-  padding-block: 40px clamp(70px, 8vw, 140px);
+  min-height: clamp(445px, 38vw, 825px);
+  padding-block: clamp(40px, 4vw, 80px);
+  background-color: color-mix(in srgb, var(--sky) 83%, var(--surface));
 }
 .visitor-panorama, .visitor-food img {
   position: absolute;
@@ -298,18 +299,37 @@ body:has(.saved-guide[open]) { overflow: hidden; }
   max-width: none;
   object-fit: cover;
   object-position: right center;
-
 }
 .visitor-hero::before, .visitor-food::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(92deg, var(--sky-blend) 28%, transparent 55%);
 }
-.visitor-hero-copy { width: min(44%, 530px); }
-.visitor-hero picture { position: absolute; inset: 0; z-index: -2; }
-.visitor-hero::before { mask-image: linear-gradient(black 68%, transparent 98%); }
+.visitor-hero::before { z-index: -3; background-image: var(--paper-texture); opacity: .32; }
+.visitor-hero-copy { width: min(43%, 530px); }
+/* Keep the boulevard and the two sides of the theatre together. */
+.visitor-hero picture {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -2;
+  width: min(66%, 50% + 260px, 1536px);
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 12%);
+}
+.visitor-panorama {
+  /* Bleed the unpainted paper edge outside the banner. */
+  width: 101.5%;
+  height: 101.5%;
+  right: -1.5%;
+  object-position: 53% 57%;
+  mask-image: radial-gradient(ellipse 29% 88% at 0 38%, transparent 42%, #0001 55%, #000d 84%, black 97%);
+}
+.visitor-hero .cover-credit.has-label:not([open]) summary {
+  font-size: .75rem; min-height: 26px; padding: 4px 9px; border-radius: 6px;
+  background: #0d242ccb;
+}
+.visitor-hero .cover-credit[open] { max-width: min(360px, 100% - 24px); line-height: 1.35; padding: 12px; }
 .guide-kicker {
   display: flex; align-items: center; gap: 9px;
   margin: 0;
@@ -323,10 +343,11 @@ body:has(.saved-guide[open]) { overflow: hidden; }
   margin: 12px 0 18px -.038em;
   max-width: none;
   color: inherit;
-  font: 620 clamp(5.5rem, 8.2vw, 8.6rem)/.98 var(--font-serif);
+  font: 620 min(8.2vw, 7.5rem)/.98 var(--font-serif);
   letter-spacing: -.059em;
+  white-space: nowrap;
 }
-:is(:lang(ja), :lang(zh)) .visitor-hero h1 { font-size: clamp(3rem, 6.5vw, 6rem); margin-block: 24px; }
+:is(:lang(ja), :lang(zh)) .visitor-hero h1 { font-size: min(6.5vw, 5.625rem); margin-block: 24px; }
 .visitor-intro {
   max-width: 40ch;
   margin: 0 0 26px;
@@ -419,15 +440,10 @@ body:has(.saved-guide[open]) { overflow: hidden; }
 .visitor-photo-credits ul { padding-left: 18px; }
 .visitor-photo-credits li { margin-block: 12px; }
 
-@media (min-width: 1720px) {
-  .visitor-hero { min-height: min(37.6vw, 815px); }
-  .visitor-panorama { object-position: right 18%; }
-}
 @media (max-width: 1160px) and (min-width: 761px) {
-  .visitor-hero { min-height: clamp(386px, 42vw, 455px); padding-block: 40px 64px; }
-  .visitor-hero-copy { width: 48%; }
-  .visitor-panorama { object-position: 76% 50%; }
-  .visitor-hero::before { background: linear-gradient(90deg, var(--sky) 4%, color-mix(in srgb, var(--sky) 85%, transparent) 36%, transparent 65%); }
+  .visitor-hero { min-height: clamp(386px, 42vw, 455px); padding-block: 36px; }
+  .visitor-hero-copy { width: 42%; }
+  .visitor-panorama { mask-image: radial-gradient(ellipse 30% 102% at 0 45%, transparent 50%, #0002 61%, black 95%); }
   .visitor-hero h1 { font-size: 8.65vw; }
   .visitor-intro { font-size: 1.1rem; max-width: 36ch; margin-bottom: 18px; }
   .visitor-hero .guide-action { font-size: .96rem; padding: 10px 13px; gap: 8px; }
@@ -443,19 +459,17 @@ body:has(.saved-guide[open]) { overflow: hidden; }
 @media (max-width: 760px) {
   .mobile-dock { transition: transform 120ms ease; background: color-mix(in srgb, var(--surface) 96%, transparent); }
   .visitor-hero {
-    --scene: clamp(212px, 56vw, 314px);
+    --scene: min(66.67vw, 414px);
     min-height: 0;
-    padding-block: 28px calc(var(--scene) - 7px);
+    padding-block: 28px calc(var(--scene) + 8px);
   }
+  .visitor-hero picture { inset: auto 0 0; width: 100%; height: var(--scene); mask-image: none; }
   .visitor-panorama {
-    height: var(--scene);
-    object-position: 90% 100%;
-    mask-image: linear-gradient(to bottom, transparent, #000 14%);
+    mask-image: linear-gradient(to bottom, transparent, black 17%);
   }
-  .visitor-hero::before { display: none; }
   .visitor-hero-copy { width: 100%; }
   .guide-kicker { font-size: .74rem; letter-spacing: .12em; gap: 7px; }
-  .visitor-hero h1 { font-size: clamp(3.3rem, 18.5vw, 6rem); margin: 9px 0 17px -.025em; }
+  .visitor-hero h1 { font-size: min(18.5vw, 6rem); margin: 9px 0 17px -.025em; }
   :is(:lang(ja), :lang(zh)) .visitor-hero h1 { font-size: 12.5vw; margin-block: 16px; }
   .visitor-intro { font-size: clamp(1.04rem, 3.4vw, 1.16rem); line-height: 1.4; margin-bottom: 18px; max-width: 51ch; }
   .guide-actions { gap: 9px; }

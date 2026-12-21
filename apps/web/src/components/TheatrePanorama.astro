@@ -1,0 +1,61 @@
+---
+import CoverCredit from "@components/CoverCredit.astro";
+import type { Lang } from "@i18n/ui";
+
+const { lang } = Astro.props as { lang: Lang };
+
+// Both paintings use the same viewpoint and the same licence as the photograph.
+const photo = {
+  title: "Roman Theatre Plovdiv.jpg",
+  page_url: "https://commons.wikimedia.org/wiki/File:Roman_Theatre_Plovdiv.jpg",
+  credit: "© Plamen Agov • studiolemontree.com",
+  taken_year: 2010,
+  license: "CC BY-SA 3.0",
+  license_url: "https://creativecommons.org/licenses/by-sa/3.0/"
+};
+const edits = {
+  bg: "Дневната и вечерната илюстрация са по тази снимка и се разпространяват под същия лиценз.",
+  en: "The day and evening paintings are based on this photograph and share its licence.",
+  de: "Beide Gemälde zeigen das Fotomotiv bei Tag und am Abend und stehen unter derselben Lizenz wie das Foto.",
+  fr: "Les peintures de jour et du soir sont adaptées de cette photo et diffusées sous la même licence.",
+  it: "Le illustrazioni diurne e serali sono tratte da questa foto e distribuite con la stessa licenza.",
+  tr: "Gündüz ve akşam resimleri bu fotoğraftan uyarlanmıştır ve aynı lisansla paylaşılmaktadır.",
+  es: "Las pinturas de día y al atardecer se basan en esta fotografía y se publican con la misma licencia.",
+  el: "Οι δύο ζωγραφικές απεικονίσεις, ημέρα και βράδυ, βασίζονται σε αυτή τη φωτογραφία και διατίθενται με την ίδια άδεια.",
+  ja: "昼と夕方の絵はこの写真をもとに制作し、同じライセンスで公開しています。",
+  zh: "日景和夜景插画均根据这张照片绘制，采用与原照相同的许可协议。",
+  tl: "Ang mga larawang ipininta para sa araw at gabi ay batay sa litratong ito at saklaw ng parehong lisensiya.",
+  uk: "Денну й вечірню ілюстрації створено за цією світлиною та опубліковано за тією самою ліцензією.",
+  ru: "Дневная и вечерняя иллюстрации созданы по этой фотографии и распространяются на условиях той же лицензии.",
+  pl: "Obrazy przedstawiające dzień i wieczór powstały na podstawie tego zdjęcia i są dostępne na tej samej licencji.",
+  pt: "As pinturas de dia e ao anoitecer baseiam-se nesta fotografia e são partilhadas sob a mesma licença."
+} satisfies Record<Lang, string>;
+
+const sizes = "(max-width: 760px) 100vw, (max-width: 980px) 650px, min(67vw, 51vw + 260px, 1536px)";
+function sources(theme: "day" | "night", format: "avif" | "webp") {
+  const widths = format === "avif" ? [768, 1152, 1536] : [768, 1536];
+  return widths.map(width => `/images/home/theatre-${theme}-${width}.${format} ${width}w`).join(", ");
+}
+---
+
+<picture>
+  <source data-night media="(prefers-color-scheme: dark)" type="image/avif" srcset={sources("night", "avif")} sizes={sizes} />
+  <source data-night media="(prefers-color-scheme: dark)" type="image/webp" srcset={sources("night", "webp")} sizes={sizes} />
+  <source type="image/avif" srcset={sources("day", "avif")} sizes={sizes} />
+  <img class="visitor-panorama" src="/images/home/theatre-day-1536.webp" srcset={sources("day", "webp")}
+    sizes={sizes} alt="" width="1536" height="1024" decoding="async" fetchpriority="high" />
+</picture>
+<script is:inline>
+  // A saved theme or manual switch overrides the system colour scheme.
+  (() => {
+    const sources = document.querySelectorAll(".visitor-hero source[data-night]");
+    const update = () => {
+      const theme = document.documentElement.dataset.theme;
+      const media = theme ? (theme === "dark" ? "all" : "not all") : "(prefers-color-scheme: dark)";
+      for (const source of sources) source.media = media;
+    };
+    update();
+    new MutationObserver(update).observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  })();
+</script>
+<CoverCredit lang={lang} photo={photo} label="© Plamen Agov • studiolemontree" edit={edits[lang]} />
