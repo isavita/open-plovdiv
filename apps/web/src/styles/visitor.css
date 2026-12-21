@@ -359,18 +359,6 @@ body:has(.saved-guide[open]) { overflow: hidden; }
   letter-spacing: -.059em;
   white-space: nowrap;
 }
-.visitor-hero-doodle { display: none; }
-@media (min-width: 1200px) {
-  .visitor-hero-doodle {
-    display: block;
-    width: 224px;
-    height: auto;
-    margin-top: 28px;
-    color: var(--sky-ink);
-    opacity: .87;
-    transform: rotate(-1.25deg);
-  }
-}
 /* Leave room for the long descender of д in the display face. */
 .visitor-hero h1:is(:lang(bg), :lang(ru), :lang(uk)) { margin-bottom: max(18px, .25em); }
 :is(:lang(ja), :lang(zh)) .visitor-hero h1 { font-size: min(6.5vw, 5.625rem); margin-block: 24px; }
@@ -650,7 +638,7 @@ body:has(.saved-guide[open]) { overflow: hidden; }
   .visitor-discover .visitor-section-heading > a { max-width: 35%; }
 }
 @media print {
-  .save-button, .guide-chips, .visitor-hero-doodle { display: none !important; }
+  .save-button, .guide-chips { display: none !important; }
   .visitor-home .guide-card .guide-cover, .visitor-food { box-shadow: none; }
   .visitor-section-heading h2::after, .visitor-signoff > p::before { display: none; }
   .visitor-home .section { padding-block: 24px; }
@@ -661,7 +649,6 @@ body:has(.saved-guide[open]) { overflow: hidden; }
 }
 
 @media (forced-colors: active) {
-  .visitor-hero-doodle,
   .visitor-section-heading h2::after,
   .visitor-history::before,
   .visitor-signoff > p::before { display: none; }

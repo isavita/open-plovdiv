@@ -5,7 +5,6 @@ import { ptText } from "@i18n/ptUiTranslations";
 import { zhText } from "@i18n/zhUiTranslations";
 import GuideImage from "@components/GuideImage.astro";
 import TheatrePanorama from "@components/TheatrePanorama.astro";
-import PlovdivDoodle from "@components/PlovdivDoodle.astro";
 import DayTripImage from "@components/DayTripImage.astro";
 import { dayTripText } from "@i18n/dayTrips";
 import { dayTrips } from "@lib/dayTrips";
@@ -214,7 +213,6 @@ const path = (url: string) => localizePath(url, lang);
             <a class="guide-action" href={path("/routes/first-day-plovdiv")}><GuideIcon name="route" />{v.firstDay}</a>
             <a class="guide-action outline" href={path("/places#places-map-section")}><GuideIcon name="map" />{v.map}</a>
           </div>
-          <PlovdivDoodle class="visitor-hero-doodle" />
         </div>
       </div>
       <TheatrePanorama lang={lang} />

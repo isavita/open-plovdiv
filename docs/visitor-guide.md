@@ -46,7 +46,7 @@ The Bulgarian and English source text and the translation files under `data/tran
 
 - [Map provenance and regeneration](../apps/web/public/maps/README.md) covers the OpenStreetMap layers. Check the Old Town lanes, the miniature railway and the historical overlay after rebuilding them.
 - See [photograph credits](../apps/web/public/images/plovdiv/README.md) and [portrait credits](../apps/web/public/images/people/README.md) for the local derivatives. Keep the original source, creator and licence visible. [localPhotos.json](../apps/web/src/lib/localPhotos.json) maps the decoded Commons filenames to local file stems. [featuredPortraits.ts](../apps/web/src/lib/featuredPortraits.ts) also checks the person ID against the original URL.
-- [Guide artwork](visitor-artwork.md) lists the responsive illustrations and generation prompts. After editing the [header emblem](../apps/web/src/components/plovdiv-symbol.svg), run `npm run brand:icons` to rebuild the [transparent SVG](../apps/web/public/brand/open-plovdiv-mark.svg), [512 × 512 PNG](../apps/web/public/brand/open-plovdiv-mark.png) and browser icons. The [larger house sketch](../apps/web/src/components/PlovdivDoodle.astro) lives below the homepage buttons.
+- [Guide artwork](visitor-artwork.md) lists the responsive illustrations and generation prompts. After editing the [header emblem](../apps/web/src/components/plovdiv-symbol.svg), run `npm run brand:icons` to rebuild the [transparent SVG](../apps/web/public/brand/open-plovdiv-mark.svg), [512 × 512 PNG](../apps/web/public/brand/open-plovdiv-mark.png) and browser icons.
 
 ## Before publishing
 
