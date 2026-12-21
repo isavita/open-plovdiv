@@ -7,28 +7,27 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const publicDir = path.join(root, "apps/web/public");
 const symbol = await readFile(path.join(root, "apps/web/src/components/plovdiv-symbol.svg"), "utf8");
 
-// Share the header's original drawing. Keep the maskable version inside
-// the safe circle so launchers can crop to a round or square icon.
-function icon(maskable) {
-  const inset = maskable ? 11 : 5;
-  const size = 64 - 2 * inset;
-  const drawing = symbol.trim().replace("<svg ", `<svg x="${inset}" y="${inset}" width="${size}" height="${size}" `)
-    .replaceAll("currentColor", "#fffdf7");
-  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Open Plovdiv">
-  <rect width="64" height="64" rx="${maskable ? 0 : 14}" fill="#103938"/>
-  ${drawing}
-</svg>\n`);
-}
-const markSvg = icon(false);
-const maskableSvg = icon(true);
+// The transparent master already includes its clear space. Only the browser
+// tab and the inline site mark adapt the ink to a dark background.
+const markSvg = symbol.replaceAll("currentColor", "#103938");
+const faviconSvg = markSvg.replace("</svg>", `  <style>@media (prefers-color-scheme: dark) { svg { fill: #fffdf8 } }</style>
+</svg>`);
+
+// Keep the art inside the safe circle on launchers that crop the tile.
+const tile = symbol.trim().replace("<svg ", '<svg x="14" y="14" width="100" height="100" ')
+  .replaceAll("currentColor", "#fffdf8");
+const maskableSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" fill="#103938"/>
+  ${tile}
+</svg>\n`;
 await mkdir(path.join(publicDir, "brand"), { recursive: true });
 await writeFile(path.join(publicDir, "brand/open-plovdiv-mark.svg"), markSvg);
 await writeFile(path.join(publicDir, "brand/open-plovdiv-maskable.svg"), maskableSvg);
-await writeFile(path.join(publicDir, "favicon.svg"), markSvg);
+await writeFile(path.join(publicDir, "favicon.svg"), faviconSvg);
 await writeFile(path.join(publicDir, "safari-pinned-tab.svg"), symbol.replace(/fill="#[\da-fA-F]+"/g, 'fill="currentColor"'));
 
 async function renderPng(source, size, filename) {
-  const output = await sharp(source, { density: 1024 })
+  const output = await sharp(Buffer.from(source), { density: 288 })
     .resize(size, size, { fit: "fill" })
     .png({ compressionLevel: 9, palette: false })
     .toBuffer();
@@ -44,7 +43,8 @@ for (const size of faviconSizes) {
 
 await renderPng(maskableSvg, 180, "apple-touch-icon.png");
 await renderPng(markSvg, 192, "android-chrome-192x192.png");
-await renderPng(markSvg, 512, "android-chrome-512x512.png");
+const largeIcon = await renderPng(markSvg, 512, "brand/open-plovdiv-mark.png");
+await writeFile(path.join(publicDir, "android-chrome-512x512.png"), largeIcon);
 await renderPng(maskableSvg, 192, "android-chrome-maskable-192x192.png");
 await renderPng(maskableSvg, 512, "android-chrome-maskable-512x512.png");
 await renderPng(maskableSvg, 150, "mstile-150x150.png");

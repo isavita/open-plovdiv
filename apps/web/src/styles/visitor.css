@@ -366,11 +366,13 @@ body:has(.saved-guide[open]) { overflow: hidden; }
     width: 224px;
     height: auto;
     margin-top: 28px;
-    color: var(--brand);
-    opacity: .68;
+    color: var(--sky-ink);
+    opacity: .87;
     transform: rotate(-1.25deg);
   }
 }
+/* Leave room for the long descender of д in the display face. */
+.visitor-hero h1:is(:lang(bg), :lang(ru), :lang(uk)) { margin-bottom: max(18px, .25em); }
 :is(:lang(ja), :lang(zh)) .visitor-hero h1 { font-size: min(6.5vw, 5.625rem); margin-block: 24px; }
 .visitor-intro {
   max-width: 40ch;

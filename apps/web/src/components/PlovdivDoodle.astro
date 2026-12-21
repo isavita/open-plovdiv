@@ -3,35 +3,43 @@ type Props = { class?: string };
 const { class: className = "" } = Astro.props;
 ---
 
-<!-- A small, imperfect travel-sketch of a Revival house, Plovdiv's hills and
-     the sun from the site mark. Decorative only: it adds no readable copy. -->
+<!-- A projecting corner bay like the one at Balabanov House. -->
 <svg
   class={className}
   viewBox="0 0 250 94"
   fill="none"
+  stroke-linecap="round"
+  stroke-linejoin="round"
   aria-hidden="true"
   focusable="false"
   xmlns="http://www.w3.org/2000/svg"
 >
-  <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M8 78c22-20 42-19 62-4 19 14 37 9 54-4 20-16 39-15 57-1 17 12 35 9 61-8" opacity=".42" />
-    <path d="M13 86c30-12 52-4 76 2 26 7 46-5 67-10 24-6 45-1 80-12" stroke="#b56f12" opacity=".58" />
+  <g stroke="currentColor" stroke-width="2">
+    <path d="M7 77C29 58 48 58 71 68M125 67C154 45 169 52 190 65Q210 78 242 59" opacity=".55"/>
+    <path d="M12 85Q41 73 79 85C129 99 141 69 182 69Q215 69 236 63" stroke="#D79A36"/>
   </g>
 
-  <g transform="translate(64 18)" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M8 50V25h50v25" fill="#d79a36" fill-opacity=".14" stroke="#8e3043" stroke-width="2" />
-    <path d="m3 26 27-21 29 21" stroke="#8e3043" stroke-width="2.2" />
-    <path d="M14 25V12h36v13" fill="#4b98b5" fill-opacity=".13" stroke="#173f62" stroke-width="1.8" />
-    <path d="M9 12 31 0l23 12" stroke="#173f62" stroke-width="2" />
-    <path d="M18 42V31a5 5 0 0 1 10 0v11M38 42V31a5 5 0 0 1 10 0v11" stroke="#173f62" stroke-width="1.7" />
-    <path d="M28 50V37a4 4 0 0 1 8 0v13" fill="#8e3043" fill-opacity=".16" stroke="#8e3043" stroke-width="1.7" />
-    <path d="M5 51c17-2 36-2 56 0" stroke="#8e3043" stroke-width="2.2" />
+  <g stroke="currentColor" stroke-width="1.9">
+    <path d="M70 45L102 42L125 47L124 68L101 73L71 68Z" fill="#D79A36" fill-opacity=".36"/>
+    <path d="M101 47L125 47L124 68L101 73Z" fill="#EF652E" fill-opacity=".46"/>
+    <path d="M78 50L78 69M95 48L96 72M101 49V72M119 52V68" stroke-width="1.5"/>
+    <path d="M83 69L82.6 59Q87 54 91 59L91.5 70" fill="currentColor"/>
+    <path d="M108 60L114 59L114 66L108 67Z" fill="currentColor" stroke-width="1"/>
+    <path d="M61 29L100 20L132 30L132 51L101 47L62 50Z" fill="#D79A36"/>
+    <path d="M100 20L132 30V51L101 47Z" fill="#EF652E"/>
+    <path d="M62 50Q85 49 101 47L132 51M62 50Q69 53 71 60M74 49L78 56M91 48L95 56M107 48L101 58M124 50L119 57M131 51Q126 53 124 60" stroke-width="2.4"/>
+    <path d="M69 35L74 34.5L74 45L69 45.6ZM80 33L85 32L85.4 44L80.3 44.5ZM91 31L96 30L96.1 43L91.5 43.5ZM106 30L112 31L111.6 43.9L106 43ZM119 33L125 35L124.4 46L119 45Z" fill="currentColor" stroke-width="1.3"/>
+    <path d="M69.5 39L73.6 38.8M80.4 37L84.7 36.5M91.6 35.3L95.3 35M106.5 35L111 36M119.4 37L124.3 38.5" stroke="#D79A36" stroke-width="1.2"/>
+    <path d="M67 32Q71 28 76 31M78 30Q82 26 87 29M89 28Q93 23 98 27M104 27Q109 23 114 28M117 30Q122 26 127 32" stroke="#fff7df" stroke-width="1.5"/>
+    <path d="M75 20L74 8L80 7.5L81 17Z" fill="#D79A36"/>
+    <path d="M57 29Q76 19 88 12L103 10Q119 21 137 30Q124 29 101 21Q80 26 57 29Z" fill="#EF652E"/>
+    <path d="M57 29Q82 27 101 21Q120 28 137 30" stroke-width="2.8"/>
+    <path d="M64 69Q86 69 101 73Q115 69 134 67"/>
   </g>
 
-  <g transform="translate(190 3)" stroke="#b56f12" stroke-width="2" stroke-linecap="round">
-    <circle cx="18" cy="18" r="10" fill="#ef652e" stroke="none" opacity=".92" />
-    <path d="M18 1v5M18 30v5M1 18h5M30 18h5M6 6l4 4M26 26l4 4M30 6l-4 4M10 26l-4 4" />
+  <path d="M87 71C80 80 103 79 100 90" stroke="currentColor" stroke-width="2" stroke-dasharray="2 5"/>
+  <g transform="translate(190 3)" stroke="#D79A36" stroke-width="2">
+    <circle cx="18" cy="18" r="10.5" fill="#EF652E" stroke="none"/>
+    <path d="M18 1v4M18 31v4M1 18h4M31 18h4M6 6l3 3M27 27l3 3M30 6l-3 3M9 27l-3 3"/>
   </g>
-
-  <path d="M96 88c-3-12 13-15 9-27" stroke="#1e6a62" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 5" opacity=".72" />
 </svg>
