@@ -41,7 +41,8 @@ const landmarks = JSON.parse(readFileSync(FILE, "utf8"));
 let changed = 0;
 for (const l of landmarks) {
   const e = ENRICHMENT[l.id];
-  if (!e) continue;
+  // Keep the introduction that accompanies an authored, translated story.
+  if (!e || l.history?.sections?.length) continue;
   l.summary_en = e.en;
   l.summary_bg = e.bg;
   if (l.data_quality === "public_source") l.data_quality = "manual_reviewed";

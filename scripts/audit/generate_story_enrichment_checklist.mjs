@@ -3,7 +3,8 @@ import path from "node:path";
 import process from "node:process";
 
 const root = process.cwd();
-const checkedAt = "2026-07-09";
+const checkedAt = "2026-12-21";
+const mayorsCheckedAt = "2026-07-09";
 const localizedRouteLanguages = ["bg", "en", "de", "fr", "it", "tr", "es", "el", "ja", "zh", "tl", "uk", "ru", "pl", "pt"];
 const translationTargetLanguages = localizedRouteLanguages.filter((lang) => lang !== "bg" && lang !== "en");
 
@@ -68,10 +69,11 @@ function wikidataClaimCount(record) {
   return Object.values(record?.claims ?? {}).reduce((sum, values) => sum + values.length, 0);
 }
 
-function placeStatus({ storyWords, wikidataRecord, linkedLongreads, linkedEvents, archiveCount, pairCount }) {
+function placeStatus({ hasStory, storyWords, wikidataRecord, linkedLongreads, linkedEvents, archiveCount, pairCount }) {
   if (storyWords >= 90 || linkedLongreads > 0 || linkedEvents > 0 || archiveCount > 0 || pairCount > 0) {
     return "long_story_rendered";
   }
+  if (hasStory) return "short_story_rendered";
   if (wikidataRecord && (Object.keys(wikidataRecord.descriptions ?? {}).length > 0 || wikidataClaimCount(wikidataRecord) > 0)) {
     return "structured_record_rendered";
   }
@@ -84,8 +86,16 @@ const placeChecks = places.map((place) => {
   const linkedArchive = archiveItems.filter((item) => item.place_id === place.id);
   const linkedPairs = thenNowPairs.filter((pair) => pair.place_id === place.id);
   const wikidataRecord = placeWikidata[place.id] ?? null;
-  const translatedStoryTexts = [
+  const sections = place.history?.sections ?? [];
+  const storyProse = [
     place.summary_en,
+    place.history?.title_en,
+    place.history?.lede_en,
+    ...sections.flatMap((section) => [section.heading_en, section.body_en])
+  ];
+  const translatedStoryTexts = [
+    ...storyProse,
+    ...(place.history?.highlights ?? []).flatMap((item) => [item.label_en, item.value_en]),
     place.era_en,
     place.current_status_en,
     place.date_context?.display_en,
@@ -94,12 +104,9 @@ const placeChecks = places.map((place) => {
     ...linkedEvents.flatMap((event) => [event.date?.display_en, event.title_en, event.summary_en]),
     ...linkedLongreads.flatMap((story) => [story.title_en, story.dek_en])
   ];
-  const storyWords =
-    wordCount(place.summary_en) +
-    linkedEvents.reduce((sum, event) => sum + wordCount(event.title_en) + wordCount(event.summary_en), 0) +
-    linkedLongreads.reduce((sum, story) => sum + wordCount(story.title_en) + wordCount(story.dek_en), 0) +
-    wordCount(wikidataRecord?.descriptions?.en ?? wikidataRecord?.descriptions?.bg ?? "");
+  const storyWords = storyProse.reduce((sum, text) => sum + wordCount(text), 0);
   const status = placeStatus({
+    hasStory: sections.length > 0,
     storyWords,
     wikidataRecord,
     linkedLongreads: linkedLongreads.length,
@@ -118,6 +125,7 @@ const placeChecks = places.map((place) => {
     evidence: {
       summary_words_en: wordCount(place.summary_en),
       rendered_story_word_estimate_en: storyWords,
+      story_source_count: new Set(sections.map((section) => section.source?.url).filter(Boolean)).size,
       source_count: place.source_ids.length,
       linked_events: linkedEvents.length,
       linked_longreads: linkedLongreads.length,
@@ -134,7 +142,9 @@ const placeChecks = places.map((place) => {
         ? "Checked. No longer source-backed story was added because the local and Wikidata evidence is too thin."
         : status === "structured_record_rendered"
           ? "Checked. A structured public-record panel is rendered from Wikidata, but no long free-form story was added."
-          : "Checked. The detail page renders a longer source-backed story from curated summary, linked events, archive links, longreads or Wikidata context."
+          : status === "short_story_rendered"
+            ? "The place page includes a short story with a source link."
+            : "The place page includes a longer story or links to related events, articles or archive material."
   };
 });
 
@@ -147,7 +157,7 @@ const mayorChecks = mayorTerms.map((mayor) => {
     id: mayor.id,
     kind: "mayor",
     name_en: mayor.actor_en,
-    checked_at: checkedAt,
+    checked_at: mayorsCheckedAt,
     status: bioWords >= 70 ? "long_story_rendered" : "checked_no_added_story",
     localized_route_languages: localizedRouteLanguages,
     evidence: {
@@ -176,6 +186,7 @@ const checklist = {
   summary: {
     places_total: placeChecks.length,
     places_long_story_rendered: placeChecks.filter((item) => item.status === "long_story_rendered").length,
+    places_short_story_rendered: placeChecks.filter((item) => item.status === "short_story_rendered").length,
     places_structured_record_rendered: placeChecks.filter((item) => item.status === "structured_record_rendered").length,
     places_checked_no_added_story: placeChecks.filter((item) => item.status === "checked_no_added_story").length,
     mayors_total: mayorChecks.length,

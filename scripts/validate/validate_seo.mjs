@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { resolve, sep } from "node:path";
 import { parseHTML } from "linkedom";
+import { sightTips } from "../../apps/web/src/i18n/sightTips.ts";
 
 // Run after a production build. Validate generated artifacts, not assumptions
 // about what the source templates ought to emit.
@@ -21,13 +22,12 @@ const files = new Map();
 const places = JSON.parse(readFileSync("data/generated/history-knowledge/places.json", "utf8"));
 const trips = JSON.parse(readFileSync("data/curated/day-trips.json", "utf8"));
 const readCatalog = (path) => JSON.parse(readFileSync(resolve(root, "api", path), "utf8"));
-const englishIntros = new Map(readCatalog("history/visitor-map-en.json").places.map(p => [p.id, p.summary]));
 const englishPlaceNames = {
   "place-halm-na-osvoboditelite-q58079069": "Hill of the Liberators",
   "place-sveta-petka-stara-q12293078": "Old Church of St Petka",
   "place-pravoslavna-duhovna-akademiya-sv-sv-kiril-i-metodiy-q19706780": "Saints Cyril and Methodius Orthodox Theological Academy",
   "place-panair-han-q60394704": "Panair Han",
-  "place-zala-stroitel-q61115940": "Stroitel Sports Hall"
+  "place-zala-stroitel-q61115940": "Maritsa Sports Hall (formerly Stroitel)"
 };
 for (const [, rawLoc, body] of entries) {
   const loc = xmlDecode(rawLoc);
@@ -108,6 +108,8 @@ for (const logicalPath of renderedPages) {
       for (const place of places) {
         const { id, name_en } = place;
         const name = place[`name_${locale}`] ?? translations?.[name_en];
+        const summary = place[`summary_${locale}`] ?? translations?.[place.summary_en];
+        const mapIntro = sightTips[id]?.[locale] || summary;
         const href = `${prefix}/places/${id}`;
         const card = cards.get(id);
         const intro = card?.querySelector(".sight-body > p")?.textContent.trim();
@@ -115,9 +117,13 @@ for (const logicalPath of renderedPages) {
         assert(card?.querySelector("h2")?.textContent.trim() === name, `Wrong card title for ${href}`);
         assert(guide.get(`/places/${id}`) === name, `Wrong saved title for ${href}`);
         assert(search.get(href) === name, `Wrong search title for ${href}`);
-        assert(map.get(id)?.name === name && intro && map.get(id).summary === intro, `Inconsistent map entry for ${href}`);
+        assert(summary && intro === summary, `Wrong card description for ${href}`);
+        assert(map.get(id)?.name === name && map.get(id).summary === mapIntro, `Wrong map entry for ${href}`);
         if (locale === "bg") assert(/[А-Яа-я]/u.test(intro) && !intro.includes(name_en), `Untranslated Bulgarian card text for ${id}`);
-        if (locale !== "en") assert(intro !== englishIntros.get(id), `English card text for ${href}`);
+        if (locale !== "en") {
+          assert(intro !== place.summary_en, `English card text for ${href}`);
+          assert(mapIntro !== (sightTips[id]?.en || place.summary_en), `English map text for ${href}`);
+        }
         const file = files.get(new URL(href, expectedOrigin).href);
         assert(file, `Missing place detail for ${href}`);
         const heading = readFileSync(file, "utf8").match(/<h1\b[^>]*>[\s\S]*?<\/h1>/i)?.[0];

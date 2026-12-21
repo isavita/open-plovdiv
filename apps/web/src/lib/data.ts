@@ -445,6 +445,9 @@ export type PlaceHistoryHighlight = {
 };
 
 export type PlaceHistory = {
+  // Single-section stories use their section heading as the title.
+  title_bg?: string;
+  title_en?: string;
   lede_bg: string;
   lede_en: string;
   sections: PlaceHistorySection[];

@@ -162,6 +162,8 @@
       "additionalProperties": false,
       "required": ["lede_bg", "lede_en", "sections"],
       "properties": {
+        "title_bg": { "type": "string", "minLength": 3 },
+        "title_en": { "type": "string", "minLength": 3 },
         "lede_bg": { "type": "string", "minLength": 20 },
         "lede_en": { "type": "string", "minLength": 20 },
         "sections": {
@@ -216,6 +218,7 @@
         }
       },
       "patternProperties": {
+        "^title_(de|fr|it|tr|es|el|ja|tl|uk|ru|pl|pt|zh)$": { "type": "string", "minLength": 2 },
         "^lede_(de|fr|it|tr|es|el|ja|tl|uk|ru|pl|pt)$": { "type": "string", "minLength": 20 },
         "^lede_zh$": { "type": "string", "minLength": 1 }
       }

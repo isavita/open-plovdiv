@@ -75,10 +75,14 @@ export function setupHistoryMap() {
     const actions = node("div", "", "map-detail-actions");
     actions.append(link(labels.details, place.href), link(labels.directions, place.directions));
     detail.replaceChildren(image(place), node("p", place.era, "guide-kicker"), node("h2", place.name),
-      actions, node("p", place.summary), facts([
+      actions, node("p", place.summary));
+    if (place.built || place.architect || place.builder) {
+      detail.append(facts([
         [labels.built, place.built], [labels.architect, place.architect],
-        [labels.builder, place.builder], [labels.creator, place.creator]
-      ]), node("p", place.status, "meta"));
+        [labels.builder, place.builder]
+      ]));
+    }
+    if (place.status && place.status !== place.summary) detail.append(node("p", place.status, "meta"));
     if (place.hasEvents) {
       const events = node("button", labels.atlasPlaceEvents, "link-button");
       events.dataset.atlasPlace = place.id;

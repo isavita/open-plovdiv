@@ -514,7 +514,7 @@ function assertEnglishArchiveDateParity(cityArchive) {
 }
 
 function assertKnowledgeLinks(loaded) {
-  const sources = new Set(loaded.get("knowledge sources").map((record) => record.id));
+  const sources = new Map(loaded.get("knowledge sources").map((record) => [record.id, record.url]));
   const events = new Set(loaded.get("knowledge events").map((record) => record.id));
   const people = new Set(loaded.get("knowledge people").map((record) => record.id));
   const embeddedPersonRelationships = new Set(
@@ -672,6 +672,12 @@ function assertKnowledgeLinks(loaded) {
 
   for (const record of loaded.get("knowledge places")) {
     assertSources(record);
+    const urls = new Set(record.source_ids.map((id) => sources.get(id)));
+    for (const section of record.history?.sections ?? []) {
+      if (!urls.has(section.source?.url)) {
+        throw new Error(`knowledge: ${record.id} is missing the source for ${section.heading_en}`);
+      }
+    }
     if (record.coordinates) assertKnown(record, "source", record.coordinates.source_id, sources);
     for (const id of record.event_ids) assertKnown(record, "event", id, events);
     for (const id of record.person_ids) assertKnown(record, "person", id, people);
@@ -1757,6 +1763,11 @@ function assertLandmarkLanguageIntegrity(landmarks) {
     checkBulgarian("summary_bg", landmark.summary_bg);
     if (landmark.current_status_bg) checkBulgarian("current_status_bg", landmark.current_status_bg);
     if (landmark.history) {
+      const { title_bg, title_en, sections } = landmark.history;
+      if (sections.length > 1 || title_bg || title_en) {
+        if (!title_bg || !title_en) throw new Error(`landmarks: ${landmark.id} needs both story titles`);
+        checkBulgarian("history.title_bg", title_bg);
+      }
       checkBulgarian("history.lede_bg", landmark.history.lede_bg);
       for (const section of landmark.history.sections) {
         checkBulgarian(`history.${section.id}.heading_bg`, section.heading_bg);
@@ -1772,7 +1783,7 @@ function assertLandmarkLanguageIntegrity(landmarks) {
     // A proper name such as Kapana may legitimately stay the same. An English
     // building description embedded in a translated name or lede should not.
     const { name_en, summary_en, current_status_en, history } = landmark;
-    descriptions.push({ name_en, summary_en, current_status_en, lede_en: history?.lede_en,
+    descriptions.push({ name_en, summary_en, current_status_en, title_en: history?.title_en, lede_en: history?.lede_en,
       sections: history?.sections.map(({ heading_en, body_en }) => ({ heading_en, body_en })) });
     for (const [lang, map] of translationsByLangMap()) {
       const name = map[name_en]?.trim();

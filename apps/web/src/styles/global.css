@@ -6388,7 +6388,7 @@ html:lang(ja) .story-detail {
   margin: 0;
 }
 
-.place-story-prose p:first-child {
+.place-story-prose > p:first-child {
   color: var(--ink);
   font-size: clamp(1rem, 1.6vw, 1.12rem);
   font-weight: 720;
@@ -6425,7 +6425,7 @@ html:lang(ja) .story-detail {
 .place-story-grid {
   display: grid;
   gap: 14px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
 }
 
 .place-story-card {

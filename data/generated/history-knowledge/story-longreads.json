@@ -3644,8 +3644,8 @@
     "id": "story-railway-1873",
     "title_bg": "Следваща гара Филипопол",
     "title_en": "Next stop, Philippopolis",
-    "dek_bg": "От Пловдив се пътува с влак до Цариград четиринайсет години преди да има линия до София. Старата гара пази още една изненада върху табелата си.",
-    "dek_en": "You could travel by rail from Plovdiv to Constantinople fourteen years before you could take a train to Sofia. The old station sign holds another surprise.",
+    "dek_bg": "От Пловдив се пътува с влак до Цариград петнайсет години преди да има линия до София. Загледайте се в името на табелата на старата гара.",
+    "dek_en": "You could catch a train to Constantinople fifteen years before you could take one to Sofia. Look closely at the name on the old station sign.",
     "reading_minutes": 4,
     "era_tags": [
       "ottoman",
@@ -3664,7 +3664,8 @@
     },
     "source_ids": [
       "source-wikipedia-plovdiv",
-      "source-wikipedia-plovdiv-central-railway-station"
+      "source-wikipedia-plovdiv-central-railway-station",
+      "source-bulgarian-state-railways-history"
     ],
     "linked_event_ids": [
       "event-modern-railways"
@@ -3725,13 +3726,12 @@
         ]
       },
       {
-        "heading_bg": "1874: Пловдив влиза в разписанието",
-        "heading_en": "1874: Plovdiv Entered the Timetable",
-        "body_bg": "Железопътната линия достига Пловдив през 1874 г. и го свързва с Цариград. За първи път пътуването по този коридор се подчинява на релси, гари и разписание. Разстоянието не изчезва, но придобива измерима последователност: отпътуване, спирки, пристигане. Градът става част от маршрут, който продължава отвъд местните пътища и пазари.\n\nВръзката остава незавършена на запад още четиринайсет години. През 1888 г. железницата свързва Пловдив и със София. Двете дати очертават промяната по-добре от всяко общо твърдение за модерност: първо линията отваря посока към османската столица, после събира Пловдив и новата българска столица в една железопътна система. От този момент градът е не само място, до което се стига, а възел между посоки.",
-        "body_en": "The railway reached Plovdiv in 1874 and connected it with Constantinople. For the first time, travel along this corridor was governed by rails, stations and a timetable. Distance did not disappear, but it acquired a measurable sequence: departure, stops, arrival. The city became part of a route extending beyond its local roads and markets.\n\nThe western connection remained incomplete for another fourteen years. In 1888 the railway also linked Plovdiv with Sofia. Those two dates describe the change more clearly than any general claim about modernity: first the line opened a direction toward the Ottoman capital, then it joined Plovdiv and the new Bulgarian capital in one railway system. The city was no longer simply a destination. It was a junction between directions.",
+        "heading_bg": "Началник на гара и маневрист",
+        "heading_en": "A stationmaster and a shunter",
+        "body_bg": "Проследете линията на запад от Цариград през 1873 г. Тя минава през Одрин и Пловдив и спира в Белово. За пътник по тази железница София още липсва на картата.\n\nА сега погледнете списъка на служителите. В Пловдив управителят на железницата Теофан Райнов намира работа на съмишленици от революционното движение. Тодор Каблешков става началник на гара Белово. Захари Стоянов мести вагони от коловоз на коловоз като маневрист в Търново Сеймен, днешния Симеоновград. И двете имена ще срещнете многократно в историята на борбите за национално освобождение.\n\nЗа да стигне влакът до София, остава да се положат релсите между Белово и Вакарел. Връзката става факт през 1888 г., петнайсет години след откриването на линията през Пловдив.",
+        "body_en": "Trace the line west from Constantinople in 1873. It passes through Edirne and Plovdiv and stops at Belovo. Sofia is still off the map for a passenger on this railway.\n\nNow read the staff list. In Plovdiv, the railway manager Teofan Raynov found posts for fellow revolutionaries. Todor Kableshkov ran the station at Belovo. Zahari Stoyanov worked in the yard at Tarnovo Seymen, today’s Simeonovgrad, moving wagons between tracks. In the history of the Bulgarian independence movement those two names turn up again and again.\n\nFor a train to reach Sofia, someone still had to lay the missing stretch from Belovo to Vakarel. The connection came in 1888, fifteen years after the line through Plovdiv opened.",
         "source_ids": [
-          "source-wikipedia-plovdiv",
-          "source-wikipedia-plovdiv-central-railway-station"
+          "source-bulgarian-state-railways-history"
         ],
         "linked_event_ids": [
           "event-modern-railways"
@@ -3918,6 +3918,15 @@
         "url": "https://en.wikipedia.org/wiki/Plovdiv_Central_railway_station",
         "accessed_at": "2026-06-19",
         "license_status": "open_license"
+      },
+      {
+        "source_id": "source-bulgarian-state-railways-history",
+        "evidence_type": "story_longread_source",
+        "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Следваща гара Филипопол\".",
+        "claim_en": "Sources and editorial claims for story longread \"Next stop, Philippopolis\".",
+        "url": "https://www.bdz.bg/bg/a/istoria-bdz",
+        "accessed_at": "2026-12-21",
+        "license_status": "public_reference_terms_unverified"
       }
     ]
   },
@@ -4365,10 +4374,11 @@
       {
         "heading_bg": "Форумът: сърцето на всекидневния град",
         "heading_en": "The Forum: Heart of the Everyday City",
-        "body_bg": "През I век, при Веспасиан, в новия градски план е оформен форумът. Правоъгълният площад е приблизително 143 на 136 метра, а около него се подреждат магазини, портици и обществени сгради. В североизточната част стои Одеонът, свързан с градския съвет; наблизо са библиотеката и съкровищница, спомената в надписи.\n\nТук различните лица на Филипопол се срещат без ясна граница помежду си. Покупката, управленският въпрос, религиозната церемония и политическото решение принадлежат на един и същ централен пейзаж. Форумът превръща властта от далечна идея в поредица от врати, колони и гишета, покрай които гражданите минават всеки ден. Днес останките му се виждат край Централната поща и улица „Гурко“.",
-        "body_en": "In the first century, under Vespasian, the forum took shape within a new urban plan. Its rectangular square measured roughly 143 by 136 metres, with shops, porticoes and public buildings arranged around it. The Odeon, associated with the city council, stood in the north-eastern area; nearby were a library and a treasury recorded in inscriptions.\n\nHere the different faces of Philippopolis met without a firm boundary between them. A purchase, an administrative matter, a religious ceremony and a political decision belonged to the same central landscape. The forum turned authority from a distant idea into a sequence of doors, columns and counters passed by citizens each day. Its remains are now visible near the Central Post Office and Gurko Street.",
+        "body_bg": "До Централна поща застанете срещу пролуката между две колони. Нанесете мислено това разстояние още няколко пъти по настилката и продължете зад ъгъла. За да обиколите откритата част на площада, бихте извървели над 400 метра.\n\nНай-напред тук имало тържище. Към края на I век в редиците от магазини се отворили три парадни входа. По четвъртата страна изникнали обществени сгради, сред които библиотеката и Одеонът. Търговецът, дошъл на форума, можел да види отсреща трибуната, от която говорели политиците.",
+        "body_en": "By the Central Post Office, pick out the gap between two columns. Repeat that distance in your mind along the paving and round the next corner. A walk around all four edges of the open square would take you more than 400 metres.\n\nThe market came first. Late in the first century, three monumental gateways opened in the rows of shops. Public buildings, including the library and the Odeon, lined the fourth side. A merchant arriving at the forum could look straight across to the rostrum where politicians spoke.",
         "source_ids": [
-          "source-wikipedia-roman-forum-of-philippopolis"
+          "source-wikipedia-roman-forum-of-philippopolis",
+          "source-regional-archaeological-museum-plovdiv-forum-of-philippopolis"
         ],
         "linked_event_ids": [],
         "linked_place_ids": [
@@ -4565,7 +4575,8 @@
       "source-wikidata-dzhumaya-square",
       "source-wikidata-ancient-theatre-coordinates",
       "source-wikidata-ancient-stadium-coordinates",
-      "source-wikimedia-commons-ancien-theatre-of-philippopolis-jpg"
+      "source-wikimedia-commons-ancien-theatre-of-philippopolis-jpg",
+      "source-regional-archaeological-museum-plovdiv-forum-of-philippopolis"
     ],
     "data_quality": "public_source",
     "editorial": {
@@ -4665,6 +4676,15 @@
         "url": "https://commons.wikimedia.org/wiki/File:Ancien_theatre_of_philippopolis.jpg",
         "accessed_at": "2026-12-20",
         "license_status": "open_license"
+      },
+      {
+        "source_id": "source-regional-archaeological-museum-plovdiv-forum-of-philippopolis",
+        "evidence_type": "story_longread_source",
+        "claim_bg": "Източници и редакционни твърдения за дългия разказ \"Стадионът под Главната\".",
+        "claim_en": "Sources and editorial claims for story longread \"The stadium under Plovdiv’s main street\".",
+        "url": "https://ramplovdiv.com/%D1%84%D0%BE%D1%80%D1%83%D0%BC%D1%8A%D1%82-%D0%BD%D0%B0-%D1%84%D0%B8%D0%BB%D0%B8%D0%BF%D0%BE%D0%BF%D0%BE%D0%BB/",
+        "accessed_at": "2026-12-21",
+        "license_status": "public_reference_terms_unverified"
       }
     ]
   },

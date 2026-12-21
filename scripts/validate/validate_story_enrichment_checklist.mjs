@@ -5,7 +5,7 @@ import process from "node:process";
 const root = process.cwd();
 const supportedLanguages = ["bg", "en", "de", "fr", "it", "tr", "es", "el", "ja", "zh", "tl", "uk", "ru", "pl", "pt"];
 const translationTargetLanguages = supportedLanguages.filter((lang) => lang !== "bg" && lang !== "en");
-const validPlaceStatuses = new Set(["long_story_rendered", "structured_record_rendered", "checked_no_added_story"]);
+const validPlaceStatuses = new Set(["long_story_rendered", "short_story_rendered", "structured_record_rendered", "checked_no_added_story"]);
 const validMayorStatuses = new Set(["long_story_rendered", "checked_no_added_story"]);
 const issues = [];
 
@@ -64,10 +64,11 @@ function wikidataClaimCount(record) {
   return Object.values(record?.claims ?? {}).reduce((sum, values) => sum + values.length, 0);
 }
 
-function placeStatus({ storyWords, wikidataRecord, linkedLongreads, linkedEvents, archiveCount, pairCount }) {
+function placeStatus({ hasStory, storyWords, wikidataRecord, linkedLongreads, linkedEvents, archiveCount, pairCount }) {
   if (storyWords >= 90 || linkedLongreads > 0 || linkedEvents > 0 || archiveCount > 0 || pairCount > 0) {
     return "long_story_rendered";
   }
+  if (hasStory) return "short_story_rendered";
   if (wikidataRecord && (Object.keys(wikidataRecord.descriptions ?? {}).length > 0 || wikidataClaimCount(wikidataRecord) > 0)) {
     return "structured_record_rendered";
   }
@@ -131,12 +132,16 @@ for (const place of places) {
   const linkedArchive = archiveItems.filter((archiveItem) => archiveItem.place_id === place.id);
   const linkedPairs = thenNowPairs.filter((pair) => pair.place_id === place.id);
   const wikidataRecord = placeWikidata[place.id] ?? null;
-  const storyWords =
-    wordCount(place.summary_en) +
-    linkedEvents.reduce((sum, event) => sum + wordCount(event.title_en) + wordCount(event.summary_en), 0) +
-    linkedLongreads.reduce((sum, story) => sum + wordCount(story.title_en) + wordCount(story.dek_en), 0) +
-    wordCount(wikidataRecord?.descriptions?.en ?? wikidataRecord?.descriptions?.bg ?? "");
+  const sections = place.history?.sections ?? [];
+  const storyProse = [
+    place.summary_en,
+    place.history?.title_en,
+    place.history?.lede_en,
+    ...sections.flatMap((section) => [section.heading_en, section.body_en])
+  ];
+  const storyWords = storyProse.reduce((sum, text) => sum + wordCount(text), 0);
   const expectedStatus = placeStatus({
+    hasStory: sections.length > 0,
     storyWords,
     wikidataRecord,
     linkedLongreads: linkedLongreads.length,
@@ -149,7 +154,8 @@ for (const place of places) {
   }
 
   const translatedStoryTexts = [
-    place.summary_en,
+    ...storyProse,
+    ...(place.history?.highlights ?? []).flatMap((item) => [item.label_en, item.value_en]),
     place.era_en,
     place.current_status_en,
     place.date_context?.display_en,
@@ -165,6 +171,9 @@ for (const place of places) {
   const evidence = item.evidence ?? {};
   if (evidence.summary_words_en !== wordCount(place.summary_en)) fail(`${place.id}: summary word count drifted`);
   if (evidence.rendered_story_word_estimate_en !== storyWords) fail(`${place.id}: rendered story word estimate drifted`);
+  const storySources = new Set(sections.map((section) => section.source?.url).filter(Boolean));
+  if (evidence.story_source_count !== storySources.size) fail(`${place.id}: story source count drifted`);
+  if (sections.some((section) => !section.source?.url)) fail(`${place.id}: missing story section source`);
   if (evidence.source_count !== (place.source_ids ?? []).length) fail(`${place.id}: source count drifted`);
   if (evidence.linked_events !== linkedEvents.length) fail(`${place.id}: linked event count drifted`);
   if (evidence.linked_longreads !== linkedLongreads.length) fail(`${place.id}: linked longread count drifted`);
@@ -229,6 +238,7 @@ for (const item of checklistMayors) actualMayorStatusCounts[item.status] = (actu
 
 if (summary.places_total !== places.length) fail(`summary.places_total expected ${places.length}, got ${summary.places_total}`);
 if (summary.places_long_story_rendered !== actualPlaceStatusCounts.long_story_rendered) fail("summary places_long_story_rendered drifted");
+if (summary.places_short_story_rendered !== actualPlaceStatusCounts.short_story_rendered) fail("summary places_short_story_rendered drifted");
 if (summary.places_structured_record_rendered !== actualPlaceStatusCounts.structured_record_rendered) fail("summary places_structured_record_rendered drifted");
 if (summary.places_checked_no_added_story !== actualPlaceStatusCounts.checked_no_added_story) fail("summary places_checked_no_added_story drifted");
 if (summary.mayors_total !== mayorTerms.length) fail(`summary.mayors_total expected ${mayorTerms.length}, got ${summary.mayors_total}`);

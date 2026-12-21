@@ -113,6 +113,8 @@
       "additionalProperties": false,
       "required": ["lede_bg", "lede_en", "sections"],
       "properties": {
+        "title_bg": { "type": "string", "minLength": 3 },
+        "title_en": { "type": "string", "minLength": 3 },
         "lede_bg": { "type": "string", "minLength": 20 },
         "lede_en": { "type": "string", "minLength": 20 },
         "sections": {

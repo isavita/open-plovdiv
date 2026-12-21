@@ -1,5 +1,5 @@
 ---
-import { sightIntro, sightPhotoContext } from "@lib/visitorSights";
+import { sightPhotoContext } from "@lib/visitorSights";
 import GuideIcon from "./GuideIcon.astro";
 import SaveButton from "./SaveButton.astro";
 import { visitor } from "@i18n/visitor";
@@ -32,7 +32,7 @@ const path = "/places/" + place.id;
       <strong data-distance hidden></strong>
     </div>
     <h2><a href={localizePath(path, lang)}>{title}</a></h2>
-    <p>{sightIntro(place, lang)}</p>
+    <p>{field(place, "summary", lang)}</p>
     {place.coordinates && (
       <div class="sight-actions">
         <button type="button" data-show-on-map={place.id} title={v.showMap} aria-label={`${v.shortMap} · ${title}`}><GuideIcon name="map" />{v.shortMap}</button>

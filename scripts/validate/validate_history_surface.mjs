@@ -374,6 +374,69 @@ const localeByPrefix = new Map([
 ]);
 const placeWikidataEnrichment = readSourceJson("data/curated/place-wikidata-enrichment.json");
 const places = collectionFromPayload(readJson("/api/history/places.json"), "places") ?? [];
+const fullSources = collectionFromPayload(readJson("/api/history/sources.json"), "sources") ?? [];
+const originalSourcesById = new Map(fullSources.map((source) => [source.id, source]));
+const placesWithEvents = new Set(historyEvents.flatMap(event => event.place_ids));
+
+// Compare what a visitor sees with the public data in that exact language.
+// Checking for a section alone misses fallback copy and missing paragraphs.
+function assertPlaceStory(url, html, place, lang) {
+  const start = html.indexOf('class="sight-intro"');
+  const story = html.indexOf("data-place-story=");
+  const end = html.indexOf("</section>", story);
+  if (start < 0 || story < start || end < story) return fail(`${url} has no place introduction or story`);
+  const { document } = parseHTML(html.slice(html.lastIndexOf("<div", start), end + 10));
+  const panel = document.querySelector("[data-place-story]");
+  const text = value => String(value ?? "").replace(/\s+/g, " ").trim();
+  function check(label, actual, expected) {
+    if (!text(expected) || text(actual) !== text(expected)) fail(`${url} has an incorrect or missing ${label} in ${lang}`);
+  }
+  check("summary", document.querySelector(".sight-intro .lead")?.textContent, place[`summary_${lang}`]);
+  if (!place.history || !panel) return fail(`${url} is missing its place history`);
+  const { sections } = place.history;
+  const title = sections.length === 1 ? sections[0][`heading_${lang}`] : place.history[`title_${lang}`];
+  check("story title", panel.querySelector("h2")?.textContent, title);
+  check("story introduction", panel.querySelector(".place-history-lede")?.textContent, place.history[`lede_${lang}`]);
+  const facts = panel.querySelectorAll(".place-history-highlights div");
+  const highlights = place.history.highlights ?? [];
+  if (facts.length !== highlights.length) fail(`${url} has the wrong number of story highlights`);
+  highlights.forEach((item, index) => {
+    check(`highlight label ${index + 1}`, facts[index]?.querySelector("dt")?.textContent, item[`label_${lang}`]);
+    // Bare numbers and date ranges can be shared without a translation.
+    const value = item[`value_${lang}`] ?? (/\p{L}/u.test(item.value_en) ? "" : item.value_en);
+    check(`highlight value ${index + 1}`, facts[index]?.querySelector("dd")?.textContent, value);
+  });
+  const chapters = panel.querySelectorAll(".place-history-section");
+  if (chapters.length !== sections.length) fail(`${url} has the wrong number of chapters`);
+  sections.forEach((section, index) => {
+    const chapter = chapters[index];
+    if (!chapter) return;
+    if (sections.length > 1) check(`heading ${index + 1}`, chapter.querySelector("h3")?.textContent, section[`heading_${lang}`]);
+    const body = [...chapter.querySelectorAll("p")].map(node => node.textContent).join(" ");
+    check(`chapter ${index + 1}`, body, section[`body_${lang}`]);
+    check(`citation ${index + 1}`, chapter.querySelector("a.src-link")?.getAttribute("href"), section.source?.url);
+  });
+  check("visit note", panel.querySelector(".place-visit-note")?.textContent,
+    place[`current_status_${lang}`]);
+
+  const list = html.indexOf('class="place-evidence-list"');
+  if (list < 0) return fail(`${url} is missing the place's references`);
+  const references = parseHTML(html.slice(html.lastIndexOf("<ul", list), html.indexOf("</ul>", list) + 5)).document;
+  const rows = [...references.querySelectorAll("li")];
+  const byUrl = new Map(rows.map(row => [row.querySelector("a")?.getAttribute("href"), row]));
+  if (byUrl.size !== rows.length || rows.length !== place.source_ids.length) fail(`${url} has missing or duplicate references`);
+  for (const id of place.source_ids) {
+    const source = originalSourcesById.get(id);
+    const row = byUrl.get(source?.url);
+    check(`access date for ${id}`, row?.querySelector("time")?.getAttribute("datetime"), source?.accessed_at);
+    if (!text(row?.querySelector("p")?.textContent)) fail(`${url} has no purpose listed for ${id}`);
+  }
+  for (const section of sections) {
+    const purpose = byUrl.get(section.source?.url)?.querySelector("p")?.textContent;
+    if (!text(purpose).includes(text(section[`heading_${lang}`]))) fail(`${url} has an unlabelled chapter reference in ${lang}`);
+  }
+}
+
 for (const place of places) {
   for (const prefix of localePrefixes) {
     const url = `${prefix}/places/${place.id}/`;
@@ -385,10 +448,13 @@ for (const place of places) {
     }
     const hooks = [
       `data-place-story="${place.id}"`,
-      `data-place-event-browser="${place.id}"`,
       'class="place-story-prose"',
       'class="place-evidence-list"'
     ];
+    assertPlaceStory(url, html, place, lang);
+    const eventsHook = `data-place-event-browser="${place.id}"`;
+    if (place.event_ids.length || placesWithEvents.has(place.id)) hooks.push(eventsHook);
+    else assertNotContains(url, html, [eventsHook]);
     assertNotContains(url, html, [`data-place-history-atlas="${place.id}"`]);
     const wikidataHook = `data-place-wikidata="${place.id}"`;
     const record = placeWikidataEnrichment[place.id];
@@ -435,10 +501,8 @@ assertContains("PeopleView.astro", peopleViewSource, [
   "catalog.person_relationships"
 ]);
 const fullRelationships = collectionFromPayload(readJson("/api/history/person-relationships.json"), "person_relationships") ?? [];
-const fullSources = collectionFromPayload(readJson("/api/history/sources.json"), "sources") ?? [];
 const originalEventsById = new Map(historyEvents.map((event) => [event.id, event]));
 const originalPeopleById = new Map(people.map((person) => [person.id, person]));
-const originalSourcesById = new Map(fullSources.map((source) => [source.id, source]));
 const originalRelationshipsById = new Map(fullRelationships.map((relationship) => [relationship.id, relationship]));
 const localized = (record, base, lang) => String(lang === "zh"
   ? (record?.[`${base}_zh`] || record?.[`${base}_en`] || "")

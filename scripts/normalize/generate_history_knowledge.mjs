@@ -138,7 +138,9 @@ function slug(input) {
     .slice(0, 80);
 }
 
-function titleToPublisher(title) {
+function titleToPublisher(title, url) {
+  // Some short citations use the publisher's domain, including its hyphens.
+  if (new URL(url).hostname.replace(/^www\./, "") === title.toLowerCase()) return title;
   return title.split(/[-—–]/u)[0]?.trim() || title;
 }
 
@@ -182,21 +184,21 @@ function licenseFor(source) {
   };
 }
 
-function registerSource(source, usedForBg = "", usedForEn = "") {
+function registerSource(source, usedForBg = "", usedForEn = "", fallbackId) {
   if (!source?.url) throw new Error(`source without URL: ${JSON.stringify(source)}`);
   if (sourceByUrl.has(source.url)) return sourceByUrl.get(source.url);
 
   const registryRecord = sourceRegistry.find((item) => item.url === source.url);
   const id = registryRecord
     ? `source-${registryRecord.id}`
-    : `source-${slug(source.title ?? source.title_bg ?? source.url) || slug(new URL(source.url).hostname)}`;
+    : fallbackId ?? `source-${slug(source.title ?? source.title_bg ?? source.url) || slug(new URL(source.url).hostname)}`;
 
   const record = {
     id,
     type: "source",
     title_bg: registryRecord?.title_bg ?? source.title_bg ?? bulgarianSourceTitles[source.title] ?? source.title ?? source.url,
     title_en: registryRecord?.title_en ?? source.title_en ?? englishSourceTitles[source.title] ?? source.title ?? source.url,
-    publisher: titleToPublisher(registryRecord?.title_bg ?? source.title_bg ?? source.title ?? source.url),
+    publisher: titleToPublisher(registryRecord?.title_bg ?? source.title_bg ?? source.title ?? source.url, source.url),
     url: source.url,
     accessed_at: registryRecord?.accessed_at ?? source.accessed_at,
     license: licenseFor(registryRecord ?? source),
@@ -317,14 +319,17 @@ function eraForYear(year) {
   return "modern";
 }
 
-function eraForLandmarkCategory(category) {
+function eraForLandmark({ category, era_en }) {
+  // A place of worship or civic building can belong to several different periods.
+  if (era_en.startsWith("Modern")) return "modern";
+  if (/^(?:(?:Bulgarian|National) )?Revival\b/.test(era_en)) return "revival";
+  if (era_en.startsWith("Ottoman")) return "ottoman";
   const eras = {
     thracian: "thracian",
     roman: "roman",
     medieval: "medieval",
     ottoman: "ottoman",
     revival: "revival",
-    religious: "ottoman",
     hill: "prehistory",
     civic: "modern",
     monument: "modern"
@@ -659,7 +664,7 @@ const places = landmarks.map((landmark) => {
     id,
     type: "place",
     category: landmark.category,
-    era: eraForLandmarkCategory(landmark.category),
+    era: eraForLandmark(landmark),
     era_bg: landmark.era_bg,
     era_en: landmark.era_en,
     name_bg: landmark.name_bg,
@@ -1581,6 +1586,21 @@ const educationResourceRecords = educationResources
     )
   }))
   .sort((a, b) => a.id.localeCompare(b.id));
+
+// Reuse existing references before indexing the chapters. Two articles by the
+// same publisher often have the same short display name but different URLs.
+for (const place of places) {
+  for (const section of place.history?.sections ?? []) {
+    if (!section.source) continue;
+    const sourceId = registerSource(
+      section.source, section.heading_bg, section.heading_en,
+      `source-${place.id}-story-${section.id}`
+    );
+    if (place.source_ids.includes(sourceId)) continue;
+    place.source_ids.push(sourceId);
+    place.provenance.push(...provenance(sourceId, section.heading_bg, section.heading_en, "place_story_source"));
+  }
+}
 
 const sourceRecords = [...sourceById.values()].sort((a, b) => a.id.localeCompare(b.id));
 const editorialCollections = [

@@ -5,7 +5,6 @@ import GuideIcon from "@components/GuideIcon.astro";
 import NearbyFood from "@components/NearbyFood.astro";
 import SaveButton from "@components/SaveButton.astro";
 import { visitor } from "@i18n/visitor";
-import { sightTips } from "@i18n/sightTips";
 import { sightPhotoContext, visitorInformation } from "@lib/visitorSights";
 import { distanceMeters, displayDistance, walkingDirections } from "@lib/geo";
 import LinkIcon from "@components/LinkIcon.astro";
@@ -47,7 +46,6 @@ const { lang, place } = Astro.props;
 const t = ui[lang];
 const locale = localeForLang(lang);
 const v = visitor[lang];
-const tip = sightTips[place.id]?.[lang];
 const visit = visitorInformation(place.id, lang);
 
 const labels =
@@ -55,14 +53,16 @@ const labels =
     ? {
         back: "Всички места",
         facts: "Данни",
-        currentStatus: "Текущ статус",
         visit: "Посещение и ориентация",
         coordinates: "Координати",
         openMap: "Отвори карта",
         built: "Дата/строеж",
         architect: "Архитект",
         builder: "Строител",
-        creator: "Архитект/строител",
+        storyEyebrow: "Разказ за мястото",
+        peopleTitle: "Свързани личности",
+        organizationsTitle: "Институции и общности",
+        relatedPlacesTitle: "Свързани места",
         source: "Източник",
         sources: "Източници",
         mediaLicense: "Лиценз на изображение",
@@ -74,22 +74,22 @@ const labels =
         thenLabel: "Тогава",
         nowLabel: "Референтна снимка",
         eventsTitle: "Свързани събития",
-        storiesTitle: "Свързани разкази",
-        noArchive:
-          "Все още няма отделен архивен или тогава/сега запис за това място. Основното изображение, координатите и източниците остават публикувани."
+        storiesTitle: "Свързани разкази"
       }
     : lang === "de"
       ? {
         back: "Alle Orte",
         facts: "Daten",
-        currentStatus: "Aktueller Status",
         visit: "Besuch und Orientierung",
         coordinates: "Koordinaten",
         openMap: "Karte öffnen",
         built: "Bauzeit/Datum",
         architect: "Architekt",
         builder: "Bauherr",
-        creator: "Architekt/Bauherr",
+        storyEyebrow: "Geschichte des Ortes",
+        peopleTitle: "Verbundene Personen",
+        organizationsTitle: "Institutionen und Gemeinschaften",
+        relatedPlacesTitle: "Verbundene Orte",
         source: "Quelle",
         sources: "Quellen",
         mediaLicense: "Bildlizenz",
@@ -101,22 +101,22 @@ const labels =
         thenLabel: "Damals",
         nowLabel: "Referenzfoto",
         eventsTitle: "Verknüpfte Ereignisse",
-        storiesTitle: "Verknüpfte Geschichten",
-        noArchive:
-          "Für diesen Ort gibt es noch keinen eigenen Archiv- oder Damals/heute-Datensatz. Das Hauptbild, die Koordinaten und die Quellen bleiben veröffentlicht."
+        storiesTitle: "Verknüpfte Geschichten"
       }
       : lang === "fr"
       ? {
         back: "Tous les lieux",
         facts: "Données",
-        currentStatus: "Statut actuel",
         visit: "Visite et orientation",
         coordinates: "Coordonnées",
         openMap: "Ouvrir la carte",
         built: "Construction/date",
         architect: "Architecte",
         builder: "Constructeur",
-        creator: "Architecte/constructeur",
+        storyEyebrow: "Récit du lieu",
+        peopleTitle: "Personnes liées",
+        organizationsTitle: "Institutions et communautés",
+        relatedPlacesTitle: "Lieux liés",
         source: "Source",
         sources: "Sources",
         mediaLicense: "Licence de l'image",
@@ -128,22 +128,22 @@ const labels =
         thenLabel: "Avant",
         nowLabel: "Photo de référence",
         eventsTitle: "Événements liés",
-        storiesTitle: "Récits liés",
-        noArchive:
-          "Aucune fiche d'archives ou avant/après distincte n'est encore disponible pour ce lieu. L'image principale, les coordonnées et les sources restent publiées."
+        storiesTitle: "Récits liés"
       }
       : lang === "it"
       ? {
         back: "Tutti i luoghi",
         facts: "Dati",
-        currentStatus: "Stato attuale",
         visit: "Visita e orientamento",
         coordinates: "Coordinate",
         openMap: "Apri la mappa",
         built: "Costruzione/data",
         architect: "Architetto",
         builder: "Costruttore",
-        creator: "Architetto/costruttore",
+        storyEyebrow: "Storia del luogo",
+        peopleTitle: "Persone collegate",
+        organizationsTitle: "Istituzioni e comunità",
+        relatedPlacesTitle: "Luoghi collegati",
         source: "Fonte",
         sources: "Fonti",
         mediaLicense: "Licenza dell'immagine",
@@ -155,22 +155,22 @@ const labels =
         thenLabel: "Prima",
         nowLabel: "Foto di riferimento",
         eventsTitle: "Eventi collegati",
-        storiesTitle: "Racconti collegati",
-        noArchive:
-          "Per questo luogo non è ancora disponibile una scheda d'archivio o prima/dopo distinta. L'immagine principale, le coordinate e le fonti restano pubblicate."
+        storiesTitle: "Racconti collegati"
       }
       : lang === "tr"
       ? {
         back: "Tüm yerler",
         facts: "Bilgiler",
-        currentStatus: "Mevcut durum",
         visit: "Ziyaret ve yönlenme",
         coordinates: "Koordinatlar",
         openMap: "Haritayı aç",
         built: "Yapım/tarih",
         architect: "Mimar",
         builder: "Yapımcı",
-        creator: "Mimar/yapımcı",
+        storyEyebrow: "Yerin hikayesi",
+        peopleTitle: "Bağlantılı kişiler",
+        organizationsTitle: "Kurumlar ve topluluklar",
+        relatedPlacesTitle: "Bağlantılı yerler",
         source: "Kaynak",
         sources: "Kaynaklar",
         mediaLicense: "Görsel lisansı",
@@ -182,22 +182,22 @@ const labels =
         thenLabel: "Önce",
         nowLabel: "Referans fotoğrafı",
         eventsTitle: "Bağlantılı etkinlikler",
-        storiesTitle: "Bağlantılı anlatılar",
-        noArchive:
-          "Bu yer için henüz ayrı bir arşiv veya önce/sonra kaydı yok. Ana görsel, koordinatlar ve kaynaklar yayımlı kalır."
+        storiesTitle: "Bağlantılı anlatılar"
       }
       : lang === "es"
       ? {
         back: "Todos los lugares",
         facts: "Datos",
-        currentStatus: "Estado actual",
         visit: "Visita y orientación",
         coordinates: "Coordenadas",
         openMap: "Abrir el mapa",
         built: "Construcción/fecha",
         architect: "Arquitecto",
         builder: "Constructor",
-        creator: "Arquitecto/constructor",
+        storyEyebrow: "Historia del lugar",
+        peopleTitle: "Personas conectadas",
+        organizationsTitle: "Instituciones y comunidades",
+        relatedPlacesTitle: "Lugares conectados",
         source: "Fuente",
         sources: "Fuentes",
         mediaLicense: "Licencia de la imagen",
@@ -209,22 +209,22 @@ const labels =
         thenLabel: "Antes",
         nowLabel: "Foto de referencia",
         eventsTitle: "Eventos vinculados",
-        storiesTitle: "Relatos vinculados",
-        noArchive:
-          "Para este lugar aún no hay una ficha de archivo o antes/después distinta. La imagen principal, las coordenadas y las fuentes siguen publicadas."
+        storiesTitle: "Relatos vinculados"
       }
       : lang === "el"
       ? {
         back: "Όλες οι τοποθεσίες",
         facts: "Στοιχεία",
-        currentStatus: "Τρέχουσα κατάσταση",
         visit: "Επίσκεψη και προσανατολισμός",
         coordinates: "Συντεταγμένες",
         openMap: "Άνοιγμα χάρτη",
         built: "Κατασκευή/ημερομηνία",
         architect: "Αρχιτέκτονας",
         builder: "Κατασκευαστής",
-        creator: "Αρχιτέκτονας/κατασκευαστής",
+        storyEyebrow: "Ιστορία του τόπου",
+        peopleTitle: "Συνδεδεμένα πρόσωπα",
+        organizationsTitle: "Θεσμοί και κοινότητες",
+        relatedPlacesTitle: "Συνδεδεμένοι τόποι",
         source: "Πηγή",
         sources: "Πηγές",
         mediaLicense: "Άδεια εικόνας",
@@ -236,22 +236,22 @@ const labels =
         thenLabel: "Πριν",
         nowLabel: "Φωτογραφία αναφοράς",
         eventsTitle: "Συνδεδεμένα γεγονότα",
-        storiesTitle: "Συνδεδεμένες αφηγήσεις",
-        noArchive:
-          "Δεν υπάρχει ακόμη χωριστή καρτέλα αρχείου ή πριν/μετά για αυτήν την τοποθεσία. Η κύρια εικόνα, οι συντεταγμένες και οι πηγές παραμένουν δημοσιευμένες."
+        storiesTitle: "Συνδεδεμένες αφηγήσεις"
       }
       : lang === "ja"
       ? {
         back: "すべての場所",
         facts: "基本情報",
-        currentStatus: "現在の状態",
         visit: "訪問と位置情報",
         coordinates: "座標",
         openMap: "地図を開く",
         built: "建設・年代",
         architect: "建築家",
         builder: "施工者",
-        creator: "建築家・施工者",
+        storyEyebrow: "場所の物語",
+        peopleTitle: "関連人物",
+        organizationsTitle: "機関とコミュニティ",
+        relatedPlacesTitle: "関連する場所",
         source: "出典",
         sources: "出典",
         mediaLicense: "画像ライセンス",
@@ -263,22 +263,22 @@ const labels =
         thenLabel: "昔",
         nowLabel: "参照写真",
         eventsTitle: "関連する出来事",
-        storiesTitle: "関連ストーリー",
-        noArchive:
-          "この場所には、独立したアーカイブまたは今昔比較の記録がまだありません。主要画像、座標、出典は引き続き公開されています。"
+        storiesTitle: "関連ストーリー"
       }
       : lang === "uk"
       ? {
         back: "Усі місця",
         facts: "Дані",
-        currentStatus: "Поточний статус",
         visit: "Відвідування та орієнтація",
         coordinates: "Координати",
         openMap: "Відкрити карту",
         built: "Дата/будівництво",
         architect: "Архітектор",
         builder: "Будівельник",
-        creator: "Архітектор/будівельник",
+        storyEyebrow: "Розповідь про місце",
+        peopleTitle: "Пов'язані особи",
+        organizationsTitle: "Установи та спільноти",
+        relatedPlacesTitle: "Пов'язані місця",
         source: "Джерело",
         sources: "Джерела",
         mediaLicense: "Ліцензія зображення",
@@ -290,22 +290,22 @@ const labels =
         thenLabel: "Тоді",
         nowLabel: "Довідкове фото",
         eventsTitle: "Пов'язані події",
-        storiesTitle: "Пов'язані розповіді",
-        noArchive:
-          "Для цього місця ще немає окремого архівного запису чи запису тоді/тепер. Основне зображення, координати та джерела залишаються опублікованими."
+        storiesTitle: "Пов'язані розповіді"
       }
       : lang === "tl"
       ? {
         back: "Lahat ng Lugar",
         facts: "Mga Datos",
-        currentStatus: "Kasalukuyang Katayuan",
         visit: "Pagbisita at Oryentasyon",
         coordinates: "Coordinates",
         openMap: "Buksan ang mapa",
         built: "Itinayo/petsa",
         architect: "Arkitekto",
         builder: "Tagapagtayo",
-        creator: "Arkitekto/tagapagtayo",
+        storyEyebrow: "Kuwento ng lugar",
+        peopleTitle: "Mga kaugnay na tao",
+        organizationsTitle: "Mga institusyon at komunidad",
+        relatedPlacesTitle: "Mga kaugnay na lugar",
         source: "Pinagmulan",
         sources: "Mga Pinagmulan",
         mediaLicense: "Lisensya ng larawan",
@@ -317,22 +317,22 @@ const labels =
         thenLabel: "Noon",
         nowLabel: "Larawang sanggunian",
         eventsTitle: "Kaugnay na Pangyayari",
-        storiesTitle: "Kaugnay na Kuwento",
-        noArchive:
-          "Wala pang hiwalay na talaan ng arkibo o noon/ngayon para sa lugar na ito. Nananatiling nailathala ang pangunahing larawan, coordinates, at pinagmulan."
+        storiesTitle: "Kaugnay na Kuwento"
       }
       : lang === "ru"
       ? {
         back: "Все места",
         facts: "Данные",
-        currentStatus: "Текущий статус",
         visit: "Посещение и ориентация",
         coordinates: "Координаты",
         openMap: "Открыть карту",
         built: "Дата/строительство",
         architect: "Архитектор",
         builder: "Строитель",
-        creator: "Архитектор/строитель",
+        storyEyebrow: "Рассказ о месте",
+        peopleTitle: "Связанные личности",
+        organizationsTitle: "Учреждения и сообщества",
+        relatedPlacesTitle: "Связанные места",
         source: "Источник",
         sources: "Источники",
         mediaLicense: "Лицензия изображения",
@@ -344,22 +344,22 @@ const labels =
         thenLabel: "Тогда",
         nowLabel: "Справочное фото",
         eventsTitle: "Связанные события",
-        storiesTitle: "Связанные рассказы",
-        noArchive:
-          "Для этого места пока нет отдельной архивной записи или записи «тогда/сейчас». Основное изображение, координаты и источники остаются опубликованными."
+        storiesTitle: "Связанные рассказы"
       }
       : lang === "pl"
       ? {
         back: "Wszystkie miejsca",
         facts: "Dane",
-        currentStatus: "Obecny status",
         visit: "Zwiedzanie i orientacja",
         coordinates: "Współrzędne",
         openMap: "Otwórz mapę",
         built: "Budowa/data",
         architect: "Architekt",
         builder: "Budowniczy",
-        creator: "Architekt/budowniczy",
+        storyEyebrow: "Opowieść o miejscu",
+        peopleTitle: "Powiązane postacie",
+        organizationsTitle: "Instytucje i wspólnoty",
+        relatedPlacesTitle: "Powiązane miejsca",
         source: "Źródło",
         sources: "Źródła",
         mediaLicense: "Licencja zdjęcia",
@@ -371,21 +371,21 @@ const labels =
         thenLabel: "Kiedyś",
         nowLabel: "Zdjęcie referencyjne",
         eventsTitle: "Powiązane wydarzenia",
-        storiesTitle: "Powiązane opowieści",
-        noArchive:
-          "Dla tego miejsca nie ma jeszcze osobnego wpisu archiwalnego ani porównania „kiedyś/dziś”. Główne zdjęcie, współrzędne i źródła pozostają opublikowane."
+        storiesTitle: "Powiązane opowieści"
       }
       : (lang === "pt" ? {
         back: "Todos os locais",
         facts: "Fatos",
-        currentStatus: "Estado atual",
         visit: "Visita e orientação",
         coordinates: "Coordenadas",
         openMap: "Abrir mapa",
         built: "Construção / data",
         architect: "Arquiteto",
         builder: "Construtor",
-        creator: "Arquiteto / construtor",
+        storyEyebrow: "História do lugar",
+        peopleTitle: "Pessoas associadas",
+        organizationsTitle: "Instituições e comunidades",
+        relatedPlacesTitle: "Lugares relacionados",
         source: "Fonte",
         sources: "Fontes",
         mediaLicense: "Licença da imagem",
@@ -397,20 +397,20 @@ const labels =
         thenLabel: "Então",
         nowLabel: "Foto de referência",
         eventsTitle: "Eventos vinculados",
-        storiesTitle: "Histórias vinculadas",
-        noArchive:
-          "Nenhum ficheiro separado ou registo então/agora está disponível para este local ainda. A imagem principal, as coordenadas e as fontes permanecem publicadas."
+        storiesTitle: "Histórias vinculadas"
       } : {
         back: "All places",
         facts: "Facts",
-        currentStatus: "Current status",
         visit: "Visit and orientation",
         coordinates: "Coordinates",
         openMap: "Open map",
         built: "Built/date",
         architect: "Architect",
         builder: "Builder",
-        creator: "Architect/builder",
+        storyEyebrow: "Story of the place",
+        peopleTitle: "Connected people",
+        organizationsTitle: "Institutions and communities",
+        relatedPlacesTitle: "Connected places",
         source: "Source",
         sources: "Sources",
         mediaLicense: "Image license",
@@ -422,1088 +422,8 @@ const labels =
         thenLabel: "Then",
         nowLabel: "Reference photo",
         eventsTitle: "Linked events",
-        storiesTitle: "Linked stories",
-        noArchive:
-          "No separate archive or then/now record is available for this place yet. The main image, coordinates and sources remain published."
+        storiesTitle: "Linked stories"
       })));
-
-type PlaceStoryLabels = {
-  storyEyebrow: string;
-  storyTitle: string;
-  whyTitle: string;
-  originTitle: string;
-  useTitle: string;
-  stewardshipTitle: string;
-  timelineTitle: string;
-  evidenceTitle: string;
-  aroundTitle: string;
-  peopleTitle: string;
-  organizationsTitle: string;
-  relatedPlacesTitle: string;
-  noOwnership: string;
-  noPeople: string;
-  noOrganizations: string;
-  noRelatedPlaces: string;
-  noTimeline: string;
-  sourceBacked: string;
-  linkedEvents: string;
-  archiveSignals: string;
-  thenNowSignals: string;
-  sourceCount: string;
-  dateLabel: string;
-  creatorLabel: string;
-  statusLabel: string;
-  sourceLabel: string;
-  storyIntro: (name: string, era: string) => string;
-  dateSentence: (date: string, source: string) => string;
-  creatorSentence: (creator: string) => string;
-  statusSentence: (status: string) => string;
-  timelineSentence: (count: number) => string;
-  archiveSentence: (archiveCount: number, pairCount: number) => string;
-  stewardshipWithOrgs: (items: string) => string;
-  peopleSentence: (items: string) => string;
-  relatedPlacesSentence: (items: string) => string;
-};
-
-type PlaceHistoryAtlasLabels = {
-  eyebrow: string;
-  title: string;
-  lead: (events: number, stories: number, sources: number) => string;
-  contextTitle: string;
-  contextLead: string;
-  eventBrowserTitle: string;
-  eventBrowserLead: (count: number) => string;
-  eventCount: (count: number) => string;
-  eventSources: (count: number) => string;
-  noEvents: string;
-  rootNode: string;
-  eventsNode: string;
-  storiesNode: string;
-  peopleNode: string;
-  organizationsNode: string;
-  archiveNode: string;
-  thenNowNode: string;
-  publicRecordNode: string;
-  sourcesNode: string;
-};
-
-const storyLabelsBase = (withZhLocale({
-  bg: {
-    storyEyebrow: "Разказ за мястото",
-    storyTitle: "Как да четем това място",
-    whyTitle: "Защо е важно",
-    originTitle: "Произход и пластове",
-    useTitle: "Днес и какво да гледате",
-    stewardshipTitle: "Собственост, грижа и институции",
-    timelineTitle: "Сюжет във времето",
-    evidenceTitle: "Следи и доказателства",
-    aroundTitle: "Около това място",
-    peopleTitle: "Свързани личности",
-    organizationsTitle: "Институции и общности",
-    relatedPlacesTitle: "Свързани места",
-    noOwnership:
-      "Публичният запис, използван тук, не посочва проследима история на собствеността или стопанисването. Затова страницата показва само проверените институционални и източникови връзки.",
-    noPeople: "Няма посочени личности в текущата база.",
-    noOrganizations: "Няма посочени институции в текущата база.",
-    noRelatedPlaces: "Няма други места, свързани чрез същите събития.",
-    noTimeline:
-      "В текущата база няма отделни събития за това място; основният разказ се опира на описанието, произхода и публичните източници.",
-    sourceBacked: "източниково подкрепени факта",
-    linkedEvents: "свързани събития",
-    archiveSignals: "архивни следи",
-    thenNowSignals: "сравнения тогава/сега",
-    sourceCount: "публични източника",
-    dateLabel: "Датиране",
-    creatorLabel: "Авторство",
-    statusLabel: "Днешен статус",
-    sourceLabel: "Източникова следа",
-    storyIntro: (name: string, era: string) =>
-      `${name} не е само точка на картата. Това е запис от ${era}, който свързва градски пластове, видими следи, публични източници и съседни истории.`,
-    dateSentence: (date: string, source: string) =>
-      `Датирането е публикувано като ${date}${source ? ` и е вързано към ${source}` : ""}.`,
-    creatorSentence: (creator: string) =>
-      `За авторството текущият запис казва: ${creator}.`,
-    statusSentence: (status: string) =>
-      `Днешният статус е описан така: ${status}`,
-    timelineSentence: (count: number) =>
-      `Историята тук се разгръща през ${count} свързани събития, които поставят мястото в по-широката хронология на Пловдив.`,
-    archiveSentence: (archiveCount: number, pairCount: number) =>
-      `Архивният слой е отчетен като архивни записи: ${archiveCount}; визуални сравнения тогава/сега: ${pairCount}.`,
-    stewardshipWithOrgs: (items: string) =>
-      `Институционалният контекст минава през ${items}. Това не е автоматично история на собствеността, а проверима следа за публична грижа, памет или управление.`,
-    peopleSentence: (items: string) =>
-      `Личностите, свързани с това място, помагат историята да се прочете през биографии, събития и градска памет: ${items}.`,
-    relatedPlacesSentence: (items: string) =>
-      `Свързаните места показват, че този обект работи като част от по-широка градска система: ${items}.`
-  },
-  en: {
-    storyEyebrow: "Story of the place",
-    storyTitle: "How to read this place",
-    whyTitle: "Why it matters",
-    originTitle: "Origins and layers",
-    useTitle: "Today and what to notice",
-    stewardshipTitle: "Ownership, care and institutions",
-    timelineTitle: "Story through time",
-    evidenceTitle: "Traces and evidence",
-    aroundTitle: "Around this place",
-    peopleTitle: "Connected people",
-    organizationsTitle: "Institutions and communities",
-    relatedPlacesTitle: "Connected places",
-    noOwnership:
-      "The public record used here does not identify a traceable ownership or management history. This page therefore shows only verified institutional and source links.",
-    noPeople: "No people are linked in the current knowledge base.",
-    noOrganizations: "No institutions are linked in the current knowledge base.",
-    noRelatedPlaces: "No other places are linked through the same events.",
-    noTimeline:
-      "No separate timeline events are linked yet; the story here is built from the place record, provenance and public sources.",
-    sourceBacked: "source-backed facts",
-    linkedEvents: "linked events",
-    archiveSignals: "archive traces",
-    thenNowSignals: "then/now comparisons",
-    sourceCount: "public sources",
-    dateLabel: "Dating",
-    creatorLabel: "Authorship",
-    statusLabel: "Current status",
-    sourceLabel: "Source trail",
-    storyIntro: (name: string, era: string) =>
-      `${name} is not just a point on the map. It is a ${era} record tying together urban layers, visible traces, public sources and neighbouring stories.`,
-    dateSentence: (date: string, source: string) =>
-      `The dating is published as ${date}${source ? ` and is tied to ${source}` : ""}.`,
-    creatorSentence: (creator: string) =>
-      `For authorship, the current record says: ${creator}.`,
-    statusSentence: (status: string) =>
-      `Its present status is described as: ${status}`,
-    timelineSentence: (count: number) =>
-      `The story unfolds through ${count} linked events that place it inside Plovdiv's wider chronology.`,
-    archiveSentence: (archiveCount: number, pairCount: number) =>
-      `The archive layer is recorded as archive records: ${archiveCount}; visual then/now comparisons: ${pairCount}.`,
-    stewardshipWithOrgs: (items: string) =>
-      `The institutional context runs through ${items}. That is not automatically an ownership history; it is a verifiable trail of public care, memory or governance.`,
-    peopleSentence: (items: string) =>
-      `People linked to this place help the story read through biographies, events and civic memory: ${items}.`,
-    relatedPlacesSentence: (items: string) =>
-      `Connected places show that this site works as part of a wider urban system: ${items}.`
-  },
-  de: {
-    storyEyebrow: "Geschichte des Ortes",
-    storyTitle: "Wie man diesen Ort liest",
-    whyTitle: "Warum er wichtig ist",
-    originTitle: "Ursprünge und Schichten",
-    useTitle: "Heute und worauf man achten sollte",
-    stewardshipTitle: "Eigentum, Pflege und Institutionen",
-    timelineTitle: "Geschichte durch die Zeit",
-    evidenceTitle: "Spuren und Belege",
-    aroundTitle: "Rund um diesen Ort",
-    peopleTitle: "Verbundene Personen",
-    organizationsTitle: "Institutionen und Gemeinschaften",
-    relatedPlacesTitle: "Verbundene Orte",
-    noOwnership:
-      "Der hier verwendete öffentliche Datensatz nennt keine nachvollziehbare Eigentums- oder Verwaltungsgeschichte. Deshalb zeigt die Seite nur geprüfte institutionelle und quellenbezogene Verbindungen.",
-    noPeople: "In der aktuellen Wissensbasis sind keine Personen verknüpft.",
-    noOrganizations: "In der aktuellen Wissensbasis sind keine Institutionen verknüpft.",
-    noRelatedPlaces: "Keine weiteren Orte sind über dieselben Ereignisse verknüpft.",
-    noTimeline:
-      "Es sind noch keine eigenen Zeitachsenereignisse verknüpft; die Geschichte stützt sich hier auf den Ortsdatensatz, die Provenienz und öffentliche Quellen.",
-    sourceBacked: "quellengestützte Fakten",
-    linkedEvents: "verknüpfte Ereignisse",
-    archiveSignals: "Archivspuren",
-    thenNowSignals: "Damals/heute-Vergleiche",
-    sourceCount: "öffentliche Quellen",
-    dateLabel: "Datierung",
-    creatorLabel: "Urheberschaft",
-    statusLabel: "Heutiger Status",
-    sourceLabel: "Quellenspur",
-    storyIntro: (name: string, era: string) =>
-      `${name} ist nicht nur ein Punkt auf der Karte. Es ist ein Datensatz aus ${era}, der städtische Schichten, sichtbare Spuren, öffentliche Quellen und benachbarte Geschichten verbindet.`,
-    dateSentence: (date: string, source: string) =>
-      `Die Datierung ist als ${date} veröffentlicht${source ? ` und mit ${source} verbunden` : ""}.`,
-    creatorSentence: (creator: string) => `Zur Urheberschaft sagt der aktuelle Datensatz: ${creator}.`,
-    statusSentence: (status: string) => `Der heutige Status wird so beschrieben: ${status}`,
-    timelineSentence: (count: number) =>
-      `Die Geschichte entfaltet sich über ${count} verknüpfte Ereignisse in der breiteren Chronologie Plovdivs.`,
-    archiveSentence: (archiveCount: number, pairCount: number) =>
-      `Die Archivschicht ist erfasst als Archivdatensätze: ${archiveCount}; visuelle Damals/heute-Vergleiche: ${pairCount}.`,
-    stewardshipWithOrgs: (items: string) =>
-      `Der institutionelle Kontext verläuft über ${items}. Das ist nicht automatisch eine Eigentumsgeschichte, sondern eine überprüfbare Spur öffentlicher Pflege, Erinnerung oder Verwaltung.`,
-    peopleSentence: (items: string) =>
-      `Mit diesem Ort verbundene Personen machen die Geschichte über Biografien, Ereignisse und städtische Erinnerung lesbar: ${items}.`,
-    relatedPlacesSentence: (items: string) =>
-      `Verbundene Orte zeigen, dass dieses Objekt Teil eines größeren städtischen Systems ist: ${items}.`
-  },
-  fr: {
-    storyEyebrow: "Récit du lieu",
-    storyTitle: "Comment lire ce lieu",
-    whyTitle: "Pourquoi il compte",
-    originTitle: "Origines et strates",
-    useTitle: "Aujourd'hui et ce qu'il faut observer",
-    stewardshipTitle: "Propriété, soin et institutions",
-    timelineTitle: "Récit dans le temps",
-    evidenceTitle: "Traces et preuves",
-    aroundTitle: "Autour de ce lieu",
-    peopleTitle: "Personnes liées",
-    organizationsTitle: "Institutions et communautés",
-    relatedPlacesTitle: "Lieux liés",
-    noOwnership:
-      "Le dossier public utilisé ici n'identifie pas d'historique traçable de propriété ou de gestion. La page montre donc uniquement les liens institutionnels et sourcés vérifiés.",
-    noPeople: "Aucune personne n'est liée dans la base actuelle.",
-    noOrganizations: "Aucune institution n'est liée dans la base actuelle.",
-    noRelatedPlaces: "Aucun autre lieu n'est lié par les mêmes événements.",
-    noTimeline:
-      "Aucun événement chronologique distinct n'est encore lié; le récit s'appuie ici sur la fiche du lieu, la provenance et les sources publiques.",
-    sourceBacked: "faits sourcés",
-    linkedEvents: "événements liés",
-    archiveSignals: "traces d'archives",
-    thenNowSignals: "comparaisons avant/après",
-    sourceCount: "sources publiques",
-    dateLabel: "Datation",
-    creatorLabel: "Attribution",
-    statusLabel: "Statut actuel",
-    sourceLabel: "Trace documentaire",
-    storyIntro: (name: string, era: string) =>
-      `${name} n'est pas seulement un point sur la carte. C'est une fiche de ${era} qui relie strates urbaines, traces visibles, sources publiques et récits voisins.`,
-    dateSentence: (date: string, source: string) =>
-      `La datation est publiée comme ${date}${source ? ` et liée à ${source}` : ""}.`,
-    creatorSentence: (creator: string) => `Pour l'attribution, la fiche actuelle indique : ${creator}.`,
-    statusSentence: (status: string) => `Son statut actuel est décrit ainsi : ${status}`,
-    timelineSentence: (count: number) =>
-      `Le récit se déploie à travers ${count} événements liés dans la chronologie plus large de Plovdiv.`,
-    archiveSentence: (archiveCount: number, pairCount: number) =>
-      `La couche d'archives est comptée ainsi : notices d'archives ${archiveCount}; comparaisons visuelles avant/après ${pairCount}.`,
-    stewardshipWithOrgs: (items: string) =>
-      `Le contexte institutionnel passe par ${items}. Ce n'est pas automatiquement une histoire de propriété, mais une trace vérifiable de soin public, de mémoire ou de gouvernance.`,
-    peopleSentence: (items: string) =>
-      `Les personnes liées à ce lieu aident à lire l'histoire par les biographies, les événements et la mémoire civique : ${items}.`,
-    relatedPlacesSentence: (items: string) =>
-      `Les lieux liés montrent que ce site fonctionne comme partie d'un système urbain plus vaste : ${items}.`
-  },
-  it: {
-    storyEyebrow: "Storia del luogo",
-    storyTitle: "Come leggere questo luogo",
-    whyTitle: "Perché conta",
-    originTitle: "Origini e strati",
-    useTitle: "Oggi e cosa osservare",
-    stewardshipTitle: "Proprietà, cura e istituzioni",
-    timelineTitle: "Storia nel tempo",
-    evidenceTitle: "Tracce e prove",
-    aroundTitle: "Intorno a questo luogo",
-    peopleTitle: "Persone collegate",
-    organizationsTitle: "Istituzioni e comunità",
-    relatedPlacesTitle: "Luoghi collegati",
-    noOwnership:
-      "La scheda pubblica usata qui non riporta una storia tracciabile di proprietà o gestione. La pagina mostra quindi solo i collegamenti istituzionali e le fonti verificate.",
-    noPeople: "Nessuna persona è collegata nella base attuale.",
-    noOrganizations: "Nessuna istituzione è collegata nella base attuale.",
-    noRelatedPlaces: "Nessun altro luogo è collegato dagli stessi eventi.",
-    noTimeline:
-      "Non sono ancora collegati eventi cronologici separati; qui la storia si basa sulla scheda del luogo, sulla provenienza e sulle fonti pubbliche.",
-    sourceBacked: "fatti con fonte",
-    linkedEvents: "eventi collegati",
-    archiveSignals: "tracce d'archivio",
-    thenNowSignals: "confronti prima/dopo",
-    sourceCount: "fonti pubbliche",
-    dateLabel: "Datazione",
-    creatorLabel: "Attribuzione",
-    statusLabel: "Stato attuale",
-    sourceLabel: "Traccia delle fonti",
-    storyIntro: (name: string, era: string) =>
-      `${name} non è solo un punto sulla mappa. È una testimonianza di ${era} che collega strati urbani, tracce visibili, fonti pubbliche e storie vicine.`,
-    dateSentence: (date: string, source: string) =>
-      `La datazione è pubblicata come ${date}${source ? ` ed è collegata a ${source}` : ""}.`,
-    creatorSentence: (creator: string) => `Per l'attribuzione, la scheda attuale indica: ${creator}.`,
-    statusSentence: (status: string) => `Lo stato attuale è descritto così: ${status}`,
-    timelineSentence: (count: number) =>
-      `La storia si sviluppa attraverso ${count} eventi collegati nella cronologia più ampia di Plovdiv.`,
-    archiveSentence: (archiveCount: number, pairCount: number) =>
-      `Lo strato d'archivio è così conteggiato: schede d'archivio ${archiveCount}; confronti visivi prima/dopo ${pairCount}.`,
-    stewardshipWithOrgs: (items: string) =>
-      `Il contesto istituzionale passa da ${items}. Non è automaticamente una storia di proprietà, ma una traccia verificabile di cura pubblica, memoria o governo.`,
-    peopleSentence: (items: string) =>
-      `Le persone collegate a questo luogo aiutano a leggere la storia tramite biografie, eventi e memoria civica: ${items}.`,
-    relatedPlacesSentence: (items: string) =>
-      `I luoghi collegati mostrano che questo sito funziona come parte di un sistema urbano più ampio: ${items}.`
-  },
-  tr: {
-    storyEyebrow: "Yerin hikayesi",
-    storyTitle: "Bu yeri nasıl okumalı",
-    whyTitle: "Neden önemli",
-    originTitle: "Kökenler ve katmanlar",
-    useTitle: "Bugün ve nelere bakmalı",
-    stewardshipTitle: "Sahiplik, bakım ve kurumlar",
-    timelineTitle: "Zaman içinde hikaye",
-    evidenceTitle: "İzler ve kanıtlar",
-    aroundTitle: "Bu yerin çevresi",
-    peopleTitle: "Bağlantılı kişiler",
-    organizationsTitle: "Kurumlar ve topluluklar",
-    relatedPlacesTitle: "Bağlantılı yerler",
-    noOwnership:
-      "Burada kullanılan kamu kaydı izlenebilir bir sahiplik veya yönetim geçmişi belirtmiyor. Bu nedenle sayfa yalnızca doğrulanmış kurumsal ve kaynak bağlantılarını gösterir.",
-    noPeople: "Mevcut bilgi tabanında bağlantılı kişi yok.",
-    noOrganizations: "Mevcut bilgi tabanında bağlantılı kurum yok.",
-    noRelatedPlaces: "Aynı olaylar üzerinden bağlı başka yer yok.",
-    noTimeline:
-      "Henüz ayrı zaman çizelgesi olayı bağlı değil; buradaki hikaye yer kaydına, provenansa ve kamu kaynaklarına dayanır.",
-    sourceBacked: "kaynaklı gerçekler",
-    linkedEvents: "bağlantılı olaylar",
-    archiveSignals: "arşiv izleri",
-    thenNowSignals: "önce/sonra karşılaştırmaları",
-    sourceCount: "kamu kaynağı",
-    dateLabel: "Tarihleme",
-    creatorLabel: "Atıf",
-    statusLabel: "Mevcut durum",
-    sourceLabel: "Kaynak izi",
-    storyIntro: (name: string, era: string) =>
-      `${name} haritadaki bir noktadan fazlasıdır. ${era} katmanını, görünür izleri, kamu kaynaklarını ve komşu hikayeleri birbirine bağlayan bir kayıttır.`,
-    dateSentence: (date: string, source: string) =>
-      `Tarihleme ${date} olarak yayımlanmıştır${source ? ` ve ${source} ile bağlantılıdır` : ""}.`,
-    creatorSentence: (creator: string) => `Atıf için mevcut kayıt şöyle der: ${creator}.`,
-    statusSentence: (status: string) => `Bugünkü durum şöyle tanımlanır: ${status}`,
-    timelineSentence: (count: number) =>
-      `Hikaye, Plovdiv'in daha geniş kronolojisine yerleşen ${count} bağlantılı olay üzerinden açılır.`,
-    archiveSentence: (archiveCount: number, pairCount: number) =>
-      `Arşiv katmanı şöyle kaydedilir: arşiv kaydı ${archiveCount}; görsel önce/sonra karşılaştırması ${pairCount}.`,
-    stewardshipWithOrgs: (items: string) =>
-      `Kurumsal bağlam ${items} üzerinden okunur. Bu otomatik olarak sahiplik tarihi değildir; kamusal bakım, hafıza veya yönetime dair doğrulanabilir bir izdir.`,
-    peopleSentence: (items: string) =>
-      `Bu yerle bağlantılı kişiler hikayeyi biyografiler, olaylar ve kentsel hafıza üzerinden okumayı sağlar: ${items}.`,
-    relatedPlacesSentence: (items: string) =>
-      `Bağlantılı yerler, bu alanın daha geniş bir kentsel sistemin parçası olduğunu gösterir: ${items}.`
-  },
-  es: {
-    storyEyebrow: "Historia del lugar",
-    storyTitle: "Cómo leer este lugar",
-    whyTitle: "Por qué importa",
-    originTitle: "Orígenes y capas",
-    useTitle: "Hoy y qué observar",
-    stewardshipTitle: "Propiedad, cuidado e instituciones",
-    timelineTitle: "Historia en el tiempo",
-    evidenceTitle: "Huellas y pruebas",
-    aroundTitle: "Alrededor de este lugar",
-    peopleTitle: "Personas conectadas",
-    organizationsTitle: "Instituciones y comunidades",
-    relatedPlacesTitle: "Lugares conectados",
-    noOwnership:
-      "El registro público usado aquí no identifica una historia rastreable de propiedad o gestión. Por eso la página muestra solo vínculos institucionales y de fuentes verificados.",
-    noPeople: "No hay personas vinculadas en la base actual.",
-    noOrganizations: "No hay instituciones vinculadas en la base actual.",
-    noRelatedPlaces: "No hay otros lugares vinculados por los mismos eventos.",
-    noTimeline:
-      "Aún no hay eventos cronológicos separados vinculados; la historia se apoya en la ficha del lugar, la procedencia y las fuentes públicas.",
-    sourceBacked: "hechos con fuente",
-    linkedEvents: "eventos vinculados",
-    archiveSignals: "huellas de archivo",
-    thenNowSignals: "comparaciones antes/después",
-    sourceCount: "fuentes públicas",
-    dateLabel: "Datación",
-    creatorLabel: "Autoría",
-    statusLabel: "Estado actual",
-    sourceLabel: "Rastro de fuentes",
-    storyIntro: (name: string, era: string) =>
-      `${name} no es solo un punto en el mapa. Es un registro de ${era} que enlaza capas urbanas, huellas visibles, fuentes públicas e historias vecinas.`,
-    dateSentence: (date: string, source: string) =>
-      `La datación se publica como ${date}${source ? ` y está vinculada a ${source}` : ""}.`,
-    creatorSentence: (creator: string) => `Sobre la autoría, el registro actual dice: ${creator}.`,
-    statusSentence: (status: string) => `Su estado actual se describe así: ${status}`,
-    timelineSentence: (count: number) =>
-      `La historia se despliega a través de ${count} eventos vinculados dentro de la cronología más amplia de Plovdiv.`,
-    archiveSentence: (archiveCount: number, pairCount: number) =>
-      `La capa de archivo se registra como registros de archivo: ${archiveCount}; comparaciones visuales antes/después: ${pairCount}.`,
-    stewardshipWithOrgs: (items: string) =>
-      `El contexto institucional pasa por ${items}. No es automáticamente una historia de propiedad, sino una huella verificable de cuidado público, memoria o gobierno.`,
-    peopleSentence: (items: string) =>
-      `Las personas vinculadas a este lugar ayudan a leer la historia mediante biografías, eventos y memoria cívica: ${items}.`,
-    relatedPlacesSentence: (items: string) =>
-      `Los lugares conectados muestran que este sitio funciona como parte de un sistema urbano más amplio: ${items}.`
-  },
-  el: {
-    storyEyebrow: "Ιστορία του τόπου",
-    storyTitle: "Πώς να διαβάσετε αυτόν τον τόπο",
-    whyTitle: "Γιατί έχει σημασία",
-    originTitle: "Αφετηρίες και στρώματα",
-    useTitle: "Σήμερα και τι να προσέξετε",
-    stewardshipTitle: "Ιδιοκτησία, φροντίδα και θεσμοί",
-    timelineTitle: "Ιστορία μέσα στον χρόνο",
-    evidenceTitle: "Ίχνη και τεκμήρια",
-    aroundTitle: "Γύρω από αυτόν τον τόπο",
-    peopleTitle: "Συνδεδεμένα πρόσωπα",
-    organizationsTitle: "Θεσμοί και κοινότητες",
-    relatedPlacesTitle: "Συνδεδεμένοι τόποι",
-    noOwnership:
-      "Το δημόσιο αρχείο που χρησιμοποιείται εδώ δεν προσδιορίζει ανιχνεύσιμη ιστορία ιδιοκτησίας ή διαχείρισης. Επομένως η σελίδα δείχνει μόνο επαληθευμένους θεσμικούς και πηγαίους δεσμούς.",
-    noPeople: "Δεν συνδέονται πρόσωπα στην τρέχουσα βάση γνώσης.",
-    noOrganizations: "Δεν συνδέονται θεσμοί στην τρέχουσα βάση γνώσης.",
-    noRelatedPlaces: "Δεν συνδέονται άλλοι τόποι μέσω των ίδιων γεγονότων.",
-    noTimeline:
-      "Δεν συνδέονται ακόμη ξεχωριστά χρονολογικά γεγονότα. Η ιστορία εδώ βασίζεται στην εγγραφή του τόπου, την προέλευση και τις δημόσιες πηγές.",
-    sourceBacked: "τεκμηριωμένα γεγονότα",
-    linkedEvents: "συνδεδεμένα γεγονότα",
-    archiveSignals: "αρχειακά ίχνη",
-    thenNowSignals: "συγκρίσεις τότε/τώρα",
-    sourceCount: "δημόσιες πηγές",
-    dateLabel: "Χρονολόγηση",
-    creatorLabel: "Απόδοση",
-    statusLabel: "Τρέχουσα κατάσταση",
-    sourceLabel: "Ίχνος πηγών",
-    storyIntro: (name: string, era: string) =>
-      `${name} δεν είναι απλώς ένα σημείο στον χάρτη. Είναι μια εγγραφή του/της ${era} που ενώνει αστικά στρώματα, ορατά ίχνη, δημόσιες πηγές και γειτονικές ιστορίες.`,
-    dateSentence: (date: string, source: string) =>
-      `Η χρονολόγηση δημοσιεύεται ως ${date}${source ? ` και συνδέεται με ${source}` : ""}.`,
-    creatorSentence: (creator: string) => `Για την απόδοση, η τρέχουσα εγγραφή αναφέρει: ${creator}.`,
-    statusSentence: (status: string) => `Η σημερινή κατάσταση περιγράφεται ως: ${status}`,
-    timelineSentence: (count: number) =>
-      `Η ιστορία ξεδιπλώνεται μέσα από ${count} συνδεδεμένα γεγονότα στη μεγαλύτερη χρονολογία της Φιλιππούπολης.`,
-    archiveSentence: (archiveCount: number, pairCount: number) =>
-      `Το αρχειακό στρώμα καταγράφεται ως αρχειακές εγγραφές: ${archiveCount}; οπτικές συγκρίσεις τότε/τώρα: ${pairCount}.`,
-    stewardshipWithOrgs: (items: string) =>
-      `Το θεσμικό πλαίσιο περνά από ${items}. Αυτό δεν είναι αυτόματα ιστορία ιδιοκτησίας, αλλά επαληθεύσιμο ίχνος δημόσιας φροντίδας, μνήμης ή διοίκησης.`,
-    peopleSentence: (items: string) =>
-      `Τα πρόσωπα που συνδέονται με αυτόν τον τόπο βοηθούν να διαβαστεί η ιστορία μέσω βιογραφιών, γεγονότων και αστικής μνήμης: ${items}.`,
-    relatedPlacesSentence: (items: string) =>
-      `Οι συνδεδεμένοι τόποι δείχνουν ότι αυτός ο χώρος λειτουργεί ως μέρος ενός ευρύτερου αστικού συστήματος: ${items}.`
-  },
-  ja: {
-    storyEyebrow: "場所の物語",
-    storyTitle: "この場所をどう読むか",
-    whyTitle: "なぜ重要か",
-    originTitle: "起源と重なり",
-    useTitle: "現在と見るべき点",
-    stewardshipTitle: "所有・管理・機関",
-    timelineTitle: "時間の中の物語",
-    evidenceTitle: "痕跡と証拠",
-    aroundTitle: "この場所の周辺",
-    peopleTitle: "関連人物",
-    organizationsTitle: "機関とコミュニティ",
-    relatedPlacesTitle: "関連する場所",
-    noOwnership:
-      "ここで使用している公開記録では、追跡できる所有・管理の履歴は特定されていません。そのため、このページでは確認済みの機関・出典リンクだけを示します。",
-    noPeople: "現在のナレッジベースには関連人物がありません。",
-    noOrganizations: "現在のナレッジベースには関連機関がありません。",
-    noRelatedPlaces: "同じ出来事を通じて関連する他の場所はありません。",
-    noTimeline:
-      "個別の年表上の出来事はまだ関連付けられていません。この物語は場所の記録、来歴、公開出典にもとづいています。",
-    sourceBacked: "出典付き事実",
-    linkedEvents: "関連する出来事",
-    archiveSignals: "アーカイブの痕跡",
-    thenNowSignals: "今昔比較",
-    sourceCount: "公開出典",
-    dateLabel: "年代",
-    creatorLabel: "作者・建設者",
-    statusLabel: "現在の状態",
-    sourceLabel: "出典の流れ",
-    storyIntro: (name: string, era: string) =>
-      `${name}は地図上の一点だけではありません。${era}の記録として、都市の層、見える痕跡、公開出典、周辺の物語を結びます。`,
-    dateSentence: (date: string, source: string) =>
-      `年代は${date}として公開されています${source ? `。出典は${source}です` : ""}。`,
-    creatorSentence: (creator: string) => `作者・建設者について現在の記録は「${creator}」としています。`,
-    statusSentence: (status: string) => `現在の状態は「${status}」と説明されています。`,
-    timelineSentence: (count: number) =>
-      `物語は、プロヴディフの広い年表の中に位置づく${count}件の関連出来事を通じて展開します。`,
-    archiveSentence: (archiveCount: number, pairCount: number) =>
-      `アーカイブ層は、アーカイブ記録${archiveCount}件、今昔比較${pairCount}件として記録されています。`,
-    stewardshipWithOrgs: (items: string) =>
-      `機関的文脈は${items}を通じて読めます。これは自動的に所有史を意味するものではなく、公共的な管理・記憶・統治に関する検証可能な痕跡です。`,
-    peopleSentence: (items: string) =>
-      `この場所に関連する人物は、伝記、出来事、都市の記憶を通して物語を読む助けになります: ${items}。`,
-    relatedPlacesSentence: (items: string) =>
-      `関連する場所は、この場所がより広い都市システムの一部として働いていることを示します: ${items}。`
-  },
-  uk: {
-    storyEyebrow: "Розповідь про місце",
-    storyTitle: "Як читати це місце",
-    whyTitle: "Чому це важливо",
-    originTitle: "Походження і шари",
-    useTitle: "Сьогодні і на що звернути увагу",
-    stewardshipTitle: "Власність, догляд та установи",
-    timelineTitle: "Історія в часі",
-    evidenceTitle: "Сліди та свідчення",
-    aroundTitle: "Навколо цього місця",
-    peopleTitle: "Пов'язані особи",
-    organizationsTitle: "Установи та спільноти",
-    relatedPlacesTitle: "Пов'язані місця",
-    noOwnership:
-      "Публічний запис, використаний тут, не вказує на простежувану історію власності чи управління. Тому сторінка показує лише перевірені інституційні та джерельні зв'язки.",
-    noPeople: "У поточній базі знань не пов'язано жодної особи.",
-    noOrganizations: "У поточній базі знань не пов'язано жодної установи.",
-    noRelatedPlaces: "Немає інших місць, пов'язаних через ті самі події.",
-    noTimeline:
-      "Окремі події хронології ще не пов'язані; розповідь тут спирається на запис про місце, походження та публічні джерела.",
-    sourceBacked: "фактів, підтверджених джерелами",
-    linkedEvents: "пов'язані події",
-    archiveSignals: "архівні сліди",
-    thenNowSignals: "порівняння тоді/тепер",
-    sourceCount: "публічних джерел",
-    dateLabel: "Датування",
-    creatorLabel: "Авторство",
-    statusLabel: "Поточний статус",
-    sourceLabel: "Джерельний слід",
-    storyIntro: (name: string, era: string) =>
-      `${name} — це не просто точка на карті. Це запис з ${era}, який пов'язує міські шари, видимі сліди, публічні джерела та сусідні розповіді.`,
-    dateSentence: (date: string, source: string) =>
-      `Датування опубліковано як ${date}${source ? `, пов'язане з ${source}` : ""}.`,
-    creatorSentence: (creator: string) =>
-      `Щодо авторства поточний запис зазначає: ${creator}.`,
-    statusSentence: (status: string) =>
-      `Сьогоднішній статус описано так: ${status}`,
-    timelineSentence: (count: number) =>
-      `Розповідь розгортається через ${count} пов'язаних подій, які вписують це місце в ширшу хронологію Пловдива.`,
-    archiveSentence: (archiveCount: number, pairCount: number) =>
-      `Архівний шар зафіксовано так: архівних записів: ${archiveCount}; візуальних порівнянь тоді/тепер: ${pairCount}.`,
-    stewardshipWithOrgs: (items: string) =>
-      `Інституційний контекст проходить через ${items}. Це не є автоматично історією власності, а перевірюваним слідом публічного догляду, пам'яті чи управління.`,
-    peopleSentence: (items: string) =>
-      `Особи, пов'язані з цим місцем, допомагають прочитати історію через біографії, події та міську пам'ять: ${items}.`,
-    relatedPlacesSentence: (items: string) =>
-      `Пов'язані місця показують, що цей об'єкт працює як частина ширшої міської системи: ${items}.`
-  },
-  ru: {
-    storyEyebrow: "Рассказ о месте",
-    storyTitle: "Как читать это место",
-    whyTitle: "Почему это важно",
-    originTitle: "Происхождение и слои",
-    useTitle: "Сегодня и на что обратить внимание",
-    stewardshipTitle: "Собственность, забота и учреждения",
-    timelineTitle: "История во времени",
-    evidenceTitle: "Следы и свидетельства",
-    aroundTitle: "Вокруг этого места",
-    peopleTitle: "Связанные личности",
-    organizationsTitle: "Учреждения и сообщества",
-    relatedPlacesTitle: "Связанные места",
-    noOwnership:
-      "Публичная запись, использованная здесь, не указывает на прослеживаемую историю собственности или управления. Поэтому страница показывает только проверенные институциональные и источниковые связи.",
-    noPeople: "В текущей базе знаний не указаны связанные личности.",
-    noOrganizations: "В текущей базе знаний не указаны связанные учреждения.",
-    noRelatedPlaces: "Нет других мест, связанных через те же события.",
-    noTimeline:
-      "Отдельные события хронологии пока не связаны; рассказ здесь опирается на запись о месте, происхождение и публичные источники.",
-    sourceBacked: "фактов, подтверждённых источниками",
-    linkedEvents: "связанных событий",
-    archiveSignals: "архивных следов",
-    thenNowSignals: "сравнений тогда/сейчас",
-    sourceCount: "публичных источников",
-    dateLabel: "Датировка",
-    creatorLabel: "Авторство",
-    statusLabel: "Текущий статус",
-    sourceLabel: "Источниковый след",
-    storyIntro: (name: string, era: string) =>
-      `${name} — это не просто точка на карте. Это запись из ${era}, которая связывает городские слои, видимые следы, публичные источники и соседние истории.`,
-    dateSentence: (date: string, source: string) =>
-      `Датировка опубликована как ${date}${source ? `, связана с ${source}` : ""}.`,
-    creatorSentence: (creator: string) =>
-      `Об авторстве текущая запись сообщает: ${creator}.`,
-    statusSentence: (status: string) =>
-      `Сегодняшний статус описан так: ${status}`,
-    timelineSentence: (count: number) =>
-      `История разворачивается через ${count} связанных событий, которые вписывают это место в более широкую хронологию Пловдива.`,
-    archiveSentence: (archiveCount: number, pairCount: number) =>
-      `Архивный слой зафиксирован так: архивных записей: ${archiveCount}; визуальных сравнений тогда/сейчас: ${pairCount}.`,
-    stewardshipWithOrgs: (items: string) =>
-      `Институциональный контекст проходит через ${items}. Это не означает автоматически историю собственности, а служит проверяемым следом публичной заботы, памяти или управления.`,
-    peopleSentence: (items: string) =>
-      `Личности, связанные с этим местом, помогают прочитать историю через биографии, события и городскую память: ${items}.`,
-    relatedPlacesSentence: (items: string) =>
-      `Связанные места показывают, что этот объект работает как часть более широкой городской системы: ${items}.`
-  },
-  pl: {
-    storyEyebrow: "Opowieść o miejscu",
-    storyTitle: "Jak czytać to miejsce",
-    whyTitle: "Dlaczego to ważne",
-    originTitle: "Pochodzenie i warstwy",
-    useTitle: "Dziś i na co zwrócić uwagę",
-    stewardshipTitle: "Własność, opieka i instytucje",
-    timelineTitle: "Historia w czasie",
-    evidenceTitle: "Ślady i świadectwa",
-    aroundTitle: "Wokół tego miejsca",
-    peopleTitle: "Powiązane postacie",
-    organizationsTitle: "Instytucje i wspólnoty",
-    relatedPlacesTitle: "Powiązane miejsca",
-    noOwnership:
-      "Wykorzystany tu wpis publiczny nie wskazuje na możliwą do prześledzenia historię własności ani zarządzania. Dlatego strona pokazuje wyłącznie zweryfikowane powiązania instytucjonalne i źródłowe.",
-    noPeople: "W obecnej bazie wiedzy nie wskazano powiązanych postaci.",
-    noOrganizations: "W obecnej bazie wiedzy nie wskazano powiązanych instytucji.",
-    noRelatedPlaces: "Brak innych miejsc powiązanych przez te same wydarzenia.",
-    noTimeline:
-      "Poszczególne wydarzenia chronologii nie zostały jeszcze powiązane; opowieść opiera się tutaj na wpisie o miejscu, jego pochodzeniu i publicznych źródłach.",
-    sourceBacked: "faktów potwierdzonych źródłami",
-    linkedEvents: "powiązanych wydarzeń",
-    archiveSignals: "śladów archiwalnych",
-    thenNowSignals: "porównań kiedyś/dziś",
-    sourceCount: "publicznych źródeł",
-    dateLabel: "Datowanie",
-    creatorLabel: "Autorstwo",
-    statusLabel: "Obecny status",
-    sourceLabel: "Ślad źródłowy",
-    storyIntro: (name: string, era: string) =>
-      `${name} to nie tylko punkt na mapie. To wpis z epoki „${era}”, który łączy warstwy miasta, widoczne ślady, publiczne źródła i sąsiednie historie.`,
-    dateSentence: (date: string, source: string) =>
-      `Datowanie opublikowano jako ${date}${source ? `, powiązane z: ${source}` : ""}.`,
-    creatorSentence: (creator: string) =>
-      `O autorstwie obecny wpis podaje: ${creator}.`,
-    statusSentence: (status: string) =>
-      `Dzisiejszy status opisano tak: ${status}`,
-    timelineSentence: (count: number) =>
-      `Historia rozwija się przez ${count} powiązanych wydarzeń, które wpisują to miejsce w szerszą chronologię Płowdiwu.`,
-    archiveSentence: (archiveCount: number, pairCount: number) =>
-      `Warstwę archiwalną odnotowano tak: wpisy archiwalne: ${archiveCount}; wizualne porównania kiedyś/dziś: ${pairCount}.`,
-    stewardshipWithOrgs: (items: string) =>
-      `Kontekst instytucjonalny przebiega przez ${items}. Nie oznacza to automatycznie historii własności, lecz stanowi weryfikowalny ślad publicznej opieki, pamięci lub zarządzania.`,
-    peopleSentence: (items: string) =>
-      `Postacie związane z tym miejscem pomagają odczytać jego historię przez biografie, wydarzenia i pamięć miasta: ${items}.`,
-    relatedPlacesSentence: (items: string) =>
-      `Powiązane miejsca pokazują, że ten obiekt działa jako część szerszego systemu miejskiego: ${items}.`
-  },
-  tl: {
-    storyEyebrow: "Kuwento ng lugar",
-    storyTitle: "Paano basahin ang lugar na ito",
-    whyTitle: "Bakit ito mahalaga",
-    originTitle: "Pinagmulan at mga hanay",
-    useTitle: "Ngayon at ang dapat pansinin",
-    stewardshipTitle: "Pagmamay-ari, pag-aalaga at mga institusyon",
-    timelineTitle: "Kuwento sa habang panahon",
-    evidenceTitle: "Mga bakas at ebidensya",
-    aroundTitle: "Sa paligid ng lugar na ito",
-    peopleTitle: "Mga kaugnay na tao",
-    organizationsTitle: "Mga institusyon at komunidad",
-    relatedPlacesTitle: "Mga kaugnay na lugar",
-    noOwnership:
-      "Ang pampublikong talaan na ginamit dito ay hindi tumutukoy sa masusubaybayang kasaysayan ng pagmamay-ari o pamamahala. Kaya naman ipinapakita lang ng pahinang ito ang beripikadong mga koneksyon sa institusyon at pinagmulan.",
-    noPeople: "Walang taong naka-link sa kasalukuyang batayan ng kaalaman.",
-    noOrganizations: "Walang institusyong naka-link sa kasalukuyang batayan ng kaalaman.",
-    noRelatedPlaces: "Walang ibang lugar na naka-link sa parehong mga pangyayari.",
-    noTimeline:
-      "Wala pang hiwalay na mga pangyayari sa timeline na naka-link; ang kuwento rito ay binuo mula sa talaan ng lugar, pinagmulan, at mga pampublikong pinagmulan.",
-    sourceBacked: "katotohanang may pinagmulan",
-    linkedEvents: "kaugnay na pangyayari",
-    archiveSignals: "bakas sa arkibo",
-    thenNowSignals: "paghahambing noon/ngayon",
-    sourceCount: "pampublikong pinagmulan",
-    dateLabel: "Petsa",
-    creatorLabel: "May-akda",
-    statusLabel: "Kasalukuyang katayuan",
-    sourceLabel: "Bakas ng pinagmulan",
-    storyIntro: (name: string, era: string) =>
-      `Hindi lang basta punto sa mapa ang ${name}. Ito ay talaan mula sa ${era} na nag-uugnay ng mga hanay ng lungsod, nakikitang bakas, pampublikong pinagmulan, at mga kalapit na kuwento.`,
-    dateSentence: (date: string, source: string) =>
-      `Ang petsa ay inilathala bilang ${date}${source ? ` at naka-link sa ${source}` : ""}.`,
-    creatorSentence: (creator: string) =>
-      `Tungkol sa may-akda, ito ang sinasabi ng kasalukuyang talaan: ${creator}.`,
-    statusSentence: (status: string) =>
-      `Ang kasalukuyang katayuan ay inilarawan bilang: ${status}`,
-    timelineSentence: (count: number) =>
-      `Ang kuwento ay umuunlad sa pamamagitan ng ${count} kaugnay na pangyayari na naglalagay dito sa mas malawak na kronolohiya ng Plovdiv.`,
-    archiveSentence: (archiveCount: number, pairCount: number) =>
-      `Ang hanay ng arkibo ay naitala bilang mga talaan ng arkibo: ${archiveCount}; biswal na paghahambing noon/ngayon: ${pairCount}.`,
-    stewardshipWithOrgs: (items: string) =>
-      `Ang institusyonal na konteksto ay dumadaan sa ${items}. Hindi ito awtomatikong kasaysayan ng pagmamay-ari; ito ay isang mapatutunayang bakas ng pampublikong pag-aalaga, alaala, o pamamahala.`,
-    peopleSentence: (items: string) =>
-      `Ang mga taong kaugnay ng lugar na ito ay tumutulong basahin ang kuwento sa pamamagitan ng talambuhay, pangyayari, at alaalang sibiko: ${items}.`,
-    relatedPlacesSentence: (items: string) =>
-      `Ipinapakita ng mga kaugnay na lugar na ang lugar na ito ay bahagi ng mas malawak na sistema ng lungsod: ${items}.`
-  }
-,
-  pt: {
-    storyEyebrow: "História do lugar",
-    storyTitle: "Como conhecer este lugar",
-    whyTitle: "A sua importância",
-    originTitle: "Origens e épocas",
-    useTitle: "O lugar hoje",
-    stewardshipTitle: "Propriedade, conservação e instituições",
-    timelineTitle: "História ao longo do tempo",
-    evidenceTitle: "Vestígios e fontes",
-    aroundTitle: "Nas imediações",
-    peopleTitle: "Pessoas associadas",
-    organizationsTitle: "Instituições e comunidades",
-    relatedPlacesTitle: "Lugares relacionados",
-    noOwnership: "O registo público utilizado não identifica um historial de propriedade ou gestão. Esta página apresenta apenas as ligações institucionais e as fontes verificadas.",
-    noPeople: "Não há pessoas associadas na base de dados atual.",
-    noOrganizations: "Não há instituições associadas na base de dados atual.",
-    noRelatedPlaces: "Não há outros lugares associados aos mesmos acontecimentos.",
-    noTimeline: "Ainda não há acontecimentos específicos associados a este lugar. O texto baseia-se no seu registo, na sua origem e em fontes públicas.",
-    sourceBacked: "factos com fontes",
-    linkedEvents: "acontecimentos associados",
-    archiveSignals: "registos de arquivo",
-    thenNowSignals: "comparações entre passado e presente",
-    sourceCount: "fontes públicas",
-    dateLabel: "Datação",
-    creatorLabel: "Autoria",
-    statusLabel: "Estado atual",
-    sourceLabel: "Fontes",
-    storyIntro: (name: string, era: string) => `${name} é mais do que um ponto no mapa. Este registo de ${era} reúne vestígios da cidade, fontes públicas e histórias próximas.`,
-    dateSentence: (date: string, source: string) => `A datação publicada é ${date}${source ? `, com base em ${source}` : ""}.`,
-    creatorSentence: (creator: string) => `Quanto à autoria, o registo atual indica: ${creator}.`,
-    statusSentence: (status: string) => `O estado atual é descrito assim: ${status}`,
-    timelineSentence: (count: number) => `A história desenrola-se em ${count} acontecimentos associados, situando o lugar na cronologia mais ampla de Plovdiv.`,
-    archiveSentence: (archiveCount: number, pairCount: number) => `Registos de arquivo: ${archiveCount}; comparações visuais entre passado e presente: ${pairCount}.`,
-    stewardshipWithOrgs: (items: string) => `O contexto institucional inclui ${items}. Isto não constitui necessariamente um historial de propriedade; é uma ligação verificável à conservação, memória ou gestão pública.`,
-    peopleSentence: (items: string) => `As pessoas associadas a este lugar ajudam a contar a sua história através de biografias, acontecimentos e memória cívica: ${items}.`,
-    relatedPlacesSentence: (items: string) => `Os lugares relacionados mostram como este local faz parte de uma rede urbana mais ampla: ${items}.`
-  }}) satisfies Record<Lang, PlaceStoryLabels>)[lang];
-const storyLabels: PlaceStoryLabels = lang === "zh" ? {
-  ...storyLabelsBase,
-  storyIntro: (name, era) => `${name}不只是地图上的一个点。这是一条关于${era}的记录，串联城市历史层次、可见遗迹、公开来源和周边故事。`,
-  dateSentence: (date, source) => `公布的年代为${date}${source ? `，依据为${source}` : ""}。`,
-  creatorSentence: (creator) => `关于作者，当前记录显示：${creator}。`,
-  statusSentence: (status) => `目前状态记载为：${status}`,
-  timelineSentence: (count) => `这段历史通过${count}个相关事件展开，将此地置于普罗夫迪夫更广阔的历史脉络中。`,
-  archiveSentence: (archiveCount, pairCount) => `档案记录：${archiveCount}；今昔影像对比：${pairCount}。`,
-  stewardshipWithOrgs: (items) => `相关机构包括${items}。这并不自动构成所有权历史，而是公共保护、记忆或管理的一条可核实线索。`,
-  peopleSentence: (items) => `相关人物通过传记、事件和城市记忆帮助讲述这个地方的故事：${items}。`,
-  relatedPlacesSentence: (items) => `相关地点表明，此处是更广泛城市体系的一部分：${items}。`
-} : storyLabelsBase;
-
-const historyAtlasLabels =
-  localizeChineseUi(lang, (lang === "bg"
-    ? {
-        eyebrow: "Исторически атлас",
-        title: "Пластове, връзки и следи",
-        lead: (events: number, stories: number, sources: number) =>
-          `Тази карта събира ${events} събития, ${stories} разказа и ${sources} публични източника, без да добавя неподкрепени твърдения.`,
-        contextTitle: "Контекстна мрежа",
-        contextLead: "Връзките показват какво е проверено за мястото: събития, разкази, хора, институции, архиви и публични записи.",
-        eventBrowserTitle: "Пълен поток от събития",
-        eventBrowserLead: (count: number) =>
-          count > 0 ? `Всички ${count} свързани събития са групирани по тип запис.` : "Няма отделни събития за това място.",
-        eventCount: (count: number) => `${count} записа`,
-        eventSources: (count: number) => `${count} източника`,
-        noEvents: "За това място няма отделни събития в текущата база; вижте публичния запис, източниците и описанието.",
-        rootNode: "място",
-        eventsNode: "събития",
-        storiesNode: "разкази",
-        peopleNode: "хора",
-        organizationsNode: "институции",
-        archiveNode: "архив",
-        thenNowNode: "тогава/сега",
-        publicRecordNode: "публичен запис",
-        sourcesNode: "източници"
-      }
-    : lang === "de"
-      ? {
-          eyebrow: "Historischer Atlas",
-          title: "Schichten, Verbindungen und Spuren",
-          lead: (events: number, stories: number, sources: number) =>
-            `Diese Karte bündelt ${events} Ereignisse, ${stories} Geschichten und ${sources} öffentliche Quellen, ohne unbelegte Behauptungen hinzuzufügen.`,
-          contextTitle: "Kontextnetz",
-          contextLead: "Die Verbindungen zeigen, was zum Ort belegt ist: Ereignisse, Geschichten, Menschen, Institutionen, Archive und öffentliche Datensätze.",
-          eventBrowserTitle: "Vollständiger Ereignisfluss",
-          eventBrowserLead: (count: number) =>
-            count > 0 ? `Alle ${count} verknüpften Ereignisse sind nach Datensatztyp gruppiert.` : "Für diesen Ort gibt es keine eigenen Ereignisse.",
-          eventCount: (count: number) => `${count} Einträge`,
-          eventSources: (count: number) => `${count} Quellen`,
-          noEvents: "Für diesen Ort gibt es in der aktuellen Basis keine eigenen Ereignisse; nutzen Sie den öffentlichen Datensatz, die Quellen und die Beschreibung.",
-          rootNode: "Ort",
-          eventsNode: "Ereignisse",
-          storiesNode: "Geschichten",
-          peopleNode: "Menschen",
-          organizationsNode: "Institutionen",
-          archiveNode: "Archiv",
-          thenNowNode: "Damals/heute",
-          publicRecordNode: "öffentlicher Datensatz",
-          sourcesNode: "Quellen"
-        }
-      : lang === "fr"
-        ? {
-            eyebrow: "Atlas historique",
-            title: "Strates, liens et traces",
-            lead: (events: number, stories: number, sources: number) =>
-              `Cette carte rassemble ${events} événements, ${stories} récits et ${sources} sources publiques, sans ajouter d'affirmations non sourcées.`,
-            contextTitle: "Réseau de contexte",
-            contextLead: "Les liens indiquent ce qui est vérifié pour le lieu : événements, récits, personnes, institutions, archives et fiches publiques.",
-            eventBrowserTitle: "Flux complet des événements",
-            eventBrowserLead: (count: number) =>
-              count > 0 ? `Les ${count} événements liés sont regroupés par type de fiche.` : "Aucun événement distinct n'est lié à ce lieu.",
-            eventCount: (count: number) => `${count} fiches`,
-            eventSources: (count: number) => `${count} sources`,
-            noEvents: "Aucun événement distinct n'est présent dans la base actuelle pour ce lieu; consultez la fiche publique, les sources et la description.",
-            rootNode: "lieu",
-            eventsNode: "événements",
-            storiesNode: "récits",
-            peopleNode: "personnes",
-            organizationsNode: "institutions",
-            archiveNode: "archives",
-            thenNowNode: "avant/après",
-            publicRecordNode: "fiche publique",
-            sourcesNode: "sources"
-          }
-        : lang === "it"
-          ? {
-              eyebrow: "Atlante storico",
-              title: "Strati, collegamenti e tracce",
-              lead: (events: number, stories: number, sources: number) =>
-                `Questa mappa raccoglie ${events} eventi, ${stories} racconti e ${sources} fonti pubbliche, senza aggiungere affermazioni non documentate.`,
-              contextTitle: "Rete di contesto",
-              contextLead: "I collegamenti mostrano ciò che è verificato per il luogo: eventi, racconti, persone, istituzioni, archivi e schede pubbliche.",
-              eventBrowserTitle: "Flusso completo degli eventi",
-              eventBrowserLead: (count: number) =>
-                count > 0 ? `Tutti i ${count} eventi collegati sono raggruppati per tipo di scheda.` : "Non ci sono eventi distinti collegati a questo luogo.",
-              eventCount: (count: number) => `${count} schede`,
-              eventSources: (count: number) => `${count} fonti`,
-              noEvents: "Per questo luogo la base attuale non contiene eventi distinti; consultare la scheda pubblica, le fonti e la descrizione.",
-              rootNode: "luogo",
-              eventsNode: "eventi",
-              storiesNode: "racconti",
-              peopleNode: "persone",
-              organizationsNode: "istituzioni",
-              archiveNode: "archivio",
-              thenNowNode: "prima/dopo",
-              publicRecordNode: "scheda pubblica",
-              sourcesNode: "fonti"
-            }
-          : lang === "tr"
-            ? {
-                eyebrow: "Tarih atlası",
-                title: "Katmanlar, bağlantılar ve izler",
-                lead: (events: number, stories: number, sources: number) =>
-                  `Bu harita ${events} olayı, ${stories} anlatıyı ve ${sources} kamu kaynağını desteklenmeyen iddia eklemeden bir araya getirir.`,
-                contextTitle: "Bağlam ağı",
-                contextLead: "Bağlantılar yer hakkında doğrulananları gösterir: olaylar, anlatılar, kişiler, kurumlar, arşivler ve kamu kayıtları.",
-                eventBrowserTitle: "Tam olay akışı",
-                eventBrowserLead: (count: number) =>
-                  count > 0 ? `Bağlantılı ${count} olay kayıt türüne göre gruplandı.` : "Bu yere bağlı ayrı olay yok.",
-                eventCount: (count: number) => `${count} kayıt`,
-                eventSources: (count: number) => `${count} kaynak`,
-                noEvents: "Bu yer için mevcut tabanda ayrı olay yok; kamu kaydına, kaynaklara ve açıklamaya bakın.",
-                rootNode: "yer",
-                eventsNode: "olaylar",
-                storiesNode: "anlatılar",
-                peopleNode: "kişiler",
-                organizationsNode: "kurumlar",
-                archiveNode: "arşiv",
-                thenNowNode: "önce/sonra",
-                publicRecordNode: "kamu kaydı",
-                sourcesNode: "kaynaklar"
-              }
-            : lang === "es"
-              ? {
-                  eyebrow: "Atlas histórico",
-                  title: "Capas, vínculos y huellas",
-                  lead: (events: number, stories: number, sources: number) =>
-                    `Este mapa reúne ${events} eventos, ${stories} relatos y ${sources} fuentes públicas, sin añadir afirmaciones sin respaldo.`,
-                  contextTitle: "Red de contexto",
-                  contextLead: "Los vínculos muestran lo verificado para el lugar: eventos, relatos, personas, instituciones, archivos y registros públicos.",
-                  eventBrowserTitle: "Flujo completo de eventos",
-                  eventBrowserLead: (count: number) =>
-                    count > 0 ? `Los ${count} eventos vinculados están agrupados por tipo de registro.` : "No hay eventos separados vinculados a este lugar.",
-                  eventCount: (count: number) => `${count} registros`,
-                  eventSources: (count: number) => `${count} fuentes`,
-                  noEvents: "Para este lugar no hay eventos separados en la base actual; consulte el registro público, las fuentes y la descripción.",
-                  rootNode: "lugar",
-                  eventsNode: "eventos",
-                  storiesNode: "relatos",
-                  peopleNode: "personas",
-                  organizationsNode: "instituciones",
-                  archiveNode: "archivo",
-                  thenNowNode: "antes/después",
-                  publicRecordNode: "registro público",
-                  sourcesNode: "fuentes"
-                }
-              : lang === "el"
-                ? {
-                    eyebrow: "Ιστορικός άτλας",
-                    title: "Στρώματα, δεσμοί και ίχνη",
-                    lead: (events: number, stories: number, sources: number) =>
-                      `Αυτός ο χάρτης συγκεντρώνει ${events} γεγονότα, ${stories} αφηγήσεις και ${sources} δημόσιες πηγές, χωρίς να προσθέτει μη τεκμηριωμένους ισχυρισμούς.`,
-                    contextTitle: "Δίκτυο πλαισίου",
-                    contextLead: "Οι δεσμοί δείχνουν τι έχει επαληθευτεί για τον τόπο: γεγονότα, αφηγήσεις, πρόσωπα, θεσμοί, αρχεία και δημόσιες εγγραφές.",
-                    eventBrowserTitle: "Πλήρης ροή γεγονότων",
-                    eventBrowserLead: (count: number) =>
-                      count > 0 ? `Τα ${count} συνδεδεμένα γεγονότα ομαδοποιούνται ανά τύπο εγγραφής.` : "Δεν υπάρχουν ξεχωριστά γεγονότα για αυτόν τον τόπο.",
-                    eventCount: (count: number) => `${count} εγγραφές`,
-                    eventSources: (count: number) => `${count} πηγές`,
-                    noEvents: "Για αυτόν τον τόπο δεν υπάρχουν ξεχωριστά γεγονότα στην τρέχουσα βάση· δείτε τη δημόσια εγγραφή, τις πηγές και την περιγραφή.",
-                    rootNode: "τόπος",
-                    eventsNode: "γεγονότα",
-                    storiesNode: "αφηγήσεις",
-                    peopleNode: "πρόσωπα",
-                    organizationsNode: "θεσμοί",
-                    archiveNode: "αρχείο",
-                    thenNowNode: "τότε/τώρα",
-                    publicRecordNode: "δημόσια εγγραφή",
-                    sourcesNode: "πηγές"
-                  }
-                : lang === "ja"
-                  ? {
-                      eyebrow: "歴史アトラス",
-                      title: "層、つながり、痕跡",
-                      lead: (events: number, stories: number, sources: number) =>
-                        `このマップは、${events}件の出来事、${stories}件のストーリー、${sources}件の公開出典を、裏付けのない主張を加えずにまとめます。`,
-                      contextTitle: "文脈ネットワーク",
-                      contextLead: "つながりは、この場所について確認できる出来事、ストーリー、人物、機関、アーカイブ、公開記録を示します。",
-                      eventBrowserTitle: "出来事の全体フロー",
-                      eventBrowserLead: (count: number) =>
-                        count > 0 ? `関連する${count}件の出来事を記録タイプ別にまとめています。` : "この場所に関連付けられた個別の出来事はありません。",
-                      eventCount: (count: number) => `${count}件`,
-                      eventSources: (count: number) => `${count}件の出典`,
-                      noEvents: "現在のデータベースには、この場所の個別の出来事はありません。公開記録、出典、説明を確認してください。",
-                      rootNode: "場所",
-                      eventsNode: "出来事",
-                      storiesNode: "ストーリー",
-                      peopleNode: "人物",
-                      organizationsNode: "機関",
-                      archiveNode: "アーカイブ",
-                      thenNowNode: "今昔比較",
-                      publicRecordNode: "公開記録",
-                      sourcesNode: "出典"
-                    }
-                  : lang === "uk"
-                  ? {
-                      eyebrow: "Історичний атлас",
-                      title: "Шари, зв'язки і сліди",
-                      lead: (events: number, stories: number, sources: number) =>
-                        `Ця карта об'єднує ${events} подій, ${stories} розповідей і ${sources} публічних джерел, не додаючи непідтверджених тверджень.`,
-                      contextTitle: "Мережа контексту",
-                      contextLead: "Зв'язки показують, що перевірено для цього місця: події, розповіді, людей, установи, архіви та публічні записи.",
-                      eventBrowserTitle: "Повний потік подій",
-                      eventBrowserLead: (count: number) =>
-                        count > 0 ? `Усі ${count} пов'язаних подій згруповано за типом запису.` : "Для цього місця немає окремих подій.",
-                      eventCount: (count: number) => `${count} записів`,
-                      eventSources: (count: number) => `${count} джерел`,
-                      noEvents: "Для цього місця в поточній базі немає окремих подій; див. публічний запис, джерела та опис.",
-                      rootNode: "місце",
-                      eventsNode: "події",
-                      storiesNode: "розповіді",
-                      peopleNode: "люди",
-                      organizationsNode: "установи",
-                      archiveNode: "архів",
-                      thenNowNode: "тоді/тепер",
-                      publicRecordNode: "публічний запис",
-                      sourcesNode: "джерела"
-                    }
-                  : lang === "ru"
-                  ? {
-                      eyebrow: "Исторический атлас",
-                      title: "Слои, связи и следы",
-                      lead: (events: number, stories: number, sources: number) =>
-                        `Эта карта объединяет ${events} событий, ${stories} рассказов и ${sources} публичных источников, не добавляя неподтверждённых утверждений.`,
-                      contextTitle: "Сеть контекста",
-                      contextLead: "Связи показывают, что проверено для этого места: события, рассказы, людей, учреждения, архивы и публичные записи.",
-                      eventBrowserTitle: "Полный поток событий",
-                      eventBrowserLead: (count: number) =>
-                        count > 0 ? `Все ${count} связанных событий сгруппированы по типу записи.` : "Для этого места нет отдельных событий.",
-                      eventCount: (count: number) => `${count} записей`,
-                      eventSources: (count: number) => `${count} источников`,
-                      noEvents: "Для этого места в текущей базе нет отдельных событий; см. публичную запись, источники и описание.",
-                      rootNode: "место",
-                      eventsNode: "события",
-                      storiesNode: "рассказы",
-                      peopleNode: "люди",
-                      organizationsNode: "учреждения",
-                      archiveNode: "архив",
-                      thenNowNode: "тогда/сейчас",
-                      publicRecordNode: "публичная запись",
-                      sourcesNode: "источники"
-                    }
-                  : lang === "pl"
-                  ? {
-                      eyebrow: "Atlas historyczny",
-                      title: "Warstwy, powiązania i ślady",
-                      lead: (events: number, stories: number, sources: number) =>
-                        `Ta mapa łączy ${events} wydarzeń, ${stories} opowieści i ${sources} publicznych źródeł, nie dodając niepotwierdzonych twierdzeń.`,
-                      contextTitle: "Sieć kontekstu",
-                      contextLead: "Powiązania pokazują, co zostało zweryfikowane dla tego miejsca: wydarzenia, opowieści, osoby, instytucje, archiwa i wpisy publiczne.",
-                      eventBrowserTitle: "Pełny strumień wydarzeń",
-                      eventBrowserLead: (count: number) =>
-                        count > 0 ? `Wszystkie ${count} powiązanych wydarzeń pogrupowano według typu wpisu.` : "Dla tego miejsca nie ma osobnych wydarzeń.",
-                      eventCount: (count: number) => `${count} wpisów`,
-                      eventSources: (count: number) => `${count} źródeł`,
-                      noEvents: "Dla tego miejsca w obecnej bazie nie ma osobnych wydarzeń; zobacz wpis publiczny, źródła i opis.",
-                      rootNode: "miejsce",
-                      eventsNode: "wydarzenia",
-                      storiesNode: "opowieści",
-                      peopleNode: "ludzie",
-                      organizationsNode: "instytucje",
-                      archiveNode: "archiwum",
-                      thenNowNode: "kiedyś/dziś",
-                      publicRecordNode: "wpis publiczny",
-                      sourcesNode: "źródła"
-                    }
-                  : lang === "tl"
-                  ? {
-                      eyebrow: "Atlas ng Kasaysayan",
-                      title: "Mga Yugto, Koneksyon, at Bakas",
-                      lead: (events: number, stories: number, sources: number) =>
-                        `Pinagsasama ng mapang ito ang ${events} pangyayari, ${stories} kuwento, at ${sources} pampublikong pinagmulan nang walang idinaragdag na hindi mapapatunayang pahayag.`,
-                      contextTitle: "Network ng Konteksto",
-                      contextLead: "Ipinapakita ng mga koneksyon kung ano ang naberipika para sa lugar: pangyayari, kuwento, tao, institusyon, arkibo, at pampublikong talaan.",
-                      eventBrowserTitle: "Buong Daloy ng Pangyayari",
-                      eventBrowserLead: (count: number) =>
-                        count > 0 ? `Ang lahat ng ${count} kaugnay na pangyayari ay pinagsama-sama ayon sa uri ng talaan.` : "Walang hiwalay na pangyayaring nakaugnay sa lugar na ito.",
-                      eventCount: (count: number) => `${count} talaan`,
-                      eventSources: (count: number) => `${count} pinagmulan`,
-                      noEvents: "Walang hiwalay na pangyayari para sa lugar na ito sa kasalukuyang knowledge base; gamitin ang pampublikong talaan, pinagmulan, at deskripsyon.",
-                      rootNode: "lugar",
-                      eventsNode: "pangyayari",
-                      storiesNode: "kuwento",
-                      peopleNode: "tao",
-                      organizationsNode: "institusyon",
-                      archiveNode: "arkibo",
-                      thenNowNode: "noon/ngayon",
-                      publicRecordNode: "pampublikong talaan",
-                      sourcesNode: "pinagmulan"
-                    }
-                  : (lang === "pt" ? {
-                      eyebrow: "Atlas de História",
-                      title: "Camadas, ligações e rastreios",
-                      lead: (events: number, stories: number, sources: number) =>
-                        `Este mapa reúne ${events} acontecimentos, ${stories} histórias e ${sources} fontes públicas, sem acrescentar afirmações não fundamentadas.`,
-                      contextTitle: "Rede de contexto",
-                      contextLead: "Os links mostram o que é verificado para o local: acontecimentos, histórias, pessoas, instituições, arquivos e registos públicos.",
-                      eventBrowserTitle: "Transmissão completa do evento",
-                      eventBrowserLead: (count: number) =>
-                        count > 0 ? `Os ${count} acontecimentos associados estão agrupados por tipo de registo.` : "Nenhum evento separado está ligado a este local.",
-                      eventCount: (count: number) => `${count} registos`,
-                      eventSources: (count: number) => `${count} fontes`,
-                      noEvents: "Nenhum evento separado está presente para este local na base de conhecimento atual; utilize o registo público, fontes e descrição.",
-                      rootNode: "lugar",
-                      eventsNode: "eventos",
-                      storiesNode: "histórias",
-                      peopleNode: "pessoas",
-                      organizationsNode: "instituições",
-                      archiveNode: "arquivo",
-                      thenNowNode: "então/agora",
-                      publicRecordNode: "registo público",
-                      sourcesNode: "fontes"
-                    } : lang === "zh" ? {
-                      eyebrow: "历史地图集",
-                      title: "历史层次、联系与痕迹",
-                      lead: (events: number, stories: number, sources: number) =>
-                        `这张地图汇集了${events}个事件、${stories}篇故事和${sources}个公开来源，不添加缺乏依据的说法。`,
-                      contextTitle: "背景关联网络",
-                      contextLead: "这些链接展示与此地点有关、已获核实的事件、故事、人物、机构、档案和公共记录。",
-                      eventBrowserTitle: "完整事件列表",
-                      eventBrowserLead: (count: number) => count > 0 ? `${count}个关联事件按记录类型分组。` : "目前没有单独的事件与此地点关联。",
-                      eventCount: (count: number) => `${count}条记录`,
-                      eventSources: (count: number) => `${count}个来源`,
-                      noEvents: "当前知识库中没有此地点的单独事件；请参阅公共记录、来源和说明。",
-                      rootNode: "地点",
-                      eventsNode: "事件",
-                      storiesNode: "故事",
-                      peopleNode: "人物",
-                      organizationsNode: "机构",
-                      archiveNode: "档案",
-                      thenNowNode: "今昔对比",
-                      publicRecordNode: "公共记录",
-                      sourcesNode: "来源"
-                    } : {
-                      eyebrow: "History atlas",
-                      title: "Layers, links and traces",
-                      lead: (events: number, stories: number, sources: number) =>
-                        `This map brings together ${events} events, ${stories} stories and ${sources} public sources without adding unsupported claims.`,
-                      contextTitle: "Context network",
-                      contextLead: "The links show what is verified for the place: events, stories, people, institutions, archives and public records.",
-                      eventBrowserTitle: "Full event stream",
-                      eventBrowserLead: (count: number) =>
-                        count > 0 ? `All ${count} linked events are grouped by record type.` : "No separate events are linked to this place.",
-                      eventCount: (count: number) => `${count} records`,
-                      eventSources: (count: number) => `${count} sources`,
-                      noEvents: "No separate events are present for this place in the current knowledge base; use the public record, sources and description.",
-                      rootNode: "place",
-                      eventsNode: "events",
-                      storiesNode: "stories",
-                      peopleNode: "people",
-                      organizationsNode: "institutions",
-                      archiveNode: "archive",
-                      thenNowNode: "then/now",
-                      publicRecordNode: "public record",
-                      sourcesNode: "sources"
-                    })));
 
 const wikidataLabels =
   localizeChineseUi(lang, (lang === "bg"
@@ -1833,20 +753,11 @@ function matchQualityLabel(value: string): string {
   return matchQualityLabels[value] ?? value.replaceAll("_", " ");
 }
 
-function placeFacts(item: KnowledgePlace) {
-  const hasNamedCreator = Boolean(localized(item, "architect") || localized(item, "builder"));
-  const creatorName = (key: "architect" | "builder") => {
-    const value = localized(item, key);
-    return lang === "en" ? englishBulgarianName(value) : value;
-  };
-  return [
-    localized(item.date_context, "display") ? { label: labels.built, value: localized(item.date_context, "display") } : null,
-    localized(item, "architect") ? { label: labels.architect, value: creatorName("architect") } : null,
-    localized(item, "builder") ? { label: labels.builder, value: creatorName("builder") } : null,
-    !hasNamedCreator && localized(item.creator_context, "display")
-      ? { label: labels.creator, value: localized(item.creator_context, "display") }
-      : null
-  ].filter(Boolean) as Array<{ label: string; value: string }>;
+function creatorName(key: "architect" | "builder") {
+  const value = localized(place, key);
+  if (lang !== "en") return value;
+  const original = field(place, key, "bg");
+  return value && original && value !== original ? `${value} (Bulgarian: ${original})` : englishBulgarianName(value);
 }
 
 const listFormatter = new Intl.ListFormat(locale, { style: "long", type: "conjunction" });
@@ -1860,7 +771,9 @@ function wikidataValueLabel(value: PlaceWikidataClaimValue): string {
   if (value.type === "item") return publicRecordLabel(value.labels, lang);
   if (value.type === "text") return value.text;
   if (value.type === "time") {
-    if (value.year == null) return value.time;
+    // A century or decade in Wikidata contains a placeholder year (e.g. 1900).
+    // Keep the sourced period in the story instead of printing a spurious year.
+    if (value.year == null || value.precision < 9) return "";
     return new Intl.NumberFormat(locale, { useGrouping: false }).format(value.year);
   }
   return "";
@@ -1968,14 +881,14 @@ const nearbyPlaces = place.coordinates
       .slice(0, 4)
   : [];
 
-const facts = placeFacts(place);
 const image = place.media[0];
 const dimensions = image && await photoDimensions(image.url);
 const photoContext = image && sightPhotoContext(image, lang);
 const imageAlt = [localized(place, "name"), photoContext].filter(Boolean).join(" · ");
-const sourceRecords = place.source_ids.map((sourceId) => sourceById.get(sourceId)).filter(Boolean);
+const sourceRecords = place.source_ids.map((id) => sourceById.get(id)).filter(source => source !== undefined);
 function historySourceTitle(source: { url: string; title: string }) {
-  const citation = sourceRecords.find(record => record?.url === source.url);
+  if (image && source.url === image.page_url) return `Wikimedia Commons · ${mediaAttribution(image.credit, lang)}`;
+  const citation = sourceRecords.find(record => record.url === source.url);
   return sourceTitle(citation ? localized(citation, "title") : source.title, lang);
 }
 const wikidataRecord = placeWikidataEnrichment[place.id] ?? null;
@@ -1993,39 +906,60 @@ const relatedPlaceIds = [
 const relatedPlaces = relatedPlaceIds.map((placeId) => placeById.get(placeId)).filter(Boolean).slice(0, 8);
 const dateSource = place.date_context?.source_id ? sourceById.get(place.date_context.source_id) : null;
 const creatorSource = place.creator_context?.source_id ? sourceById.get(place.creator_context.source_id) : null;
-const creatorFact = facts.find((fact) => fact.label === labels.architect || fact.label === labels.builder);
-const creatorDetail = creatorFact?.value ?? localized(place.creator_context, "display");
+const coordinateSource = place.coordinates && sourceById.get(place.coordinates.source_id);
+// The period is already above the title. Only add facts more specific
+// than that period or the absence of a known architect.
+const facts = [
+  { label: labels.built, value: place.date_context.precision === "era" ? "" : localized(place.date_context, "display"), source: dateSource },
+  { label: labels.architect, value: creatorName("architect"), source: creatorSource },
+  { label: labels.builder, value: creatorName("builder"), source: creatorSource }
+].filter(fact => fact.value);
+// The synagogue excavation is closed. Its floor is on display across town.
+const mosaicMuseum = place.id === "place-synagogue-of-philippopolis-q20499146"
+  ? placeById.get("place-regional-archaeological-museum")
+  : undefined;
+
 // Curated, sourced narrative (authored bg+en; other languages resolved at runtime
 // by field() via the translation cache). Replaces the old templated boilerplate.
 const placeHistory = place.history ?? null;
 const historyLede = placeHistory ? field(placeHistory, "lede", lang) : "";
 const historySections = placeHistory?.sections ?? [];
 const historyHighlights = placeHistory?.highlights ?? [];
-// Honest fallback for places that do not yet have a curated history — the real
-// summary plus any distinct public-record description and a couple of linked
-// events, with none of the old "not just a point on the map" filler sentences.
+// A single reference can support several chapters, the map and a photo.
+// List it once and show readers exactly where it was used.
+const references = sourceRecords.map(source => {
+  const uses = historySections
+    .filter(section => section.source?.url === source.url)
+    .map(section => field(section, "heading", lang));
+  if (!uses.length && place.provenance.some(item => item.source_id === source.id && item.evidence_type === "public_source")) {
+    uses.push(labels.facts);
+  }
+  if (place.coordinates?.source_id === source.id) uses.push(labels.coordinates);
+  for (const media of place.media.filter(item => item.source_id === source.id)) {
+    uses.push(`${labels.mediaLicense} · ${media.license}`);
+  }
+  return { source, purpose: uses.join(" · ") };
+});
+const storyTitle = historySections.length === 1
+  ? field(historySections[0], "heading", lang)
+  : field(placeHistory, "title", lang) || labels.storyEyebrow;
+const summary = localized(place, "summary");
+const visitNote = localized(place, "current_status");
+// For a new record, only use linked events or public descriptions that add to the summary.
 const fallbackParagraphs = [
-  tip ? localized(place, "summary") : "",
-  wikidataDescription && !localized(place, "summary").toLocaleLowerCase(locale).includes(wikidataDescription.toLocaleLowerCase(locale))
+  wikidataDescription && !summary.toLocaleLowerCase(locale).includes(wikidataDescription.toLocaleLowerCase(locale))
     ? wikidataDescription
     : "",
   ...relatedEvents.slice(0, 3).map((event) => `${localized(event.date, "display")}: ${localized(event, "summary")}`),
   ...relatedStories.slice(0, 2).map((story) => `${localized(story, "title")}: ${localized(story, "dek")}`)
 ].filter(Boolean);
-const stewardshipText = linkedOrganizations.length
-  ? storyLabels.stewardshipWithOrgs(formatList(linkedOrganizations.map((organization) => localized(organization!, "name"))))
-  : storyLabels.noOwnership;
-const peopleText = linkedPeople.length
-  ? storyLabels.peopleSentence(formatList(linkedPeople.map((person) => localized(person!, "name"))))
-  : storyLabels.noPeople;
-const relatedPlacesText = relatedPlaces.length
-  ? storyLabels.relatedPlacesSentence(formatList(relatedPlaces.map((item) => localized(item!, "name"))))
-  : storyLabels.noRelatedPlaces;
 const wikidataFactRows = wikidataRecord
   ? [
       claimRow("instance_of", wikidataRecord.claims.instance_of),
       claimRow("heritage_designation", wikidataRecord.claims.heritage_designation),
-      claimRow("inception", wikidataRecord.claims.inception),
+      claimRow("inception", wikidataRecord.claims.inception?.filter(
+        (value) => value.type === "time" && (place.built_year == null || value.year === place.built_year)
+      )),
       claimRow("start_time", wikidataRecord.claims.start_time),
       claimRow("architect", wikidataRecord.claims.architect),
       claimRow("creator", wikidataRecord.claims.creator),
@@ -2051,8 +985,8 @@ const mapHref = place.coordinates
 <Layout lang={lang} path={`/places/${place.id}`} title={localized(place, "name")}
   image={image && placeImageUrl(image.url, 1200)} imageAlt={imageAlt} description={placeSeoDescription(
   localized(place, "name"),
-  localized(place, "summary"),
-  historyKnowledgePlaces.some((other) => other.id !== place.id && localized(other, "summary") === localized(place, "summary")),
+  summary,
+  historyKnowledgePlaces.some((other) => other.id !== place.id && localized(other, "summary") === summary),
   lang
 )}>
   <article class="place-detail" data-section="places">
@@ -2062,7 +996,7 @@ const mapHref = place.coordinates
           <a class="guide-back" href={localizePath("/places", lang)}><LinkIcon /> {labels.back}</a>
           <p class="guide-kicker">{localized(place, "era")}</p>
           <h1>{localized(place, "name")}</h1>
-          <p class="lead">{tip || localized(place, "summary")}</p>
+          <p class="lead">{summary}</p>
           <div class="guide-actions">
             {place.coordinates && (
               <>
@@ -2077,6 +1011,11 @@ const mapHref = place.coordinates
             <SaveButton inline lang={lang} path={"/places/" + place.id} title={localized(place, "name")} />
           </div>
           <div class="visit-links">
+            {mosaicMuseum && (
+              <a href={localizePath("/places/" + mosaicMuseum.id, lang)}>
+                <GuideIcon name="museums" />{localized(mosaicMuseum, "name")}
+              </a>
+            )}
             {visit && <a href={visit.url} target="_blank" rel="noreferrer"><GuideIcon name="clock" />{visit.tickets ? v.tickets : v.visitInfo} <LinkIcon direction="up-right" /></a>}
             {place.coordinates && <a href="#nearby-food"><GuideIcon name="food" />{v.nearFood}</a>}
           </div>
@@ -2101,11 +1040,11 @@ const mapHref = place.coordinates
         <div class="place-detail-main">
           {(placeHistory || fallbackParagraphs.length > 0) && (
           <section class="place-panel place-story-panel" data-place-story={place.id}>
-            <h2>{storyLabels.storyEyebrow}</h2>
+            <h2>{storyTitle}</h2>
             {placeHistory ? (
               <div class="place-story-prose">
                 <div class="place-history">
-                  {historyLede && historyLede !== (tip || localized(place, "summary")) && <p class="place-history-lede" data-reveal>{historyLede}</p>}
+                  {historyLede && historyLede !== summary && <p class="place-history-lede" data-reveal>{historyLede}</p>}
                   {historyHighlights.length > 0 && (
                     <dl class="place-history-highlights" data-reveal-stagger>
                       {historyHighlights.map((highlight) => (
@@ -2118,17 +1057,17 @@ const mapHref = place.coordinates
                   )}
                   <div class="place-history-article">
                     {historySections.map((section) => (
-                      <section class={`place-history-section is-${section.id}`} data-reveal>
-                        <h3>{field(section, "heading", lang)}</h3>
+                      <div class={`place-history-section is-${section.id}`} data-reveal>
+                        {historySections.length > 1 && <h3>{field(section, "heading", lang)}</h3>}
                         {field(section, "body", lang)
                           .split(/\n\n+/)
                           .map((para) => <p>{para}</p>)}
                         {section.source && (
                           <a class="src-link" href={section.source.url} target="_blank" rel="noreferrer">
-                            {storyLabels.sourceLabel}: {historySourceTitle(section.source)} <LinkIcon direction="up-right" />
+                            {labels.source} · {historySourceTitle(section.source)} <LinkIcon direction="up-right" />
                           </a>
                         )}
-                      </section>
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -2137,6 +1076,9 @@ const mapHref = place.coordinates
               <div class="place-story-prose">
                 {fallbackParagraphs.map((paragraph) => <p>{paragraph}</p>)}
               </div>
+            )}
+            {visitNote && visitNote !== summary && (
+              <p class="place-visit-note"><GuideIcon name="pin" />{visitNote}</p>
             )}
           </section>
           )}
@@ -2211,34 +1153,21 @@ const mapHref = place.coordinates
           <details class="guide-evidence">
             <summary>{v.evidence}</summary>
             <div>
-              <section class="place-story-grid" aria-label={storyLabels.storyTitle}>
-                <article class="place-story-card">
-                  <span>{storyLabels.originTitle}</span>
-                  <h3>{storyLabels.dateLabel}</h3>
-                  <p>{localized(place.date_context, "display")}</p>
-                  {dateSource && (
-                    <a class="src-link" href={dateSource.url} target="_blank" rel="noreferrer">
-                      {storyLabels.sourceLabel}: {sourceTitle(localized(dateSource, "title"), lang)} <LinkIcon direction="up-right" />
-                    </a>
-                  )}
-                </article>
-                <article class="place-story-card">
-                  <span>{storyLabels.creatorLabel}</span>
-                  <h3>{creatorFact?.label ?? labels.creator}</h3>
-                  <p>{creatorDetail}</p>
-                  {creatorSource && (
-                    <a class="src-link" href={creatorSource.url} target="_blank" rel="noreferrer">
-                      {storyLabels.sourceLabel}: {sourceTitle(localized(creatorSource, "title"), lang)} <LinkIcon direction="up-right" />
-                    </a>
-                  )}
-                </article>
-                <article class="place-story-card">
-                  <span>{storyLabels.useTitle}</span>
-                  <h3>{storyLabels.statusLabel}</h3>
-                  <p>{localized(place, "current_status")}</p>
-                  {mapHref && <a class="src-link" href={mapHref} target="_blank" rel="noreferrer">{labels.openMap} <LinkIcon direction="up-right" /></a>}
-                </article>
-              </section>
+              {facts.length > 0 && (
+                <section class="place-story-grid" aria-label={labels.facts}>
+                  {facts.map((fact) => (
+                    <article class="place-story-card">
+                      <h3>{fact.label}</h3>
+                      <p>{fact.value}</p>
+                      {fact.source && (
+                        <a class="src-link" href={fact.source.url} target="_blank" rel="noreferrer">
+                          {labels.source} · {sourceTitle(localized(fact.source, "title"), lang)} <LinkIcon direction="up-right" />
+                        </a>
+                      )}
+                    </article>
+                  ))}
+                </section>
+              )}
 
               {wikidataRecord && (wikidataDescription || wikidataFactRows.length > 0 || wikidataArticle) && (
                 <section class="place-panel place-public-record-panel" data-place-wikidata={place.id}>
@@ -2268,78 +1197,55 @@ const mapHref = place.coordinates
                 </section>
               )}
 
-              <section class="place-panel place-evidence-panel">
-                <h2>{storyLabels.evidenceTitle}</h2>
-                <ul class="place-evidence-list">
-                  {place.provenance.map((item) => (
-                    <li>
-                      <p>{localized(item, "claim")}</p>
-                      <a class="src-link" href={sourceById.get(item.source_id)?.url ?? item.url} target="_blank" rel="noreferrer">
-                        {storyLabels.sourceLabel}: {sourceTitle(localized(sourceById.get(item.source_id), "title"), lang) || sourceTitle(item.source_id, lang)} <LinkIcon direction="up-right" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <section class="place-panel">
-                <h2>{labels.currentStatus}</h2>
-                <p>{localized(place, "current_status")}</p>
-              </section>
-
-              <section class="place-panel place-connections-panel">
-                <h2>{storyLabels.stewardshipTitle}</h2>
-                <p>{stewardshipText}</p>
-                {linkedOrganizations.length > 0 && (
+              {linkedOrganizations.length > 0 && (
+                <section class="place-panel place-connections-panel">
+                  <h2>{labels.organizationsTitle}</h2>
                   <ul class="place-chip-list">
                     {linkedOrganizations.map((organization) => (
                       <li>{localized(organization!, "name")}</li>
                     ))}
                   </ul>
-                )}
-              </section>
+                </section>
+              )}
 
-              <section class="place-panel place-connections-panel">
-                <h2>{storyLabels.peopleTitle}</h2>
-                <p>{peopleText}</p>
-                {linkedPeople.length > 0 && (
+              {linkedPeople.length > 0 && (
+                <section class="place-panel place-connections-panel">
+                  <h2>{labels.peopleTitle}</h2>
                   <ul class="place-chip-list">
                     {linkedPeople.slice(0, 10).map((person) => (
                       <li><a href={localizePath(`/people/${person!.id}`, lang)}>{localized(person!, "name")}</a></li>
                     ))}
                   </ul>
-                )}
-              </section>
+                </section>
+              )}
 
-              <section class="place-panel">
-                <h2>{labels.visit}</h2>
-                <dl class="place-facts">
-                  {place.coordinates && (
-                    <>
-                      <dt>{labels.coordinates}</dt>
-                      <dd>{place.coordinates.lat.toFixed(5)}, {place.coordinates.lng.toFixed(5)} · {knownHistoryLabel(place.coordinates.accuracy, lang)}</dd>
-                    </>
-                  )}
-                  {facts.map((fact) => (
-                    <>
-                      <dt>{fact.label}</dt>
-                      <dd>{fact.value}</dd>
-                    </>
-                  ))}
-                </dl>
-                {mapHref && <a class="button secondary" href={mapHref} target="_blank" rel="noreferrer">{labels.openMap}</a>}
-              </section>
+              {place.coordinates && (
+                <section class="place-panel">
+                  <h2>{labels.visit}</h2>
+                  <dl class="place-facts">
+                    <dt>{labels.coordinates}</dt>
+                    <dd>{place.coordinates.lat.toFixed(5)}, {place.coordinates.lng.toFixed(5)} · {knownHistoryLabel(place.coordinates.accuracy, lang)}</dd>
+                  </dl>
+                  <div class="visit-links">
+                    <a href={mapHref} target="_blank" rel="noreferrer"><GuideIcon name="map" />{labels.openMap}</a>
+                    {coordinateSource && (
+                      <a class="src-link" href={coordinateSource.url} target="_blank" rel="noreferrer">
+                        {labels.source} · {sourceTitle(localized(coordinateSource, "title"), lang)} <LinkIcon direction="up-right" />
+                      </a>
+                    )}
+                  </div>
+                </section>
+              )}
 
-              <section class="place-panel place-timeline-panel place-event-browser" data-place-event-browser={place.id}>
-                <h2>{historyAtlasLabels.eventBrowserTitle}</h2>
-                <p>{historyAtlasLabels.eventBrowserLead(relatedEvents.length)}</p>
-                {relatedEvents.length > 0 ? (
+              {relatedEvents.length > 0 && (
+                <section class="place-panel place-timeline-panel place-event-browser" data-place-event-browser={place.id}>
+                  <h2>{labels.eventsTitle}</h2>
                   <div class="place-event-groups">
                     {eventGroups.map((group) => (
                       <details class="place-event-group" open={relatedEvents.length <= 24}>
                         <summary>
                           <span>{group.label}</span>
-                          <strong>{historyAtlasLabels.eventCount(group.events.length)}</strong>
+                          <strong>{group.events.length.toLocaleString(locale)}</strong>
                         </summary>
                         <ol class="place-story-timeline">
                           {group.events.map((event) => (
@@ -2355,47 +1261,35 @@ const mapHref = place.coordinates
                       </details>
                     ))}
                   </div>
-                ) : (
-                  <p>{historyAtlasLabels.noEvents}</p>
-                )}
-              </section>
+                </section>
+              )}
 
-              <section class="place-panel place-connections-panel">
-                <h2>{storyLabels.aroundTitle}</h2>
-                <p>{relatedPlacesText}</p>
-                {relatedPlaces.length > 0 && (
+              {relatedPlaces.length > 0 && (
+                <section class="place-panel place-connections-panel">
+                  <h2>{labels.relatedPlacesTitle}</h2>
                   <ul class="place-chip-list">
                     {relatedPlaces.map((item) => (
                       <li><a href={localizePath(`/places/${item!.id}`, lang)}>{localized(item!, "name")}</a></li>
                     ))}
                   </ul>
-                )}
-              </section>
+                </section>
+              )}
 
-              <section>
+              <section class="place-panel place-evidence-panel">
                 <h2>{labels.sources}</h2>
-                <ul class="source-list">
-                  {sourceRecords.map((source) => (
+                <ul class="place-evidence-list">
+                  {references.map(({ source, purpose }) => (
                     <li>
-                      <a href={source!.url} target="_blank" rel="noreferrer">{sourceTitle(localized(source!, "title"), lang)}</a>
-                      <span class="meta"> · {`${t.common.accessed} ${source!.accessed_at}`}</span>
+                      {purpose && <p>{purpose}</p>}
+                      <a class="src-link" href={source.url} target="_blank" rel="noreferrer">
+                        {sourceTitle(localized(source, "title"), lang)} <LinkIcon direction="up-right" />
+                      </a>
+                      <span class="meta">{t.common.accessed} <time datetime={source.accessed_at}>{source.accessed_at}</time></span>
                     </li>
                   ))}
                 </ul>
               </section>
 
-              {place.coordinates && (
-                <section>
-                  <h2>{labels.coordinates}</h2>
-                  <p class="meta">{place.coordinates.lat.toFixed(5)}, {place.coordinates.lng.toFixed(5)}</p>
-                  <p class="meta">{knownHistoryLabel(place.coordinates.accuracy, lang)}</p>
-                  {sourceById.get(place.coordinates.source_id) && (
-                    <a class="src-link" href={sourceById.get(place.coordinates.source_id)!.url} target="_blank" rel="noreferrer">
-                      {labels.source}: {sourceTitle(localized(sourceById.get(place.coordinates.source_id)!, "title"), lang)} <LinkIcon direction="up-right" />
-                    </a>
-                  )}
-                </section>
-              )}
             </div>
           </details>
         </div>

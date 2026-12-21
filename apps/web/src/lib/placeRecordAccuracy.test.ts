@@ -3,13 +3,50 @@ import { describe, expect, it } from "vitest";
 import landmarks from "../../../../data/curated/plovdiv-landmarks.json";
 import { field, localeCodes } from "../i18n/utils";
 import { historyKnowledgePlaces } from "./data";
-import { sightIntro } from "./visitorSights";
+import { sightIntro, sightSearchTerms } from "./visitorSights";
 
 describe("source-backed place descriptions", () => {
-  it("does not describe the modern football complex as a Revival house", () => {
+  it("gives every place a distinct, translated story even after removing its name", () => {
+    for (const lang of localeCodes) {
+      const seen = new Map<string, string>();
+      for (const place of historyKnowledgePlaces) {
+        const { history } = place;
+        const label = `${lang}/${place.id}`;
+        if (!history?.sections.length) throw new Error(`${label} has no story`);
+        const name = field(place, "name", lang).toLocaleLowerCase(lang);
+        const check = (record: Record<string, unknown>, key: string) => {
+          const text = field(record, key, lang);
+          const context = `${label} ${key}`;
+          if (lang !== "en") expect(text, context).not.toBe(record[key + "_en"]);
+          // Catch repeated templates such as "[name] is one of the houses …".
+          const prose = text.normalize("NFKC").toLocaleLowerCase(lang)
+            .replaceAll(name, "").replace(/[^\p{L}\p{N}]+/gu, "");
+          expect(prose, context).toBeTruthy();
+          expect(seen.get(prose), context).toBeUndefined();
+          seen.set(prose, context);
+        };
+        check(place, "summary");
+        check(place, "current_status");
+        if (history.sections.length > 1) check(history, "title");
+        check(history, "lede");
+        for (const section of history.sections) {
+          check(section, "heading");
+          check(section, "body");
+          expect(section.source?.url, label).toMatch(/^https?:\/\//);
+        }
+      }
+    }
+  });
+
+  it("tells the story of the football academy at the modern complex", () => {
     const complex = landmarks.find((place) => place.wikidata_id === "Q30644373");
     expect(complex).toBeDefined();
-    expect(complex?.history).toBeUndefined();
+    const academy = complex?.history?.sections[0];
+    expect(academy?.source?.url).toContain("botevplovdiv.bg/history-of-youth-academy");
+    expect(academy?.body_en).toMatch(/1924.*coaching/);
+    expect(academy?.body_bg).toMatch(/1924.*треньорски/);
+    expect(academy?.body_en).not.toMatch(/Revival|Old Town/i);
+    expect(academy?.body_bg).not.toMatch(/възрожден|Стария град/i);
     expect(complex?.id).toBe("landmark-botev-1912-football-complex-q30644373");
     expect(complex?.name_en).toBe("Nikola Shterev–Starika Sports Complex");
     expect(complex?.name_bg).toBe("Спортен комплекс „Никола Щерев – Старика“");
@@ -26,16 +63,30 @@ describe("source-backed place descriptions", () => {
   it("keeps the current venue and its historical name in every supported language", () => {
     const complex = landmarks.find((place) => place.wikidata_id === "Q30644373");
     const name = "Nikola Shterev–Starika Sports Complex";
-    const summary = "Nikola Shterev–Starika Sports Complex in Plovdiv, formerly Botev 1912 Football Complex.";
+    const summary = complex!.summary_en;
     expect(complex?.name_en).toBe(name);
-    expect(complex?.summary_en).toBe(summary);
+    expect(summary).toContain(name);
+    expect(summary).toContain("Komatevo");
     expect(complex?.summary_bg).toContain("Ботев 1912");
-    for (const locale of ["de", "fr", "it", "tr", "es", "el", "ja", "zh", "tl", "uk", "ru", "pl", "pt"]) {
+    const localNames: Record<string, [string, string]> = {
+      el: ["Νικόλα Στέρεφ – Στάρικα", "Μπότεφ 1912"],
+      ja: ["ニコラ・シュテレフ＝スタリカ", "ボテフ1912"],
+      zh: ["尼古拉·什特列夫·斯塔里卡", "博特夫1912"],
+      uk: ["Нікола Штерев – Старіка", "Ботев 1912"],
+      ru: ["Никола Штерев – Старика", "Ботев 1912"]
+    };
+    for (const locale of localeCodes.filter(lang => lang !== "bg" && lang !== "en")) {
       const dictionary = JSON.parse(readFileSync(new URL(`../../../../data/translations/${locale}.json`, import.meta.url), "utf8"));
-      expect(dictionary[name], locale).toContain("Nikola Shterev–Starika");
+      const [current, former] = localNames[locale] ?? ["Nikola Shterev–Starika", "Botev 1912"];
+      expect(dictionary[name], locale).toContain(current);
       expect(dictionary[name], locale).not.toBe(name);
-      expect(dictionary[summary], locale).toContain("Botev 1912");
-      expect(dictionary[summary], locale).toContain("Nikola Shterev–Starika");
+      expect(dictionary[summary], locale).toContain(former);
+      expect(dictionary[summary], locale).toContain(current);
+      if (localNames[locale]) expect(dictionary[name] + dictionary[summary], locale).not.toMatch(/Shterev|Botev/);
+      const terms = sightSearchTerms(complex!.id.replace(/^landmark-/, "place-"), locale);
+      for (const alias of ["Nikola Shterev–Starika", "Никола Щерев – Старика", "Botev 1912", "Ботев 1912"]) {
+        expect(terms, locale).toContain(alias);
+      }
       expect(Object.keys(dictionary).filter((key) => key.startsWith("Botev 1912 Football Complex ") && /Revival|Old Plovdiv/.test(key)), locale).toEqual([]);
     }
   });

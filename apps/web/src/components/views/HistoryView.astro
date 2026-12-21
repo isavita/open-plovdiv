@@ -1466,14 +1466,10 @@ function fmtYearRange(min: number, max: number): string {
 }
 
 function placeFacts(place: Record<string, any>) {
-  const hasNamedCreator = Boolean(localized(place, "architect") || localized(place, "builder"));
   return [
-    localized(place.date_context, "display") ? { label: labels.built, value: localized(place.date_context, "display") } : null,
+    place.date_context.precision !== "era" ? { label: labels.built, value: localized(place.date_context, "display") } : null,
     localized(place, "architect") ? { label: labels.architect, value: localized(place, "architect") } : null,
-    localized(place, "builder") ? { label: labels.builder, value: localized(place, "builder") } : null,
-    !hasNamedCreator && localized(place.creator_context, "display")
-      ? { label: labels.creator, value: localized(place.creator_context, "display") }
-      : null
+    localized(place, "builder") ? { label: labels.builder, value: localized(place, "builder") } : null
   ].filter(Boolean) as Array<{ label: string; value: string }>;
 }
 
@@ -1959,7 +1955,6 @@ const historyMapConfig = {
     built: labels.built,
     architect: labels.architect,
     builder: labels.builder,
-    creator: labels.creator,
     archivePlace: labels.archivePlace,
     georeference: labels.georeference,
     license: labels.license,

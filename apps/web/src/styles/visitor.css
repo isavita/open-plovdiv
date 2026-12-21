@@ -977,6 +977,12 @@ html:not(.js) :is(#places-load-more, .sight-actions button) { display: none; }
 .place-history-highlights div { background: var(--surface-2); border: none; box-shadow: none; padding: 16px; }
 .place-history-highlights dd { font: 660 1.04rem/1.32 var(--font-ui); }
 .place-history-section p { line-height: 1.72; }
+.place-visit-note {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin: 22px 0 0; max-width: 68ch; padding-top: 15px; border-top: 1px solid var(--line);
+  color: var(--brand-strong); font: 540 1rem/1.55 var(--font-ui);
+}
+.place-visit-note .guide-icon { margin-top: .17em; flex: none; color: var(--accent); }
 .place-detail-side { position: static; gap: 30px; }
 .place-detail-side > section:not(.nearby-food) { padding-block: 0 22px; border-bottom: 1px solid var(--line); }
 .place-detail-side a, .guide-evidence, .nearby-food { overflow-wrap: anywhere; }

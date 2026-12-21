@@ -94,9 +94,14 @@ let changed = 0;
 for (const l of landmarks) {
   const f = FIX[l.id];
   if (!f) continue;
-  l.summary_en = f.en;
-  l.summary_bg = f.bg;
-  changed++;
+  let fixed = false;
+  for (const lang of ["en", "bg"]) {
+    const key = `summary_${lang}`;
+    if ((l[key] ?? "").trim().length >= 20) continue;
+    l[key] = f[lang];
+    fixed = true;
+  }
+  if (fixed) changed++;
 }
 console.log(`Fixed ${changed}/${Object.keys(FIX).length} short summaries.`);
 const stillShort = landmarks.filter((l) => (l.summary_bg || "").length < 20 || (l.summary_en || "").length < 20);
