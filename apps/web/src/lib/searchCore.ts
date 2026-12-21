@@ -39,7 +39,13 @@ export function normalizeSearchText(value: unknown): string {
   return String(value ?? "")
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
-    .toLocaleLowerCase()
+    // Recompose Japanese kana before stripping punctuation. The search
+    // index is built on the server, whose locale can differ from the
+    // visitor's. Fold dotted/dotless I and the two Greek sigmas identically.
+    .normalize("NFC")
+    .toLowerCase()
+    .replace(/ı/g, "i")
+    .replace(/ς/g, "σ")
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim()
     .replace(/\s+/g, " ");

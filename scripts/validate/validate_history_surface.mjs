@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { parseHTML } from "linkedom";
+import { publicRecordDescription, publicRecordLabel } from "../../apps/web/src/i18n/publicRecords.ts";
 
 const root = process.cwd();
 const clientDir = path.join(root, "apps/web/dist/client");
@@ -152,7 +153,7 @@ const visibleWikidataClaimKeys = new Set([
 
 function hasVisibleWikidataValue(value, lang) {
   if (!value || typeof value !== "object") return false;
-  if (value.type === "item") return Boolean(value.labels?.[lang] || (lang === "zh" && value.labels?.en));
+  if (value.type === "item") return Boolean(publicRecordLabel(value.labels, lang));
   // Dates are formatted through Intl and source text values (for example a
   // street address) are deliberately retained as source-language facts.
   if (value.type === "time" || value.type === "text") return Boolean(value.time ?? value.text);
@@ -161,10 +162,8 @@ function hasVisibleWikidataValue(value, lang) {
 
 function hasWikidataPanel(record, lang) {
   if (!record) return false;
-  // Chinese pages fall back to English when Wikidata lacks a Chinese value.
-  // Other locales retain their existing own-language-only display policy.
-  if (record.descriptions?.[lang] || record.sitelinks?.[lang] ||
-      (lang === "zh" && (record.descriptions?.en || record.sitelinks?.en))) return true;
+  if (publicRecordDescription(record.descriptions, lang) || record.sitelinks?.[lang] ||
+      (lang === "zh" && record.sitelinks?.en)) return true;
   return Object.entries(record.claims ?? {}).some(
     ([key, values]) =>
       visibleWikidataClaimKeys.has(key) &&
@@ -392,8 +391,28 @@ for (const place of places) {
     ];
     assertNotContains(url, html, [`data-place-history-atlas="${place.id}"`]);
     const wikidataHook = `data-place-wikidata="${place.id}"`;
-    if (hasWikidataPanel(placeWikidataEnrichment[place.id], lang)) {
+    const record = placeWikidataEnrichment[place.id];
+    if (hasWikidataPanel(record, lang)) {
       hooks.push(wikidataHook);
+      // Validate the visible translation, including records for which Wikidata
+      // has no native label but the guide supplies an editorial equivalent.
+      const start = html.indexOf(wikidataHook);
+      if (start !== -1) {
+        const panel = parseHTML(html.slice(html.lastIndexOf("<section", start), html.indexOf("</section>", start) + 10)).document;
+        const description = publicRecordDescription(record.descriptions, lang);
+        if (description && panel.querySelector("p")?.textContent.trim() !== description) {
+          fail(`${url} has a missing or incorrect public record description`);
+        }
+        const facts = [...panel.querySelectorAll("dd")].map(node => node.textContent);
+        for (const [key, values] of Object.entries(record.claims)) {
+          if (!visibleWikidataClaimKeys.has(key)) continue;
+          for (const value of values.slice(0, 5)) {
+            if (value.type !== "item") continue;
+            const label = publicRecordLabel(value.labels, lang);
+            if (!label || !facts.some(text => text.includes(label))) fail(`${url} is missing the localized ${key} label for ${value.id}`);
+          }
+        }
+      }
     } else if (html.includes(wikidataHook)) {
       fail(`${url} exposes an empty or untranslated Wikidata panel`);
     }

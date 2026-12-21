@@ -304,7 +304,7 @@ export const storyLabels = withZhLocale({
   pl: {
     title: "Opowieści historyczne",
     eyebrow: "Plovdiv, opowieść po opowieści",
-    lead: "Zejdź pod rzymskie ulice, prześledź ślady trzęsienia ziemi i zajrzyj do pracowni artystów Plovdivu. To historia miasta, które nigdy nie przestaje się zmieniać.",
+    lead: "Zejdź pod rzymskie ulice, prześledź ślady trzęsienia ziemi i zajrzyj do pracowni artystów Płowdiwu. To historia miasta, które nigdy nie przestaje się zmieniać.",
     minutes: "min czytania",
     read: "Czytaj"
   },

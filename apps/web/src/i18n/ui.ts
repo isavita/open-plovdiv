@@ -1,3 +1,4 @@
+import bgSourceTitles from "../../../../data/translations/bg-source-titles.json";
 import { jaUiTranslations } from "./jaUiTranslations";
 import { translatePtUi } from "./ptUiTranslations";
 import { zhText } from "./zhUiTranslations";
@@ -7273,7 +7274,7 @@ const pl: typeof bg = {
     eyebrow: "Przegląd wizualny",
     title: "Przegląd w wykresach",
     lead:
-      "Zbiorcze zestawienie monitorowanych projektów i publicznych pieniędzy Plovdivu — według statusu, kategorii i roku, wraz ze źródłami.",
+      "Zbiorcze zestawienie monitorowanych projektów i publicznych pieniędzy Płowdiwu — według statusu, kategorii i roku, wraz ze źródłami.",
     asOf: "Dane na czerwiec 2026",
     statProjects: "monitorowanych projektów",
     statPostponed: "odłożonych projektów",
@@ -7290,7 +7291,7 @@ const pl: typeof bg = {
     capitalTrendTitle: "Program inwestycyjny według lat",
     capitalTrendNote:
       "Program inwestycyjny według lat (w lewach). Dane za lata 2013-2018 pochodzą z uchwał Rady Miejskiej; nowsze lata opierają się na oficjalnych stronach i publicznych raportach. Rok 2026 jest wstępny i przeliczony z około 87 mln EUR po kursie 1,95583.",
-    totalTrendTitle: "Całkowity budżet Plovdivu według lat",
+    totalTrendTitle: "Całkowity budżet Płowdiwu według lat",
     totalTrendNote:
       "Całkowity roczny budżet gminy Plovdiv (w lewach). Archiwum zawiera wykonane dane za 2010 rok oraz uchwalone budżety na lata 2011-2018; lata 2020, 2022 i 2024 pozostają przybliżone/zaokrąglone. Każdy rok odsyła do publicznego źródła.",
     historyNote:
@@ -7302,7 +7303,7 @@ const pl: typeof bg = {
   },
   footer: {
     blurb:
-      "Nienastawiony na zysk projekt danych publicznych dla Plovdivu. Bez kont, bez komentarzy, bez bazy danych.",
+      "Nienastawiony na zysk projekt danych publicznych dla Płowdiwu. Bez kont, bez komentarzy, bez bazy danych.",
     explore: "Odkrywaj",
     civic: "Dane obywatelskie",
     about: "O projekcie",
@@ -7311,7 +7312,7 @@ const pl: typeof bg = {
     community: "Wolontariusze",
     methodology: "Metodyka",
     sources: "Źródła",
-    note: "Open Plovdiv · dane publiczne o Plovdivie",
+    note: "Open Plovdiv · dane publiczne o Płowdiwie",
     dataNote: "Dane ze źródeł publicznych · przy każdym wpisie sprawdź źródło i datę.",
     rights: "Dane publiczne"
   },
@@ -7332,7 +7333,7 @@ const pl: typeof bg = {
     lead:
       "Plovdiv jest nieprzerwanie zamieszkany od ponad 8000 lat. Jego dawne nazwy odzwierciedlają kolejnych władców i kultury — trackie Eumolpias, rzymskie Philippopolis i Trimontium oraz osmańskie Filibe. W 1885 roku miasto stało się centrum zjednoczenia Bułgarii, gdy Rumelia Wschodnia połączyła się z Księstwem Bułgarii.",
     ctaHistory: "Poznaj oś czasu",
-    ctaMayors: "Burmistrzowie Plovdivu",
+    ctaMayors: "Burmistrzowie Płowdiwu",
     statYearsValue: "8000+",
     statYears: "lat historii",
     statEras: "epok",
@@ -7366,7 +7367,7 @@ const pl: typeof bg = {
     cardArchiveText:
       "Pełna wewnętrzna oś czasu kadencji burmistrzów, dawne zapisy finansowe i programy miejskie.",
     cardMayorsEyebrow: "Burmistrzowie",
-    cardMayorsTitle: "Wszyscy burmistrzowie Plovdivu",
+    cardMayorsTitle: "Wszyscy burmistrzowie Płowdiwu",
     cardMayorsText:
       "Szczegółowa chronologia od 1878 roku do obecnej kadencji, z wyszukiwarką, stuleciami i źródłami.",
     latestProjects: "Ostatnio zaktualizowane projekty",
@@ -7383,18 +7384,18 @@ const pl: typeof bg = {
   },
   history: {
     eyebrow: "Oś czasu miasta",
-    title: "Historia Plovdivu",
+    title: "Historia Płowdiwu",
     lead:
       "Od prehistorycznych osad w okolicy przez epoki tracką, rzymską i osmańską po zjednoczenie i współczesny Płowdiw.",
     timelineTitle: "Oś czasu",
     timelineLead:
       "Kluczowe momenty w dziejach miasta, uporządkowane według epok. Każdy wpis odsyła do publicznego źródła.",
-    erasTitle: "Epoki Plovdivu",
+    erasTitle: "Epoki Płowdiwu",
     erasNav: "Epoki",
     landmarksTitle: "Zabytki",
     landmarksLead:
       "Zabytki, które opowiadają dzieje miasta — od trackiej twierdzy po starówkę z czasów odrodzenia.",
-    mayorsTitle: "Burmistrzowie Plovdivu",
+    mayorsTitle: "Burmistrzowie Płowdiwu",
     mayorsLead:
       "68 kadencji od wyzwolenia po dziś — szczegółowa chronologia z biografiami i publicznymi źródłami.",
     mayorsCta: "Zobacz wszystkich burmistrzów",
@@ -7428,7 +7429,7 @@ const pl: typeof bg = {
     eyebrow: "Archiwum historyczne",
     title: "Burmistrzowie, budżety i programy miejskie",
     lead:
-      "Wewnętrzne archiwum zarządzania Plovdivem: kadencje burmistrzów, historyczne zapisy finansowe, programy kulturalne i społeczne, z widocznymi źródłami.",
+      "Wewnętrzne archiwum zarządzania Płowdiwem: kadencje burmistrzów, historyczne zapisy finansowe, programy kulturalne i społeczne, z widocznymi źródłami.",
     statMayors: "kadencji burmistrzów",
     statFinance: "historycznych zapisów finansowych",
     statProgrammes: "programów i wydarzeń",
@@ -7468,11 +7469,11 @@ const pl: typeof bg = {
   },
   mayors: {
     eyebrow: "Zarządzanie miastem",
-    title: "Wszyscy burmistrzowie Plovdivu",
+    title: "Wszyscy burmistrzowie Płowdiwu",
     lead:
       "Pełna chronologia kadencji burmistrzów od pierwszego burmistrza po wyzwoleniu w 1878 roku do obecnego burmistrza w 2026 roku.",
     sourceNote:
-      "Podstawą jest oficjalna strona gminy Plovdiv „Burmistrzowie Plovdivu”. Obecna kadencja została dodana z bułgarskiego Rejestru Administracyjnego, ponieważ gminna lista historyczna wciąż kończy się na kadencji 2019-2023.",
+      "Podstawą jest oficjalna strona gminy Plovdiv „Burmistrzowie Płowdiwu”. Obecna kadencja została dodana z bułgarskiego Rejestru Administracyjnego, ponieważ gminna lista historyczna wciąż kończy się na kadencji 2019-2023.",
     statTerms: "kadencji burmistrzów",
     statPeople: "różnych osób",
     statYears: "objętych lat",
@@ -7575,7 +7576,7 @@ const pl: typeof bg = {
     eyebrow: "Udział obywatelski",
     title: "Inicjatywy wolontariackie",
     lead:
-      "Prawdziwe grupy i kampanie z Plovdivu, które organizują wolontariuszy do sprzątania, odnowy i opieki nad miejscami publicznymi.",
+      "Prawdziwe grupy i kampanie z Płowdiwu, które organizują wolontariuszy do sprzątania, odnowy i opieki nad miejscami publicznymi.",
     dataNotice:
       "Wpisy są odnajdywane przez wyszukiwanie AI w źródłach publicznych albo dodawane przez administratora. Każda inicjatywa musi mieć widoczne linki do grupy, strony lub publicznego wpisu, aby nie została pomylona z nieudokumentowanym oficjalnym projektem gminy.",
     search: "Szukaj",
@@ -7786,7 +7787,7 @@ const pl: typeof bg = {
     errTitle: "Tytuł musi mieć od 3 do 120 znaków.",
     errDescription: "Opis musi mieć od 10 do 1000 znaków.",
     errPersonalData: "Tekst zawiera coś, co wygląda na dane osobowe.",
-    errLocation: "Wybierz punkt w granicach Plovdivu.",
+    errLocation: "Wybierz punkt w granicach Płowdiwu.",
     errConfirmation: "Zaznacz oba potwierdzenia.",
     errTooManyPhotos: "Prześlij najwyżej 3 zdjęcia.",
     errPhotoLarge: "Każde zdjęcie może mieć najwyżej 5 MB.",
@@ -8877,74 +8878,7 @@ const fundingSourceLabelsBase: Record<Exclude<Lang, "zh">, Record<string, string
 // Citation titles embedded in records (project sources, budget source documents).
 // Original public-source titles get English equivalents so the EN site reads cleanly.
 const sourceTitleLabelsBase: Record<Exclude<Lang, "zh">, Record<string, string>> = {
-  bg: {
-    "Wikipedia — Agricultural University Plovdiv": "Уикипедия — Аграрен университет – Пловдив",
-    "Wikipedia — Agricultural University of Plovdiv": "Уикипедия — Аграрен университет – Пловдив",
-    "Wikipedia — Alyosha Monument": "Уикипедия — Паметник „Альоша“",
-    "Wikipedia — Alyosha Monument, Plovdiv": "Уикипедия — Паметник „Альоша“ в Пловдив",
-    "Wikipedia — Bishop's Basilica of Philippopolis": "Уикипедия — Епископска базилика на Филипопол",
-    "Wikipedia — Cathedral of St Louis (Plovdiv)": "Уикипедия — Катедрала „Св. Лудвиг“ в Пловдив",
-    "Wikipedia — Cathedral of St Louis, Plovdiv": "Уикипедия — Катедрала „Св. Лудвиг“ в Пловдив",
-    "Wikipedia — Central district": "Уикипедия — Район „Централен“ в Пловдив",
-    "Wikipedia — Church of St Constantine and Helena": "Уикипедия — Църква „Св. св. Константин и Елена“",
-    "Wikipedia — Church of Sts. Constantine and Helena (Plovdiv)": "Уикипедия — Църква „Св. св. Константин и Елена“ в Пловдив",
-    "Wikipedia — Church of the Holy Mother of God, Plovdiv": "Уикипедия — Църква „Успение Богородично“",
-    "Wikipedia — Domus Eirene": "Уикипедия — Антична жилищна сграда „Ейрене“",
-    "Wikipedia — Dzhendem tepe": "Уикипедия — Джендем тепе",
-    "Wikipedia — Dzhumaya Mosque": "Уикипедия — Джумая джамия",
-    "Wikipedia — Eastern district": "Уикипедия — Район „Източен“ в Пловдив",
-    "Wikipedia — Eastern gate of Philippopolis": "Уикипедия — Източна порта на Филипопол",
-    "Wikipedia — Eirene Residence": "Уикипедия — Антична жилищна сграда „Ейрене“",
-    "Wikipedia — Great Basilica, Plovdiv": "Уикипедия — Епископска базилика на Филипопол",
-    "Wikipedia — Hisar Kapia": "Уикипедия — Хисар капия",
-    "Wikipedia — Hristo Botev Stadium": "Уикипедия — Стадион „Христо Ботев“",
-    "Wikipedia — Humanitarian High School \"Saints Cyril and Methodius\" Plovdiv": "Уикипедия — Хуманитарна гимназия „Св. св. Кирил и Методий“ – Пловдив",
-    "Wikipedia — International Fair Plovdiv": "Уикипедия — Международен панаир Пловдив",
-    "Wikipedia — Ivan Vazov National Library": "Уикипедия — Народна библиотека „Иван Вазов“",
-    "Wikipedia — Kamenitza": "Уикипедия — Каменица АД",
-    "Wikipedia — Library of Philippopolis": "Уикипедия — Библиотека на Филипопол",
-    "Wikipedia — Lokomotiv Stadium": "Уикипедия — Стадион „Локомотив“",
-    "Wikipedia — Maritsa Hotel": "Уикипедия — Хотел „Марица“",
-    "Wikipedia — Markovo Tepe": "Уикипедия — Марково тепе",
-    "Wikipedia — Markovo tepe": "Уикипедия — Марково тепе",
-    "Wikipedia — Nebet Tepe": "Уикипедия — Небет тепе",
-    "Wikipedia — Northern district": "Уикипедия — Район „Северен“ в Пловдив",
-    "Wikipedia — Novotel Plovdiv": "Уикипедия — Новотел Пловдив",
-    "Wikipedia — Odeon of Philippopolis": "Уикипедия — Одеон на Филипопол",
-    "Wikipedia — Old Town (Plovdiv)": "Уикипедия — Старият град в Пловдив",
-    "Wikipedia — Philippopolis": "Уикипедия — Филипопол",
-    "Wikipedia — Philippopolis (Thrace)": "Уикипедия — Филипопол (Тракия)",
-    "Wikipedia — Plovdiv": "Уикипедия — Пловдив",
-    "Wikipedia — Plovdiv Central railway station": "Уикипедия — Централна гара Пловдив",
-    "Wikipedia — Plovdiv Medical University": "Уикипедия — Медицински университет – Пловдив",
-    "Wikipedia — Plovdiv Regional Ethnographic Museum": "Уикипедия — Регионален етнографски музей – Пловдив",
-    "Wikipedia — Plovdiv Regional Historical Museum": "Уикипедия — Регионален исторически музей – Пловдив",
-    "Wikipedia — Plovdiv Regional History Museum": "Уикипедия — Регионален исторически музей – Пловдив",
-    "Wikipedia — Plovdiv Synagogue": "Уикипедия — Пловдивска синагога",
-    "Wikipedia — Plovdiv University": "Уикипедия — Пловдивски университет „Паисий Хилендарски“",
-    "Wikipedia — Roman forum of Philippopolis": "Уикипедия — Форум на Филипопол",
-    "Wikipedia — Roman theatre of Philippopolis": "Уикипедия — Античен театър на Филипопол",
-    "Wikipedia — Small Basilica": "Уикипедия — Малка базилика",
-    "Wikipedia — Small Basilica, Plovdiv": "Уикипедия — Малка базилика в Пловдив",
-    "Wikipedia — Southern district": "Уикипедия — Район „Южен“ в Пловдив",
-    "Wikipedia — Stadium of Philippopolis": "Уикипедия — Античен стадион на Филипопол",
-    "Wikipedia — Synagogue of Philippopolis": "Уикипедия — Антична синагога на Филипопол",
-    "Wikipedia — Tashkopryu Mosque": "Уикипедия — Таш кюпрю джамия",
-    "Wikipedia — Tashkyopryu Mosque": "Уикипедия — Таш кюпрю джамия",
-    "Wikipedia — Trakiya district": "Уикипедия — Район „Тракия“ в Пловдив",
-    "Wikipedia — Western district": "Уикипедия — Район „Западен“ в Пловдив",
-    "Grand Hotel Plovdiv": "Гранд Хотел Пловдив",
-    "Park Hotel Sankt Peterburg": "Парк-хотел „Санкт Петербург“",
-    "Plovdiv 2019 — Kapana Creative District": "Пловдив 2019 — „Капана“, квартал на творческите индустрии",
-    "Regional Natural History Museum": "Регионален природонаучен музей – Пловдив",
-    "Plovdiv Rowing Committee — About regatta venue": "Пловдивски комитет по гребане — Гребна база Пловдив",
-    "Visit Plovdiv — The Tsar Simeon’s Garden and the Singing Fountains": "Visit Plovdiv — Цар-Симеоновата градина и Пеещите фонтани",
-    "Regional Archaeological Museum Plovdiv — The fortress of Nebet Tepe": "Регионален археологически музей – Пловдив — Крепостта на Небет тепе",
-    "Plovdiv Municipality — Nebet Tepe reopening": "Община Пловдив — Откриване на Небет тепе",
-    "Giro d’Italia — Stage 3, 2026": "Джиро д’Италия — трети етап, 2026 г.",
-    "Giro d’Italia — Stage 3 result": "Джиро д’Италия — резултат от третия етап",
-    "U.S. Commission — Muslim historic sites in Bulgaria": "Комисия на САЩ — Мюсюлмански исторически обекти в България"
-  },
+  bg: bgSourceTitles,
   en: {
     "Община Пловдив — представяне на Бюджет 2025": "Plovdiv Municipality — 2025 budget presentation",
     "TrafficNews — бюджет на Пловдив за 2025 г.": "TrafficNews — Plovdiv 2025 budget",
@@ -9072,22 +9006,22 @@ const sourceTitleLabelsBase: Record<Exclude<Lang, "zh">, Record<string, string>>
     "Радио Пловдив — доброволци чистят и облагородяват Столипиново": "Radio Plovdiv — εθελοντές καθαρίζουν και εξωραΐζουν το Stolipinovo"
   },
   ja: {
-    "Община Пловдив — представяне на Бюджет 2025": "Plovdiv Municipality — 2025年予算説明",
-    "TrafficNews — бюджет на Пловдив за 2025 г.": "TrafficNews — Plovdiv 2025年予算",
+    "Община Пловдив — представяне на Бюджет 2025": "プロヴディフ市 — 2025年予算説明",
+    "TrafficNews — бюджет на Пловдив за 2025 г.": "TrafficNews — プロヴディフの2025年予算",
     "TrafficNews — проектобюджет 2026 и замразени проекти": "TrafficNews — 2026年予算案と凍結されたプロジェクト",
     "Под тепето — капиталова програма за 2026 г.": "Pod tepeto — 2026年資本プログラム",
-    "Община Пловдив - Кметове на Пловдив": "Plovdiv Municipality — Plovdivの市長",
-    "Административен регистър - кмет на Община Пловдив": "Administrative Register — Plovdiv Municipalityの市長",
+    "Община Пловдив - Кметове на Пловдив": "プロヴディフ市 — 歴代市長",
+    "Административен регистър - кмет на Община Пловдив": "行政登録簿 — プロヴディフ市長",
     "Plovdiv24 — доброволци се заемат с реновирането на спирки": "Plovdiv24 — ボランティアが停留所の改修を開始",
     "NOVA — доброволци реновират автобусни спирки": "NOVA — ボランティアがバス停を改修",
-    "Plovdiv24 — търсят се доброволци за почистване на 11 км от река Марица": "Plovdiv24 — Maritsa川11km清掃のボランティア募集",
+    "Plovdiv24 — търсят се доброволци за почистване на 11 км от река Марица": "Plovdiv24 — マリツァ川11km清掃のボランティア募集",
     "BG Be Active — контакт": "BG Be Active — 連絡先",
     "Красив Пловдив — будни граждани с кауза": "Krasiv Plovdiv — 目的を持つ市民活動",
     "Красив Пловдив — начало": "Krasiv Plovdiv — ホーム",
-    "Община Пловдив — „Мисия Лаута 5“": "Plovdiv Municipality — Mission Lauta 5",
-    "TrafficNews — рекорден брой доброволци на „Мисия Лаута“ 5": "TrafficNews — Mission Lauta 5で過去最多のボランティア",
-    "БНТ — почистват квартал „Столипиново“": "BNT — Stolipinovo地区の清掃",
-    "Радио Пловдив — доброволци чистят и облагородяват Столипиново": "Radio Plovdiv — ボランティアがStolipinovoを清掃・改善"
+    "Община Пловдив — „Мисия Лаута 5“": "プロヴディフ市 — ミッション・ラウタ5",
+    "TrafficNews — рекорден брой доброволци на „Мисия Лаута“ 5": "TrafficNews — ミッション・ラウタ5で過去最多のボランティア",
+    "БНТ — почистват квартал „Столипиново“": "BNT — ストリピノヴォ地区の清掃",
+    "Радио Пловдив — доброволци чистят и облагородяват Столипиново": "Radio Plovdiv — ボランティアがストリピノヴォを清掃・改善"
   },
   tl: {
     "Община Пловдив — представяне на Бюджет 2025": "Munisipalidad ng Plovdiv — pagpapakilala sa Badyet 2025",
@@ -9145,10 +9079,10 @@ const sourceTitleLabelsBase: Record<Exclude<Lang, "zh">, Record<string, string>>
   },
   pl: {
     "Община Пловдив — представяне на Бюджет 2025": "Gmina Plovdiv — prezentacja budżetu na 2025 rok",
-    "TrafficNews — бюджет на Пловдив за 2025 г.": "TrafficNews — budżet Plovdivu na 2025 rok",
+    "TrafficNews — бюджет на Пловдив за 2025 г.": "TrafficNews — budżet Płowdiwu na 2025 rok",
     "TrafficNews — проектобюджет 2026 и замразени проекти": "TrafficNews — projekt budżetu na 2026 rok i zamrożone projekty",
     "Под тепето — капиталова програма за 2026 г.": "Pod tepeto — program inwestycyjny na 2026 rok",
-    "Община Пловдив - Кметове на Пловдив": "Gmina Plovdiv — Burmistrzowie Plovdivu",
+    "Община Пловдив - Кметове на Пловдив": "Gmina Plovdiv — Burmistrzowie Płowdiwu",
     "Административен регистър - кмет на Община Пловдив": "Rejestr Administracyjny — burmistrz gminy Plovdiv",
     "Plovdiv24 — доброволци се заемат с реновирането на спирки": "Plovdiv24 — wolontariusze biorą się za remont przystanków",
     "NOVA — доброволци реновират автобусни спирки": "NOVA — wolontariusze remontują przystanki autobusowe",

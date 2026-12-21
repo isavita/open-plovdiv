@@ -1651,7 +1651,7 @@ for (const dataset of datasets) {
  * a published place WITH coordinates, linked stories/education records exist,
  * the committed OSRM geometry is present and plausibly matches the stops, the
  * suggested duration agrees with walking time + dwell, and every English
- * string is covered by all ten translation maps so no locale silently falls
+ * string is covered by all translation maps so no locale silently falls
  * back to English.
  */
 const translationLangs = ["de", "fr", "it", "tr", "es", "el", "ja", "zh", "tl", "uk", "ru", "pl", "pt"];
@@ -1702,7 +1702,7 @@ function longestLatinWordRun(text) {
 }
 
 /**
- * Every `_en` string of the records must exist in all ten translation maps —
+ * Every `_en` string of the records must exist in all translation maps —
  * and the values must be real translations: not the English source echoed
  * back (identity), and, for non-Latin-script locales, not carrying long runs
  * of untranslated English words.
@@ -1742,6 +1742,8 @@ function assertTranslatedStrings(label, records) {
 
 function assertLandmarkLanguageIntegrity(landmarks) {
   const cyrillic = /[\u0400-\u04ff]/u;
+  const scripts = { el: /\p{Script=Greek}/u, ja: /[\p{Script=Han}\p{Script=Katakana}\p{Script=Hiragana}]/u, zh: /\p{Script=Han}/u, ru: cyrillic, uk: cyrillic };
+  const descriptions = [];
   for (const landmark of landmarks) {
     // A missing Bulgarian label was sometimes imported as the English name,
     // then embedded in otherwise Bulgarian sentences. Allow individual brands
@@ -1767,12 +1769,20 @@ function assertLandmarkLanguageIntegrity(landmarks) {
     if (cyrillic.test(summary)) {
       throw new Error(`landmarks: ${landmark.id} summary_en must be English, not Cyrillic source text`);
     }
+    // A proper name such as Kapana may legitimately stay the same. An English
+    // building description embedded in a translated name or lede should not.
+    const { name_en, summary_en, current_status_en, history } = landmark;
+    descriptions.push({ name_en, summary_en, current_status_en, lede_en: history?.lede_en,
+      sections: history?.sections.map(({ heading_en, body_en }) => ({ heading_en, body_en })) });
     for (const [lang, map] of translationsByLangMap()) {
-      if (!map[summary]) {
-        throw new Error(`landmarks: ${landmark.id} summary_en is missing a ${lang} translation`);
+      const name = map[name_en]?.trim();
+      if (!name || (scripts[lang] && !scripts[lang].test(name)) ||
+          /\b(?:House|Church|Cultural Centre|High School|Sports Complex|of the|with the)\b/i.test(name)) {
+        throw new Error(`landmarks: ${landmark.id} needs a localized ${lang} name: ${name}`);
       }
     }
   }
+  assertTranslatedStrings("landmark descriptions", descriptions);
 }
 
 function assertWalkingRoutes(loaded) {

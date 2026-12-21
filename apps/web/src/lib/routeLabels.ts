@@ -299,7 +299,7 @@ const labelTable = {
     "Mga Ruta na Lalakaran sa Plovdiv",
     "Пішохідні маршрути Пловдива",
     "Пешеходные маршруты Пловдива",
-    "Trasy spacerowe po Plovdivie"
+    "Trasy spacerowe po Płowdiwie"
   ),
   indexEyebrow: tr(
     "За посетители",

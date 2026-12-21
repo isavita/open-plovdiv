@@ -15,6 +15,24 @@ type Props = { lang: Lang };
 const { lang } = Astro.props;
 const t = ui[lang];
 
+const acceptanceRequirement: Record<Lang, string> = {
+  bg: "За да бъде завършена историческата платформа, за всички публикувани материали трябва да има документирано одобрение от независим редактор.",
+  en: historyEditorialReview.acceptance_requirement,
+  de: "Die Geschichtsplattform ist erst vollständig, wenn für alle veröffentlichten Inhalte eine unabhängige redaktionelle Freigabe dokumentiert ist.",
+  fr: "La plateforme historique sera complète une fois que la validation de chaque contenu publié par une rédaction indépendante aura été consignée.",
+  it: "La piattaforma storica sarà completa quando sarà stata registrata l’approvazione di tutti i contenuti pubblicati da parte di un revisore indipendente.",
+  tr: "Tarih platformunun tamamlanması için yayımlanan tüm içeriklerin bağımsız bir editör tarafından onaylandığı kayda geçirilmelidir.",
+  es: "Para dar por terminada la plataforma de historia, debe constar la aprobación editorial independiente de todos los contenidos publicados.",
+  el: "Για να ολοκληρωθεί η ιστορική πλατφόρμα, πρέπει να καταγραφεί η έγκριση όλων των δημοσιευμένων κειμένων από ανεξάρτητο επιμελητή.",
+  ja: "歴史プラットフォームの完成には、すべての公開資料について独立した編集者の承認を記録する必要があります。",
+  zh: "历史平台完成前，所有已发布内容都必须有独立编辑的审核通过记录。",
+  tl: "Bago maituring na kumpleto ang plataporma ng kasaysayan, kailangang maitala ang pag-apruba ng isang malayang patnugot sa lahat ng inilathalang materyal.",
+  uk: "Щоб завершити роботу над історичною платформою, потрібно задокументувати схвалення всіх опублікованих матеріалів незалежним редактором.",
+  ru: "Для завершения работы над исторической платформой необходимо зафиксировать одобрение всех опубликованных материалов независимым редактором.",
+  pl: "Warunkiem ukończenia platformy historycznej jest udokumentowanie akceptacji wszystkich opublikowanych materiałów przez niezależnego redaktora.",
+  pt: "Para concluir a plataforma de história é necessário registar a aprovação editorial independente de todos os conteúdos publicados."
+};
+
 const labels =
   localizeChineseUi(lang, (lang === "bg"
     ? {
@@ -1386,7 +1404,7 @@ const reviewConfig = {
         <div>
           <p class="eyebrow">{labels.status}</p>
           <h2>{historyEditorialReview.status === "complete" ? labels.signedOffStatus : labels.needsStatus}</h2>
-          <p class="meta">{labels.requirement}: {lang === "zh" ? "在历史平台视为完成之前，必须为所有已发布内容记录独立编辑审核通过的结果。" : lang === "pt" ? "É necessário registar uma aprovação editorial independente para 100% do conteúdo publicado antes de considerar concluída a plataforma de história." : historyEditorialReview.acceptance_requirement}</p>
+          <p class="meta">{labels.requirement}: {acceptanceRequirement[lang]}</p>
           <p class="meta">{historyEditorialReview.version} · {generatedLabel}</p>
         </div>
         <div class="review-meter" aria-label={`${historyEditorialReview.summary.signed_off_percent}%`}>

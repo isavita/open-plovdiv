@@ -1,7 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { preserveSourceImageFilenames } from "./translation_guards.mjs";
+import { localizeCityName, preserveBiographicalName, preserveSourceImageFilenames } from "./translation_guards.mjs";
+import { localizeLandmarkReferences } from "./landmark_references.mjs";
+import { localizeArchiveReferences } from "./archive_references.mjs";
 
 const root = process.cwd();
 const targetLang = process.argv[2] ?? "de";
@@ -1524,10 +1526,7 @@ function applyRussianDeclensionFixups(translations) {
     // reliable way to know the correct Russian transliteration of an arbitrary
     // name, so reset the leading name to the exact source-English form instead
     // — matching how every other locale keeps names untouched in bio leads.
-    const bioLead = source.match(/^([A-ZÀ-ž][^()\n]{2,160}) \((?:b\.|born|c\.|active|fl\.|\d{3,4})/);
-    if (bioLead) {
-      out = out.replace(/^.+?(?=\s*[（(])/, bioLead[1]);
-    }
+    out = preserveBiographicalName(source, out);
     translations[source] = out;
   }
   applyRussianRelationshipTagFixups(translations);
@@ -1719,10 +1718,7 @@ function applyUkrainianTemplateFixups(translations) {
       continue;
     }
 
-    const bioLead = source.match(/^([A-ZÀ-ž][^()\n]{2,160}) \((?:b\.|born|c\.|active|fl\.|\d{3,4})/);
-    if (bioLead) {
-      translations[source] = translations[source].replace(/^.+?(?=\s*[（(])/, bioLead[1]);
-    }
+    translations[source] = preserveBiographicalName(source, translations[source]);
   }
 
   const cleanupReplacements = [
@@ -1932,10 +1928,7 @@ function applyRussianTemplateFixups(translations) {
       continue;
     }
 
-    const bioLead = source.match(/^([A-ZÀ-ž][^()\n]{2,160}) \((?:b\.|born|c\.|active|fl\.|\d{3,4})/);
-    if (bioLead) {
-      translations[source] = translations[source].replace(/^.+?(?=\s*[（(])/, bioLead[1]);
-    }
+    translations[source] = preserveBiographicalName(source, translations[source]);
   }
 
   const cleanupReplacements = [
@@ -1974,69 +1967,27 @@ function applyRussianTemplateFixups(translations) {
   }
 }
 
-// The source convention writes honorifics as "Dr."/"Eng." before a name. Italian
-// machine translation expands these ("il dottor"/"Dott."/"Ing.") even for full
-// names not in the protected set; restore the source form wherever the English
-// source actually used the honorific, so names read identically across locales.
-// Polish is a heavily declined Latin-script language, so the same three defect
-// classes seen for uk/ru recur — but without a script change to make them
-// visible. Google renders the succession tag as anything from "odnosi sukces"
-// (achieves success) to "sukces", and polonises names inside prose
-// ("Ivan Totev" -> "Iwana Totewa"). Direction matches
-// generate_history_knowledge.mjs and PersonDetailView's relationshipLabelsPl:
-// succeeds => "to" is from's predecessor; succeeded_by => "to" is from's successor.
-const relationshipTagLabelsPl = { succeeds: "poprzednik", succeededBy: "następca" };
+// Preserve the recorded spelling of names and the direction of succession.
+// Polish uses "zastąpił" for the successor and "zastąpiony przez" for the
+// predecessor. Bare nouns here made the order of the two people ambiguous.
 function applyPolishTemplateFixups(translations) {
   if (targetLang !== "pl") return;
+  const localName = name => name.replace(/^Eng\. /, "inż. ");
+  const link = (person, direction, other) =>
+    localName(person) + (direction === "succeeds" ? " — zastąpił — " : " — zastąpiony przez — ") + localName(other);
   for (const [source, translated] of Object.entries(translations)) {
-    if (typeof translated !== "string") continue;
-    let out = translated;
-
-    if (/ — succeeds — /.test(source) && / — .+? — /.test(out)) {
-      out = out.replace(/ — .+? — /, ` — ${relationshipTagLabelsPl.succeeds} — `);
-    } else if (/ — succeeded by — /.test(source) && / — .+? — /.test(out)) {
-      out = out.replace(/ — .+? — /, ` — ${relationshipTagLabelsPl.succeededBy} — `);
-    } else if (/ — succeeds — /.test(source)) {
-      const m = source.match(/^(?:Person relationship: )?(.+) — succeeds — (.+?)\.?$/);
-      if (m) out = source.startsWith("Person relationship:")
-        ? `Relacja osobowa: ${m[1]} — ${relationshipTagLabelsPl.succeeds} — ${m[2]}.`
-        : `${m[1]} — ${relationshipTagLabelsPl.succeeds} — ${m[2]}`;
-    } else if (/ — succeeded by — /.test(source)) {
-      const m = source.match(/^(?:Person relationship: )?(.+) — succeeded by — (.+?)\.?$/);
-      if (m) out = source.startsWith("Person relationship:")
-        ? `Relacja osobowa: ${m[1]} — ${relationshipTagLabelsPl.succeededBy} — ${m[2]}.`
-        : `${m[1]} — ${relationshipTagLabelsPl.succeededBy} — ${m[2]}`;
+    const relation = source.match(/^(Person relationship: )?(.+) — (succeeded by|succeeds) — (.+?)\.?$/);
+    const chronology = source.match(/^The mayoral chronology links (.+) with (.+) through the relationship "(succeeded by|succeeds)"\.$/);
+    if (relation) {
+      const [, prefix, person, direction, other] = relation;
+      const pair = link(person, direction, other);
+      translations[source] = prefix ? "Relacja osobowa: " + pair + "." : pair;
+    } else if (chronology) {
+      const [, person, other, direction] = chronology;
+      translations[source] = "Chronologia burmistrzów: " + link(person, direction, other) + ".";
+    } else {
+      translations[source] = preserveBiographicalName(source, translated).replace(/\bEng\. /g, "inż. ");
     }
-
-    // Same as ru: the prose form is too unreliable to patch (the quoted tag is
-    // routinely paraphrased away and the names get declined), so rebuild it
-    // from the English source with both names in their recorded spelling.
-    const chronologyMatch = source.match(
-      /^The mayoral chronology links (.+) with (.+) through the relationship "(succeeds|succeeded by)"\.$/
-    );
-    if (chronologyMatch) {
-      const [, left, right, relation] = chronologyMatch;
-      const tag = relation === "succeeds" ? relationshipTagLabelsPl.succeeds : relationshipTagLabelsPl.succeededBy;
-      out = `Chronologia burmistrzów łączy ${left} z ${right} relacją „${tag}”.`;
-    }
-
-    // Bio leads ("First Middle Last (born ...) was a ...") get the name
-    // declined and polonised (v -> w, -ev -> -ewa). There is no reliable way to
-    // recover the recorded spelling from an arbitrary polonised form, so reset
-    // the leading name to the exact source-English form, as every other locale
-    // keeps it. Every word before the parenthesis must be capitalised so this
-    // only fires on an actual name — the looser "anything before the bracket"
-    // form used for uk/ru also matches descriptive leads ("Bulgarian film
-    // director and screenwriter (1926–2007)", "First of two consecutive terms
-    // as mayor of Plovdiv (1999–2003).") and pastes the English back verbatim.
-    const bioLead = source.match(
-      /^((?:[A-ZÀ-ž][^\s()]*)(?: [A-ZÀ-ž][^\s()]*){1,4}) \((?:b\.|born|c\.|active|fl\.|\d{3,4})/
-    );
-    if (bioLead) {
-      out = out.replace(/^.+?(?=\s*[（(])/, bioLead[1]);
-    }
-
-    if (out !== translated) translations[source] = out;
   }
 }
 
@@ -2266,10 +2217,7 @@ function applyJapaneseTemplateFixups(translations) {
       continue;
     }
 
-    const bioLead = source.match(/^([A-ZÀ-ž][^()\n]{2,120}) \((?:b\.|born|c\.|active|fl\.|\d{3,4})/);
-    if (bioLead) {
-      translations[source] = translations[source].replace(/^.+?(?=\s*[（(])/, bioLead[1]);
-    }
+    translations[source] = preserveBiographicalName(source, translations[source]);
 
     for (const prefix of officialSourcePrefixes) {
       if (source === prefix || source.startsWith(`${prefix} - `) || source.startsWith(`${prefix} — `)) {
@@ -2984,6 +2932,10 @@ function applyTagalogTemplateFixups(translations) {
 function applyPortugueseRelationshipFixups(translations) {
   if (targetLang !== "pt") return;
   for (const source of Object.keys(translations)) {
+    if (source.startsWith("Mayor: Dr. ")) {
+      translations[source] = source.replace(/^Mayor: /, "Autarca: ");
+      continue;
+    }
     let match = source.match(/^Person relationship: (.+) — (succeeded by|succeeds) — (.+)\.$/);
     if (match) {
       const [, person, direction, other] = match;
@@ -3035,7 +2987,7 @@ function applyChineseContentFixups(translations) {
     }
     // Preserve original media file identifiers and the site/organization name.
     if (!/\.(?:jpe?g|png|webp|gif|tiff?|svg)\b/iu.test(source) && !/\bRoma-Plovdiv\b/u.test(source)) {
-      value = value.replace(/(?<!Open )\bPlovdiv(?![A-Za-z]|\d+\.bg)/gu, "普罗夫迪夫");
+      value = value.replace(/(?<!Open )\bPlovdiv(?![A-Za-z0-9])/gu, "普罗夫迪夫");
     }
     // Generic proper-name repair can leave "Name (Name)" after transliteration.
     value = value.replace(/([\p{L}][\p{L}’.'-]*(?: [\p{L}][\p{L}’.'-]*){1,5})\s*[（(]\1[）)]/gu, "$1");
@@ -3048,7 +3000,7 @@ function applyChineseContentFixups(translations) {
 }
 
 const existing = fs.existsSync(outputPath) ? readJson(outputPath) : {};
-const allStrings = new Set();
+const allStrings = new Set(Object.values(readJson(path.join(root, "data/translations/en-source-titles.json"))));
 const protectedNames = new Set();
 for (const dir of sourceDirs) {
   for (const file of jsonFiles(path.join(root, dir))) {
@@ -3064,11 +3016,18 @@ const japaneseSourceKeys = targetLang === "zh"
   ? new Set(Object.keys(readJson(path.join(root, "data/translations/ja.json"))))
   : new Set();
 for (const key of japaneseSourceKeys) allStrings.add(key);
+// A place name can also occur in a protected field, such as a birthplace.
+// Keep the place's own translation available without translating person names.
+const landmarks = readJson(path.join(root, "data/curated/plovdiv-landmarks.json"));
+const landmarkNames = new Set(landmarks.map(place => place.name_en));
 for (const name of protectedNames) {
-  if (!japaneseSourceKeys.has(name)) allStrings.delete(name);
+  if (!japaneseSourceKeys.has(name) && !landmarkNames.has(name)) allStrings.delete(name);
 }
 protectedNameFixups = await buildProtectedNameFixups(protectedNames, existing);
 
+// Older titles still appear in citations and bookmarks. Keep cached aliases
+// outside the live translation queue and the name-inference pass.
+const aliases = Object.fromEntries(Object.entries(existing).filter(([key]) => !allStrings.has(key)));
 const translations = {};
 for (const text of allStrings) {
   if (manualTranslations[text]) {
@@ -3135,7 +3094,7 @@ for (let i = 0; i < batches.length; i += 1) {
   for (let j = 0; j < batch.length; j += 1) translations[batch[j]] = normalizeTranslation(translated[j]);
   if ((i + 1) % 10 === 0 || i === batches.length - 1) {
     fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-    fs.writeFileSync(outputPath, `${JSON.stringify(Object.fromEntries(Object.entries(translations).sort()), null, 2)}\n`);
+    fs.writeFileSync(outputPath, `${JSON.stringify(Object.fromEntries(Object.entries({ ...aliases, ...translations }).sort()), null, 2)}\n`);
     console.log(`translated ${i + 1}/${batches.length} batches`);
   }
 }
@@ -3165,8 +3124,19 @@ applyPolishTemplateFixups(translations);
 applyPortugueseRelationshipFixups(translations);
 applyChineseContentFixups(translations);
 applyManualTranslations(translations, allStrings);
+for (const [key, value] of Object.entries(translations)) {
+  if (!reviewedOverrides[targetLang]?.[key]) translations[key] = localizeCityName(value, targetLang, key);
+}
+localizeLandmarkReferences(translations, landmarks, targetLang);
+localizeArchiveReferences(
+  translations,
+  landmarks,
+  readJson(path.join(root, "data/curated/historical-archive-items.json")),
+  readJson(path.join(root, "data/curated/then-now-pairs.json")),
+  targetLang
+);
 preserveSourceImageFilenames(translations);
 
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-fs.writeFileSync(outputPath, `${JSON.stringify(Object.fromEntries(Object.entries(translations).sort()), null, 2)}\n`);
+fs.writeFileSync(outputPath, `${JSON.stringify(Object.fromEntries(Object.entries({ ...aliases, ...translations }).sort()), null, 2)}\n`);
 console.log(`wrote ${path.relative(root, outputPath)} (${Object.keys(translations).length} entries)`);

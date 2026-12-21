@@ -230,6 +230,33 @@ describe("ui dictionary parity", () => {
 });
 
 describe("generated translation JSON", () => {
+  it.each(locales.filter(lang => lang !== "en" && lang !== "bg"))(
+    "keeps the river walks, biographical labels and historical amounts accurate in %s",
+    locale => {
+      const map = JSON.parse(fs.readFileSync(path.join(repoRoot, `data/translations/${locale}.json`), "utf8")) as Record<string, string>;
+      const entries = Object.entries(map);
+      // These four passages describe the banks of the Maritsa. Other archive
+      // records really do refer to financial institutions.
+      const financialBank = /\b(?:banks?|banques?|banca|bancos?|bankadaki|bankasına|bankanın|banku|bangko)\b|τράπεζ|банку|銀行|银行/iu;
+      for (const prefix of [
+        "Communities on the bank",
+        "1960: A Bridge Toward the Fairground Bank",
+        "The bank's first big communities",
+        "Start from Unification square or the Dondukova garden"
+      ]) {
+        const line = entries.find(([key]) => key.startsWith(prefix))?.[1];
+        expect(line, prefix).toBeTruthy();
+        expect(line, prefix).not.toMatch(financialBank);
+      }
+      for (const [key, value] of entries) {
+        if (/^Bulgarian .+ \(born \d{4}\)$/.test(key)) expect(value, key).not.toContain("Bulgarian ");
+      }
+      const decree = entries.find(([key]) => key.startsWith("Council of Ministers Decree 149 from 29 June 2007"));
+      const digits = decree?.[1].replace(/[,\.\s]/g, "");
+      for (const amount of ["9900000", "2500000", "7400000"]) expect(digits).toContain(amount);
+    }
+  );
+
   it("preserves literal image filenames and human-reviewed content corrections across locales", () => {
     const locales = ["de", "fr", "it", "tr", "es", "el", "ja", "zh", "tl", "uk", "ru", "pl", "pt"];
     const reviewed = JSON.parse(fs.readFileSync(path.join(repoRoot, "data/translations/reviewed-overrides.json"), "utf8")) as Record<string, Record<string, string>>;
@@ -250,6 +277,12 @@ describe("generated translation JSON", () => {
     expect(load("fr")["Sacked by the Goths"]).toContain("Pillée");
     expect(load("es")["The first grammar school"]).toContain("secundaria");
     expect(load("de")["1908: The Station Gained a Face"]).toContain("Bahnhof");
+    const turkish = load("tr");
+    expect(turkish["Trimontium and Filibe"]).toBe("Trimontium ve Filibe");
+    expect(turkish["The Hristo Botev chitalishte"]).toContain("Kültür Merkezi");
+    for (const [source, translation] of Object.entries(turkish)) {
+      if (source.includes("known as Filibe")) expect(translation, source).toContain("Filibe");
+    }
     const greek = load("el");
     const tomasyan = Object.keys(greek).find((source) => source.startsWith("Dr Garabed Tomasyan (1935-2014) was a Bulgarian public figure"));
     const malchev = Object.keys(greek).find((source) => source.startsWith("Petar Malchev (1885-1964) was a Bulgarian public figure"));
@@ -322,8 +355,12 @@ describe("generated translation JSON", () => {
     const translations = JSON.parse(fs.readFileSync(path.join(repoRoot, "data/translations/pt.json"), "utf8")) as Record<string, string>;
     let count = 0;
     for (const [source, translated] of Object.entries(translations)) {
-      const sourceNames = source.match(/Garabed Tomasyan/g)?.length ?? 0;
-      expect(translated.match(/Garabed Tomasyan/g)?.length ?? 0, source).toBeLessThanOrEqual(sourceNames);
+      if (source.startsWith("Mayor: Dr. ")) expect(translated, source).toBe(source.replace("Mayor: ", "Autarca: "));
+      // The original Bulgarian citation and its Portuguese title refer to
+      // the same person. Reject both injected and duplicated names.
+      const names = /Garabed Tomasyan|Гарабед Томасян/g;
+      const sourceNames = source.match(names)?.length ?? 0;
+      expect(translated.match(names)?.length ?? 0, source).toBeLessThanOrEqual(sourceNames);
       const match = source.match(/^Person relationship: (.+) — (succeeded by|succeeds) — (.+)\.$/);
       if (!match) continue;
       const [, person, direction, other] = match;
@@ -331,6 +368,7 @@ describe("generated translation JSON", () => {
       count++;
     }
     expect(count).toBeGreaterThan(100);
+    expect(translations["Wikipedia — д-р Гарабед Томасян"]).toBe("Wikipédia — Dr. Garabed Tomasyan");
     expect(translations["Roman period, late 1st c."]).toBe("Período romano, final do século I");
     expect(translations["1st c. AD"]).toBe("século I d.C.");
   });

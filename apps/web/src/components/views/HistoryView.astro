@@ -1,4 +1,5 @@
 ---
+import { historyCategories as categoryLabels } from "@i18n/historyLabels";
 import { withZhLocale } from "@i18n/zhUiTranslations";
 import LinkIcon from "@components/LinkIcon.astro";
 import GuideIcon from "@components/GuideIcon.astro";
@@ -1392,18 +1393,6 @@ const downloadRows = Object.entries(historyKnowledgeIndex.downloads)
     };
   });
 
-const categoryLabels: Record<string, Record<Lang, string>> = {
-  historical_timeline: withZhLocale({ bg: "Хронология", en: "Timeline", de: "Zeitleiste", fr: "Chronologie", it: "Cronologia", tr: "Zaman çizelgesi", es: "Cronología", el: "Χρονολόγιο", ja: "年表", tl: "Talaan ng Kasaysayan", uk: "Хронологія", ru: "Хронология", pl: "Chronologia" , pt: "Linha do tempo"}),
-  mayor_term: withZhLocale({ bg: "Кметски мандат", en: "Mayoral term", de: "Bürgermeister-Amtszeit", fr: "Mandat de maire", it: "Mandato di sindaco", tr: "Belediye başkanlığı görev süresi", es: "Mandato de alcalde", el: "Θητεία δημάρχου", ja: "市長任期", tl: "Termino ng Alkalde", uk: "Мерська каденція", ru: "Мэрская каденция", pl: "Kadencja burmistrza" , pt: "Mandato de autarca"}),
-  historical_event: withZhLocale({ bg: "Историческо събитие", en: "Historical event", de: "Historisches Ereignis", fr: "Événement historique", it: "Evento storico", tr: "Tarihsel etkinlik", es: "Evento histórico", el: "Ιστορικό γεγονός", ja: "歴史的出来事", tl: "Makasaysayang Pangyayari", uk: "Історична подія", ru: "Историческое событие", pl: "Wydarzenie historyczne" , pt: "Evento histórico"}),
-  cultural_programme: withZhLocale({ bg: "Културна програма", en: "Cultural programme", de: "Kulturprogramm", fr: "Programme culturel", it: "Programma culturale", tr: "Kültür programı", es: "Programa cultural", el: "Πολιτιστικό πρόγραμμα", ja: "文化プログラム", tl: "Programang Pangkultura", uk: "Культурна програма", ru: "Культурная программа", pl: "Program kulturalny" , pt: "Programa cultural"}),
-  historical_finance: withZhLocale({ bg: "Исторически финанси", en: "Historical finance", de: "Historische Finanzen", fr: "Finances historiques", it: "Finanze storiche", tr: "Tarihsel finans", es: "Finanzas históricas", el: "Ιστορικά οικονομικά", ja: "歴史的財政", tl: "Makasaysayang Pananalapi", uk: "Історичні фінанси", ru: "Исторические финансы", pl: "Finanse historyczne" , pt: "Finanças históricas"}),
-  municipal_programme: withZhLocale({ bg: "Общинска програма", en: "Municipal programme", de: "Gemeindeprogramm", fr: "Programme municipal", it: "Programma comunale", tr: "Belediye programı", es: "Programa municipal", el: "Δημοτικό πρόγραμμα", ja: "自治体プログラム", tl: "Programang Munisipal", uk: "Муніципальна програма", ru: "Муниципальная программа", pl: "Program gminny" , pt: "Programa municipal"}),
-  governance_change: withZhLocale({ bg: "Управленска промяна", en: "Governance change", de: "Verwaltungswechsel", fr: "Changement de gouvernance", it: "Cambio di governo", tr: "Yönetim değişikliği", es: "Cambio de gobierno", el: "Αλλαγή διακυβέρνησης", ja: "行政上の変更", tl: "Pagbabago sa Pamamahala", uk: "Зміна врядування", ru: "Изменение управления", pl: "Zmiana w zarządzaniu" , pt: "Mudança de governação"}),
-  notable_person_birth: withZhLocale({ bg: "Раждане на известна личност", en: "Notable person birth", de: "Geburt einer bekannten Persönlichkeit", fr: "Naissance d'une personnalité", it: "Nascita di una personalità", tr: "Önemli bir kişinin doğumu", es: "Nacimiento de una personalidad", el: "Γέννηση αξιόλογου προσώπου", ja: "著名人物の誕生", tl: "Kapanganakan ng Kilalang Tao", uk: "Народження відомої особи", ru: "Рождение известной личности", pl: "Narodziny znanej osoby" , pt: "Nascimento de pessoa notável"}),
-  archive_source: withZhLocale({ bg: "Архивен източник", en: "Archive source", de: "Archivquelle", fr: "Source d'archives", it: "Fonte d'archivio", tr: "Arşiv kaynağı", es: "Fuente de archivo", el: "Πηγή αρχείου", ja: "アーカイブ出典", tl: "Pinagmulan ng Arkibo", uk: "Архівне джерело", ru: "Архивный источник", pl: "Źródło archiwalne" , pt: "Fonte do ficheiro"})
-};
-
 // Timeline theme tags = the shared person-role labels plus two history-only tags.
 const themeLabels: Record<string, Record<Lang, string>> = {
   ...roleLabels,
@@ -2408,7 +2397,7 @@ const growth = (withZhLocale({
         title: "Jak rosło miasto",
         popQ: "Jak zmieniała się liczba mieszkańców?",
         rateQ: "Kiedy miasto rosło najszybciej?",
-        popTitle: "Ludność Plovdivu według lat",
+        popTitle: "Ludność Płowdiwu według lat",
         popLead:
           "Dane historyczne do 2021 roku opierają się na spisach powszechnych i opublikowanych szeregach historycznych; lata 2022-2025 to roczne szacunki bułgarskiego Narodowego Instytutu Statystycznego na dzień 31 grudnia.",
         peakWord: "Szczyt",
@@ -2428,7 +2417,7 @@ const growth = (withZhLocale({
           "Gęstość obliczono względem obecnej powierzchni miasta (101,98 km²). Plovdiv jest najgęściej zaludnionym miastem Bułgarii.",
         nbTitle: "Kiedy powstawały dzielnice",
         nbLead:
-          "Wybrane dzielnice i osiedla Plovdivu uporządkowane według czasu powstania — każde z publicznym źródłem.",
+          "Wybrane dzielnice i osiedla Płowdiwu uporządkowane według czasu powstania — każde z publicznym źródłem.",
         mapTitle: "Dzielnice na mapie",
         mapLead: "Przybliżone położenie dzielnic, pokolorowanych według epoki powstania.",
         approxNote: "Położenie przybliżone",
@@ -2701,7 +2690,35 @@ const nbByEra = nbOrder
   .filter((g) => g.items.length > 0);
 
 // --- Geography & climate ---
-const geo = (withZhLocale({
+// These values are display text. The general Chinese UI helper deliberately
+// preserves fields named "value" because they often hold form identifiers.
+const geo = {
+      zh: {
+        title: "地理与气候",
+        lead: "普罗夫迪夫坐落在上色雷斯平原的正长岩山丘上，城区横跨马里察河两岸。",
+        geographyTitle: "地理",
+        climateTitle: "气候",
+        chartQ: "一年中各月的天气如何？",
+        chartTitle: "各月平均气温和降水量",
+        legendTemp: "最高和最低气温",
+        legendPrecip: "降水量",
+        months: Array.from({ length: 12 }, (_, i) => String(i + 1) + "月"),
+        facts: [
+          { label: "地理坐标", value: "北纬42°09′，东经24°45′" },
+          { label: "海拔", value: "164米" },
+          { label: "河流", value: "马里察河" },
+          { label: "平原", value: "上色雷斯平原" },
+          { label: "山丘", value: "现存6座，历史上有7座" },
+          { label: "面积", value: "101.98平方公里" }
+        ],
+        stats: [
+          { label: "气候类型", value: "湿润亚热带气候" },
+          { label: "年平均最高和最低气温", value: "18.9 / 7.3 °C" },
+          { label: "历史最高和最低气温", value: "45.0 / −31.5 °C" },
+          { label: "年降水量", value: "502毫米" }
+        ],
+        source: "来源"
+      },
       bg: {
         title: "География и климат",
         lead:
@@ -3079,7 +3096,7 @@ const geo = (withZhLocale({
           { label: "Precipitação anual", value: "502 mm" }
         ],
         source: "Fonte"
-      }}))[lang];
+      }}[lang];
 
 const climate = [...plovdivClimate].sort((a, b) => a.month - b.month);
 const CW = 1000, CH = 360, cL = 44, cR = 44, cT = 24, cB = 44;
@@ -3593,7 +3610,7 @@ const climateSourceUrl = climate[0]?.source.url ?? "https://en.wikipedia.org/wik
         </div>
         <p class="meta" style="margin-top:8px">
           {geo.source}:{" "}
-          <a href={climateSourceUrl} target="_blank" rel="noreferrer">Wikipedia — Plovdiv</a>
+          <a href={climateSourceUrl} target="_blank" rel="noreferrer">{sourceTitle("Уикипедия — Пловдив", lang)}</a>
         </p>
       </div>
     </div>

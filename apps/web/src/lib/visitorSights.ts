@@ -25,6 +25,11 @@ export function sightIntro(place: KnowledgePlace, lang: Lang): string {
 // Visitors often look for the activity or the station on a sign, rather
 // than the formal name of the museum or attraction.
 const aliases: Record<string, string> = {
+  "place-dzhumaya-square-q59368698": "Dzhumaya Square Джумая Джумаята площад Римски стадион",
+  "place-house-with-the-locket-plovdiv-q113633922": "House with the locket Къщата с медальона",
+  "place-secondary-school-ekzarh-antim-i-q106329286": "Ekzarh Antim I ОУ Екзарх Антим I",
+  "place-natsionalno-uchilishte-za-muzikalno-i-tantsovo-izkustvo-dobrin-petkov-q12297325": "НУМТИ Добрин Петков NUMTI Dobrin Petkov",
+  "place-brezovsko-shose-in-plovdiv-q60402282": "Brezovsko shose Брезовско шосе",
   "place-jewish-cultural-centre-shalom-aleichem-plovdiv-q113559164": "Еврейски културен дом Еврейски културен център Шалом Алейхем",
   "place-nevena-atanasova-house-plovdiv-q117818220": "Музей на ютията Къщата на ангелите Iron Museum House of Angels",
   "place-atanas-krastev-house-q118497751": "Начо Културата Червеното пони Red Pony Gallery",

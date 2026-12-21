@@ -62,9 +62,9 @@ const stopName = (nameBg: string): string =>
 const date = (iso: string): string => formatDate(iso, lang);
 const updateDate = (update: StopUpdate): string =>
   update.date_basis === "published" ? fillLabel(t.byDate, { date: date(update.date) }) : date(update.date);
-const evidenceTitle = (item: StopEvidence): string => (lang === "en" && item.title_en ? item.title_en : item.title);
+const evidenceTitle = (item: StopEvidence): string => local(item, "title") || item.title;
 const evidenceTitleLang = (item: StopEvidence): string | undefined =>
-  lang === "en" && item.title_en ? undefined : "bg";
+  item.title_en ? undefined : "bg";
 const firstLink = (update: StopUpdate): StopEvidence | undefined => update.evidence.find((item) => item.url);
 
 const records = sortForDisplay(busStopFixes);

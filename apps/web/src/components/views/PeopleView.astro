@@ -15,6 +15,7 @@ import {
 } from "@lib/data";
 import { commonsImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
 import { featuredPortraitDerivative, portraitThumbnail, resizedLabel } from "@lib/featuredPortraits";
+import { mediaAttribution } from "@lib/format";
 import { bustGlyph, sectionMotifs } from "@lib/motifs";
 import { siteSearchUi } from "@lib/siteSearchI18n";
 import { peopleCatalogMessages } from "@lib/peopleCatalogMessages";
@@ -568,7 +569,7 @@ const labels = (withZhLocale({
     profile: "Профиль"
   },
   pl: {
-    title: "Ludzie Plovdivu",
+    title: "Ludzie Płowdiwu",
     eyebrow: "Postacie i powiązania",
     lead:
       "Czyje nazwisko widnieje na tabliczce z nazwą ulicy? Wpisz je cyrylicą lub alfabetem łacińskim i poznaj artystów, muzyków oraz burmistrzów Płowdiwu.",
@@ -1553,6 +1554,7 @@ const nodeConfig = {
               image_credit?: string | null;
             };
             const group = roleGroups[person.roles?.[0] ?? ""] ?? "civic";
+            const imageLicense = media.image_license ? mediaAttribution(media.image_license, lang) : null;
             const derivative = media.image_page_url && media.image_license && media.image_license_url && media.image_credit
               ? featuredPortraitDerivative(person.id, person.image!) : null;
             const source330 = derivative?.small ?? commonsImageUrl(person.image!, 330);
@@ -1581,9 +1583,9 @@ const nodeConfig = {
                     <a class="text-link" href={`${languagePrefix}/people/${person.id}`}>{labels.profile} <LinkIcon direction="right" /></a>
                     {media.image_page_url && derivative ? (
                       <span class="featured-person-credit">
-                        {media.image_credit && <>{media.image_credit} · </>}
+                        {media.image_credit && <>{mediaAttribution(media.image_credit, lang)} · </>}
                         <a href={media.image_page_url} target="_blank" rel="noreferrer">{editorialLabels.imageSource}</a>
-                        {media.image_license && <> · {media.image_license_url ? <a href={media.image_license_url} target="_blank" rel="noreferrer">{media.image_license}</a> : media.image_license}</>}
+                        {imageLicense && <> · {media.image_license_url ? <a href={media.image_license_url} target="_blank" rel="noreferrer">{imageLicense}</a> : imageLicense}</>}
                         {` · ${resizedLabel[lang]} · AVIF / WebP`}
                       </span>
                     ) : media.image_page_url && (
@@ -1592,9 +1594,9 @@ const nodeConfig = {
                         href={media.image_page_url}
                         target="_blank"
                         rel="noreferrer"
-                        aria-label={`${media.image_license ?? editorialLabels.imageSource} · ${localized(person, "name")}`}
+                        aria-label={`${imageLicense ?? editorialLabels.imageSource} · ${localized(person, "name")}`}
                       >
-                        {media.image_license ?? editorialLabels.imageSource} <LinkIcon direction="up-right" />
+                        {imageLicense ?? editorialLabels.imageSource} <LinkIcon direction="up-right" />
                       </a>
                     )}
                   </div>

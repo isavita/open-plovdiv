@@ -1,6 +1,6 @@
 ---
-import { localizeChineseUi, zhText } from "@i18n/zhUiTranslations";
-import { withZhLocale } from "@i18n/zhUiTranslations";
+import { localizeChineseUi, withZhLocale } from "@i18n/zhUiTranslations";
+import { publicRecordDescription, publicRecordLabel } from "@i18n/publicRecords";
 import GuideIcon from "@components/GuideIcon.astro";
 import NearbyFood from "@components/NearbyFood.astro";
 import SaveButton from "@components/SaveButton.astro";
@@ -34,7 +34,8 @@ import {
   type KnowledgePlace
 } from "@lib/data";
 import { routesThroughPlace } from "@lib/routes";
-import { englishBulgarianAddress, englishBulgarianName } from "@lib/bulgarianTransliteration";
+import { englishBulgarianName } from "@lib/bulgarianTransliteration";
+import { localizeBulgarianAddress } from "@lib/addresses";
 import { placeSeoDescription } from "@lib/detailSeo";
 
 type Props = {
@@ -1039,7 +1040,7 @@ const storyLabelsBase = (withZhLocale({
     statusSentence: (status: string) =>
       `Dzisiejszy status opisano tak: ${status}`,
     timelineSentence: (count: number) =>
-      `Historia rozwija się przez ${count} powiązanych wydarzeń, które wpisują to miejsce w szerszą chronologię Plovdivu.`,
+      `Historia rozwija się przez ${count} powiązanych wydarzeń, które wpisują to miejsce w szerszą chronologię Płowdiwu.`,
     archiveSentence: (archiveCount: number, pairCount: number) =>
       `Warstwę archiwalną odnotowano tak: wpisy archiwalne: ${archiveCount}; wizualne porównania kiedyś/dziś: ${pairCount}.`,
     stewardshipWithOrgs: (items: string) =>
@@ -1855,16 +1856,8 @@ function formatList(items: string[], max = 4): string {
   return `${listFormatter.format(clean.slice(0, max))} +${clean.length - max}`;
 }
 
-function localizedPublicRecordItemLabel(values: Partial<Record<Lang, string>> | undefined): string {
-  if (lang === "zh") return values?.zh || zhText(values?.en || "");
-  // Unlike a proper name, a Wikidata item label is visitor-facing prose.
-  // Leave the individual row out when its locale is unavailable instead of
-  // mixing English/Bulgarian into an otherwise localized public record.
-  return values?.[lang] ?? "";
-}
-
 function wikidataValueLabel(value: PlaceWikidataClaimValue): string {
-  if (value.type === "item") return localizedPublicRecordItemLabel(value.labels);
+  if (value.type === "item") return publicRecordLabel(value.labels, lang);
   if (value.type === "text") return value.text;
   if (value.type === "time") {
     if (value.year == null) return value.time;
@@ -1879,9 +1872,9 @@ function wikidataClaimLabel(key: keyof typeof wikidataLabels): string {
 
 function claimRow(key: keyof typeof wikidataLabels, values: PlaceWikidataClaimValue[] | undefined) {
   const text = formatList((values ?? []).map((value) =>
-    (lang === "en" || lang === "zh") && key === "street_address" && value.type === "text" &&
+    key === "street_address" && value.type === "text" &&
       (!value.language || value.language === "bg" || value.language === "und")
-      ? (lang === "zh" ? englishBulgarianAddress(value.text).replace("(Bulgarian: ", "（保加利亚语：").replace(/\)$/, "）") : englishBulgarianAddress(value.text))
+      ? localizeBulgarianAddress(value.text, lang)
       : wikidataValueLabel(value)
   ).filter(Boolean), 5);
   return text ? { label: wikidataClaimLabel(key), value: text } : null;
@@ -1983,11 +1976,10 @@ const imageAlt = [localized(place, "name"), photoContext].filter(Boolean).join("
 const sourceRecords = place.source_ids.map((sourceId) => sourceById.get(sourceId)).filter(Boolean);
 function historySourceTitle(source: { url: string; title: string }) {
   const citation = sourceRecords.find(record => record?.url === source.url);
-  return sourceTitle(lang === "bg" && citation?.title_bg ? citation.title_bg : source.title, lang);
+  return sourceTitle(citation ? localized(citation, "title") : source.title, lang);
 }
 const wikidataRecord = placeWikidataEnrichment[place.id] ?? null;
-// Chinese falls back to English when Wikidata has no Chinese description.
-const wikidataDescription = wikidataRecord?.descriptions?.[lang] || (lang === "zh" ? zhText(wikidataRecord?.descriptions?.en || "") : "") || "";
+const wikidataDescription = publicRecordDescription(wikidataRecord?.descriptions, lang);
 const wikidataArticle = wikidataRecord?.sitelinks[lang] ?? (lang === "zh" ? wikidataRecord?.sitelinks.en : null) ?? null;
 const linkedPeople = place.person_ids.map((personId) => peopleById.get(personId)).filter(Boolean);
 const linkedOrganizations = place.organization_ids.map((organizationId) => organizationById.get(organizationId)).filter(Boolean);
@@ -2268,7 +2260,8 @@ const mapHref = place.coordinates
                     </a>
                     {wikidataArticle && (
                       <a class="src-link" href={wikidataArticle.url} target="_blank" rel="noreferrer">
-                        {wikidataLabels.wikipedia}: {wikidataArticle.title} <LinkIcon direction="up-right" />
+                        {wikidataLabels.wikipedia}: {lang === "zh" && !wikidataRecord.sitelinks.zh
+                          ? localized(place, "name") + "（英语）" : wikidataArticle.title} <LinkIcon direction="up-right" />
                       </a>
                     )}
                   </div>

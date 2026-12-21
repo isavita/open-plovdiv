@@ -1,12 +1,11 @@
 ---
-import { zhText } from "@i18n/zhUiTranslations";
 import LinkIcon from "@components/LinkIcon.astro";
 import { mediaAttribution } from "@lib/format";
 import { visitor } from "@i18n/visitor";
 import Layout from "@layouts/Layout.astro";
 import { field, localeForLang, localizePath, type Lang } from "@i18n/utils";
 import { placeImageSrcset, placeImageUrl as commonsImageUrl, isCommonsUploadImageUrl } from "@lib/commons";
-import { districtLabel, knownHistoryLabel, sourceTitle } from "@lib/format";
+import { districtLabel, knownHistoryLabel } from "@lib/format";
 import { contextualEntitySeoTitle } from "@lib/detailSeo";
 import { publicThenNowPairs } from "@lib/thenNow";
 import {
@@ -503,7 +502,7 @@ const structuredData = {
               {neighbourhood.sources.map((source) => (
                 <li>
                   <a href={source.url} target="_blank" rel="noreferrer">
-                    {lang === "zh" ? zhText(source.title_en) : lang === "en" ? source.title_en : sourceTitle(source.title, lang)}
+                    {localizedAny(source, "title")}
                   </a>
                 </li>
               ))}

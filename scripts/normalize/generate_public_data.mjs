@@ -7,6 +7,7 @@ import { normalizePublishedEditorialNotices } from "./editorial_notices.mjs";
 const root = process.cwd();
 const publicDir = path.join(root, "apps/web/public/data");
 const historyPublicDir = path.join(publicDir, "history");
+const sourceTitles = JSON.parse(fs.readFileSync(path.join(root, "data/translations/en-source-titles.json"), "utf8"));
 const translationLangs = ["de", "fr", "it", "tr", "es", "el", "ja", "zh", "tl", "uk", "ru", "pl", "pt"];
 const translationsByLang = Object.fromEntries(
   translationLangs.map((lang) => {
@@ -45,7 +46,8 @@ execFileSync(process.execPath, ["scripts/validate/validate_data.mjs"], {
 });
 
 function translateEn(value, lang) {
-  return translationsByLang[lang]?.[String(value).trim()] ?? null;
+  const key = String(value).trim();
+  return translationsByLang[lang]?.[sourceTitles[key] ?? key] ?? null;
 }
 
 function isPersonLikeRecord(record) {

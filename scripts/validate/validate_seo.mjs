@@ -20,12 +20,14 @@ const groups = new Map();
 const files = new Map();
 const places = JSON.parse(readFileSync("data/generated/history-knowledge/places.json", "utf8"));
 const trips = JSON.parse(readFileSync("data/curated/day-trips.json", "utf8"));
+const readCatalog = (path) => JSON.parse(readFileSync(resolve(root, "api", path), "utf8"));
+const englishIntros = new Map(readCatalog("history/visitor-map-en.json").places.map(p => [p.id, p.summary]));
 const englishPlaceNames = {
   "place-halm-na-osvoboditelite-q58079069": "Hill of the Liberators",
-  "place-sveta-petka-stara-q12293078": "St Petka Stara Church",
+  "place-sveta-petka-stara-q12293078": "Old Church of St Petka",
   "place-pravoslavna-duhovna-akademiya-sv-sv-kiril-i-metodiy-q19706780": "Saints Cyril and Methodius Orthodox Theological Academy",
   "place-panair-han-q60394704": "Panair Han",
-  "place-zala-stroitel-q61115940": "Stroitel Hall"
+  "place-zala-stroitel-q61115940": "Stroitel Sports Hall"
 };
 for (const [, rawLoc, body] of entries) {
   const loc = xmlDecode(rawLoc);
@@ -94,20 +96,32 @@ for (const logicalPath of renderedPages) {
       const links = new Map([...directory.querySelectorAll("a[href]")].map((link) => [link.getAttribute("href"), link.textContent.trim()]));
       const prefix = locale === "bg" ? "" : `/${locale}`;
       assert(links.size === places.length, `Place directory link count mismatch on ${loc}`);
-      for (const { id } of places) assert(links.has(`${prefix}/places/${id}`), `Missing crawlable place link ${id} on ${loc}`);
-      if (locale === "bg") {
-        // Most cards start in a template and only appear after search or "load more".
-        const cards = new Map([
-          ...document.querySelectorAll("#places-list [data-place-card]"),
-          ...document.querySelector("#more-sights").content.querySelectorAll("[data-place-card]")
-        ].map(card => [card.getAttribute("data-place-card"), card]));
-        for (const { id, name_bg, name_en } of places) {
-          const card = cards.get(id);
-          const intro = card?.querySelector(".sight-body > p")?.textContent.trim();
-          assert(links.get(`/places/${id}`) === name_bg, `Wrong Bulgarian directory name for ${id}`);
-          assert(card?.querySelector("h2")?.textContent.trim() === name_bg, `Wrong Bulgarian card title for ${id}`);
-          assert(intro && /[А-Яа-я]/u.test(intro) && !intro.includes(name_en), `Untranslated Bulgarian card text for ${id}`);
-        }
+      // Most cards start in a template and only appear after search or "load more".
+      const cards = new Map([
+        ...document.querySelectorAll("#places-list [data-place-card]"),
+        ...document.querySelector("#more-sights").content.querySelectorAll("[data-place-card]")
+      ].map(card => [card.getAttribute("data-place-card"), card]));
+      const guide = new Map(readCatalog(`guide/${locale}.json`).map(item => [item.path, item.title]));
+      const search = new Map(readCatalog(`search/${locale}.json`).items.map(item => [item.href, item.title]));
+      const map = new Map(readCatalog(`history/visitor-map-${locale}.json`).places.map(item => [item.id, item]));
+      const translations = locale === "bg" || locale === "en" ? null : JSON.parse(readFileSync(`data/translations/${locale}.json`, "utf8"));
+      for (const place of places) {
+        const { id, name_en } = place;
+        const name = place[`name_${locale}`] ?? translations?.[name_en];
+        const href = `${prefix}/places/${id}`;
+        const card = cards.get(id);
+        const intro = card?.querySelector(".sight-body > p")?.textContent.trim();
+        assert(name && links.get(href) === name, `Wrong directory name for ${href}`);
+        assert(card?.querySelector("h2")?.textContent.trim() === name, `Wrong card title for ${href}`);
+        assert(guide.get(`/places/${id}`) === name, `Wrong saved title for ${href}`);
+        assert(search.get(href) === name, `Wrong search title for ${href}`);
+        assert(map.get(id)?.name === name && intro && map.get(id).summary === intro, `Inconsistent map entry for ${href}`);
+        if (locale === "bg") assert(/[А-Яа-я]/u.test(intro) && !intro.includes(name_en), `Untranslated Bulgarian card text for ${id}`);
+        if (locale !== "en") assert(intro !== englishIntros.get(id), `English card text for ${href}`);
+        const file = files.get(new URL(href, expectedOrigin).href);
+        assert(file, `Missing place detail for ${href}`);
+        const heading = readFileSync(file, "utf8").match(/<h1\b[^>]*>[\s\S]*?<\/h1>/i)?.[0];
+        assert(heading && parseHTML(heading).document.querySelector("h1")?.textContent.trim() === name, `Wrong place heading for ${href}`);
       }
       if (locale === "en") {
         assert(/<title>Places and Landmarks in Plovdiv · Open Plovdiv<\/title>/.test(head), `Missing English places title: ${loc}`);
@@ -115,10 +129,6 @@ for (const logicalPath of renderedPages) {
         for (const [id, name] of Object.entries(englishPlaceNames)) {
           const href = `/en/places/${id}`;
           assert(links.get(href) === name, `Missing English directory name for ${id}`);
-          const detailUrl = new URL(href, expectedOrigin).href;
-          assert(files.has(detailUrl), `Missing English place detail ${detailUrl}`);
-          const detail = parseHTML(readFileSync(files.get(detailUrl), "utf8")).document;
-          assert(detail.querySelector("h1")?.textContent.trim() === name, `Missing English detail heading for ${id}`);
         }
       }
     }

@@ -5,6 +5,7 @@ import { dining } from "../i18n/dining";
 import type { Lang } from "../i18n/ui";
 import { distanceMeters, type Point } from "./geo";
 import { romanizeBulgarian } from "./bulgarianTransliteration";
+import { localizeLatinAddress, localizeVenueName } from "./addresses";
 import { normalizeSearchText } from "./searchCore";
 
 export const foodCollections = ["localFood", "breakfast", "terrace", "family", "evening", "quick"] as const;
@@ -40,14 +41,14 @@ export function foodIcon(tag: FoodTag) {
 
 export function describeFood(stop: FoodStop, lang: Lang) {
   const v = visitor[lang];
-  const title = lang === "bg" ? stop.name_bg : stop.name_en;
+  const title = lang === "bg" ? stop.name_bg : localizeVenueName(stop.name_en, lang);
   const text = foodNotes[stop.id][lang];
   const area = v[stop.area];
-  const address = lang === "bg" ? stop.address_bg : stop.address_latin;
+  const address = lang === "bg" ? stop.address_bg : localizeLatinAddress(stop.address_latin, lang);
   const tags = stop.tags.map(tag => foodTagLabel(tag, lang));
   const searchLanguages = new Set<Lang>([lang, "bg", "en"]);
   const aliases = [
-    stop.name_bg, stop.name_en, romanizeBulgarian(stop.name_bg), stop.address_bg, stop.address_latin,
+    title, address, stop.name_bg, stop.name_en, romanizeBulgarian(stop.name_bg), stop.address_bg, stop.address_latin,
     v.food,
     ...Array.from(searchLanguages).flatMap(language => [
       visitor[language][stop.area], foodNotes[stop.id][language],

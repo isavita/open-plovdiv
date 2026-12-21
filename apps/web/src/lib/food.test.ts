@@ -28,6 +28,10 @@ describe("food guide", () => {
         expect(info.tagLabels.every(Boolean)).toBe(true);
         expect(info.aliases).toContain(stop.address_bg);
         expect(info.aliases).toContain(stop.address_latin);
+        if (lang !== "en") {
+          expect(info.address, lang).not.toMatch(/\b(?:Blvd|St|Sq\.|Youth Hill Park|floor \d+)\b/);
+          expect(info.title, lang).not.toContain(" · Youth Hill");
+        }
         expect(info.path).toBe("/food#" + stop.id);
       }
     }

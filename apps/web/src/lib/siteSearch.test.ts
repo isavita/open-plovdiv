@@ -79,21 +79,19 @@ describe("universal site search", () => {
     expect(top("musical fountains")).toContain("/en/places/place-singing-fountains");
   });
 
-  it("makes every suggested query productive in every locale", () => {
+  it.each(localeCodes)("makes every suggested query productive in %s", (lang) => {
     const dining: Record<string, string> = {
       bg: "къде да хапнем", en: "where to eat", de: "Essen gehen", fr: "où manger",
       it: "dove mangiare", tr: "nerede yemek yenir", es: "dónde comer", el: "πού να φάμε",
       ja: "レストラン", zh: "美食", tl: "saan kakain", uk: "де поїсти", ru: "где поесть",
       pl: "gdzie zjeść", pt: "onde comer"
     };
-    for (const lang of localeCodes) {
-      const index = buildSiteSearchIndex(lang);
-      expect(rankSiteSearch(index.items, dining[lang], 1)[0].href, lang).toBe(localizePath("/food", lang));
-      expect(rankSiteSearch(index.items, "with kids", 1)[0].href, lang).toBe(localizePath("/places?group=family", lang));
-      expect(index.suggestions.length, lang).toBeGreaterThanOrEqual(4);
-      for (const suggestion of index.suggestions) {
-        expect(rankSiteSearch(index.items, suggestion, 3).length, `${lang}: ${suggestion}`).toBeGreaterThan(0);
-      }
+    const index = buildSiteSearchIndex(lang);
+    expect(rankSiteSearch(index.items, dining[lang], 1)[0].href, lang).toBe(localizePath("/food", lang));
+    expect(rankSiteSearch(index.items, "with kids", 1)[0].href, lang).toBe(localizePath("/places?group=family", lang));
+    expect(index.suggestions.length, lang).toBeGreaterThanOrEqual(4);
+    for (const suggestion of index.suggestions) {
+      expect(rankSiteSearch(index.items, suggestion, 3).length, `${lang}: ${suggestion}`).toBeGreaterThan(0);
     }
   });
 
@@ -153,5 +151,12 @@ describe("universal site search", () => {
     expect(normalizeSearchText("  Théâtre—ANTIQUE ")).toBe("theatre antique");
     expect(matchesSearchText("Ancient Roman Theatre", "theatre ancient")).toBe(true);
     expect(matchesSearchText("Ancient Roman Theatre", "theatre medieval")).toBe(false);
+  });
+
+  it("matches place names across keyboard and casing variants without splitting voiced kana", () => {
+    expect(normalizeSearchText("İsa’nın")).toBe("isa nin");
+    expect(matchesSearchText("İsa’nın Göğe Yükselişi Ortodoks Kilisesi", "ISA'NIN GOGE YUKSELISI")).toBe(true);
+    expect(matchesSearchText("Θέατρο της Φιλιππούπολης", "ΘΕΑΤΡΟ ΤΗΣ ΦΙΛΙΠΠΟΥΠΟΛΗΣ")).toBe(true);
+    expect(normalizeSearchText("プロヴディフ")).toBe("プロヴディフ");
   });
 });

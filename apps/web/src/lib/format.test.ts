@@ -1,8 +1,26 @@
 import { describe, expect, it } from "vitest";
+import { localeCodes } from "../i18n/utils";
 import { categoryLabel, distanceKm, formatMoneyBGN, knownHistoryLabel, mediaAttribution, projectStatusLabel, sourceTitle } from "./format";
 
 describe("format utilities", () => {
+  it.each(localeCodes)("renders history labels and photo credits in %s", (lang) => {
+    for (const key of ["historical_timeline", "mayor_term", "city_centroid", "wikidata_coordinate"]) {
+      const label = knownHistoryLabel(key, lang);
+      expect(label).toBeTruthy();
+      expect(label).not.toBe(key);
+    }
+    expect(mediaAttribution("Gitanes232 · CC BY-SA 4.0", lang)).toBe("Gitanes232 · CC BY-SA 4.0");
+    expect(sourceTitle("OpenStreetMap — way 79173495", lang)).toMatch(/^OpenStreetMap — .+ 79173495$/);
+    if (lang !== "en") {
+      expect(mediaAttribution("Община Пловдив · official profile photo", lang)).not.toMatch(/official profile photo/);
+      expect(mediaAttribution("Unknown / Bulgarian Archives State Agency", lang)).not.toMatch(/^Unknown/);
+      expect(knownHistoryLabel("Public web reference; reuse terms not verified", lang)).not.toContain("Public web reference");
+      expect(mediaAttribution("Unknown author · Public domain", lang)).not.toMatch(/Unknown author|Public domain/);
+    }
+  });
+
   it("localizes Bulgarian source and photo labels while keeping names and identifiers intact", () => {
+    expect(mediaAttribution("Община Пловдив · official profile photo", "bg")).toBe("Община Пловдив · официална профилна снимка");
     expect(sourceTitle("Wikipedia — Nebet Tepe", "bg")).toBe("Уикипедия — Небет тепе");
     expect(sourceTitle("Wikimedia Commons — Plovdiv.jpg", "bg", "Изглед от Пловдив")).toBe("Wikimedia Commons — Изглед от Пловдив");
     expect(sourceTitle("OpenStreetMap — way 79173495", "bg")).toBe("OpenStreetMap — линия 79173495");

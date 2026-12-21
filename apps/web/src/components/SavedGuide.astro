@@ -62,6 +62,7 @@ const v = visitor[lang];
     const prefix = lang === "bg" ? "" : "/" + lang;
     let saved = new Map<string, Bookmark>();
     let directory: Promise<Map<string, GuideEntry>> | undefined;
+    let localized: Map<string, GuideEntry> | undefined;
     let map: ReturnType<typeof createGuideMap> | undefined;
     let drawId = 0;
     let temporary = false;
@@ -71,7 +72,8 @@ const v = visitor[lang];
         directory = fetch("/api/guide/" + lang + ".json").then(async response => {
           if (!response.ok) throw new Error("Guide unavailable");
           const data: GuideEntry[] = await response.json();
-          return new Map(data.map(entry => [entry.path, entry]));
+          localized = new Map(data.map(entry => [entry.path, entry]));
+          return localized;
         }).catch(error => {
           directory = undefined;
           throw error;
@@ -145,7 +147,8 @@ const v = visitor[lang];
     function drawList() {
       empty.hidden = saved.size > 0;
       toggle.hidden = ![...saved.keys()].some(path => path.startsWith("/places/") || path.startsWith("/food#"));
-      list.replaceChildren(...Array.from(saved.values(), ({ path, title }) => {
+      list.replaceChildren(...Array.from(saved.values(), ({ path, title: fallback }) => {
+        const title = localized?.get(path)?.title ?? fallback;
         const row = template.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
         row.dataset.path = path;
         const a = row.querySelector("a")!;
@@ -171,7 +174,10 @@ const v = visitor[lang];
         catch { warn(); }
       }
       syncButtons();
-      if (dialog!.open) drawList();
+      if (dialog!.open) {
+        drawList();
+        void refreshTitles();
+      }
     }
     function persist() {
       try { localStorage.setItem(storageKey, JSON.stringify([...saved.values()])); }
@@ -185,33 +191,36 @@ const v = visitor[lang];
       if (!saved.delete(path)) saved.set(path, { path, lang: lang!, title: button.dataset.name! });
       persist();
     });
-    trigger.addEventListener("click", async () => {
-      drawList();
-      dialog.showModal();
-      dialog.scrollTop = 0;
+    async function refreshTitles() {
       // Only public directory data crosses the network. Keep saved IDs here.
-      // Older Bulgarian bookmarks could store an English place title as "bg".
-      const bookmarks = [...saved.values()];
-      const repairTitles = lang === "bg" && bookmarks.some(item =>
-        item.lang === lang && item.path.startsWith("/places/") && !/[А-Яа-я]/u.test(item.title)
-      );
-      if (!repairTitles && !bookmarks.some(item => item.lang !== lang)) return;
+      // Repair stale same-language titles on disk. Titles saved in another
+      // tab's language are translated for display here, without overwriting it.
+      if (!saved.size) return;
       try {
         const all = await entries();
+        let repaired = false;
         for (const item of saved.values()) {
           const title = all.get(item.path)?.title;
-          if (title) { item.title = title; item.lang = lang!; }
+          if (!title || item.lang !== lang || item.title === title) continue;
+          repaired = true;
+          item.title = title;
         }
-        if (repairTitles) persist();
+        if (repaired) persist();
         if (dialog.open) {
           for (const row of list.querySelectorAll("li")) {
-            const title = saved.get(row.dataset.path!)?.title;
+            const title = all.get(row.dataset.path!)?.title;
             if (!title) continue;
             row.querySelector("a span")!.textContent = title;
             row.querySelector("button")!.setAttribute("aria-label", removeLabel + " · " + title);
           }
         }
       } catch { /* The original labels and localized links also work offline. */ }
+    }
+    trigger.addEventListener("click", () => {
+      drawList();
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      void refreshTitles();
     });
     close.addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", e => {

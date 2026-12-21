@@ -1,3 +1,4 @@
+import { historyCategories, coordinateLabels, sourceTerms } from "../i18n/historyLabels";
 import {
   categoryLabels,
   communityStatusLabels,
@@ -15,26 +16,10 @@ import { zhText } from "../i18n/zhUiTranslations";
 const moneyLocale: Record<Lang, string> = { bg: "bg-BG", en: "en-GB", de: "de-DE", fr: "fr-FR", it: "it-IT", tr: "tr-TR", es: "es-ES", el: "el-GR", ja: "ja-JP", zh: "zh-CN", tl: "fil-PH", uk: "uk-UA", ru: "ru-RU", pl: "pl-PL" , pt: "pt-PT"};
 
 const knownHistoryText: Record<Lang, Record<string, string>> = {
-  bg: {
-    wikidata_coordinate: "Координати от Wikidata",
-    approximate_site: "Приблизително местоположение",
-    city_centroid: "Географски център на града",
-    official_regatta_venue_boathouse: "Лодъчна база на Гребния канал"
-  },
+  bg: {},
   en: {},
-  zh: {
-    historical_timeline: "历史年表",
-    historical_event: "历史事件",
-    historical_finance: "历史财政记录",
-    mayor_term: "市长任期",
-    governance_change: "治理变迁",
-    municipal_programme: "市政项目",
-    cultural_programme: "文化项目",
-    notable_person_birth: "知名人物出生"
-  },
+  zh: {},
   de: {
-    "wikidata_coordinate": "Wikidata-Koordinaten",
-    "approximate_site": "ungefährer Standort",
     "district_centroid": "Mittelpunkt des Stadtteils",
     "citywide_reference": "stadtweiter Bezugspunkt",
     "Modern period": "Moderne",
@@ -52,8 +37,6 @@ const knownHistoryText: Record<Lang, Record<string, string>> = {
       "Gebäude oder städtischer Ort aus Plovdivs Wiedergeburtszeit und frühem modernem Erbe."
   },
   fr: {
-    "wikidata_coordinate": "Coordonnées Wikidata",
-    "approximate_site": "emplacement approximatif",
     "district_centroid": "centre de l'arrondissement",
     "citywide_reference": "point de référence à l'échelle de la ville",
     "Modern period": "Époque moderne",
@@ -71,8 +54,6 @@ const knownHistoryText: Record<Lang, Record<string, string>> = {
       "Bâtiment ou site urbain issu du patrimoine de la Renaissance et du début de l'époque moderne de Plovdiv."
   },
   it: {
-    "wikidata_coordinate": "Coordinate Wikidata",
-    "approximate_site": "posizione approssimativa",
     "district_centroid": "centro del distretto",
     "citywide_reference": "punto di riferimento a livello cittadino",
     "Modern period": "Epoca moderna",
@@ -90,8 +71,6 @@ const knownHistoryText: Record<Lang, Record<string, string>> = {
       "Edificio o sito urbano del patrimonio della Rinascita e della prima epoca moderna di Plovdiv."
   },
   tr: {
-    "wikidata_coordinate": "Wikidata koordinatları",
-    "approximate_site": "yaklaşık konum",
     "district_centroid": "ilçe merkezi",
     "citywide_reference": "şehir genelinde referans noktası",
     "Modern period": "Modern dönem",
@@ -109,8 +88,6 @@ const knownHistoryText: Record<Lang, Record<string, string>> = {
       "Plovdiv'in Uyanış ve erken modern mirasından bir bina veya kentsel alan."
   },
   es: {
-    "wikidata_coordinate": "Coordenadas de Wikidata",
-    "approximate_site": "ubicación aproximada",
     "district_centroid": "centro del distrito",
     "citywide_reference": "punto de referencia a escala de ciudad",
     "Modern period": "Época moderna",
@@ -128,8 +105,6 @@ const knownHistoryText: Record<Lang, Record<string, string>> = {
       "Edificio o sitio urbano del patrimonio del Renacimiento y la primera época moderna de Plovdiv."
   },
   el: {
-    "wikidata_coordinate": "Συντεταγμένες Wikidata",
-    "approximate_site": "κατά προσέγγιση τοποθεσία",
     "district_centroid": "κέντρο του διαμερίσματος",
     "citywide_reference": "σημείο αναφοράς σε επίπεδο πόλης",
     "Modern period": "Σύγχρονη περίοδος",
@@ -147,8 +122,6 @@ const knownHistoryText: Record<Lang, Record<string, string>> = {
       "Κτίριο ή αστικός χώρος από την κληρονομιά της Αναγέννησης και της πρώιμης νεότερης εποχής του Plovdiv."
   },
   ja: {
-    "wikidata_coordinate": "Wikidata座標",
-    "approximate_site": "おおよその場所",
     "district_centroid": "地区の中心点",
     "citywide_reference": "市全体の参照点",
     "Modern period": "近現代",
@@ -166,8 +139,6 @@ const knownHistoryText: Record<Lang, Record<string, string>> = {
       "Plovdivの民族復興期および近代初期の遺産に属する建物または都市空間です。"
   },
   tl: {
-    "wikidata_coordinate": "Koordinada ng Wikidata",
-    "approximate_site": "tinatayang lokasyon",
     "district_centroid": "gitna ng distrito",
     "citywide_reference": "sanggunian sa buong lungsod",
     "Modern period": "Makabagong panahon",
@@ -185,8 +156,6 @@ const knownHistoryText: Record<Lang, Record<string, string>> = {
       "Gusali o lugar sa lungsod mula sa pamana ng Pambansang Muling Pagsilang at maagang makabagong panahon ng Plovdiv."
   },
   uk: {
-    "wikidata_coordinate": "Координати Wikidata",
-    "approximate_site": "приблизне місце",
     "district_centroid": "центр району",
     "citywide_reference": "загальноміський орієнтир",
     "Modern period": "Новітній період",
@@ -204,8 +173,6 @@ const knownHistoryText: Record<Lang, Record<string, string>> = {
       "Будівля або міський об'єкт зі спадщини доби Відродження та раннього нового часу Пловдива."
   },
   ru: {
-    "wikidata_coordinate": "Координаты Wikidata",
-    "approximate_site": "приблизительное место",
     "district_centroid": "центр района",
     "citywide_reference": "общегородской ориентир",
     "Modern period": "Новейший период",
@@ -223,8 +190,6 @@ const knownHistoryText: Record<Lang, Record<string, string>> = {
       "Здание или городской объект из наследия эпохи Возрождения и раннего нового времени Пловдива."
   },
   pl: {
-    "wikidata_coordinate": "Współrzędne Wikidata",
-    "approximate_site": "przybliżone miejsce",
     "district_centroid": "środek rejonu",
     "citywide_reference": "punkt odniesienia w skali miasta",
     "Modern period": "Epoka nowoczesna",
@@ -237,12 +202,11 @@ const knownHistoryText: Record<Lang, Record<string, string>> = {
     "Publicly documented historic site; detailed visiting status still needs verification.":
       "Publicznie udokumentowany obiekt historyczny; szczegółowy status zwiedzania wymaga jeszcze weryfikacji.",
     "Publicly documented institution, building, or urban site in Plovdiv.":
-      "Publicznie udokumentowana instytucja, budynek lub obiekt miejski w Plovdivie.",
+      "Publicznie udokumentowana instytucja, budynek lub obiekt miejski w Płowdiwie.",
     "Building or urban site from Plovdiv's Revival and early modern heritage.":
-      "Budynek lub obiekt miejski z dziedzictwa odrodzenia i wczesnej nowoczesności Plovdivu."
+      "Budynek lub obiekt miejski z dziedzictwa odrodzenia i wczesnej nowoczesności Płowdiwu."
   }
 , pt: {
-    wikidata_coordinate: "Coordenadas Wikidata", approximate_site: "localização aproximada",
     district_centroid: "centro do bairro", citywide_reference: "referência para a cidade",
     "Modern period": "Época moderna", "Bulgarian Revival": "Renascimento Nacional Búlgaro",
     "Thracian era – Antiquity": "Época trácia – Antiguidade", "Roman period": "Período romano", "Ottoman period": "Período otomano",
@@ -315,35 +279,35 @@ export function districtLabel(value: string | null, lang: Lang = "bg"): string {
 
 /** Preserve author names and license identifiers while localizing generic attribution terms. */
 export function mediaAttribution(value: string, lang: Lang): string {
-  if (lang === "bg") {
-    return value
-      .replace(/(?:Unknown auth(?:or|er))+/gi, "Неизвестен автор")
-      .replace(/Unknown photographer/gi, "Неизвестен фотограф")
-      .replace(/Unknown artist/gi, "Неизвестен художник")
-      .replace(/Public domain/gi, "Обществено достояние");
-  }
-  if (lang !== "pt") return value;
+  const labels = sourceTerms[lang];
+  if (value === sourceTerms.en.publicReference) return labels.publicReference;
   return value
-    .replace(/(?:Unknown author){2,}/g, "Unknown author")
-    .replace(/Unknown author/gi, "Autor desconhecido")
-    .replace(/Unknown photographer/gi, "Fotógrafo desconhecido")
-    .replace(/Unknown artist/gi, "Artista desconhecido")
-    .replace(/Public domain/gi, "Domínio público");
+    .replace(/^Община Пловдив(?= · )/, () => sourceTitle("Municipality of Plovdiv", lang))
+    .replace(/official profile photo/gi, labels.profilePhoto)
+    .replace(/, Owner - /g, ", " + labels.owner + " - ")
+    .replace(/^Unknown(?= \/ )/i, labels.author)
+    .replace(/(?:Unknown auth(?:or|er))+/gi, labels.author)
+    .replace(/Unknown photographer/gi, labels.photographer)
+    .replace(/Unknown artist/gi, labels.artist)
+    .replace(/Public domain/gi, labels.publicDomain);
 }
 
 export function sourceTitle(title: string, lang: Lang = "bg", caption?: string): string {
   if (caption && title.startsWith("Wikimedia Commons — ")) {
     return `Wikimedia Commons — ${caption}`;
   }
-  if (lang === "bg" && title.startsWith("OpenStreetMap — ")) {
-    return title.replace("— node ", "— точка ").replace("— way ", "— линия ");
+  if (/^OpenStreetMap — (node|way) \d+$/.test(title)) {
+    const { node, way } = sourceTerms[lang];
+    return title.replace("— node ", `— ${node} `).replace("— way ", `— ${way} `);
   }
   // Imported coordinate records are useful evidence, but their machine-like
   // source titles made otherwise editorial pages read like an export. Keep
   // the source and place name visible while presenting the record naturally.
   const coordinateRecord = title.match(/^Wikidata\s+[—-]\s+(.+?)\s+coordinates$/i);
   if (coordinateRecord) {
-    const coordinateLabels: Record<Lang, string> = {
+    const translated = translateEn(title, lang);
+    if (translated) return translated;
+    const coordinateHeadings: Record<Lang, string> = {
       bg: "Координати (Wikidata)",
       en: "Coordinates (Wikidata)",
       de: "Koordinaten (Wikidata)",
@@ -357,16 +321,19 @@ export function sourceTitle(title: string, lang: Lang = "bg", caption?: string):
       tl: "Mga coordinate (Wikidata)",
       uk: "Координати (Wikidata)",
       ru: "Координаты (Wikidata)",
-      pl: "Współrzędne (Wikidata)"
-    , pt: "Coordenadas (Wikidata)"};
-    return `${coordinateLabels[lang]} · ${coordinateRecord[1]}`;
+      pl: "Współrzędne (Wikidata)",
+      pt: "Coordenadas (Wikidata)"
+    };
+    const name = translateEn(coordinateRecord[1], lang) ?? coordinateRecord[1];
+    return `${coordinateHeadings[lang]} · ${name}`;
   }
   return sourceTitleLabels[lang]?.[title] ?? translateEn(title, lang) ?? (lang === "pt" ? ptText(title) : lang === "zh" ? zhText(title) : title);
 }
 
 export function knownHistoryLabel(value: string | null | undefined, lang: Lang = "bg"): string {
   if (!value) return "";
-  const direct = knownHistoryText[lang]?.[value];
+  if (value === sourceTerms.en.publicReference) return sourceTerms[lang].publicReference;
+  const direct = historyCategories[value]?.[lang] ?? coordinateLabels[value]?.[lang] ?? knownHistoryText[lang]?.[value];
   if (direct) return direct;
   const translated = translateEn(value, lang);
   if (translated) return translated;

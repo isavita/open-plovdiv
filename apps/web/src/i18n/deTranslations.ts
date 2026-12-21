@@ -11,6 +11,7 @@ import ukTranslationsJson from "../../../../data/translations/uk.json";
 import ruTranslationsJson from "../../../../data/translations/ru.json";
 import plTranslationsJson from "../../../../data/translations/pl.json";
 import ptTranslationsJson from "../../../../data/translations/pt.json";
+import sourceTitles from "../../../../data/translations/en-source-titles.json";
 import type { Lang } from "./ui";
 
 type TranslationLang = Extract<Lang, "de" | "fr" | "it" | "tr" | "es" | "el" | "ja" | "zh" | "tl" | "uk" | "ru" | "pl" | "pt">;
@@ -56,8 +57,13 @@ export function translateEnToDe(value: string | null | undefined): string | null
 
 export function translateEn(value: string | null | undefined, lang: Lang): string | null {
   if (!value) return null;
+  // A citation's original title is also used to build its stable source ID.
+  // Resolve its English display title before looking up the local equivalent.
+  const key = value.trim();
+  const english = (sourceTitles as Record<string, string>)[key];
+  if (lang === "en") return english ?? null;
   if (!(lang in translationsByLang)) return null;
-  return translationsByLang[lang as TranslationLang][value.trim()] ?? null;
+  return translationsByLang[lang as TranslationLang][english ?? key] ?? null;
 }
 
 export function translateText(value: string, lang: Lang): string {

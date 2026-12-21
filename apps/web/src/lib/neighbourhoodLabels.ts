@@ -122,7 +122,7 @@ const labelTable = {
     "Mga kasaysayan ng mga purok ng Plovdiv",
     "Історії кварталів Пловдива",
     "Истории кварталов Пловдива",
-    "Historie dzielnic Plovdivu"
+    "Historie dzielnic Płowdiwu"
   ),
   indexEyebrow: tr(
     "Градът по квартали",

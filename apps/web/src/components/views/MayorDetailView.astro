@@ -5,7 +5,7 @@ import Layout from "@layouts/Layout.astro";
 import { ui, type Lang } from "@i18n/ui";
 import { field, localeForLang, localizePath } from "@i18n/utils";
 import { cityArchive, mayorWikidataEnrichment, type CityArchiveRecord } from "@lib/data";
-import { sourceTitle } from "@lib/format";
+import { mediaAttribution, sourceTitle } from "@lib/format";
 import { bustGlyph } from "@lib/motifs";
 import { mayorTermSeoTitle } from "@lib/detailSeo";
 
@@ -171,7 +171,7 @@ const bioParagraphs = (bio ?? field(mayor, "summary", lang)).split(/\n\n+/).filt
             </span>
           )}
           {mayor.image && mayor.image_credit && (
-            <figcaption>{t.mayors.imageCredit}: {mayor.image_credit}</figcaption>
+            <figcaption>{t.mayors.imageCredit}: {mediaAttribution(mayor.image_credit, lang)}</figcaption>
           )}
         </figure>
         <div class="mayor-detail-headtext">

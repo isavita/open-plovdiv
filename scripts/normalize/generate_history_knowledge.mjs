@@ -24,6 +24,14 @@ const storyGalleries = readJson("data/curated/story-galleries.json");
 const editorialSignoffs = readJson("data/curated/editorial-signoffs.json");
 const communityInitiatives = readJson("data/curated/community-initiatives.json");
 const sourceRegistry = readJson("data/curated/sources.json");
+const englishSourceTitles = readJson("data/translations/en-source-titles.json");
+const bulgarianSourceTitles = readJson("data/translations/bg-source-titles.json");
+for (const person of notablePeople) {
+  if (person.source.title.startsWith("Wikipedia — ")) {
+    bulgarianSourceTitles[person.source.title] = `Уикипедия — ${person.name_bg}`;
+  }
+  bulgarianSourceTitles[`Wikidata — ${person.name_en}`] = `Wikidata — ${person.name_bg}`;
+}
 
 const PROVENANCE_DATE_KEYS = new Set([
   "accessed_at",
@@ -186,8 +194,8 @@ function registerSource(source, usedForBg = "", usedForEn = "") {
   const record = {
     id,
     type: "source",
-    title_bg: registryRecord?.title_bg ?? source.title_bg ?? source.title ?? source.url,
-    title_en: registryRecord?.title_en ?? source.title_en ?? source.title ?? source.url,
+    title_bg: registryRecord?.title_bg ?? source.title_bg ?? bulgarianSourceTitles[source.title] ?? source.title ?? source.url,
+    title_en: registryRecord?.title_en ?? source.title_en ?? englishSourceTitles[source.title] ?? source.title ?? source.url,
     publisher: titleToPublisher(registryRecord?.title_bg ?? source.title_bg ?? source.title ?? source.url),
     url: source.url,
     accessed_at: registryRecord?.accessed_at ?? source.accessed_at,
@@ -586,10 +594,15 @@ function organizationLinksForText(...parts) {
 }
 
 // The imported title also forms the public source ID. Keep it stable and
-// supply a display title from our Bulgarian catalogue for Wikidata citations.
+// supply display titles from our catalogue for Wikidata citations. Some
+// imported titles contain Bulgarian even when the record is in English.
 function landmarkSource(source, landmark) {
-  if (!source.title.startsWith("Wikidata — ") || source.title_bg) return source;
-  return { ...source, title_bg: `Wikidata — ${landmark.name_bg}` };
+  if (!source.title.startsWith("Wikidata — ")) return source;
+  return {
+    ...source,
+    title_bg: source.title_bg ?? `Wikidata — ${landmark.name_bg}`,
+    title_en: source.title_en ?? `Wikidata — ${landmark.name_en}`
+  };
 }
 
 const places = landmarks.map((landmark) => {
@@ -874,12 +887,17 @@ const mayorPersonRecords = [...personGroups.values()]
     const allSourceIds = new Set([sourceId]);
     for (const term of terms) {
       if (term.more_url) {
+        // The original title determines the published source ID. Some of
+        // these links are to newspapers or municipalities, not Wikipedia.
+        const reference = term.reference_links?.find(link => decodeURI(link.url) === decodeURI(term.more_url));
         allSourceIds.add(
           registerSource(
             {
               title: `Wikipedia — ${term.actor_bg}`,
+              title_bg: reference?.title ?? `Уикипедия — ${term.actor_bg}`,
+              title_en: reference?.title_en ?? `Wikipedia — ${term.actor_en ?? term.actor_bg}`,
               url: term.more_url,
-              accessed_at: term.source_document.accessed_at
+              accessed_at: reference?.accessed_at ?? term.source_document.accessed_at
             },
             `Биографична справка: ${term.actor_bg}`,
             `Biographical reference: ${term.actor_en ?? term.actor_bg}`
