@@ -3,6 +3,7 @@ import path from "node:path";
 import process from "node:process";
 import { parseHTML } from "linkedom";
 import { publicRecordDescription, publicRecordLabel } from "../../apps/web/src/i18n/publicRecords.ts";
+import { theatreVisitText } from "../../apps/web/src/i18n/theatreVisit.ts";
 
 const root = process.cwd();
 const clientDir = path.join(root, "apps/web/dist/client");
@@ -392,6 +393,29 @@ function assertPlaceStory(url, html, place, lang) {
     if (!text(expected) || text(actual) !== text(expected)) fail(`${url} has an incorrect or missing ${label} in ${lang}`);
   }
   check("summary", document.querySelector(".sight-intro .lead")?.textContent, place[`summary_${lang}`]);
+  if (place.id === "place-ancient-theatre") {
+    const visit = document.querySelector("#visit");
+    if (!document.querySelector('.sight-intro a[href="#visit"]') || !visit || visit.closest("details")) {
+      fail(`${url} is missing the theatre's visible visitor information or shortcut`);
+    } else {
+      const t = theatreVisitText[lang];
+      const operator = lang === "bg" ? "https://oldplovdiv.bg" : "https://oldplovdiv.bg/en";
+      check("visitor address", visit.querySelector(".address strong")?.textContent, t.address);
+      check("daily schedule", visit.querySelector(".regular h3")?.textContent, t.daily);
+      check("theatre operator", visit.querySelector(`a[href="${operator}/sights/3"]`)?.textContent, t.operator);
+      check("theatre ticket link", visit.querySelector('a[href="https://oldplovdiv.urboapp.com/en/p4406-The-Ancient-Theatre"]')?.textContent, t.buy);
+      const hours = [...visit.querySelectorAll("dl > div")];
+      for (const [label, range] of [[t.winter, "09:00–17:30"], [t.summer, "09:30–18:00"], [t.lunch, "12:30–13:00"]]) {
+        const row = hours.find(node => text(node.querySelector("dt")?.textContent) === label);
+        check(label, row?.querySelector("dd")?.textContent, range);
+      }
+      const { lat, lng } = place.coordinates;
+      const directions = document.querySelector('.sight-intro a[href*="google.com/maps/dir"]');
+      check("walking destination", directions && new URL(directions.getAttribute("href")).searchParams.get("destination"), `${lat},${lng}`);
+      const map = document.querySelector('.sight-intro a[href*="view=map"]');
+      check("map pin", map && new URL(map.getAttribute("href"), publicSiteOrigin).searchParams.get("pin"), place.id);
+    }
+  }
   if (!place.history || !panel) return fail(`${url} is missing its place history`);
   const { sections } = place.history;
   const title = sections.length === 1 ? sections[0][`heading_${lang}`] : place.history[`title_${lang}`];
@@ -470,6 +494,10 @@ for (const place of places) {
           fail(`${url} has a missing or incorrect public record description`);
         }
         const facts = [...panel.querySelectorAll("dd")].map(node => node.textContent);
+        const street = record.claims.street_address?.[0]?.text;
+        if (place.id === "place-ancient-theatre" && (!street || !facts.some(fact => fact.includes(street)))) {
+          fail(`${url} must keep the Wikidata street address separate from the visitor address`);
+        }
         for (const [key, values] of Object.entries(record.claims)) {
           if (!visibleWikidataClaimKeys.has(key)) continue;
           for (const value of values.slice(0, 5)) {

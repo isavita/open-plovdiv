@@ -2,11 +2,12 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { field, localeCodes } from "../i18n/utils";
 import { sightTips } from "../i18n/sightTips";
+import { theatreVisitText } from "../i18n/theatreVisit";
 import { placeImageUrl } from "./commons";
 import { historyKnowledgePlaces, storyLongreads } from "./data";
 import { routeStopPlaceIds } from "./routes";
 import { storyCover, storySectionPhotos, storyTopics, storyVisit } from "./storyGuide";
-import { sightIntro, visitorInformation } from "./visitorSights";
+import { sightIntro, sightSearchTerms, theatreVisit, visitorInformation } from "./visitorSights";
 
 describe("reading and visiting Plovdiv", () => {
   it("keeps the dated hill view and the stadium opening tied to their subjects", () => {
@@ -76,7 +77,49 @@ describe("reading and visiting Plovdiv", () => {
         if (info) expect(new URL(info.url).protocol).toBe("https:");
       }
     }
-    expect(visitorInformation("place-ancient-theatre", "bg")?.url).toBe("https://oldplovdiv.bg/tickets");
-    expect(visitorInformation("place-ancient-theatre", "de")?.url).toBe("https://oldplovdiv.bg/en/tickets");
+    expect(visitorInformation("place-ancient-stadium", "bg")?.url).toBe("https://oldplovdiv.bg/tickets");
+    expect(visitorInformation("place-ancient-stadium", "de")?.url).toBe("https://oldplovdiv.bg/en/tickets");
+  });
+
+  it("uses the theatre operator's schedule and product link only for the Ancient Theatre", () => {
+    for (const lang of localeCodes) {
+      const visit = visitorInformation("place-ancient-theatre", lang)!;
+      const text = theatreVisitText[lang];
+      const base = lang === "bg" ? "https://oldplovdiv.bg" : "https://oldplovdiv.bg/en";
+      expect(visit.url).toBe(base + "/sights/3");
+      expect(visit.details).toMatchObject({
+        address: text.address,
+        winter: "09:00–17:30", summer: "09:30–18:00", lunch: "12:30–13:00",
+        ticketUrl: "https://oldplovdiv.urboapp.com/en/p4406-The-Ancient-Theatre"
+      });
+      expect(visitorInformation("place-ancient-stadium", lang)?.details?.ticketUrl).not.toEqual(visit.details?.ticketUrl);
+      const terms = sightSearchTerms("place-ancient-theatre", lang);
+      expect(terms).toContain(text.address);
+      expect(terms).toContain("4 Tsar Ivaylo");
+      expect(terms).toContain("Цар Ивайло");
+      expect(text.address).toContain("4");
+      expect(text.address).not.toMatch(/2[AА]/);
+      expect(text.early).toMatch(/24.*31/);
+      expect(text.early).toContain("14:00");
+      expect(text.weather).toMatch(/25.*1/);
+      expect(text.parking).toMatch(/24.*28.*1.*2/);
+      if (lang !== "en") {
+        expect(text.early).not.toBe(theatreVisitText.en.early);
+        expect(text.weather).not.toBe(theatreVisitText.en.weather);
+        expect(text.parking).not.toBe(theatreVisitText.en.parking);
+      }
+    }
+  });
+
+  it("retires the holiday exception after 2 January in Plovdiv without losing the regular hours", () => {
+    const lastSecond = Date.parse("2027-01-02T21:59:59Z");
+    const notice = theatreVisit("en", lastSecond).details.holiday!;
+    expect(notice.from).toBe("2026-12-24");
+    expect(notice.through).toBe("2027-01-02");
+    expect(notice.hoursUrl).toBe("https://oldplovdiv.bg/en/news/709");
+    expect(notice.parkingUrl).toBe("https://www.plovdiv.bg/bezplatna-sinya-zona-24-25-26-27-28-dekemvri-1-yanuari/");
+    const after = theatreVisit("bg", lastSecond + 1000);
+    expect(after.details.holiday).toBeUndefined();
+    expect(after.details.winter).toBe("09:00–17:30");
   });
 });

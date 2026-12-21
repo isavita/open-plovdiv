@@ -3,6 +3,7 @@ import { localizeChineseUi, withZhLocale } from "@i18n/zhUiTranslations";
 import { publicRecordDescription, publicRecordLabel } from "@i18n/publicRecords";
 import GuideIcon from "@components/GuideIcon.astro";
 import NearbyFood from "@components/NearbyFood.astro";
+import TheatreVisit from "@components/TheatreVisit.astro";
 import SaveButton from "@components/SaveButton.astro";
 import { visitor } from "@i18n/visitor";
 import { sightPhotoContext, visitorInformation } from "@lib/visitorSights";
@@ -1016,7 +1017,11 @@ const mapHref = place.coordinates
                 <GuideIcon name="museums" />{localized(mosaicMuseum, "name")}
               </a>
             )}
-            {visit && <a href={visit.url} target="_blank" rel="noreferrer"><GuideIcon name="clock" />{visit.tickets ? v.tickets : v.visitInfo} <LinkIcon direction="up-right" /></a>}
+            {visit?.details ? (
+              <a href="#visit"><GuideIcon name="clock" />{v.tickets} <LinkIcon direction="down" /></a>
+            ) : visit && (
+              <a href={visit.url} target="_blank" rel="noreferrer"><GuideIcon name="clock" />{visit.tickets ? v.tickets : v.visitInfo} <LinkIcon direction="up-right" /></a>
+            )}
             {place.coordinates && <a href="#nearby-food"><GuideIcon name="food" />{v.nearFood}</a>}
           </div>
         </div>
@@ -1034,6 +1039,8 @@ const mapHref = place.coordinates
         )}
       </div>
     </header>
+
+    {visit?.details && <TheatreVisit lang={lang} title={labels.visit} visit={visit} />}
 
     <section class="section">
       <div class="container place-detail-layout">
@@ -1221,7 +1228,7 @@ const mapHref = place.coordinates
 
               {place.coordinates && (
                 <section class="place-panel">
-                  <h2>{labels.visit}</h2>
+                  <h2>{visit?.details ? v.shortMap : labels.visit}</h2>
                   <dl class="place-facts">
                     <dt>{labels.coordinates}</dt>
                     <dd>{place.coordinates.lat.toFixed(5)}, {place.coordinates.lng.toFixed(5)} · {knownHistoryLabel(place.coordinates.accuracy, lang)}</dd>

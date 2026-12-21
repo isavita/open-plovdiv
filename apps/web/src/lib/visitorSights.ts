@@ -1,6 +1,7 @@
 import type { Lang } from "../i18n/ui";
 import { field } from "../i18n/utils";
 import { sightTips } from "../i18n/sightTips";
+import { theatreVisitText } from "../i18n/theatreVisit";
 import type { KnowledgePlace } from "./data";
 
 // A historic view, model or detail needs the same context in a map popup as on the place page.
@@ -40,13 +41,47 @@ const aliases: Record<string, string> = {
   "place-singing-fountains": "музикални фонтани musical fountains Tsar Simeon Garden"
 };
 
+const theatreId = "place-ancient-theatre";
+
 export function sightSearchTerms(id: string, lang: Lang) {
-  return [sightTips[id]?.[lang], aliases[id]].filter(Boolean).join(" ");
+  const terms = [sightTips[id]?.[lang], aliases[id]];
+  if (id === theatreId) {
+    // Include the spelling used on the operator's English page.
+    terms.push(theatreVisitText[lang].address, theatreVisitText.bg.address, theatreVisitText.en.address, "Tsar Ivajlo");
+  }
+  return [...new Set(terms.filter(Boolean))].join(" ");
 }
 
-// Keep prices, opening times and closures on the operator's own pages.
+// The operator's visitor address is independent of the Wikidata street
+// address and of the coordinates used for the map and walking directions.
+const theatreHolidayEnd = "2027-01-03T00:00:00+02:00"; // Midnight in Plovdiv after 2 January.
+
+export function theatreVisit(lang: Lang, now = Date.now()) {
+  const base = lang === "bg" ? "https://oldplovdiv.bg" : "https://oldplovdiv.bg/en";
+  return {
+    url: base + "/sights/3",
+    tickets: true,
+    details: {
+      address: theatreVisitText[lang].address,
+      checkedAt: "2026-12-21",
+      ticketUrl: "https://oldplovdiv.urboapp.com/en/p4406-The-Ancient-Theatre",
+      winter: "09:00–17:30",
+      summer: "09:30–18:00",
+      lunch: "12:30–13:00",
+      holiday: now < Date.parse(theatreHolidayEnd) ? {
+        from: "2026-12-24",
+        through: "2027-01-02",
+        expires: theatreHolidayEnd,
+        hoursUrl: base + "/news/709",
+        parkingUrl: "https://www.plovdiv.bg/bezplatna-sinya-zona-24-25-26-27-28-dekemvri-1-yanuari/"
+      } : undefined
+    }
+  };
+}
+
+// Other municipal sites use the institute's general visitor page.
 const municipalSites = new Set([
-  "place-ancient-theatre", "place-ancient-stadium", "place-old-town",
+  "place-ancient-stadium", "place-old-town",
   "place-balabanov-house-q12272873", "place-hindliyan-house-q19810343",
   "place-house-of-nikola-nedkovich-q29961368", "place-klianti-house-q50073497",
   "place-zlatyu-boyadzhiev-exposition-q12291130", "place-hippocrates-pharmacy-plovdiv-q113632624",
@@ -54,7 +89,10 @@ const municipalSites = new Set([
   "place-eirene-residence-q26898191"
 ]);
 
-export function visitorInformation(placeId: string, lang: Lang) {
+type VisitorInformation = ReturnType<typeof theatreVisit> | { url: string; tickets?: boolean; details?: never };
+
+export function visitorInformation(placeId: string, lang: Lang): VisitorInformation | undefined {
+  if (placeId === theatreId) return theatreVisit(lang);
   if (placeId === "place-botev-1912-football-complex-q30644373" || placeId === "place-hristo-botev-stadium-q849662") {
     return { url: "https://botevplovdiv.bg/contact" };
   }

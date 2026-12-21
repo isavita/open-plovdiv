@@ -1,0 +1,147 @@
+---
+import GuideIcon from "@components/GuideIcon.astro";
+import LinkIcon from "@components/LinkIcon.astro";
+import { theatreVisitText } from "@i18n/theatreVisit";
+import { localeForLang, type Lang } from "@i18n/utils";
+import { visitor } from "@i18n/visitor";
+import type { theatreVisit } from "@lib/visitorSights";
+
+type Props = { lang: Lang; title: string; visit: ReturnType<typeof theatreVisit> };
+
+const { lang, title, visit } = Astro.props;
+const t = theatreVisitText[lang];
+const { address, checkedAt, ticketUrl, winter, summer, lunch, holiday } = visit.details;
+const dates = new Intl.DateTimeFormat(localeForLang(lang), {
+  day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Sofia"
+});
+---
+
+<section id="visit" class="container" aria-labelledby="visit-title" tabindex="-1">
+  <div class="visit-panel">
+    <div class="regular">
+      <div>
+        <h2 id="visit-title">{title}</h2>
+        <div class="address">
+          <GuideIcon name="pin" />
+          <div>
+            <span>{t.addressLabel}</span>
+            <strong>{address}</strong>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3><GuideIcon name="clock" />{t.daily}</h3>
+        <dl>
+          <div><dt>{t.winter}</dt><dd>{winter}</dd></div>
+          <div><dt>{t.summer}</dt><dd>{summer}</dd></div>
+          <div><dt>{t.lunch}</dt><dd>{lunch}</dd></div>
+        </dl>
+      </div>
+      <div class="actions">
+        <a class="guide-action" href={ticketUrl} target="_blank" rel="noreferrer" hreflang="en">
+          {t.buy} <LinkIcon direction="up-right" />
+        </a>
+        <div>
+          <a class="reference" href={visit.url} target="_blank" rel="noreferrer">
+            {t.operator} <LinkIcon direction="up-right" />
+          </a>
+          <small>{visitor[lang].verified} <time datetime={checkedAt}>{dates.format(new Date(checkedAt))}</time></small>
+        </div>
+      </div>
+    </div>
+    {holiday && (
+      <aside aria-labelledby="holiday-title" data-expires={holiday.expires}>
+        <h3 id="holiday-title">{t.holidays}</h3>
+        <p class="dates">
+          <time datetime={holiday.from}>{dates.format(new Date(holiday.from))}</time>{" – "}<time datetime={holiday.through}>{dates.format(new Date(holiday.through))}</time>
+        </p>
+        <p>{t.early}</p>
+        <p>{t.weather}</p>
+        <p class="parking"><GuideIcon name="car" />{t.parking}</p>
+        <div class="actions">
+          <a class="reference" href={holiday.hoursUrl} target="_blank" rel="noreferrer">
+            {t.hoursSource} <LinkIcon direction="up-right" />
+          </a>
+          <a class="reference" href={holiday.parkingUrl} target="_blank" rel="noreferrer" hreflang="bg">
+            {t.parkingSource} <LinkIcon direction="up-right" />
+          </a>
+        </div>
+        <script is:inline>
+          // A static build might still be served after the last holiday.
+          (() => {
+            const note = document.currentScript.parentElement;
+            const expires = Date.parse(note.dataset.expires);
+            function expire() {
+              const remaining = expires - Date.now();
+              if (remaining > 0) setTimeout(expire, Math.min(remaining, 2147483647));
+              else note.remove();
+            }
+            expire();
+          })();
+        </script>
+      </aside>
+    )}
+  </div>
+</section>
+
+<style>
+  #visit { scroll-margin-top: 6rem; border-radius: var(--r-xl); }
+  @media (max-width: 760px) {
+    #visit { scroll-margin-top: 5rem; }
+  }
+  .visit-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    background: var(--surface);
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .regular, aside {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(18px, 2.6vw, 34px);
+    overflow-wrap: anywhere;
+  }
+  .regular { gap: 20px; }
+  .regular:only-child {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    align-items: center;
+    column-gap: 4%;
+  }
+  h2, aside h3 {
+    margin: 0 0 12px;
+    font: 590 clamp(1.35rem, 2vw, 1.65rem)/1.2 var(--font-serif);
+    letter-spacing: -.02em;
+    color: var(--ink);
+  }
+  .address, .regular h3, .parking { display: flex; gap: 10px; }
+  .regular h3 { margin: 0 0 4px; align-items: center; font: 650 1.04rem/1.4 var(--font-ui); }
+  .visit-panel :global(.guide-icon) { color: var(--accent); flex: none; }
+  .address :global(.guide-icon), .parking :global(.guide-icon) { margin-top: .18em; }
+  .address span, small { display: block; color: var(--muted); font-size: .9rem; }
+  .address strong { color: var(--ink); font-size: 1.1rem; }
+  dl, dd, p { margin: 0; }
+  dl > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; padding-block: 5px; }
+  dl > div + div { border-top: 1px solid var(--line); }
+  dd { font-weight: 650; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-top: auto; }
+  .regular:only-child .actions { margin-top: 0; }
+  .reference {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--brand-strong);
+    font-weight: 640;
+    text-underline-offset: 4px;
+  }
+  aside { background: var(--brand-soft); gap: 12px; }
+  aside h3 { margin-bottom: 0; }
+  .dates { margin-top: -6px; font-weight: 650; color: var(--brand-strong); }
+  time { white-space: nowrap; }
+  .parking { border-top: 1px solid color-mix(in srgb, var(--brand) 22%, transparent); padding-top: 12px; }
+  aside .actions { padding-top: 5px; }
+</style>

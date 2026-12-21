@@ -965,7 +965,8 @@ html:not(.js) :is(#places-load-more, .sight-actions button) { display: none; }
 .place-detail-media img { border-radius: 20px; }
 .place-detail-media figcaption { font-size: .8rem; overflow-wrap: anywhere; }
 .place-detail-media figcaption a { display: inline; color: inherit; }
-.place-detail-hero + .section { padding-block: clamp(28px, 3.6vw, 48px) 70px; }
+.place-detail-hero + .section,
+.place-detail > #visit + .section { padding-block: clamp(28px, 3.6vw, 48px) 70px; }
 .place-detail-side, .place-detail-main, .place-detail-main > *, .place-story-prose, .place-history, .place-history-article { min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .place-detail-side, .place-story-panel { padding: 0; position: static; border: none; background: none; box-shadow: none; }
 .place-story-panel .eyebrow { margin-top: 0; }
