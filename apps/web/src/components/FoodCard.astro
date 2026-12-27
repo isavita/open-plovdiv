@@ -38,7 +38,7 @@ const src = "/images/food/" + entry.id;
     <span class="guide-fallback">{entry.address}</span>
     <strong data-distance hidden></strong>
   </div>
-  {lang !== "bg" && <span class="food-cyrillic" lang="bg">{entry.name_bg !== entry.title && entry.name_bg + " · "}{entry.address_bg}</span>}
+  {lang !== "bg" && <span class="food-cyrillic">{entry.name_bg !== entry.title && entry.name_bg + " · "}{entry.address_bg}</span>}
   <div class="food-card-actions">
     <a href={walkingDirections(entry.coordinates)} class="food-directions" target="_blank" rel="noreferrer"><GuideIcon name="directions" />{v.directions}</a>
     <a href={entry.menu_url ?? entry.source_url} target="_blank" rel="noreferrer">{entry.menu_url ? v.menu : v.details}<LinkIcon direction="up-right" /></a>

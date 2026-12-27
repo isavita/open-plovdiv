@@ -78,45 +78,49 @@ const structuredData = {
       {entries.map((entry, index) => (
         <article class="trip" id={entry.id} tabindex="-1" data-duration={entry.duration} data-mode={entry.mode}
           aria-labelledby={entry.id + "-title"}>
-          <div class="guide-cover">
-            <DayTripImage id={entry.id} alt={entry.alt} priority={index === 0} />
-            <SaveButton lang={lang} path={entry.path} title={entry.title} />
-            <CoverCredit lang={lang} photo={entry.photo} />
-          </div>
-          <div class="trip-meta">
-            <span><GuideIcon name="clock" />{cap(durations[entry.duration])}</span>
-            <span><GuideIcon name={entry.mode} />{entry.transportLabel}</span>
-          </div>
-          <h2 id={entry.id + "-title"}><a href={"#" + entry.id}>{entry.title}</a></h2>
-          {lang !== "bg" && entry.title !== entry.sign && <p class="trip-sign" lang="bg">{entry.sign}</p>}
-          <p class="trip-see">{entry.see}</p>
-          <section class="trip-travel">
-            <h3>{text.getting}</h3>
-            <p>{entry.travel}</p>
-            <div class="trip-actions">
-              {entry.timetable && (
-                <>
-                  <a href={entry.timetable.outbound} target="_blank" rel="noreferrer">{text.outbound}<LinkIcon direction="up-right" /></a>
-                  <a href={entry.timetable.inbound} target="_blank" rel="noreferrer">{text.returnTrain}<LinkIcon direction="up-right" /></a>
-                </>
-              )}
-              {entry.mode === "bus" && (
-                <a href="https://www.google.com/maps/search/?api=1&query=Rodopi+Bus+Station%2C+Plovdiv%2C+Bulgaria" target="_blank" rel="noreferrer">
-                  {text.busStation}<LinkIcon direction="up-right" />
-                </a>
-              )}
-              {entry.walk && (
-                <a href={entry.walk} target="_blank" rel="noreferrer"><GuideIcon name="directions" />{text.walk}</a>
-              )}
-              {entry.drive && (
-                <a href={entry.drive} target="_blank" rel="noreferrer"><GuideIcon name="directions" />{v.directions}</a>
-              )}
-              <a href={entry.map} target="_blank" rel="noreferrer"><GuideIcon name="pin" />{v.showMap}</a>
+          <div class="trip-summary">
+            <div class="guide-cover">
+              <DayTripImage id={entry.id} alt={entry.alt} priority={index === 0} />
+              <SaveButton lang={lang} path={entry.path} title={entry.title} />
+              <CoverCredit lang={lang} photo={entry.photo} />
             </div>
-          </section>
-          {entry.pair_with && (
-            <p class="trip-pair">{text.combine} <a href={"#" + entry.pair_with}>{text.trips[entry.pair_with].title}<LinkIcon /></a></p>
-          )}
+            <div class="trip-meta">
+              <span><GuideIcon name="clock" />{cap(durations[entry.duration])}</span>
+              <span><GuideIcon name={entry.mode} />{entry.transportLabel}</span>
+            </div>
+            <h2 id={entry.id + "-title"}><a href={"#" + entry.id}>{entry.title}</a></h2>
+            {lang !== "bg" && entry.title !== entry.sign && <p class="trip-sign">{entry.sign}</p>}
+            <p class="trip-see">{entry.see}</p>
+          </div>
+          <div class="trip-details">
+            <section class="trip-travel">
+              <h3>{text.getting}</h3>
+              <p>{entry.travel}</p>
+              <div class="trip-actions">
+                {entry.timetable && (
+                  <>
+                    <a href={entry.timetable.outbound} target="_blank" rel="noreferrer">{text.outbound}<LinkIcon direction="up-right" /></a>
+                    <a href={entry.timetable.inbound} target="_blank" rel="noreferrer">{text.returnTrain}<LinkIcon direction="up-right" /></a>
+                  </>
+                )}
+                {entry.mode === "bus" && (
+                  <a href="https://www.google.com/maps/search/?api=1&query=Rodopi+Bus+Station%2C+Plovdiv%2C+Bulgaria" target="_blank" rel="noreferrer">
+                    {text.busStation}<LinkIcon direction="up-right" />
+                  </a>
+                )}
+                {entry.walk && (
+                  <a href={entry.walk} target="_blank" rel="noreferrer"><GuideIcon name="directions" />{text.walk}</a>
+                )}
+                {entry.drive && (
+                  <a href={entry.drive} target="_blank" rel="noreferrer"><GuideIcon name="directions" />{v.directions}</a>
+                )}
+                <a href={entry.map} target="_blank" rel="noreferrer"><GuideIcon name="pin" />{v.showMap}</a>
+              </div>
+            </section>
+            {entry.pair_with && (
+              <p class="trip-pair">{text.combine} <a href={"#" + entry.pair_with}>{text.trips[entry.pair_with].title}<LinkIcon /></a></p>
+            )}
+          </div>
         </article>
       ))}
     </div>
@@ -236,11 +240,32 @@ const structuredData = {
   .trip-tools strong { margin-left: 3px; font-weight: 700; color: var(--ink); }
   .trip-tools .guide-chips { margin-bottom: 0; }
   .trip-tools select {
-    min-height: 44px; padding: 8px 10px 8px 14px; font: 620 1rem/1.2 var(--font-ui);
-    color: var(--ink); border: 1px solid var(--line); border-radius: 12px; background-color: var(--surface); cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    min-height: 44px; padding: 11px 34px 11px 14px; font: 620 1rem/1.25 var(--font-ui);
+    color: var(--ink); border: 1px solid var(--line); border-radius: 12px; background-color: var(--surface);
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m1 1 5 5 5-5' stroke='%2361807c' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    cursor: pointer;
   }
-  .trip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 42px 26px; margin-top: 6px; }
-  .trip { min-width: 0; scroll-margin-top: 115px; overflow-wrap: anywhere; border-radius: 15px; }
+  .trip-tools select::picker-icon { display: none; }
+  .trip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 26px; row-gap: 0; margin-top: 6px; }
+  .trip {
+    display: flex; flex-direction: column;
+    min-width: 0; scroll-margin-top: 115px; overflow-wrap: anywhere; border-radius: 15px;
+    margin-bottom: 42px;
+  }
+  .trip[hidden] { display: none; }
+  @supports (grid-template-rows: subgrid) {
+    @media (min-width: 660px) {
+      .trip { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+    }
+  }
+  .trip-summary { display: flex; flex-direction: column; padding-bottom: 17px; }
+  .trip-details { display: flex; flex-direction: column; }
   .trip:target { outline: 2px solid var(--brand); outline-offset: 8px; }
   .trip .guide-cover { aspect-ratio: 12 / 7; }
   .trip:not(:first-child) .guide-cover { content-visibility: auto; }
@@ -259,11 +284,11 @@ const structuredData = {
   .trip h2 a { color: var(--ink-deep); text-decoration: none; }
   .trip h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
   .trip .trip-sign { font-size: .96rem; margin-top: 3px; color: var(--muted); }
-  .trip .trip-see { margin-block: 11px 17px; font-size: 1.06rem; line-height: 1.47; text-wrap: pretty; }
-  .trip-travel { border-top: 1px solid var(--line); padding-top: 15px; }
+  .trip .trip-see { margin-top: 11px; font-size: 1.06rem; line-height: 1.47; text-wrap: pretty; }
+  .trip-travel { border-top: 1px solid var(--line); padding-top: 15px; display: flex; flex-direction: column; flex: 1; }
   .trip-travel h3 { margin: 0 0 4px; font: 690 1.02rem/1.35 var(--font-ui); letter-spacing: 0; }
   .trip-travel p { color: var(--ink-2); font-size: 1rem; line-height: 1.48; text-wrap: pretty; }
-  .trip-actions { margin-top: 9px; gap: 2px 15px; flex-wrap: wrap; }
+  .trip-actions { margin-top: auto; padding-top: 9px; gap: 2px 15px; flex-wrap: wrap; }
   .trip-actions a { min-height: 42px; font-size: .95rem; font-weight: 650; gap: 4px; }
   .trip-actions a :global(.link-icon) { margin: 0; width: .96em; height: .96em; }
   .trip .trip-pair { font-size: .94rem; line-height: 1.4; color: var(--muted); margin-top: 5px; }
@@ -282,11 +307,12 @@ const structuredData = {
     .trip-intro h1 { font-size: clamp(2.12rem, 7.8vw, 3rem); margin: 10px 0; }
     .trip-intro .trip-plan { max-width: none; margin-top: 12px; }
     .trip-intro :global(.trip-map) { width: min(100%, 620px); justify-self: center; }
-    .trip-grid { gap: 28px 22px; }
-    .trip { scroll-margin-top: 92px; }
+    .trip-grid { column-gap: 22px; }
+    .trip { scroll-margin-top: 92px; margin-bottom: 28px; }
   }
   @media (max-width: 659px) {
-    .trip-grid { grid-template-columns: minmax(0, 1fr); }
+    .trip-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .trip { margin-bottom: 0; }
     .trip h2 { font-size: 1.6rem; }
     .trip-tools { margin-top: 18px; border: none; padding: 0 0 10px; gap: 10px; }
     .trip-tools .guide-chips { width: 100%; gap: 6px; flex-wrap: nowrap; }
