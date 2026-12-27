@@ -294,8 +294,8 @@ const labelTable = {
     "Percorsi a piedi a Plovdiv",
     "Plovdiv yürüyüş rotaları",
     "Rutas a pie en Plovdiv",
-    "Περιπατητικές διαδρομές στο Plovdiv",
-    "Plovdivの散策ルート",
+    "Περιπατητικές διαδρομές στο Πλόβντιβ",
+    "プロヴディフの散策ルート",
     "Mga Ruta na Lalakaran sa Plovdiv",
     "Пішохідні маршрути Пловдива",
     "Пешеходные маршруты Пловдива",
@@ -374,7 +374,7 @@ const labelTable = {
     "Plovdiv na iwas sa init ng tanghali",
     "Пловдив без полуденної спеки",
     "Пловдив без полуденной жары",
-    "Plovdiv poza południowym upałem"
+    "Płowdiw poza południowym upałem"
   ),
   summerLead: tr(
     "Три по-разумни избора за горещ ден: прохладни музеи, сенчести градини или тепетата по залез. Носете вода и избягвайте откритите хълмове по обяд.",

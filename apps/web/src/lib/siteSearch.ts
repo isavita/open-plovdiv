@@ -8,7 +8,8 @@ import { discoveryGroups } from "./placeDiscovery";
 import { sightSearchTerms } from "./visitorSights";
 import { romanizeBulgarian } from "./bulgarianTransliteration";
 import { categoryLabels, ui, type Lang } from "../i18n/ui";
-import { field, localizePath } from "../i18n/utils";
+import { field, localeForLang, localizePath } from "../i18n/utils";
+import { displayWalkTime } from "./geo";
 import {
   communityInitiatives,
   historyKnowledgeEvents,
@@ -326,7 +327,7 @@ export function buildSiteSearchIndex(lang: Lang): SiteSearchIndex {
           title: localized(route, "title", lang),
           description: localized(route, "summary", lang),
           href: localizePath(`/routes/${route.id}`, lang),
-          meta: `${route.duration_minutes} min`,
+          meta: displayWalkTime(route.duration_minutes, localeForLang(lang)),
           titleAliases: localizedVariants(route, ["title", "short_title"], lang),
           aliases: [
             localizedVariants(route, ["short_title"], lang),
@@ -405,7 +406,7 @@ export function buildSiteSearchIndex(lang: Lang): SiteSearchIndex {
           title: localized(story, "title", lang),
           description: localized(story, "dek", lang),
           href: localizePath(`/stories/${story.id}`, lang),
-          meta: `${story.reading_minutes} min`,
+          meta: `${story.reading_minutes} ${routeLabels(lang).minutes}`,
           titleAliases: localizedVariants(story, ["title"], lang),
           aliases: [
             localized(story, "dek", lang),

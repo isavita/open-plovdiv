@@ -38,9 +38,9 @@ const statusLabels = busStopStatusLabels(lang);
 const statusHints = busStopStatusHints(lang);
 const community = ui[lang].community;
 
-// The page is prerendered: "today" is the build date. Upcoming cleanup events
-// are re-checked in the browser so a past date never keeps its join button.
-const today = new Date().toISOString().slice(0, 10);
+// The page is prerendered: "today" is the build date in Plovdiv's timezone.
+// Upcoming cleanup events are re-checked in the browser so a past date never keeps its join button.
+const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Sofia" }).format(new Date());
 
 const statusVar: Record<StopStatus, string> = {
   verified: "--data-events",
@@ -870,6 +870,7 @@ const dataHref = "/data/bus-stop-fixes.json";
         const button = document.createElement("button");
         button.type = "button";
         button.className = "bs-result";
+        button.dataset.stopId = String(stop.osm_node_id);
         const closest = markClosest && index === 0;
         if (closest) button.classList.add("is-closest");
         if (selected?.osm_node_id === stop.osm_node_id) button.setAttribute("aria-current", "true");
@@ -1065,7 +1066,10 @@ const dataHref = "/data/bus-stop-fixes.json";
       if (pickHint) pickHint.hidden = true;
       refreshDraft();
       mapApi?.focusStop(stop, options.zoom);
-      resultsList?.querySelectorAll(".bs-result").forEach((button) => button.removeAttribute("aria-current"));
+      resultsList?.querySelectorAll<HTMLButtonElement>(".bs-result").forEach((button) => {
+        if (button.dataset.stopId === String(stop.osm_node_id)) button.setAttribute("aria-current", "true");
+        else button.removeAttribute("aria-current");
+      });
 
       if (options.scroll !== false) {
         panel.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
@@ -1112,17 +1116,22 @@ const dataHref = "/data/bus-stop-fixes.json";
       searchTimer = window.setTimeout(runSearch, 120);
     });
     searchInput?.addEventListener("keydown", (event) => {
-      if (event.key !== "Enter") return;
+      if (event.isComposing || event.key !== "Enter") return;
       event.preventDefault();
       const first = searchStops(searchInput.value)[0];
       if (first) selectStop(first, { zoom: true });
     });
 
+    let locateRequestId = 0;
+    let userAccuracyMeters = 50;
+
     clearLocationButton?.addEventListener("click", () => {
+      locateRequestId += 1;
       userPosition = null;
       nearest = [];
       mapApi?.clearUser();
       clearLocationButton.hidden = true;
+      if (locateButton) locateButton.disabled = false;
       setStatus("");
       if (distanceEl) distanceEl.textContent = "";
       if (normalizeSearchText(searchInput?.value ?? "")) runSearch();
@@ -1136,10 +1145,12 @@ const dataHref = "/data/bus-stop-fixes.json";
         setStatus(text.locateFailed);
         return;
       }
+      const reqId = ++locateRequestId;
       setStatus(text.locating);
       locateButton.disabled = true;
       navigator.geolocation.getCurrentPosition(
         (position) => {
+          if (reqId !== locateRequestId) return;
           locateButton.disabled = false;
           const { latitude: lat, longitude: lng, accuracy } = position.coords;
           const here = { lat, lng };
@@ -1164,6 +1175,7 @@ const dataHref = "/data/bus-stop-fixes.json";
             return;
           }
           userPosition = here;
+          userAccuracyMeters = accuracy;
           nearest = closestStops;
           setStatus("");
           if (clearLocationButton) clearLocationButton.hidden = false;
@@ -1176,6 +1188,7 @@ const dataHref = "/data/bus-stop-fixes.json";
           resultsBox?.scrollIntoView({ behavior: "smooth", block: "nearest" });
         },
         () => {
+          if (reqId !== locateRequestId) return;
           locateButton.disabled = false;
           setStatus(text.locateFailed);
           searchInput?.focus();
@@ -1293,9 +1306,9 @@ const dataHref = "/data/bus-stop-fixes.json";
         weight: 3,
         color: colours.ring,
         fillColor: colours.user,
-        fillOpacity: 1,
-        interactive: false
+        fillOpacity: 1
       });
+      userDot.bindTooltip(text.youAreHere, { direction: "top", offset: [0, -8] });
       const userAccuracy = L.circle([0, 0], {
         renderer,
         radius: 1,
@@ -1354,7 +1367,6 @@ const dataHref = "/data/bus-stop-fixes.json";
         showUser(lat, lng, accuracy, nearby) {
           userAccuracy.setLatLng([lat, lng]).setRadius(Math.min(accuracy, 500)).addTo(map);
           userDot.setLatLng([lat, lng]).addTo(map);
-          userDot.bindTooltip(text.youAreHere, { direction: "top", offset: [0, -8] });
           if (nearby[0]) closestRing.setLatLng([nearby[0].lat, nearby[0].lng]).addTo(map);
           const bounds = L.latLngBounds([[lat, lng], ...nearby.map((stop) => [stop.lat, stop.lng] as [number, number])]);
           map.fitBounds(bounds, { padding: [40, 40], maxZoom: 18 });
@@ -1367,7 +1379,10 @@ const dataHref = "/data/bus-stop-fixes.json";
       };
       mapEl.classList.add("is-ready");
       mapEl.removeAttribute("aria-busy");
-      // A stop picked from the list before the map was ready.
+      // A stop or location picked before the map was ready.
+      if (userPosition && nearest.length) {
+        mapApi.showUser(userPosition.lat, userPosition.lng, userAccuracyMeters, nearest.slice(0, 3).map((item) => item.stop));
+      }
       if (selected) mapApi.focusStop(selected, true);
     }
 

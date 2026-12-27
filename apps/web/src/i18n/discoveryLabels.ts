@@ -126,7 +126,7 @@ export const placeLabels = withZhLocale({
   },
   ja: {
     title: "場所とランドマーク",
-    lead: "通り、丘、古代遺跡、今も息づく街区を通してPlovdivを歩いてみましょう。散策ルートを選ぶか、地図から始められます。",
+    lead: "通り、丘、古代遺跡、今も息づく街区を通してプロヴディフを歩いてみましょう。散策ルートを選ぶか、地図から始められます。",
     search: "検索",
     searchPlaceholder: "場所、時代、建築家...",
     era: "時代",
@@ -186,7 +186,7 @@ export const placeLabels = withZhLocale({
   },
   pl: {
     title: "Miejsca i zabytki",
-    lead: "Odkryj Plovdiv przez jego ulice, wzgórza, antyczne zabytki i żywe dzielnice. Wybierz spacer albo zacznij od mapy.",
+    lead: "Odkryj Płowdiw przez jego ulice, wzgórza, antyczne zabytki i żywe dzielnice. Wybierz spacer albo zacznij od mapy.",
     search: "Szukaj",
     searchPlaceholder: "miejsce, epoka, architekt...",
     era: "Epoka",
@@ -203,7 +203,7 @@ export const placeLabels = withZhLocale({
     title: "Locais e pontos de referência",
     lead: "Descubra Plovdiv pelas ruas, colinas, monumentos antigos e bairros vivos que moldam a cidade. Escolha uma caminhada ou comece pelo mapa.",
     search: "Pesquisar",
-    searchPlaceholder: "lugar, época, arquitecto...",
+    searchPlaceholder: "lugar, época, arquiteto...",
     era: "Era",
     category: "Categoria",
     evidence: "Arquivo",
@@ -211,7 +211,7 @@ export const placeLabels = withZhLocale({
     allCategories: "Todas as categorias",
     allEvidence: "Todos os registos",
     withThenNow: "com então/agora",
-    withArchive: "com ficheiro",
+    withArchive: "com arquivo",
     loadMore: "Carregar mais"
   },
 }) satisfies Record<Lang, Record<string, string>>;
@@ -268,15 +268,15 @@ export const storyLabels = withZhLocale({
   },
   el: {
     title: "Ιστορικές αφηγήσεις",
-    eyebrow: "Το Plovdiv, μία ιστορία τη φορά",
-    lead: "Κατεβείτε κάτω από τους ρωμαϊκούς δρόμους, ακολουθήστε τα ίχνη ενός σεισμού και μπείτε στα εργαστήρια των ζωγράφων του Plovdiv. Αυτή είναι η ιστορία μιας πόλης που δεν σταματά να ξαναφτιάχνει τον εαυτό της.",
+    eyebrow: "Το Πλόβντιβ, μία ιστορία τη φορά",
+    lead: "Κατεβείτε κάτω από τους ρωμαϊκούς δρόμους, ακολουθήστε τα ίχνη ενός σεισμού και μπείτε στα εργαστήρια των ζωγράφων του Πλόβντιβ. Αυτή είναι η ιστορία μιας πόλης που δεν σταματά να ξαναφτιάχνει τον εαυτό της.",
     minutes: "λεπτά ανάγνωσης",
     read: "Διαβάστε"
   },
   ja: {
     title: "歴史ストーリー",
-    eyebrow: "物語でたどるPlovdiv",
-    lead: "ローマ時代の通りの下へ降り、地震の痕跡をたどり、Plovdivの画家たちのアトリエを訪ねます。これは、変わり続ける都市の物語です。",
+    eyebrow: "物語でたどるプロヴディフ",
+    lead: "ローマ時代の通りの下へ降り、地震の痕跡をたどり、プロヴディフの画家たちのアトリエを訪ねます。これは、変わり続ける都市の物語です。",
     minutes: "分で読める",
     read: "読む"
   },
@@ -289,21 +289,21 @@ export const storyLabels = withZhLocale({
   },
   uk: {
     title: "Історичні розповіді",
-    eyebrow: "Plovdiv, розповідь за розповіддю",
-    lead: "Спустіться під римські вулиці, простежте сліди землетрусу й увійдіть до майстерень художників Plovdiv. Це історія міста, яке ніколи не перестає змінювати себе.",
+    eyebrow: "Пловдив, розповідь за розповіддю",
+    lead: "Спустіться під римські вулиці, простежте сліди землетрусу й увійдіть до майстерень художників Пловдива. Це історія міста, яке ніколи не перестає змінювати себе.",
     minutes: "хв читання",
     read: "Читати"
   },
   ru: {
     title: "Исторические рассказы",
-    eyebrow: "Plovdiv, рассказ за рассказом",
-    lead: "Спуститесь под римские улицы, проследите следы землетрясения и загляните в мастерские художников Plovdiv. Это история города, который никогда не перестаёт меняться.",
+    eyebrow: "Пловдив, рассказ за рассказом",
+    lead: "Спуститесь под римские улицы, проследите следы землетрясения и загляните в мастерские художников Пловдива. Это история города, который никогда не перестаёт меняться.",
     minutes: "мин чтения",
     read: "Читать"
   },
   pl: {
     title: "Opowieści historyczne",
-    eyebrow: "Plovdiv, opowieść po opowieści",
+    eyebrow: "Płowdiw, opowieść po opowieści",
     lead: "Zejdź pod rzymskie ulice, prześledź ślady trzęsienia ziemi i zajrzyj do pracowni artystów Płowdiwu. To historia miasta, które nigdy nie przestaje się zmieniać.",
     minutes: "min czytania",
     read: "Czytaj"
@@ -311,7 +311,7 @@ export const storyLabels = withZhLocale({
   pt: {
     title: "Histórias do passado",
     eyebrow: "Plovdiv, uma história de cada vez",
-    lead: "Passe pelas ruas romanas, siga os vestígios de um terramoto e entre nos ateliers dos pintores de Plovdiv. Esta é a história de uma cidade que não para de se reinventar.",
+    lead: "Desça por baixo das ruas romanas, siga os vestígios de um terramoto e entre nos ateliers dos pintores de Plovdiv. Esta é a história de uma cidade que não para de se reinventar.",
     minutes: "minutos de leitura",
     read: "Leia"
   },

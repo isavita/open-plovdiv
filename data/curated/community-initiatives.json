@@ -23,7 +23,12 @@
       "approximate": true
     },
     "related_project_ids": [],
-    "tags": ["спирки", "градски транспорт", "доброволци", "почистване"],
+    "tags": [
+      "спирки",
+      "градски транспорт",
+      "доброволци",
+      "почистване"
+    ],
     "contact_links": [
       {
         "label_bg": "Facebook страница",
@@ -81,8 +86,15 @@
       "address_en": "Maritsa riverbanks, Plovdiv",
       "approximate": true
     },
-    "related_project_ids": ["plovdiv-road-maritsa-sever"],
-    "tags": ["Марица", "почистване", "доброволци", "околна среда"],
+    "related_project_ids": [
+      "plovdiv-road-maritsa-sever"
+    ],
+    "tags": [
+      "Марица",
+      "почистване",
+      "доброволци",
+      "околна среда"
+    ],
     "contact_links": [
       {
         "label_bg": "Сайт",
@@ -147,7 +159,12 @@
       "approximate": true
     },
     "related_project_ids": [],
-    "tags": ["почистване", "паркове", "междублокови пространства", "доброволци"],
+    "tags": [
+      "почистване",
+      "паркове",
+      "междублокови пространства",
+      "доброволци"
+    ],
     "contact_links": [
       {
         "label_bg": "Сайт",
@@ -198,10 +215,10 @@
       "name_bg": "„Мисия Лаута“ / район „Тракия“ и граждани",
       "name_en": "Mission Lauta / Trakiya district and citizens",
       "type": "municipal_partner",
-      "facebook_url": "https://www.facebook.com/events/909805020621975/"
+      "website_url": "https://trakia-plovdiv.bg/"
     },
-    "call_to_action_bg": "Следете обявите на район „Тракия“ и събитията във Facebook за следващи издания.",
-    "call_to_action_en": "Follow Trakiya district announcements and Facebook events for the next editions.",
+    "call_to_action_bg": "Следете обявите на район „Тракия“ за следващи издания на инициативата.",
+    "call_to_action_en": "Follow Trakiya District announcements for upcoming editions of the cleanup.",
     "location": {
       "lat": 42.139,
       "lng": 24.789,
@@ -209,14 +226,21 @@
       "address_en": "Lauta Park, Trakiya district, Plovdiv",
       "approximate": true
     },
-    "related_project_ids": ["plovdiv-stadium-lokomotiv"],
-    "tags": ["Лаута", "парк", "почистване", "доброволци"],
+    "related_project_ids": [
+      "plovdiv-stadium-lokomotiv"
+    ],
+    "tags": [
+      "Лаута",
+      "парк",
+      "почистване",
+      "доброволци"
+    ],
     "contact_links": [
       {
-        "label_bg": "Facebook събитие",
-        "label_en": "Facebook event",
-        "type": "event",
-        "url": "https://www.facebook.com/events/909805020621975/"
+        "label_bg": "Район „Тракия“",
+        "label_en": "Trakiya District",
+        "type": "website",
+        "url": "https://trakia-plovdiv.bg/"
       }
     ],
     "sources": [
@@ -241,16 +265,16 @@
       "last_checked_at": "2026-06-14"
     },
     "data_quality": "public_source",
-    "updated_at": "2026-06-14"
+    "updated_at": "2026-12-27"
   },
   {
     "id": "community-plovdiv-stolipinovo-cleanup",
     "title_bg": "„Да почистим нашия квартал!“ — Столипиново",
     "title_en": "Let's clean our neighbourhood — Stolipinovo",
-    "summary_bg": "Гражданска кампания за почистване и облагородяване в Столипиново, обединяваща местни жители, доброволци и представители на различни общности.",
-    "summary_en": "Citizen campaign for cleanup and improvement in Stolipinovo, bringing together local residents, volunteers and representatives of different communities.",
+    "summary_bg": "Двудневна гражданска кампания през април 2026 г. за почистване и облагородяване в Столипиново, обединила местни жители, доброволци и Фондация „Рома-Пловдив“.",
+    "summary_en": "A two-day April 2026 community campaign for cleanup and improvement in Stolipinovo, bringing together local residents, volunteers and the Roma-Plovdiv Foundation.",
     "category": "social",
-    "status": "active",
+    "status": "completed",
     "organizer": {
       "name_bg": "Фондация „Рома-Пловдив“ и местни доброволци",
       "name_en": "Roma-Plovdiv Foundation and local volunteers",
@@ -266,7 +290,12 @@
       "approximate": true
     },
     "related_project_ids": [],
-    "tags": ["Столипиново", "почистване", "облагородяване", "доброволци"],
+    "tags": [
+      "Столипиново",
+      "почистване",
+      "облагородяване",
+      "доброволци"
+    ],
     "contact_links": [
       {
         "label_bg": "Източник",
@@ -297,14 +326,14 @@
       "last_checked_at": "2026-06-14"
     },
     "data_quality": "public_source",
-    "updated_at": "2026-06-14"
+    "updated_at": "2026-12-27"
   },
   {
     "id": "community-plovdiv-zeleni-balkani",
     "title_bg": "Зелени Балкани",
     "title_en": "Green Balkans",
-    "summary_bg": "Най-старата природозащитна организация в България (от 1988 г.) със седалище в Пловдив — опазване на видове и местообитания, доброволчески програми и кампании.",
-    "summary_en": "Bulgaria's oldest environmental NGO (since 1988), headquartered in Plovdiv — species and habitat conservation, volunteer programmes and campaigns.",
+    "summary_bg": "Една от най-старите природозащитни организации в България (основана 1988 г.) със седалище в Пловдив — опазване на видове и местообитания, доброволчески програми и кампании.",
+    "summary_en": "One of Bulgaria's oldest environmental NGOs (founded 1988), headquartered in Plovdiv — species and habitat conservation, volunteer programmes and campaigns.",
     "category": "environment",
     "status": "active",
     "organizer": {
@@ -318,23 +347,46 @@
     "call_to_action_en": "Explore Green Balkans' website for volunteer programmes and conservation campaigns.",
     "donation_url": "https://greenbalkans.org/en/Donation_types-c326",
     "location": {
-      "lat": 42.1502,
-      "lng": 24.7556,
-      "address_bg": "бул. „Шести септември“, Пловдив",
-      "address_en": "6 September Blvd, Plovdiv",
+      "lat": 42.126,
+      "lng": 24.749,
+      "address_bg": "ул. „Скопие“ № 1, офис 10, район „Южен“, Пловдив",
+      "address_en": "1 Skopie Street, Office 10, Yuzhen district, Plovdiv",
       "approximate": true
     },
     "related_project_ids": [],
-    "tags": ["природа", "опазване", "биоразнообразие", "доброволци"],
+    "tags": [
+      "природа",
+      "опазване",
+      "биоразнообразие",
+      "доброволци"
+    ],
     "contact_links": [
-      { "label_bg": "Сайт", "label_en": "Website", "type": "website", "url": "https://greenbalkans.org/" },
-      { "label_bg": "Facebook страница", "label_en": "Facebook page", "type": "facebook", "url": "https://www.facebook.com/GreenBalkans" }
+      {
+        "label_bg": "Сайт",
+        "label_en": "Website",
+        "type": "website",
+        "url": "https://greenbalkans.org/"
+      },
+      {
+        "label_bg": "Facebook страница",
+        "label_en": "Facebook page",
+        "type": "facebook",
+        "url": "https://www.facebook.com/GreenBalkans"
+      }
     ],
     "sources": [
-      { "title": "Зелени Балкани — официален сайт",
-        "title_en": "Green Balkans — official website", "url": "https://greenbalkans.org/en/", "accessed_at": "2026-06-17" },
-      { "title": "НПО портал — Зелени Балкани, Пловдив",
-        "title_en": "NGO Portal — Green Balkans, Plovdiv", "url": "https://www.ngobg.info/bg/organizations/765-%D0%B7%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8-%D0%B1%D0%B0%D0%BB%D0%BA%D0%B0%D0%BD%D0%B8-%D0%BF%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2.html", "accessed_at": "2026-06-17" }
+      {
+        "title": "Зелени Балкани — официален сайт",
+        "title_en": "Green Balkans — official website",
+        "url": "https://greenbalkans.org/en/",
+        "accessed_at": "2026-06-17"
+      },
+      {
+        "title": "НПО портал — Зелени Балкани, Пловдив",
+        "title_en": "NGO Portal — Green Balkans, Plovdiv",
+        "url": "https://www.ngobg.info/bg/organizations/765-%D0%B7%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8-%D0%B1%D0%B0%D0%BB%D0%BA%D0%B0%D0%BD%D0%B8-%D0%BF%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2.html",
+        "accessed_at": "2026-06-17"
+      }
     ],
     "discovery": {
       "method": "ai_search",
@@ -344,7 +396,7 @@
       "last_checked_at": "2026-06-17"
     },
     "data_quality": "public_source",
-    "updated_at": "2026-06-17"
+    "updated_at": "2026-12-27"
   },
   {
     "id": "community-plovdiv-cyclists",
@@ -370,15 +422,32 @@
       "approximate": true
     },
     "related_project_ids": [],
-    "tags": ["велосипеди", "мобилност", "общност"],
+    "tags": [
+      "велосипеди",
+      "мобилност",
+      "общност"
+    ],
     "contact_links": [
-      { "label_bg": "Facebook общност", "label_en": "Facebook community", "type": "facebook", "url": "https://www.facebook.com/p/%D0%9A%D0%BE%D0%BB%D0%BE%D0%B5%D0%B7%D0%B4%D0%B0%D1%87%D0%B8-%D0%B2%D0%B5%D0%BB%D0%BE%D1%81%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%81%D1%82%D0%B8-%D0%B2-%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2-100070168143097/" }
+      {
+        "label_bg": "Facebook общност",
+        "label_en": "Facebook community",
+        "type": "facebook",
+        "url": "https://www.facebook.com/p/%D0%9A%D0%BE%D0%BB%D0%BE%D0%B5%D0%B7%D0%B4%D0%B0%D1%87%D0%B8-%D0%B2%D0%B5%D0%BB%D0%BE%D1%81%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%81%D1%82%D0%B8-%D0%B2-%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2-100070168143097/"
+      }
     ],
     "sources": [
-      { "title": "Facebook — Колоездачи / велосипедисти в Пловдив",
-        "title_en": "Facebook — Cyclists in Plovdiv", "url": "https://www.facebook.com/p/%D0%9A%D0%BE%D0%BB%D0%BE%D0%B5%D0%B7%D0%B4%D0%B0%D1%87%D0%B8-%D0%B2%D0%B5%D0%BB%D0%BE%D1%81%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%81%D1%82%D0%B8-%D0%B2-%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2-100070168143097/", "accessed_at": "2026-06-17" },
-      { "title": "Под тепето — колоездачи поставят теми за градска мобилност",
-        "title_en": "Pod tepeto — cyclists raise urban mobility issues", "url": "https://podtepeto.com/aktualno/koloezdachi-pitat-zastho-ne-se-reklamira-kolodruma-po-vreme-na-giro-ditalia/", "accessed_at": "2026-06-17" }
+      {
+        "title": "Facebook — Колоездачи / велосипедисти в Пловдив",
+        "title_en": "Facebook — Cyclists in Plovdiv",
+        "url": "https://www.facebook.com/p/%D0%9A%D0%BE%D0%BB%D0%BE%D0%B5%D0%B7%D0%B4%D0%B0%D1%87%D0%B8-%D0%B2%D0%B5%D0%BB%D0%BE%D1%81%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%81%D1%82%D0%B8-%D0%B2-%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2-100070168143097/",
+        "accessed_at": "2026-06-17"
+      },
+      {
+        "title": "Под тепето — колоездачи поставят теми за градска мобилност",
+        "title_en": "Pod tepeto — cyclists raise urban mobility issues",
+        "url": "https://podtepeto.com/aktualno/koloezdachi-pitat-zastho-ne-se-reklamira-kolodruma-po-vreme-na-giro-ditalia/",
+        "accessed_at": "2026-06-17"
+      }
     ],
     "discovery": {
       "method": "ai_search",

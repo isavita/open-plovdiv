@@ -35,8 +35,8 @@
       "accuracy": "wikidata_coordinate",
       "source_id": "source-wikidata-nebet-tepe-coordinates"
     },
-    "current_status_bg": "За последното изкачване продължете нагоре по калдъръма покрай Етнографския музей.",
-    "current_status_en": "For the final climb, follow the cobbles uphill past the Ethnographic Museum.",
+    "current_status_bg": "Археологическият хълм е свободно достъпен, а посетителският център в къща „Баятова“ затваря около 17:30 ч. За последното изкачване следвайте стръмния калдъръм покрай Етнографския музей (слабо осветен след здрач).",
+    "current_status_en": "The hilltop archaeological park is open and free to enter, while the Bayatova House visitor centre closes around 17:30. For the final climb, follow the steep cobbles past the Ethnographic Museum (dimly lit after dusk).",
     "media": [
       {
         "type": "image",
@@ -747,7 +747,9 @@
         "source_id": "source-wikimedia-commons-plovdiv-feb-2020-17-07-36-677000-jpeg"
       }
     ],
-    "event_ids": [],
+    "event_ids": [
+      "event-ottoman-trade-centre"
+    ],
     "person_ids": [],
     "organization_ids": [],
     "archive_item_ids": [],
@@ -941,10 +943,13 @@
       }
     ],
     "event_ids": [
+      "event-malamir-834",
       "event-ottoman-trade-centre",
+      "event-revival-cyril-methodius-day",
       "event-programme-1932-childcare-and-social-care",
       "event-jews-1943",
       "event-governance-1944-front-transition",
+      "event-modern-trolleybus",
       "event-programme-1969-old-plovdiv-restoration",
       "event-modern-world-expo",
       "event-programme-2012-waste-infrastructure-object-list"
@@ -1371,6 +1376,7 @@
       "event-prehistory-bronze-age",
       "event-thracian-town-bessi",
       "event-medieval-latin-empire",
+      "event-bulgaria-1323",
       "event-ottoman-maritsa",
       "event-ottoman-rumelia-centre",
       "event-ottoman-trade-centre",
@@ -1379,8 +1385,10 @@
       "event-birth-georgios-kleovoulos-q18912873",
       "event-birth-stanislav-dospevski-q7598986",
       "event-birth-ivan-evstratiev-geshov-q523393",
+      "event-revival-cyril-methodius-day",
       "event-birth-konstantin-stoilov-q523488",
       "event-birth-ivan-mrkvichka-q4309439",
+      "event-bulgarian-liturgy-1858",
       "event-birth-sehbenderzade-ahmed-hilmi-q4695337",
       "event-birth-mary-m-haskell-q27881208",
       "event-revival-bulgarian-church",
@@ -1389,11 +1397,11 @@
       "event-birth-christos-tsigiridis-q5113595",
       "event-birth-mihail-gerdzhikov-q439762",
       "event-birth-bigal-mehmet-cavus-q40091527",
+      "event-eastern-rumelia-1878",
       "event-liberation-1878",
       "event-liberation-san-stefano",
       "event-mayor-01-atanas-samokovliev",
       "event-mayor-02-kostaki-peev",
-      "event-eastern-rumelia-1878",
       "event-birth-enis-akaygen-q6067938",
       "event-mayor-03-ivan-stefanov-geshov",
       "event-birth-ali-r-za-artunkal-q6086393",
@@ -1712,7 +1720,6 @@
       "person-aleksandrina-naydenova-q4715613",
       "person-alexandar-komanov-q4718098",
       "person-alexander-pulev-q113383770",
-      "person-miro-q2833189",
       "person-alexander-sekulov-q30170062",
       "person-aleksandar-khristov-q620406",
       "person-ali-r-za-artunkal-q6086393",
@@ -1877,6 +1884,7 @@
       "person-milko-popcev-q4372927",
       "person-milosh-danov",
       "person-milcho-leviev-q358753",
+      "person-miro-q2833189",
       "person-mihail-gerdzhikov-q439762",
       "person-mihail-madzharov",
       "person-mihail-simeonov-q6845163",
@@ -2420,8 +2428,8 @@
   {
     "id": "place-st-louis-cathedral",
     "type": "place",
-    "category": "revival",
-    "era": "revival",
+    "category": "religious",
+    "era": "modern",
     "era_bg": "XIX в.",
     "era_en": "19th c.",
     "name_bg": "Катедрала „Свети Лудвиг“",
@@ -2593,7 +2601,7 @@
   {
     "id": "place-holy-mother-of-god",
     "type": "place",
-    "category": "revival",
+    "category": "religious",
     "era": "revival",
     "era_bg": "Възраждане, XIX в.",
     "era_en": "National Revival, 19th c.",
@@ -2642,7 +2650,9 @@
         "source_id": "source-wikimedia-commons-plovdiv-feb-2020-17-08-04-175000-jpeg"
       }
     ],
-    "event_ids": [],
+    "event_ids": [
+      "event-bulgarian-liturgy-1858"
+    ],
     "person_ids": [],
     "organization_ids": [],
     "archive_item_ids": [],
@@ -2746,7 +2756,7 @@
   {
     "id": "place-st-george-armenian-church",
     "type": "place",
-    "category": "revival",
+    "category": "religious",
     "era": "revival",
     "era_bg": "Възраждане – нова история",
     "era_en": "National Revival – modern era",
@@ -3064,8 +3074,8 @@
       "source_id": "source-wikidata-stoyan-chomakov-house-q38654916"
     },
     "coordinates": {
-      "lat": 42.14972,
-      "lng": 24.75278,
+      "lat": 42.149157,
+      "lng": 24.752597,
       "accuracy": "wikidata_coordinate",
       "source_id": "source-wikidata-stoyan-chomakov-house-q38654916"
     },
@@ -3613,7 +3623,9 @@
         "source_id": "source-wikimedia-commons-file-turkish-ancient-baths-plovdiv-jpg"
       }
     ],
-    "event_ids": [],
+    "event_ids": [
+      "event-ottoman-trade-centre"
+    ],
     "person_ids": [],
     "organization_ids": [],
     "archive_item_ids": [],
@@ -4144,8 +4156,8 @@
           "id": "layers",
           "heading_bg": "Спор за силуета на града",
           "heading_en": "A disputed skyline",
-          "body_bg": "През 1996 г. общинските съветници обсъждат демонтажа на статуята. През 2022 г. художникът Мич Брезунек ѝ намира второ място, като пресъздава Альоша и още единадесет съветски паметника от България в триизмерни творби за изложба.",
-          "body_en": "Councillors debated removing the statue in 1996. In 2022 artist Mitch Brezounek gave it a second setting, recreating Alyosha and eleven other Soviet monuments in Bulgaria as three-dimensional works for an exhibition.",
+          "body_bg": "През 1996 г. общинските съветници обсъждат демонтажа на статуята, а спорът за преместването или запазването ѝ отново се разпалва в Общинския съвет през 2024 г. През 2022 г. художникът Мич Брезунек пресъздава Альоша и още единадесет съветски паметника от България в триизмерни творби за изложба.",
+          "body_en": "Councillors debated removing the statue in 1996, and a renewed municipal debate over possible relocation or retention returned to the city council in 2024. In 2022 artist Mitch Brezounek recreated Alyosha and eleven other Soviet monuments in Bulgaria as three-dimensional works for an exhibition.",
           "source": {
             "title": "bulgaria.rferl.org",
             "url": "https://bulgaria.rferl.org/a/alyosha-premahvane-obsazhdane/32775333.html",
@@ -4493,8 +4505,8 @@
       "accuracy": "wikidata_coordinate",
       "source_id": "source-wikidata-church-of-st-constantine-and-helena-coordinates"
     },
-    "current_status_bg": "Срещу камбанарията от северната страна на храма малък свод бележи мястото на старото аязмо.",
-    "current_status_en": "Opposite the bell tower, a little arch on the north side marks the site of the old holy spring.",
+    "current_status_bg": "Срещу камбанарията от северната страна на храма малък свод бележи мястото на старото аязмо. Външните стенописи в притвора са временно оградени за консервация и реставрация през 2025–2026 г., докато дворът и храмът остават отворени.",
+    "current_status_en": "Opposite the bell tower, a little arch on the north side marks the old holy spring. The outer porch murals are enclosed for protective conservation in 2025–2026, while the courtyard and church interior remain open.",
     "media": [
       {
         "type": "image",
@@ -4505,6 +4517,7 @@
         "license": "CC BY-SA 4.0",
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
         "accessed_at": "2026-12-20",
+        "taken_year": 2020,
         "source_id": "source-wikimedia-commons-plovdiv-2020-08-svsvkonstantinelena03-jpg"
       }
     ],
@@ -4796,8 +4809,8 @@
       "accuracy": "wikidata_coordinate",
       "source_id": "source-wikidata-eastern-gate-of-philippopolis-coordinates"
     },
-    "current_status_bg": "Подходът е откъм ул. „Митрополит Панарет“ № 39–41 в източното подножие на Стария град.",
-    "current_status_en": "Approach from 39–41 Mitropolit Panaret Street at the eastern foot of the Old Town.",
+    "current_status_bg": "Открита отново след реставрация на 20 март 2025 г. със свободен открит достъп. Подходът е откъм ул. „Митрополит Панарет“ № 39–41 в източното подножие на Стария град.",
+    "current_status_en": "Reopened after restoration on 20 March 2025 with free open-air walkway access. Approach from 39–41 Mitropolit Panaret Street at the eastern foot of the Old Town.",
     "media": [
       {
         "type": "image",
@@ -4809,8 +4822,8 @@
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
         "accessed_at": "2026-12-20",
         "taken_year": 2017,
-        "caption_bg": "Преди реставрацията",
-        "caption_en": "Before restoration",
+        "caption_bg": "Преди реставрацията от 2024–2025 г. (2017 г.)",
+        "caption_en": "Before the 2024–2025 restoration (2017)",
         "source_id": "source-wikimedia-commons-pli-iztochnaporta002-jpg"
       }
     ],
@@ -4890,7 +4903,7 @@
           "id": "origins",
           "heading_bg": "Адриан извън стените",
           "heading_en": "Hadrian outside the walls",
-          "body_bg": "Арката посрещнала Адриан на пътя откъм Бизантион през II век. Когато през 172 г. Филипопол укрепил равнинната си част, паметникът останал извън новата крепостна стена.",
+          "body_bg": "Арката посрещнала Адриан на пътя откъм Византион през II век. Когато през 172 г. Филипопол укрепил равнинната си част, паметникът останал извън новата крепостна стена.",
           "body_en": "The arch welcomed Hadrian on the road from Byzantium in the second century. When Philippopolis fortified its lower town in 172, the new defences left the monument standing outside.",
           "source": {
             "title": "oldplovdiv.bg",
@@ -4961,8 +4974,8 @@
       "accuracy": "wikidata_coordinate",
       "source_id": "source-wikidata-eirene-residence-coordinates"
     },
-    "current_status_bg": "Потърсете културен център „Тракарт“ в подлез „Археологически“. Край дома са запазени и участъци от антични улици.",
-    "current_status_en": "Look for the Trakart Cultural Centre in the Archaeological Underpass. Sections of ancient street survive alongside the house.",
+    "current_status_bg": "Обектът се намира в подлез „Археологически“ и от 2023 г. се стопанисва от ОИ „Старинен Пловдив“ (предлага се и комбиниран билет „Римски мозайки“ с Епископската и Малката базилика). Край дома са запазени и участъци от антични улици.",
+    "current_status_en": "Located in the Archaeological Underpass and managed by the Municipal Institute “Old Plovdiv” since 2023 (a combined Roman Mosaics ticket is also available with the Bishop’s and Small Basilicas). Sections of ancient street survive alongside the house.",
     "media": [
       {
         "type": "image",
@@ -5085,7 +5098,7 @@
     "era": "modern",
     "era_bg": "Модерен период, 1961 г.",
     "era_en": "Modern period, 1961",
-    "name_bg": "Христо Ботев",
+    "name_bg": "Стадион „Христо Ботев“",
     "name_en": "Hristo Botev Stadium",
     "summary_bg": "Попитайте ботевист къде е „Колежа“ и ще ви посочи футболен стадион.",
     "summary_en": "Ask a Botev supporter about “the College” and they’ll point you to a football stadium.",
@@ -5114,8 +5127,8 @@
       "accuracy": "wikidata_coordinate",
       "source_id": "source-wikidata-hristo-botev-stadium-coordinates"
     },
-    "current_status_bg": "Стадионът е на бул. „Източен“ № 10. Тренировъчната база на клуба е в Коматево.",
-    "current_status_en": "Use 10 Iztochen Boulevard for the stadium. The club’s training pitches are in Komatevo.",
+    "current_status_bg": "Обновеният стадион отвори през април 2023 г., а цялостната козирка беше завършена през лятото на 2024 г. Адресът е бул. „Източен“ № 10; тренировъчната база на клуба е в Коматево.",
+    "current_status_en": "The rebuilt stadium reopened in April 2023 and its full roof canopy was completed in summer 2024. Use 10 Iztochen Boulevard for the stadium; the club’s training pitches are in Komatevo.",
     "media": [
       {
         "type": "image",
@@ -5145,7 +5158,7 @@
       {
         "source_id": "source-wikipedia-hristo-botev-stadium",
         "evidence_type": "public_source",
-        "claim_bg": "Описание и исторически контекст за Христо Ботев.",
+        "claim_bg": "Описание и исторически контекст за Стадион „Христо Ботев“.",
         "claim_en": "Description and historical context for Hristo Botev Stadium.",
         "url": "https://en.wikipedia.org/wiki/Stadion_Hristo_Botev_(Plovdiv)",
         "accessed_at": "2026-06-19",
@@ -5154,7 +5167,7 @@
       {
         "source_id": "source-wikidata-hristo-botev-stadium-coordinates",
         "evidence_type": "map_reference",
-        "claim_bg": "Координати за Христо Ботев.",
+        "claim_bg": "Координати за Стадион „Христо Ботев“.",
         "claim_en": "Coordinates for Hristo Botev Stadium.",
         "url": "https://www.wikidata.org/wiki/Q849662",
         "accessed_at": "2026-06-19",
@@ -5163,7 +5176,7 @@
       {
         "source_id": "source-wikimedia-commons-stadium-hristo-botev-jpg",
         "evidence_type": "media_reference",
-        "claim_bg": "Снимка и лиценз за Христо Ботев.",
+        "claim_bg": "Снимка и лиценз за Стадион „Христо Ботев“.",
         "claim_en": "Media and license for Hristo Botev Stadium: Stadium Hristo Botev.jpg.",
         "url": "https://commons.wikimedia.org/wiki/File:Stadium_Hristo_Botev.jpg",
         "accessed_at": "2026-12-20",
@@ -5212,7 +5225,7 @@
     "era": "modern",
     "era_bg": "Модерен период",
     "era_en": "Modern period",
-    "name_bg": "Хуманитарна гимназия \"Св. Св. Кирил и Методий\" Пловдив",
+    "name_bg": "Хуманитарна гимназия „Св. св. Кирил и Методий“ Пловдив",
     "name_en": "Saints Cyril and Methodius High School of Humanities",
     "summary_bg": "Защо площадът пред гимназията край Марица се казва „11 май“, а тържеството е на 24 май?",
     "summary_en": "Why is the square by this riverside school named 11 May, when the students celebrate on 24 May?",
@@ -5273,7 +5286,7 @@
       {
         "source_id": "source-wikipedia-humanitarian-high-school-saints-cyril-and-methodius-plovdiv",
         "evidence_type": "public_source",
-        "claim_bg": "Описание и исторически контекст за Хуманитарна гимназия \"Св. Св. Кирил и Методий\" Пловдив.",
+        "claim_bg": "Описание и исторически контекст за Хуманитарна гимназия „Св. св. Кирил и Методий“ Пловдив.",
         "claim_en": "Description and historical context for Saints Cyril and Methodius High School of Humanities.",
         "url": "https://en.wikipedia.org/wiki/Sts._Cyril_and_Methodius_High_School_of_Humanities,_Plovdiv",
         "accessed_at": "2026-06-19",
@@ -5282,7 +5295,7 @@
       {
         "source_id": "source-wikidata-humanitarian-high-school-saints-cyril-and-methodius-plovdiv-coordinates",
         "evidence_type": "map_reference",
-        "claim_bg": "Координати за Хуманитарна гимназия \"Св. Св. Кирил и Методий\" Пловдив.",
+        "claim_bg": "Координати за Хуманитарна гимназия „Св. св. Кирил и Методий“ Пловдив.",
         "claim_en": "Coordinates for Saints Cyril and Methodius High School of Humanities.",
         "url": "https://www.wikidata.org/wiki/Q12290859",
         "accessed_at": "2026-06-19",
@@ -5291,7 +5304,7 @@
       {
         "source_id": "source-wikimedia-commons-stscyrilandmethodiusschool-plovdiv02-jpg",
         "evidence_type": "media_reference",
-        "claim_bg": "Снимка и лиценз за Хуманитарна гимназия \"Св. Св. Кирил и Методий\" Пловдив.",
+        "claim_bg": "Снимка и лиценз за Хуманитарна гимназия „Св. св. Кирил и Методий“ Пловдив.",
         "claim_en": "Media and license for Saints Cyril and Methodius High School of Humanities: StsCyrilandMethodiusSchool-Plovdiv02.jpg.",
         "url": "https://commons.wikimedia.org/wiki/File:StsCyrilandMethodiusSchool-Plovdiv02.jpg",
         "accessed_at": "2026-12-20",
@@ -5714,22 +5727,22 @@
       "accuracy": "wikidata_coordinate",
       "source_id": "source-wikidata-kamenitza-coordinates"
     },
-    "current_status_bg": "За пивоварницата потърсете табелата FRIK&S на бул. „Източен“ № 69.",
-    "current_status_en": "For the brewery venue, look for FRIK&S at 69 Iztochen Boulevard.",
+    "current_status_bg": "Старият промишлен завод от 1881 г. е съборен през 2016 г., а около запазения 90-метров комин през 2023 г. отвори микропивоварницата и ресторант FRIK&S на бул. „Източен“ № 69.",
+    "current_status_en": "The 1881 industrial factory was demolished in 2016; around the preserved 90-metre chimney, the FRIK&S microbrewery and restaurant opened in 2023 at 69 Iztochen Boulevard.",
     "media": [
       {
         "type": "image",
-        "title": "Kamenitza beer.2.JPG",
-        "accessed_at": "2026-06-19",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Kamenitza_beer.2.JPG",
-        "page_url": "https://commons.wikimedia.org/wiki/File:Kamenitza_beer.2.JPG",
-        "credit": "LeeKeoma",
+        "title": "BASA-3K-7-511-72.jpg",
+        "taken_year": 1912,
+        "caption_bg": "Историческата пивоварна „Каменица“ през 1912 г. (заводът е съборен през 2016 г.)",
+        "caption_en": "The historic Kamenitza brewery in 1912 (the industrial plant was demolished in 2016)",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/BASA-3K-7-511-72.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:BASA-3K-7-511-72.jpg",
+        "credit": "Unknown author",
         "license": "Public domain",
         "license_url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
-        "taken_year": 2011,
-        "caption_bg": "Бира „Каменица“",
-        "caption_en": "Kamenitza beer",
-        "source_id": "source-wikimedia-commons-kamenitza-beer-2-jpg"
+        "accessed_at": "2026-12-27",
+        "source_id": "source-wikimedia-commons-basa-3k-7-511-72-jpg"
       }
     ],
     "event_ids": [],
@@ -5740,7 +5753,7 @@
     "source_ids": [
       "source-wikipedia-kamenitza",
       "source-wikidata-kamenitza-coordinates",
-      "source-wikimedia-commons-kamenitza-beer-2-jpg",
+      "source-wikimedia-commons-basa-3k-7-511-72-jpg",
       "source-place-kamenitza-q12282497-story-origins",
       "source-place-kamenitza-q12282497-story-significance"
     ],
@@ -5764,12 +5777,12 @@
         "license_status": "open_license"
       },
       {
-        "source_id": "source-wikimedia-commons-kamenitza-beer-2-jpg",
+        "source_id": "source-wikimedia-commons-basa-3k-7-511-72-jpg",
         "evidence_type": "media_reference",
         "claim_bg": "Снимка и лиценз за Каменица АД.",
-        "claim_en": "Media and license for Kamenitza: Kamenitza beer.2.JPG.",
-        "url": "https://commons.wikimedia.org/wiki/File:Kamenitza_beer.2.JPG",
-        "accessed_at": "2026-06-19",
+        "claim_en": "Media and license for Kamenitza: BASA-3K-7-511-72.jpg.",
+        "url": "https://commons.wikimedia.org/wiki/File:BASA-3K-7-511-72.jpg",
+        "accessed_at": "2026-12-27",
         "license_status": "open_license"
       },
       {
@@ -6018,8 +6031,8 @@
       "accuracy": "wikidata_coordinate",
       "source_id": "source-wikidata-lokomotiv-stadium-coordinates"
     },
-    "current_status_bg": "Снимката от 2022 г. показва трибуните по време на реконструкцията. В по-стари упътвания търсете „Лаута“.",
-    "current_status_en": "The 2022 photograph catches the stands mid-rebuild. Look for Lauta on older directions to the stadium.",
+    "current_status_bg": "Преименуван официално на стадион „Христо Бонев“ през септември 2026 г.; строителството на Централната трибуна продължава. Снимката от 2022 г. показва трибуните по време на реконструкцията; в по-стари карти търсете „Лаута“.",
+    "current_status_en": "Officially renamed Hristo Bonev Stadium in September 2026; Central Stand reconstruction continues. The 2022 photograph catches the stands mid-rebuild; older directions still list the ground as Lauta.",
     "media": [
       {
         "type": "image",
@@ -6031,8 +6044,8 @@
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
         "accessed_at": "2026-12-20",
         "taken_year": 2022,
-        "caption_bg": "Стадион „Локомотив“",
-        "caption_en": "Lokomotiv Stadium",
+        "caption_bg": "Стадион „Локомотив“ по време на реконструкцията на трибуните (2022 г.)",
+        "caption_en": "Lokomotiv Stadium during stand reconstruction (2022)",
         "source_id": "source-wikimedia-commons-lokomotiv-stadium-2022-jpg"
       }
     ],
@@ -7802,8 +7815,8 @@
           "id": "origins",
           "heading_bg": "В търсене на корените",
           "heading_en": "A new generation asks about home",
-          "body_bg": "Общинският туристически справочник датира днешната синагога от 1892 г. През 1996 г. група млади пловдивчани, заинтригувани от еврейските си корени, дават начало на нейното възраждане.",
-          "body_en": "The city’s visitor guide dates the present synagogue to 1892. In 1996 a group of young people in Plovdiv, curious about their Jewish roots, set its revival in motion.",
+          "body_bg": "Архитектурни и архивни източници датират строежа на днешната синагога в периода 1886–1887 г. (в общински туристически справочници често се посочва 1892 г.). През 1996 г. група млади пловдивчани, заинтригувани от еврейските си корени, дават начало на нейното възраждане.",
+          "body_en": "Architectural and archival records date construction of the present synagogue to 1886–1887 (municipal visitor guides often cite 1892). In 1996 a group of young people in Plovdiv, curious about their Jewish roots, set its revival in motion.",
           "source": {
             "title": "visitplovdiv.com",
             "url": "https://visitplovdiv.com/en/node/592",
@@ -8416,7 +8429,7 @@
     "era": "ottoman",
     "era_bg": "Османски период, 1860 г.",
     "era_en": "Ottoman period, 1860",
-    "name_bg": "Таш кюпрю джамия",
+    "name_bg": "Ташкьопрю джамия",
     "name_en": "Tashkyopryu Mosque",
     "summary_bg": "Купол над кръгли прозорци издава джамията на булевард „Шести септември“, която някога обслужвала квартал „Мараша“.",
     "summary_en": "On Sixth of September Boulevard, a dome above round windows marks the mosque that once served Marasha.",
@@ -8445,8 +8458,8 @@
       "accuracy": "wikidata_coordinate",
       "source_id": "source-wikidata-tashkyopryu-mosque-coordinates"
     },
-    "current_status_bg": "Погледнете купола от тротоара близо до булевард „Руски“. Отсреща е старата баня „Орта мезар“.",
-    "current_status_en": "View the dome from the pavement near Ruski Boulevard. Across the road are the old Orta Mezar baths.",
+    "current_status_bg": "След продължителна реставрация отвори отново като действаща джамия на 10 март 2024 г. (при влизане спазвайте скромно облекло и избягвайте часовете за молитва). Куполът се вижда от тротоара близо до бул. „Руски“, а отсреща е старата баня „Орта мезар“.",
+    "current_status_en": "Reopened as an active mosque on 10 March 2024 after restoration (dress modestly and avoid prayer times if entering). The dome is visible from the pavement near Ruski Boulevard, across from the old Orta Mezar baths.",
     "media": [
       {
         "type": "image",
@@ -8476,7 +8489,7 @@
       {
         "source_id": "source-lost-in-plovdiv-tashkyopryu-mosque",
         "evidence_type": "public_source",
-        "claim_bg": "Описание и исторически контекст за Таш кюпрю джамия.",
+        "claim_bg": "Описание и исторически контекст за Ташкьопрю джамия.",
         "claim_en": "Description and historical context for Tashkyopryu Mosque.",
         "url": "https://lostinplovdiv.com/en/articles/how-many-mosques-were-there-in-plovdiv/",
         "accessed_at": "2026-12-21",
@@ -8485,7 +8498,7 @@
       {
         "source_id": "source-wikidata-tashkyopryu-mosque-coordinates",
         "evidence_type": "map_reference",
-        "claim_bg": "Координати за Таш кюпрю джамия.",
+        "claim_bg": "Координати за Ташкьопрю джамия.",
         "claim_en": "Coordinates for Tashkyopryu Mosque.",
         "url": "https://www.wikidata.org/wiki/Q26258392",
         "accessed_at": "2026-06-19",
@@ -8494,7 +8507,7 @@
       {
         "source_id": "source-wikimedia-commons-plovdiv-banya-jpg",
         "evidence_type": "media_reference",
-        "claim_bg": "Снимка и лиценз за Таш кюпрю джамия.",
+        "claim_bg": "Снимка и лиценз за Ташкьопрю джамия.",
         "claim_en": "Media and license for Tashkyopryu Mosque: Пловдив баня.jpg.",
         "url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2_%D0%B1%D0%B0%D0%BD%D1%8F.jpg",
         "accessed_at": "2026-06-19",
@@ -8527,8 +8540,8 @@
           "id": "origins",
           "heading_bg": "Денят, в който пада минарето",
           "heading_en": "The day the minaret fell",
-          "body_bg": "Местен разказ за пловдивските джамии датира тази от 1860 г. Десетилетия наред до молитвената зала се издигало минаре. Чирпанското земетресение през 1928 г. го съборило и повредило самата сграда.",
-          "body_en": "A local history of Plovdiv’s mosques dates this one to 1860. For decades a minaret stood beside the prayer hall. The Chirpan earthquake of 1928 brought it down and damaged the building below.",
+          "body_bg": "Макар на това място да е имало по-ранна османска молитвена сграда, местни краеведски описания датират днешния градеж от 1860 г. Десетилетия наред до молитвената зала се издигало минаре, което Чирпанското земетресение през 1928 г. събаря и поврежда самата сграда.",
+          "body_en": "Although an earlier Ottoman house of prayer stood on the site, local histories date the present building to 1860. For decades a minaret stood beside the prayer hall until the 1928 Chirpan earthquake brought it down and damaged the building below.",
           "source": {
             "title": "lostinplovdiv.com",
             "url": "https://lostinplovdiv.com/en/articles/how-many-mosques-were-there-in-plovdiv/",
@@ -11190,6 +11203,7 @@
         "credit": "Gitanes232",
         "license": "CC BY-SA 4.0",
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "taken_year": 2020,
         "source_id": "source-wikimedia-commons-plovdiv-2020-08-georgidanchovzografinahouse05-jpg"
       }
     ],
@@ -11339,6 +11353,7 @@
         "credit": "Gitanes232",
         "license": "CC BY-SA 4.0",
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "taken_year": 2020,
         "source_id": "source-wikimedia-commons-plovdiv-2020-08-hadzivlasakicohadzijatahouse01-jpg"
       }
     ],
@@ -11716,6 +11731,7 @@
         "credit": "Gitanes232",
         "license": "CC BY-SA 4.0",
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "taken_year": 2020,
         "source_id": "source-wikimedia-commons-plovdiv-2020-08-pavlitihouse08-jpg"
       }
     ],
@@ -11980,6 +11996,7 @@
         "credit": "Gitanes232",
         "license": "CC BY-SA 4.0",
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "taken_year": 2020,
         "source_id": "source-wikimedia-commons-plovdiv-2020-09-kashtanaartingidikov01-jpg"
       }
     ],
@@ -12371,6 +12388,7 @@
         "credit": "Gitanes232",
         "license": "CC BY-SA 4.0",
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "taken_year": 2021,
         "source_id": "source-wikimedia-commons-plovdiv-2021-02-kasandrabajatovahouse08-jpg"
       }
     ],
@@ -13913,6 +13931,7 @@
         "credit": "Gitanes232",
         "license": "CC BY-SA 4.0",
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "taken_year": 2020,
         "source_id": "source-wikimedia-commons-plovdiv-2020-08-orthodoxchurchascencion07-jpg"
       }
     ],
@@ -14532,6 +14551,7 @@
         "credit": "Gitanes232",
         "license": "CC BY-SA 4.0",
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "taken_year": 2019,
         "source_id": "source-wikimedia-commons-pld-04-2019-taksimtepe01-jpg"
       }
     ],
@@ -15301,6 +15321,9 @@
         "credit": "User:Boukvite",
         "license": "CC BY 3.0",
         "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "taken_year": 2009,
+        "caption_bg": "Жълтото училище през 2009 г., преди реставрацията от 2020–2023 г.",
+        "caption_en": "The Yellow School in 2009, prior to the 2020–2023 restoration",
         "source_id": "source-wikimedia-commons-amtii-pan-2-part-jpg"
       }
     ],
@@ -15512,7 +15535,7 @@
     "era": "modern",
     "era_bg": "Модерен период",
     "era_en": "Modern period",
-    "name_bg": "Музейна експозиция \"Енчо Пиронков\"",
+    "name_bg": "Музейна експозиция „Енчо Пиронков“",
     "name_en": "Encho Pironkov Gallery",
     "summary_bg": "Четирийсет и пет картини, дарени от Енчо Пиронков, изпълват тази галерия в Стария град.",
     "summary_en": "Forty-five paintings, all a gift from Encho Pironkov, fill this Old Town gallery.",
@@ -15571,7 +15594,7 @@
       {
         "source_id": "source-wikidata-encho-pironkov-gallery",
         "evidence_type": "public_source",
-        "claim_bg": "Описание и исторически контекст за Музейна експозиция \"Енчо Пиронков\".",
+        "claim_bg": "Описание и исторически контекст за Музейна експозиция „Енчо Пиронков“.",
         "claim_en": "Description and historical context for Encho Pironkov Gallery.",
         "url": "https://www.wikidata.org/wiki/Q12287461",
         "accessed_at": "2026-06-19",
@@ -15580,7 +15603,7 @@
       {
         "source_id": "source-wikidata-encho-pironkov-gallery",
         "evidence_type": "map_reference",
-        "claim_bg": "Координати за Музейна експозиция \"Енчо Пиронков\".",
+        "claim_bg": "Координати за Музейна експозиция „Енчо Пиронков“.",
         "claim_en": "Coordinates for Encho Pironkov Gallery.",
         "url": "https://www.wikidata.org/wiki/Q12287461",
         "accessed_at": "2026-06-19",
@@ -15589,7 +15612,7 @@
       {
         "source_id": "source-wikimedia-commons-encho-pironkov-gallery-plovdiv-jpg",
         "evidence_type": "media_reference",
-        "claim_bg": "Снимка и лиценз за Музейна експозиция \"Енчо Пиронков\".",
+        "claim_bg": "Снимка и лиценз за Музейна експозиция „Енчо Пиронков“.",
         "claim_en": "Media and license for Encho Pironkov Gallery: Encho-Pironkov-Gallery-Plovdiv.jpg.",
         "url": "https://commons.wikimedia.org/wiki/File:Encho-Pironkov-Gallery-Plovdiv.jpg",
         "accessed_at": "2026-06-19",
@@ -16595,6 +16618,7 @@
         "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
         "caption_bg": "Бившето кино",
         "caption_en": "Former cinema",
+        "taken_year": 2021,
         "source_id": "source-wikimedia-commons-plovdiv-2021-02-kinobalkan01-jpg"
       }
     ],
@@ -20235,15 +20259,17 @@
     "media": [
       {
         "type": "image",
-        "title": "Plovdiv Bulgaria street view.JPG",
-        "accessed_at": "2026-06-19",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Plovdiv_Bulgaria_street_view.JPG",
-        "page_url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Bulgaria_street_view.JPG",
-        "credit": "Eric Gunther",
-        "license": "CC BY-SA 3.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "title": "Calle de Plovdiv, Bulgaria, 2011.JPG",
         "taken_year": 2011,
-        "source_id": "source-wikimedia-commons-plovdiv-bulgaria-street-view-jpg"
+        "caption_bg": "Улица „Иван Вазов“ под сянката на чинарите (2011 г.)",
+        "caption_en": "Ivan Vazov Street beneath its canopy of plane trees (2011)",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Calle_de_Plovdiv%2C_Bulgaria%2C_2011.JPG",
+        "page_url": "https://commons.wikimedia.org/wiki/File:Calle_de_Plovdiv,_Bulgaria,_2011.JPG",
+        "credit": "Benjamín Núñez González",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "accessed_at": "2026-12-27",
+        "source_id": "source-wikimedia-commons-calle-de-plovdiv-bulgaria-2011-jpg"
       }
     ],
     "event_ids": [],
@@ -20253,7 +20279,7 @@
     "then_now_pair_ids": [],
     "source_ids": [
       "source-wikidata-ivan-vazov-street",
-      "source-wikimedia-commons-plovdiv-bulgaria-street-view-jpg",
+      "source-wikimedia-commons-calle-de-plovdiv-bulgaria-2011-jpg",
       "source-place-ivan-vazov-street-q58177011-story-origins"
     ],
     "provenance": [
@@ -20276,12 +20302,12 @@
         "license_status": "open_license"
       },
       {
-        "source_id": "source-wikimedia-commons-plovdiv-bulgaria-street-view-jpg",
+        "source_id": "source-wikimedia-commons-calle-de-plovdiv-bulgaria-2011-jpg",
         "evidence_type": "media_reference",
         "claim_bg": "Снимка и лиценз за Улица „Иван Вазов“.",
-        "claim_en": "Media and license for Ivan Vazov (street): Plovdiv Bulgaria street view.JPG.",
-        "url": "https://commons.wikimedia.org/wiki/File:Plovdiv_Bulgaria_street_view.JPG",
-        "accessed_at": "2026-06-19",
+        "claim_en": "Media and license for Ivan Vazov (street): Calle de Plovdiv, Bulgaria, 2011.JPG.",
+        "url": "https://commons.wikimedia.org/wiki/File:Calle_de_Plovdiv,_Bulgaria,_2011.JPG",
+        "accessed_at": "2026-12-27",
         "license_status": "open_license"
       },
       {
@@ -21622,8 +21648,8 @@
       "accuracy": "official_regatta_venue_boathouse",
       "source_id": "source-plovdiv-rowing-committee-about-regatta-venue"
     },
-    "current_status_bg": "Обиколката по асфалтовата алея е около 5 км. В дни с регати проверете за обходни маршрути.",
-    "current_status_en": "The paved loop is about 5 km. Check for diversions on regatta days.",
+    "current_status_bg": "Обиколката по асфалтовата алея е около 5 км; в дни с регати проверете за обходни маршрути. Съседният Пловдивски зоопарк остава затворен поради продължителна реконструкция към края на 2026 г.",
+    "current_status_en": "The paved loop is about 5 km; check for diversions on regatta days. The neighbouring Plovdiv Zoo remains closed during long-running redevelopment as of late 2026.",
     "media": [
       {
         "type": "image",
@@ -21795,8 +21821,8 @@
       "accuracy": "approximate_site",
       "source_id": "source-openstreetmap-node-2727810594"
     },
-    "current_status_bg": "Тръгването е от гара „Пионер“ в подножието на хълма. Проверете разписанието и предвидете около 25 минути за отиване и връщане.",
-    "current_status_en": "Board at Pioner station at the foot of the hill. Check departure times and allow about 25 minutes for the round trip.",
+    "current_status_bg": "Тръгването е от гара „Пионер“ в подножието на хълма. Влакчето не работи в понеделник и вторник и се движи по сезонно разписание според времето; предвидете около 25 минути за отиване и връщане.",
+    "current_status_en": "Board at Pioner station at the foot of the hill. The railway is closed Mondays and Tuesdays and runs on a seasonal, weather-dependent timetable; allow about 25 minutes for the round trip.",
     "media": [
       {
         "type": "image",
@@ -21917,15 +21943,17 @@
     "media": [
       {
         "type": "image",
-        "title": "Мммузей.jpg",
-        "accessed_at": "2026-12-20",
-        "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/%D0%9C%D0%BC%D0%BC%D1%83%D0%B7%D0%B5%D0%B9.jpg",
-        "page_url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BC%D0%BC%D1%83%D0%B7%D0%B5%D0%B9.jpg",
-        "credit": "Agity88, Wikimedia Commons",
-        "license": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "title": "Мммузейй.jpg",
         "taken_year": 2018,
-        "source_id": "source-wikimedia-commons-mmmuzey-jpg"
+        "caption_bg": "Сградата на Регионалния природонаучен музей (2018 г.)",
+        "caption_en": "Regional Natural History Museum building (2018)",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/%D0%9C%D0%BC%D0%BC%D1%83%D0%B7%D0%B5%D0%B9%D0%B9.jpg",
+        "page_url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BC%D0%BC%D1%83%D0%B7%D0%B5%D0%B9%D0%B9.jpg",
+        "credit": "Agity88",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "accessed_at": "2026-12-27",
+        "source_id": "source-wikimedia-commons-mmmuzeyy-jpg"
       }
     ],
     "event_ids": [],
@@ -21936,7 +21964,7 @@
     "source_ids": [
       "source-regional-natural-history-museum",
       "source-openstreetmap-way-98818605",
-      "source-wikimedia-commons-mmmuzey-jpg",
+      "source-wikimedia-commons-mmmuzeyy-jpg",
       "source-place-natural-history-museum-story-origins",
       "source-place-natural-history-museum-story-visit"
     ],
@@ -21960,12 +21988,12 @@
         "license_status": "open_license"
       },
       {
-        "source_id": "source-wikimedia-commons-mmmuzey-jpg",
+        "source_id": "source-wikimedia-commons-mmmuzeyy-jpg",
         "evidence_type": "media_reference",
         "claim_bg": "Снимка и лиценз за Регионален природонаучен музей.",
-        "claim_en": "Media and license for Regional Natural History Museum: Мммузей.jpg.",
-        "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BC%D0%BC%D1%83%D0%B7%D0%B5%D0%B9.jpg",
-        "accessed_at": "2026-12-20",
+        "claim_en": "Media and license for Regional Natural History Museum: Мммузейй.jpg.",
+        "url": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BC%D0%BC%D1%83%D0%B7%D0%B5%D0%B9%D0%B9.jpg",
+        "accessed_at": "2026-12-27",
         "license_status": "open_license"
       },
       {
@@ -22063,8 +22091,8 @@
       "accuracy": "approximate_site",
       "source_id": "source-openstreetmap-way-1264975217"
     },
-    "current_status_bg": "Поискайте картата за аудиогида с билета за постоянната експозиция. Можете да сканирате кода с телефона си и у дома.",
-    "current_status_en": "Ask for the audio guide card with your permanent exhibition ticket. Scan its QR code on your phone, even after you get home.",
+    "current_status_bg": "Затворен в понеделник, а през зимния сезон (ноември–април) — и в неделя. Поискайте картата за аудиогида с билета за постоянната експозиция; можете да сканирате кода с телефона си и у дома.",
+    "current_status_en": "Closed Mondays, and also Sundays during the winter season (November–April). Ask for the audio guide card with your permanent exhibition ticket; you can scan its QR code on your phone even after you get home.",
     "media": [
       {
         "type": "image",
@@ -22258,8 +22286,8 @@
       "accuracy": "approximate_site",
       "source_id": "source-openstreetmap-way-79173495"
     },
-    "current_status_bg": "Представленията са сезонни. Проверете програмата на общината за датата на посещението си.",
-    "current_status_en": "Shows are seasonal. Check the city’s programme for your date.",
+    "current_status_bg": "Светлинно-музикалните представления са сезонни (обикновено април–октомври, без понеделник; през зимата езерото се източва). Проверете актуалната програма на общината за датата си.",
+    "current_status_en": "Evening light-and-music shows are seasonal (usually April–October, closed Mondays; the basin is drained in winter). Check the city’s programme for your travel date.",
     "media": [
       {
         "type": "image",

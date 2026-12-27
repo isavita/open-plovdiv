@@ -79,14 +79,17 @@ export function theatreVisit(lang: Lang, now = Date.now()) {
   };
 }
 
-// Other municipal sites use the institute's general visitor page.
-const municipalSites = new Set([
-  "place-ancient-stadium", "place-old-town",
+// Ticketed municipal sites managed by the Old Plovdiv Institute.
+const municipalTicketedSites = new Set([
   "place-balabanov-house-q12272873", "place-hindliyan-house-q19810343",
   "place-house-of-nikola-nedkovich-q29961368", "place-klianti-house-q50073497",
   "place-zlatyu-boyadzhiev-exposition-q12291130", "place-hippocrates-pharmacy-plovdiv-q113632624",
   "place-small-basilica-q16744679", "place-bishop-s-basilica-of-philippopolis-q20500169",
   "place-eirene-residence-q26898191"
+]);
+// Free open-air areas where only optional indoor exhibitions or individual houses are ticketed.
+const municipalOpenSites = new Set([
+  "place-ancient-stadium", "place-old-town"
 ]);
 
 type VisitorInformation = ReturnType<typeof theatreVisit> | { url: string; tickets?: boolean; details?: never };
@@ -100,14 +103,16 @@ export function visitorInformation(placeId: string, lang: Lang): VisitorInformat
     return { url: lang === "bg" ? "https://www.plovdiv.bg/administration/municipal-enterprises/mladezhki-centar/" : "https://www.visitplovdiv.com/en/node/691" };
   }
   if (placeId === "place-natural-history-museum") {
-    return { url: lang === "bg" ? "https://rnhm.org/exposition/planetarium/" : "https://rnhm.org/en/exposition/planetarium/" };
+    return { url: lang === "bg" ? "https://rnhm.org/" : "https://rnhm.org/en/" };
   }
   if (placeId === "place-regional-archaeological-museum") return { url: "https://ramplovdiv.com/билети/" };
   if (placeId === "place-singing-fountains") {
     return { url: lang === "bg" ? "https://www.visitplovdiv.com/bg/node/2981" : "https://visitplovdiv.com/en/node/2982" };
   }
   const base = lang === "bg" ? "https://oldplovdiv.bg" : "https://oldplovdiv.bg/en";
-  if (municipalSites.has(placeId)) return { url: base + "/tickets", tickets: true };
+  if (municipalTicketedSites.has(placeId)) return { url: base + "/tickets", tickets: true };
+  if (municipalOpenSites.has(placeId)) return { url: base + "/tickets" };
+  if (placeId === "place-nebet-tepe") return { url: "https://www.plovdiv.bg/20250320/" };
   if (placeId === "place-eastern-gate-of-philippopolis-q20500154") return { url: base + "/sights/16" };
   if (placeId === "place-plovdiv-regional-ethnographic-museum-q876619") {
     return { url: lang === "bg" ? "https://ethnograph.info/" : "https://ethnograph.info/en/visit/" };

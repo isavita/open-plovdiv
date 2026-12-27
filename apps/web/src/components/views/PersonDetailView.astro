@@ -693,11 +693,19 @@ function primaryGroup(item: KnowledgePerson): RoleGroup {
 function lifeLabel(item: KnowledgePerson): string {
   if (item.birth_year && item.death_year) return `${item.birth_year}-${item.death_year}`;
   if (item.birth_year) return `${labels.born} ${item.birth_year}`;
-  if (lang === "uk") return "невідомо";
-  if (lang === "ru") return "неизвестно";
-  if (lang === "pl") return "brak danych";
-  if (lang === "pt") return "sem dados";
-  return lang === "ja" ? "不明" : "n/a";
+  if (item.death_year) {
+    const diedPrefix: Record<Lang, string> = {
+      bg: "поч.", en: "d.", de: "gest.", fr: "m.", it: "m.", tr: "ö.", es: "m.",
+      el: "θαν.", ja: "没", zh: "卒于", tl: "namatay", uk: "пом.", ru: "ум.", pl: "zm.", pt: "m."
+    };
+    return `${diedPrefix[lang]} ${item.death_year}`;
+  }
+  const unknownDate: Record<Lang, string> = {
+    bg: "няма данни", en: "n/a", de: "unbekannt", fr: "inconnu", it: "n.d.",
+    tr: "bilinmiyor", es: "s. d.", el: "άγνωστο", ja: "不明", zh: "不详",
+    tl: "walang datos", uk: "невідомо", ru: "неизвестно", pl: "brak danych", pt: "sem dados"
+  };
+  return unknownDate[lang];
 }
 
 function eventDateLabel(event: KnowledgeEvent): string {
@@ -847,31 +855,41 @@ const sourceRecords = [...sourceIds]
             </dl>
           </section>
 
-          <section class="person-panel">
-            <h2>{labels.linkedEvents}</h2>
-            <ol class="profile-event-list">
-              {linkedEvents.map((event) => (
-                <li>
-                  <p class="eyebrow">{eventDateLabel(event)}</p>
-                  <h3>{localized(event, "title")}</h3>
-                  <p>{localized(event, "summary")}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
+          {linkedEvents.length > 0 && (
+            <section class="person-panel">
+              <h2>{labels.linkedEvents}</h2>
+              <ol class="profile-event-list">
+                {linkedEvents.map((event) => (
+                  <li>
+                    <p class="eyebrow">{eventDateLabel(event)}</p>
+                    <h3>{localized(event, "title")}</h3>
+                    <p>{localized(event, "summary")}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
 
-          <section class="person-panel">
+          <section class="person-panel" id="relationships">
             <h2>{labels.relationships}</h2>
             {connections.length > 0 ? (
               <ul class="profile-relationship-list">
                 {connections.map((connection) => (
                   <li>
                     <p>
-                      <strong>{localized(connection.from, "name")}</strong>
+                      {connection.from.id === person.id ? (
+                        <strong>{localized(connection.from, "name")}</strong>
+                      ) : (
+                        <a href={localizePath(`/people/${connection.from.id}`, lang)}>{localized(connection.from, "name")}</a>
+                      )}
                       {" · "}
                       {relationshipLabel(connection.relationship.type)}
                       {" · "}
-                      <a href={localizePath(`/people/${connection.to!.id}`, lang)}>{localized(connection.to, "name")}</a>
+                      {connection.to!.id === person.id ? (
+                        <strong>{localized(connection.to, "name")}</strong>
+                      ) : (
+                        <a href={localizePath(`/people/${connection.to!.id}`, lang)}>{localized(connection.to, "name")}</a>
+                      )}
                     </p>
                     {connection.event && (
                       <p class="meta">{labels.linkedEvent}: {localized(connection.event, "title")} ({eventDateLabel(connection.event)})</p>

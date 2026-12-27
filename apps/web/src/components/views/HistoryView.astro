@@ -1432,10 +1432,15 @@ const bceSuffix: Record<string, string> = {
   bg: "г. пр.н.е.",
   en: "BC",
   de: "v. Chr.",
-  fr: "avant JC",
+  fr: "av. J.-C.",
   it: "a.C.",
   es: "a.C.",
-  el: "π.Χ."
+  el: "π.Χ.",
+  tl: "BC",
+  uk: "до н. е.",
+  ru: "до н. э.",
+  pl: "p.n.e.",
+  pt: "a.C."
 };
 function fmtYear(year: number): string {
   const abs = Math.abs(year);
@@ -3833,8 +3838,8 @@ const climateSourceUrl = climate[0]?.source.url ?? "https://en.wikipedia.org/wik
     window.addEventListener("hashchange", revealHistoryAnchor);
     revealHistoryAnchor();
   </script>
-  <script type="application/json" id="history-timeline-config" set:html={JSON.stringify(timelineConfig)}></script>
-  <script type="application/json" id="history-map-config" set:html={JSON.stringify(historyMapConfig)}></script>
+  <script type="application/json" id="history-timeline-config" set:html={JSON.stringify(timelineConfig).replaceAll("<", "\\u003c")}></script>
+  <script type="application/json" id="history-map-config" set:html={JSON.stringify(historyMapConfig).replaceAll("<", "\\u003c")}></script>
 
   <script>
     import { normalizeSearchText } from "@lib/searchCore";
@@ -4160,6 +4165,17 @@ const climateSourceUrl = climate[0]?.source.url ?? "https://en.wikipedia.org/wik
       const target = window.location.hash.slice(1);
       if (target.startsWith("era-")) {
         void selectTimelineEra(target.replace(/^era-/, ""), false);
+      } else if (target.startsWith("event-")) {
+        selection = { type: "event", id: target };
+        search.value = "";
+        timelineResults.open = true;
+        void loadTimelineItems().then(() => {
+          applyHistoryFilters();
+          requestAnimationFrame(() => alignHistorySection("timeline"));
+        }).catch(() => {
+          empty.hidden = false;
+          empty.textContent = timelineConfig.labels.noResults;
+        });
       }
     }
 

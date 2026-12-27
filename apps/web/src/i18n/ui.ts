@@ -62,7 +62,7 @@ const bg = {
     title: "Преглед в графики",
     lead:
       "Обобщен поглед върху проследяваните проекти и публичните средства за Пловдив — по статус, категория и година, с източници.",
-    asOf: "Данни към юни 2026 г.",
+    asOf: "Данни към декември 2026 г.",
     statProjects: "проследявани проекта",
     statPostponed: "отложени проекта",
     statCapital2025: "капиталова програма 2025",
@@ -118,7 +118,7 @@ const bg = {
   home: {
     eyebrow: "Един от най-старите градове в света",
     lead:
-      "Пловдив е обитаван без прекъсване повече от 8000 години. Тракийска Евмолпия, Филипопол на Филип II Македонски, римски Тримонциум, османско Филибе — и градът на Съединението.",
+      "Следите от човешко присъствие в района на Пловдив обхващат над 8000 години — от неолитни селища в равнината през тракийска Евмолпия, Филипопол на Филип II Македонски, римски Тримонциум и османско Филибе до града на Съединението.",
     ctaHistory: "Разгледай хронологията",
     ctaMayors: "Кметовете на Пловдив",
     statYearsValue: "8000+",
@@ -165,7 +165,7 @@ const bg = {
     viewAll: "Виж всички",
     noticeTitle: "Данни и източници",
     notice:
-      "Данните са актуални към юни 2026 г. Бюджетът за 2025 г. е приет, а капиталовата програма за 2026 г. е прогнозна. Всеки запис сочи към публичен източник.",
+      "Данните са актуални към декември 2026 г. На 17 септември 2026 г. Пловдив прие първия си общински бюджет в евро (след въвеждането му на 1 януари 2026 г.); ранните проектни записи от 2026 г. запазват точната дата и източник.",
     noticeSources: "Вижте източниците",
     noticeMethodology: "методологията"
   },
@@ -224,7 +224,7 @@ const bg = {
     currentMayor: "Действащ кмет",
     financeTitle: "Исторически финансови стойности",
     financeLead:
-      "Номинални стойности от исторически източници. Старите левове не са директно сравними със съвременния BGN и са показани като архивни ориентири.",
+      "Номинални стойности от исторически източници. Старите левове преди 1999 г. не са директно сравними с деноминирания лев (BGN, 1999–2025, преди въвеждането на еврото на 1 януари 2026 г. при курс 1,95583 лв./EUR) и са показани отделно като архивни ориентири.",
     programmesTitle: "Какво е организирала общината",
     programmesLead:
       "Подбрани записи за социални, културни и управленски действия, които свързват хората начело на града с реални публични програми.",
@@ -751,7 +751,7 @@ const en: typeof bg = {
     title: "Overview in charts",
     lead:
       "A summary view of the tracked projects and public money for Plovdiv — by status, category and year, with sources.",
-    asOf: "Data as of June 2026",
+    asOf: "Data as of December 2026",
     statProjects: "tracked projects",
     statPostponed: "postponed projects",
     statCapital2025: "2025 capital programme",
@@ -807,7 +807,7 @@ const en: typeof bg = {
   home: {
     eyebrow: "One of the oldest cities in the world",
     lead:
-      "Plovdiv has been continuously inhabited for more than 8,000 years. Its old names mark different rulers and cultures — Thracian Eumolpias, Roman Philippopolis/Trimontium and Ottoman Filibe. In 1885 the city became central to Bulgaria's Unification, when Eastern Rumelia joined the Principality of Bulgaria.",
+      "Settlement traces in the Plovdiv area span more than 8,000 years — from Neolithic plain villages to the fortified hills. Its old names mark different rulers and cultures — Thracian Eumolpias, Roman Philippopolis/Trimontium and Ottoman Filibe. In 1885 the city became central to Bulgaria's Unification, when Eastern Rumelia joined the Principality of Bulgaria.",
     ctaHistory: "Explore the timeline",
     ctaMayors: "The mayors of Plovdiv",
     statYearsValue: "8000+",
@@ -854,7 +854,7 @@ const en: typeof bg = {
     viewAll: "View all",
     noticeTitle: "Data and sources",
     notice:
-      "Data is current as of June 2026. The 2025 budget is adopted, while the 2026 capital programme is provisional. Every record links to a public source.",
+      "Data is current as of December 2026. On 17 September 2026 Plovdiv adopted its first euro municipal budget (following Bulgaria's 1 January 2026 euro adoption); earlier 2026 draft project allocations keep their source dates.",
     noticeSources: "See the sources",
     noticeMethodology: "the methodology"
   },
@@ -913,7 +913,7 @@ const en: typeof bg = {
     currentMayor: "Incumbent mayor",
     financeTitle: "Historical financial figures",
     financeLead:
-      "Nominal values from historical sources. Old lev amounts are not directly comparable with modern BGN and are shown as archival markers.",
+      "Nominal values from historical sources. Pre-1999 lev amounts are not directly comparable with 1999–2025 BGN (used until Bulgaria adopted the euro on 1 January 2026 at 1.95583 BGN/EUR) and are listed separately as archival markers.",
     programmesTitle: "What the municipality organised",
     programmesLead:
       "Selected records for social, cultural and governance actions that connect city leaders with real public programmes.",
@@ -1461,7 +1461,7 @@ const de: typeof bg = {
     title: "Überblick in Diagrammen",
     lead:
       "Eine zusammenfassende Ansicht der erfassten Projekte und öffentlichen Gelder für Plovdiv — nach Status, Kategorie und Jahr, mit Quellen.",
-    asOf: "Daten Stand Juni 2026",
+    asOf: "Daten Stand Dezember 2026",
     statProjects: "erfasste Projekte",
     statPostponed: "verschobene Projekte",
     statCapital2025: "Investitionsprogramm 2025",
@@ -1517,7 +1517,7 @@ const de: typeof bg = {
   home: {
     eyebrow: "Eine der ältesten Städte der Welt",
     lead:
-      "Plovdiv ist seit mehr als 8.000 Jahren durchgehend besiedelt. Seine alten Namen markieren verschiedene Herrschaften und Kulturen — das thrakische Eumolpia, das römische Philippopolis/Trimontium und das osmanische Filibe. 1885 wurde die Stadt zum Zentrum der bulgarischen Vereinigung, als Ostrumelien dem Fürstentum Bulgarien beitrat.",
+      "Siedlungsspuren im Raum Plovdiv reichen über 8.000 Jahre zurück — von neolithischen Dörfern in der Ebene bis zu den befestigten Hügeln. Seine alten Namen markieren verschiedene Herrschaften und Kulturen — das thrakische Eumolpia, das römische Philippopolis/Trimontium und das osmanische Filibe. 1885 wurde die Stadt zum Zentrum der bulgarischen Vereinigung, als Ostrumelien dem Fürstentum Bulgarien beitrat.",
     ctaHistory: "Die Zeitleiste erkunden",
     ctaMayors: "Die Bürgermeister von Plovdiv",
     statYearsValue: "8000+",
@@ -1564,7 +1564,7 @@ const de: typeof bg = {
     viewAll: "Alle ansehen",
     noticeTitle: "Daten und Quellen",
     notice:
-      "Die Daten haben den Stand Juni 2026. Der Haushalt 2025 ist beschlossen, das Investitionsprogramm 2026 ist vorläufig. Jeder Datensatz verweist auf eine öffentliche Quelle.",
+      "Daten Stand Dezember 2026. Am 17. September 2026 beschloss Plovdiv seinen ersten Euro-Haushalt (nach der Euro-Einführung am 1. Januar 2026); frühere Projektentwürfe aus 2026 behalten ihr Quellendatum.",
     noticeSources: "Die Quellen ansehen",
     noticeMethodology: "die Methodik"
   },
@@ -1623,7 +1623,7 @@ const de: typeof bg = {
     currentMayor: "Amtierender Bürgermeister",
     financeTitle: "Historische Finanzzahlen",
     financeLead:
-      "Nominalwerte aus historischen Quellen. Alte Lewa-Beträge sind nicht direkt mit modernen BGN vergleichbar und werden als Archivmarken gezeigt.",
+      "Nominalwerte aus historischen Quellen. Lewa-Beträge vor 1999 sind nicht direkt mit dem BGN von 1999–2025 vergleichbar (bis zur Euro-Einführung am 1. Januar 2026 zum Kurs 1,95583 BGN/EUR) und stehen gesondert als Archivmarken.",
     programmesTitle: "Was die Gemeinde organisierte",
     programmesLead:
       "Ausgewählte Aufzeichnungen zu sozialen, kulturellen und Verwaltungsmaßnahmen, die Stadtoberhäupter mit realen öffentlichen Programmen verbinden.",
@@ -2107,7 +2107,7 @@ const fr: typeof bg = {
     title: "Aperçu en graphiques",
     lead:
       "Une vue d'ensemble des projets suivis et de l'argent public de Plovdiv — par statut, catégorie et année, avec sources.",
-    asOf: "Données à jour en juin 2026",
+    asOf: "Données à jour en décembre 2026",
     statProjects: "projets suivis",
     statPostponed: "projets reportés",
     statCapital2025: "programme d'investissement 2025",
@@ -2163,7 +2163,7 @@ const fr: typeof bg = {
   home: {
     eyebrow: "L'une des plus anciennes villes du monde",
     lead:
-      "Plovdiv est habitée sans interruption depuis plus de 8 000 ans. Ses anciens noms marquent différentes dominations et cultures — Eumolpias thrace, Philippopolis/Trimontium romaine et Filibe ottomane. En 1885, la ville devient centrale dans l'Unification de la Bulgarie, lorsque la Roumélie orientale rejoint la Principauté de Bulgarie.",
+      "Les traces d'occupation dans la région de Plovdiv couvrent plus de 8 000 ans — des villages néolithiques de la plaine aux collines fortifiées. Ses anciens noms marquent différentes dominations et cultures — Eumolpias thrace, Philippopolis/Trimontium romaine et Filibe ottomane. En 1885, la ville devient centrale dans l'Unification de la Bulgarie, lorsque la Roumélie orientale rejoint la Principauté de Bulgarie.",
     ctaHistory: "Explorer la chronologie",
     ctaMayors: "Les maires de Plovdiv",
     statYearsValue: "8000+",
@@ -2210,7 +2210,7 @@ const fr: typeof bg = {
     viewAll: "Tout voir",
     noticeTitle: "Données et sources",
     notice:
-      "Les données sont à jour en juin 2026. Le budget 2025 est adopté, tandis que le programme d'investissement 2026 est provisoire. Chaque fiche renvoie à une source publique.",
+      "Données à jour en décembre 2026. Le 17 septembre 2026, Plovdiv a adopté son premier budget municipal en euros (après le passage à l'euro le 1er janvier 2026) ; les premiers projets 2026 conservent leur date de source.",
     noticeSources: "Voir les sources",
     noticeMethodology: "la méthodologie"
   },
@@ -2269,7 +2269,7 @@ const fr: typeof bg = {
     currentMayor: "Maire en exercice",
     financeTitle: "Chiffres financiers historiques",
     financeLead:
-      "Valeurs nominales issues de sources historiques. Les anciens montants en levs ne sont pas directement comparables au BGN moderne et sont présentés comme repères d'archives.",
+      "Valeurs nominales issues de sources historiques. Les montants en levs d'avant 1999 ne sont pas comparables au BGN de 1999–2025 (avant le passage à l'euro le 1er janvier 2026 au taux de 1,95583 BGN/EUR) et figurent à part comme repères d'archives.",
     programmesTitle: "Ce que la municipalité a organisé",
     programmesLead:
       "Une sélection de fiches d'actions sociales, culturelles et de gouvernance reliant les dirigeants de la ville à de vrais programmes publics.",
@@ -2753,7 +2753,7 @@ const it: typeof bg = {
     title: "Panoramica in grafici",
     lead:
       "Una visione d'insieme dei progetti monitorati e del denaro pubblico di Plovdiv — per stato, categoria e anno, con le fonti.",
-    asOf: "Dati aggiornati a giugno 2026",
+    asOf: "Dati aggiornati a dicembre 2026",
     statProjects: "progetti monitorati",
     statPostponed: "progetti rinviati",
     statCapital2025: "programma d'investimenti 2025",
@@ -2809,7 +2809,7 @@ const it: typeof bg = {
   home: {
     eyebrow: "Una delle città più antiche del mondo",
     lead:
-      "Plovdiv è abitata senza interruzioni da oltre 8.000 anni. I suoi antichi nomi indicano dominazioni e culture diverse — Eumolpia tracia, Philippopolis/Trimontium romana e Filibe ottomana. Nel 1885 la città divenne centrale nell'Unificazione della Bulgaria, quando la Rumelia orientale si unì al Principato di Bulgaria.",
+      "Le tracce di insediamento nell'area di Plovdiv coprono oltre 8.000 anni — dai villaggi neolitici in pianura ai colli fortificati. I suoi antichi nomi indicano dominazioni e culture diverse — Eumolpia tracia, Philippopolis/Trimontium romana e Filibe ottomana. Nel 1885 la città divenne centrale nell'Unificazione della Bulgaria, quando la Rumelia orientale si unì al Principato di Bulgaria.",
     ctaHistory: "Esplora la cronologia",
     ctaMayors: "I sindaci di Plovdiv",
     statYearsValue: "8000+",
@@ -2856,7 +2856,7 @@ const it: typeof bg = {
     viewAll: "Vedi tutto",
     noticeTitle: "Dati e fonti",
     notice:
-      "I dati sono aggiornati a giugno 2026. Il bilancio 2025 è adottato, mentre il programma d'investimenti 2026 è provvisorio. Ogni scheda rimanda a una fonte pubblica.",
+      "Dati aggiornati a dicembre 2026. Il 17 settembre 2026 Plovdiv ha adottato il suo primo bilancio comunale in euro (dopo l'adozione dell'euro il 1º gennaio 2026); le prime voci di progetto del 2026 mantengono la data della fonte.",
     noticeSources: "Vedi le fonti",
     noticeMethodology: "la metodologia"
   },
@@ -2915,7 +2915,7 @@ const it: typeof bg = {
     currentMayor: "Sindaco in carica",
     financeTitle: "Cifre finanziarie storiche",
     financeLead:
-      "Valori nominali da fonti storiche. I vecchi importi in lev non sono direttamente comparabili con il BGN moderno e sono mostrati come riferimenti d'archivio.",
+      "Valori nominali da fonti storiche. Gli importi in lev anteriori al 1999 non sono comparabili al BGN 1999–2025 (in uso fino all'adozione dell'euro il 1º gennaio 2026 a 1,95583 BGN/EUR) e sono elencati a parte come riferimenti d'archivio.",
     programmesTitle: "Cosa ha organizzato il comune",
     programmesLead:
       "Una selezione di schede di azioni sociali, culturali e di governo che collegano i leader cittadini a veri programmi pubblici.",
@@ -3399,7 +3399,7 @@ const tr: typeof bg = {
     title: "Grafiklerle genel bakış",
     lead:
       "Plovdiv için izlenen projelere ve kamu parasına genel bir bakış — duruma, kategoriye ve yıla göre, kaynaklarıyla birlikte.",
-    asOf: "Veriler Haziran 2026 itibarıyla",
+    asOf: "Veriler Aralık 2026 itibarıyla",
     statProjects: "izlenen proje",
     statPostponed: "ertelenen proje",
     statCapital2025: "2025 yatırım programı",
@@ -3455,7 +3455,7 @@ const tr: typeof bg = {
   home: {
     eyebrow: "Dünyanın en eski şehirlerinden biri",
     lead:
-      "Plovdiv 8.000 yılı aşkın süredir kesintisiz yerleşim görür. Eski adları farklı yönetimleri ve kültürleri gösterir — Trak Eumolpias'ı, Roma Philippopolis/Trimontium'u ve Osmanlı Filibe'si. 1885'te şehir, Doğu Rumeli'nin Bulgaristan Prensliği'ne katıldığı Bulgaristan Birleşmesi'nin merkezlerinden biri oldu.",
+      "Plovdiv çevresindeki yerleşim izleri, ovadaki Neolitik köylerden surlu tepelere dek 8.000 yılı aşkın bir dönemi kapsar. Eski adları farklı yönetimleri ve kültürleri gösterir — Trak Eumolpias'ı, Roma Philippopolis/Trimontium'u ve Osmanlı Filibe'si. 1885'te şehir, Doğu Rumeli'nin Bulgaristan Prensliği'ne katıldığı Bulgaristan Birleşmesi'nin merkezlerinden biri oldu.",
     ctaHistory: "Zaman çizelgesini keşfet",
     ctaMayors: "Plovdiv'in belediye başkanları",
     statYearsValue: "8000+",
@@ -3502,7 +3502,7 @@ const tr: typeof bg = {
     viewAll: "Tümünü gör",
     noticeTitle: "Veriler ve kaynaklar",
     notice:
-      "Veriler Haziran 2026 itibarıyla günceldir. 2025 bütçesi kabul edilmiştir, 2026 yatırım programı ise geçicidir. Her kayıt kamuya açık bir kaynağa bağlanır.",
+      "Veriler Aralık 2026 itibarıyla günceldir. 17 Eylül 2026'da Plovdiv ilk euro belediye bütçesini kabul etti (1 Ocak 2026 euro geçişinin ardından); 2026 başındaki taslak proje kayıtları kaynak tarihlerini korur.",
     noticeSources: "Kaynaklara bakın",
     noticeMethodology: "yöntem"
   },
@@ -3561,7 +3561,7 @@ const tr: typeof bg = {
     currentMayor: "Görevdeki belediye başkanı",
     financeTitle: "Tarihsel mali rakamlar",
     financeLead:
-      "Tarihsel kaynaklardan nominal değerler. Eski leva tutarları modern BGN ile doğrudan karşılaştırılamaz ve arşiv işaretleri olarak gösterilir.",
+      "Tarihsel kaynaklardan nominal değerler. 1999 öncesi leva tutarları, 1999–2025 BGN dönemiyle (1 Ocak 2026'da 1,95583 BGN/EUR kuruyla euroya geçilene kadar) doğrudan karşılaştırılamaz ve ayrı arşiv işaretleri olarak gösterilir.",
     programmesTitle: "Belediyenin düzenledikleri",
     programmesLead:
       "Şehir yöneticilerini gerçek kamu programlarına bağlayan sosyal, kültürel ve yönetimsel eylem kayıtlarından bir seçki.",
@@ -4045,7 +4045,7 @@ const es: typeof bg = {
     title: "Resumen en gráficos",
     lead:
       "Una visión de conjunto de los proyectos seguidos y del dinero público de Plovdiv — por estado, categoría y año, con fuentes.",
-    asOf: "Datos a junio de 2026",
+    asOf: "Datos a diciembre de 2026",
     statProjects: "proyectos seguidos",
     statPostponed: "proyectos aplazados",
     statCapital2025: "programa de inversiones 2025",
@@ -4101,7 +4101,7 @@ const es: typeof bg = {
   home: {
     eyebrow: "Una de las ciudades más antiguas del mundo",
     lead:
-      "Plovdiv está habitada de forma ininterrumpida desde hace más de 8000 años. Sus nombres antiguos señalan distintos poderes y culturas: la Eumolpias tracia, la Philippopolis/Trimontium romana y la Filibe otomana. En 1885 la ciudad fue central para la Unificación de Bulgaria, cuando Rumelia Oriental se unió al Principado de Bulgaria.",
+      "Las huellas de asentamiento en el área de Plovdiv abarcan más de 8000 años, desde aldeas neolíticas en la llanura hasta las colinas fortificadas. Sus nombres antiguos señalan distintos poderes y culturas: la Eumolpias tracia, la Philippopolis/Trimontium romana y la Filibe otomana. En 1885 la ciudad fue central para la Unificación de Bulgaria, cuando Rumelia Oriental se unió al Principado de Bulgaria.",
     ctaHistory: "Explorar la cronología",
     ctaMayors: "Los alcaldes de Plovdiv",
     statYearsValue: "8000+",
@@ -4148,7 +4148,7 @@ const es: typeof bg = {
     viewAll: "Ver todo",
     noticeTitle: "Datos y fuentes",
     notice:
-      "Los datos están actualizados a junio de 2026. El presupuesto de 2025 está aprobado, mientras que el programa de inversiones de 2026 es provisional. Cada ficha enlaza con una fuente pública.",
+      "Datos actualizados a diciembre de 2026. El 17 de septiembre de 2026 Plovdiv aprobó su primer presupuesto municipal en euros (tras la adopción del euro el 1 de enero de 2026); los borradores anteriores de 2026 conservan la fecha de su fuente.",
     noticeSources: "Ver las fuentes",
     noticeMethodology: "la metodología"
   },
@@ -4207,7 +4207,7 @@ const es: typeof bg = {
     currentMayor: "Alcalde en funciones",
     financeTitle: "Cifras financieras históricas",
     financeLead:
-      "Valores nominales de fuentes históricas. Los importes antiguos en levas no son directamente comparables con el BGN moderno y se muestran como marcadores de archivo.",
+      "Valores nominales de fuentes históricas. Los importes en levas anteriores a 1999 no son directamente comparables con el BGN de 1999–2025 (hasta la adopción del euro el 1 de enero de 2026 a 1,95583 BGN/EUR) y figuran aparte como referencias de archivo.",
     programmesTitle: "Lo que organizó el municipio",
     programmesLead:
       "Una selección de fichas de acciones sociales, culturales y de gobierno que relacionan a los líderes de la ciudad con programas públicos reales.",
@@ -4302,11 +4302,11 @@ const es: typeof bg = {
     familyTitle: "Familias y dinastías",
     legendSame: "Mismo alcalde (mandato repetido)",
     legendFamily: "Vínculo familiar",
-    legendKilled: "Asesinado",
+    legendKilled: "Muerto violentamente",
     legendCurrent: "En funciones",
     fateHeading: "Destino",
     fateLabels: {
-      killed: "Asesinado",
+      killed: "Muerto violentamente",
       executed: "Ejecutado",
       assassinated: "Asesinado",
       died_in_office: "Falleció en el cargo"
@@ -4690,8 +4690,8 @@ const el: typeof bg = {
     eyebrow: "Οπτική επισκόπηση",
     title: "Επισκόπηση σε γραφήματα",
     lead:
-      "Μια συνοπτική εικόνα των παρακολουθούμενων έργων και του δημόσιου χρήματος του Plovdiv — ανά κατάσταση, κατηγορία και έτος, με πηγές.",
-    asOf: "Δεδομένα έως τον Ιούνιο 2026",
+      "Μια συνοπτική εικόνα των παρακολουθούμενων έργων και του δημόσιου χρήματος του Πλόβντιβ — ανά κατάσταση, κατηγορία και έτος, με πηγές.",
+    asOf: "Δεδομένα έως τον Δεκέμβριο 2026",
     statProjects: "παρακολουθούμενα έργα",
     statPostponed: "αναβληθέντα έργα",
     statCapital2025: "πρόγραμμα επενδύσεων 2025",
@@ -4707,9 +4707,9 @@ const el: typeof bg = {
     capitalTrendTitle: "Πρόγραμμα επενδύσεων ανά έτος",
     capitalTrendNote:
       "Πρόγραμμα επενδύσεων ανά έτος (σε BGN). Τα στοιχεία 2013-2018 προέρχονται από αποφάσεις του Δημοτικού Συμβουλίου· τα νεότερα έτη χρησιμοποιούν επίσημες σελίδες και δημόσιες δημοσιεύσεις. Το 2026 είναι προσωρινό και μετατράπηκε από περίπου 87 εκατ. € με ισοτιμία 1,95583.",
-    totalTrendTitle: "Συνολικός προϋπολογισμός του Plovdiv ανά έτος",
+    totalTrendTitle: "Συνολικός προϋπολογισμός του Πλόβντιβ ανά έτος",
     totalTrendNote:
-      "Ο συνολικός ετήσιος προϋπολογισμός του Δήμου του Plovdiv (σε BGN). Το αρχείο περιλαμβάνει την εκτέλεση του 2010 και τους εγκεκριμένους προϋπολογισμούς 2011-2018· οι τιμές 2020, 2022 και 2024 παραμένουν κατά προσέγγιση/στρογγυλοποιημένες. Κάθε έτος συνδέεται με δημόσια πηγή.",
+      "Ο συνολικός ετήσιος προϋπολογισμός του Δήμου Πλόβντιβ (σε BGN, πριν από την υιοθέτηση του ευρώ το 2026). Το αρχείο περιλαμβάνει την εκτέλεση του 2010 και τους εγκεκριμένους προϋπολογισμούς 2011-2018· οι τιμές 2020, 2022 και 2024 παραμένουν κατά προσέγγιση/στρογγυλοποιημένες. Κάθε έτος συνδέεται με δημόσια πηγή.",
     historyNote:
       "Τα στοιχεία προέρχονται από δημόσιες πηγές (δημοτικούς προϋπολογισμούς και δημοσιεύματα των ΜΜΕ). Επαληθεύστε με τα πρωτότυπα έγγραφα πριν παραθέσετε μια συγκεκριμένη τιμή.",
     year2025: "2025",
@@ -4719,7 +4719,7 @@ const el: typeof bg = {
   },
   footer: {
     blurb:
-      "Ένα μη κερδοσκοπικό έργο δημόσιων δεδομένων για το Plovdiv. Χωρίς λογαριασμούς, χωρίς σχόλια, χωρίς βάση δεδομένων.",
+      "Ένα μη κερδοσκοπικό έργο δημόσιων δεδομένων για το Πλόβντιβ. Χωρίς λογαριασμούς, χωρίς σχόλια, χωρίς βάση δεδομένων.",
     explore: "Εξερεύνηση",
     civic: "Πολιτικά δεδομένα",
     about: "Σχετικά",
@@ -4747,9 +4747,9 @@ const el: typeof bg = {
   home: {
     eyebrow: "Μία από τις αρχαιότερες πόλεις του κόσμου",
     lead:
-      "Το Plovdiv κατοικείται αδιάλειπτα εδώ και πάνω από 8.000 χρόνια. Τα παλαιά του ονόματα δείχνουν διαφορετικές εξουσίες και πολιτισμούς — θρακική Ευμολπία, ρωμαϊκή Φιλιππούπολη/Τριμόντιον και οθωμανική Φιλιμπέ. Το 1885 η πόλη βρέθηκε στο κέντρο της βουλγαρικής Ένωσης, όταν η Ανατολική Ρωμυλία ενώθηκε με το Πριγκιπάτο της Βουλγαρίας.",
+      "Τα ίχνη κατοίκησης στην περιοχή του Πλόβντιβ εκτείνονται σε πάνω από 8.000 χρόνια — από νεολιθικούς οικισμούς στην πεδιάδα έως τους οχυρωμένους λόφους. Τα παλαιά του ονόματα δείχνουν διαφορετικές εξουσίες και πολιτισμούς — θρακική Ευμολπία, ρωμαϊκή Φιλιππούπολη/Τριμόντιον και οθωμανική Φιλιμπέ. Το 1885 η πόλη βρέθηκε στο κέντρο της βουλγαρικής Ένωσης, όταν η Ανατολική Ρωμυλία ενώθηκε με το Πριγκιπάτο της Βουλγαρίας.",
     ctaHistory: "Εξερευνήστε το χρονολόγιο",
-    ctaMayors: "Οι δήμαρχοι του Plovdiv",
+    ctaMayors: "Οι δήμαρχοι του Πλόβντιβ",
     statYearsValue: "8000+",
     statYears: "χρόνια ιστορίας",
     statEras: "εποχές",
@@ -4783,7 +4783,7 @@ const el: typeof bg = {
     cardArchiveText:
       "Ένα πλήρες εσωτερικό χρονολόγιο των δημαρχιακών θητειών, παλιών οικονομικών αρχείων και δημοτικών προγραμμάτων.",
     cardMayorsEyebrow: "Δήμαρχοι",
-    cardMayorsTitle: "Όλοι οι δήμαρχοι του Plovdiv",
+    cardMayorsTitle: "Όλοι οι δήμαρχοι του Πλόβντιβ",
     cardMayorsText:
       "Λεπτομερές χρονολόγιο από το 1878 έως την τρέχουσα θητεία, με αναζήτηση, αιώνες και πηγές.",
     latestProjects: "Πρόσφατα ενημερωμένα έργα",
@@ -4794,24 +4794,24 @@ const el: typeof bg = {
     viewAll: "Προβολή όλων",
     noticeTitle: "Δεδομένα και πηγές",
     notice:
-      "Τα δεδομένα είναι ενημερωμένα έως τον Ιούνιο 2026. Ο προϋπολογισμός του 2025 έχει εγκριθεί, ενώ το πρόγραμμα επενδύσεων του 2026 είναι προσωρινό. Κάθε καρτέλα συνδέεται με δημόσια πηγή.",
+      "Τα δεδομένα είναι ενημερωμένα έως τον Δεκέμβριο 2026. Στις 17 Σεπτεμβρίου 2026 το Πλόβντιβ ενέκρινε τον πρώτο του δημοτικό προϋπολογισμό σε ευρώ (μετά την υιοθέτηση του ευρώ την 1η Ιανουαρίου 2026)· τα προηγούμενα προσχέδια του 2026 διατηρούν την ημερομηνία της πηγής τους.",
     noticeSources: "Δείτε τις πηγές",
     noticeMethodology: "τη μεθοδολογία"
   },
   history: {
     eyebrow: "Το χρονολόγιο της πόλης",
-    title: "Η ιστορία του Plovdiv",
+    title: "Η ιστορία του Πλόβντιβ",
     lead:
       "Από τους προϊστορικούς οικισμούς της ευρύτερης περιοχής, στη θρακική, ρωμαϊκή και οθωμανική εποχή, έως την Ένωση και τη σημερινή Φιλιππούπολη.",
     timelineTitle: "Χρονολόγιο",
     timelineLead:
       "Οι βασικές στιγμές της ιστορίας της πόλης, ταξινομημένες ανά εποχή. Κάθε καταχώριση συνδέεται με δημόσια πηγή.",
-    erasTitle: "Οι εποχές του Plovdiv",
+    erasTitle: "Οι εποχές του Πλόβντιβ",
     erasNav: "Εποχές",
     landmarksTitle: "Μνημεία",
     landmarksLead:
       "Μνημεία που αφηγούνται την ιστορία της πόλης — από τη θρακική ακρόπολη έως την Παλιά Πόλη της Αναγέννησης.",
-    mayorsTitle: "Οι δήμαρχοι του Plovdiv",
+    mayorsTitle: "Οι δήμαρχοι του Πλόβντιβ",
     mayorsLead:
       "68 θητείες από την Απελευθέρωση έως σήμερα — λεπτομερές χρονολόγιο με βιογραφικά και δημόσιες πηγές.",
     mayorsCta: "Δείτε όλους τους δημάρχους",
@@ -4845,7 +4845,7 @@ const el: typeof bg = {
     eyebrow: "Ιστορικό αρχείο",
     title: "Δήμαρχοι, προϋπολογισμοί και δημοτικά προγράμματα",
     lead:
-      "Ένα εσωτερικό αρχείο της διακυβέρνησης του Plovdiv: δημαρχιακές θητείες, ιστορικά οικονομικά αρχεία, πολιτιστικά και κοινωνικά προγράμματα, με ορατές πηγές.",
+      "Ένα εσωτερικό αρχείο της διακυβέρνησης του Πλόβντιβ: δημαρχιακές θητείες, ιστορικά οικονομικά αρχεία, πολιτιστικά και κοινωνικά προγράμματα, με ορατές πηγές.",
     statMayors: "δημαρχιακές θητείες",
     statFinance: "ιστορικά οικονομικά αρχεία",
     statProgrammes: "προγράμματα και εκδηλώσεις",
@@ -4853,7 +4853,7 @@ const el: typeof bg = {
     currentMayor: "Εν ενεργεία δήμαρχος",
     financeTitle: "Ιστορικά οικονομικά μεγέθη",
     financeLead:
-      "Ονομαστικές τιμές από ιστορικές πηγές. Τα παλιά ποσά σε λεβ δεν είναι άμεσα συγκρίσιμα με το σύγχρονο BGN και εμφανίζονται ως δείκτες αρχείου.",
+      "Ονομαστικές τιμές από ιστορικές πηγές. Τα ποσά σε λέβα πριν από το 1999 δεν είναι άμεσα συγκρίσιμα με το BGN της περιόδου 1999–2025 (πριν από την υιοθέτηση του ευρώ την 1η Ιανουαρίου 2026 με ισοτιμία 1,95583 BGN/EUR) και παρατίθενται χωριστά ως αρχειακοί δείκτες.",
     programmesTitle: "Τι οργάνωσε ο δήμος",
     programmesLead:
       "Επιλεγμένες καρτέλες κοινωνικών, πολιτιστικών και διοικητικών δράσεων που συνδέουν τους ηγέτες της πόλης με πραγματικά δημόσια προγράμματα.",
@@ -4877,7 +4877,7 @@ const el: typeof bg = {
     },
     mayorsTitle: "Πλήρες χρονολόγιο δημάρχων",
     mayorsLead:
-      "Πρόκειται για εσωτερικό αντίγραφο του επίσημου αρχείου του Δήμου του Plovdiv, συμπληρωμένο με την τρέχουσα θητεία από το Διοικητικό Μητρώο.",
+      "Πρόκειται για εσωτερικό αντίγραφο του επίσημου αρχείου του Δήμου Πλόβντιβ, συμπληρωμένο με την τρέχουσα θητεία από το Διοικητικό Μητρώο.",
     amountLabel: "Ποσό",
     yearLabel: "Έτος",
     sourceLabel: "Πηγή",
@@ -4885,11 +4885,11 @@ const el: typeof bg = {
   },
   mayors: {
     eyebrow: "Δημοτική διακυβέρνηση",
-    title: "Όλοι οι δήμαρχοι του Plovdiv",
+    title: "Όλοι οι δήμαρχοι του Πλόβντιβ",
     lead:
       "Ένα πλήρες χρονολόγιο των δημαρχιακών θητειών, από τον πρώτο δήμαρχο μετά την Απελευθέρωση το 1878 έως τον εν ενεργεία δήμαρχο το 2026.",
     sourceNote:
-      "Η βάση είναι η επίσημη σελίδα « Δήμαρχοι του Plovdiv » του Δήμου του Plovdiv. Η τρέχουσα θητεία προστίθεται από το Διοικητικό Μητρώο της Βουλγαρίας, επειδή ο ιστορικός δημοτικός κατάλογος σταματά ακόμη στη θητεία 2019-2023.",
+      "Η βάση είναι η επίσημη σελίδα « Δήμαρχοι του Πλόβντιβ » του Δήμου Πλόβντιβ. Η τρέχουσα θητεία προστίθεται από το Διοικητικό Μητρώο της Βουλγαρίας, επειδή ο ιστορικός δημοτικός κατάλογος σταματά ακόμη στη θητεία 2019-2023.",
     statTerms: "δημαρχιακές θητείες",
     statPeople: "διαφορετικά πρόσωπα",
     statYears: "καλυπτόμενα έτη",
@@ -4948,11 +4948,11 @@ const el: typeof bg = {
     familyTitle: "Οικογένειες και δυναστείες",
     legendSame: "Ίδιος δήμαρχος (επανάληψη θητείας)",
     legendFamily: "Οικογενειακός δεσμός",
-    legendKilled: "Δολοφονήθηκε",
+    legendKilled: "Σκοτώθηκε",
     legendCurrent: "Εν ενεργεία",
     fateHeading: "Μοίρα",
     fateLabels: {
-      killed: "Δολοφονήθηκε",
+      killed: "Σκοτώθηκε",
       executed: "Εκτελέστηκε",
       assassinated: "Δολοφονήθηκε",
       died_in_office: "Πέθανε εν ενεργεία"
@@ -4991,11 +4991,11 @@ const el: typeof bg = {
     eyebrow: "Συμμετοχή των πολιτών",
     title: "Εθελοντικές πρωτοβουλίες",
     lead:
-      "Πραγματικές ομάδες και εκστρατείες του Plovdiv που κινητοποιούν εθελοντές για τον καθαρισμό, την ανανέωση και τη φροντίδα των δημόσιων χώρων.",
+      "Πραγματικές ομάδες και εκστρατείες του Πλόβντιβ που κινητοποιούν εθελοντές για τον καθαρισμό, την ανανέωση και τη φροντίδα των δημόσιων χώρων.",
     dataNotice:
       "Οι καρτέλες εντοπίζονται μέσω αναζήτησης με ΤΝ σε δημόσιες πηγές ή προστίθενται από διαχειριστή. Κάθε πρωτοβουλία πρέπει να διατηρεί ορατούς συνδέσμους προς μια ομάδα, ιστότοπο ή δημόσια ανάρτηση, ώστε να μην συγχέεται με επίσημο δημοτικό έργο χωρίς πηγή.",
     search: "Αναζήτηση",
-    searchPlaceholder: "π.χ. στάσεις, Maritsa, Lauta",
+    searchPlaceholder: "π.χ. στάσεις, Μαρίτσα, Λαούτα",
     category: "Κατηγορία",
     status: "Κατάσταση",
     organizer: "Διοργανωτής",
@@ -5079,7 +5079,7 @@ const el: typeof bg = {
     officialTitle: "Επίσημη αναφορά",
     officialText:
       "Για πραγματικά ζητήματα, χρησιμοποιήστε τα επίσημα κανάλια του δήμου ή της διαμερισματικής διοίκησης. Το Open Plovdiv δέχεται αναφορές πολιτών που ελέγχονται πριν τη δημοσίευση, αλλά δεν αντικαθιστά την επίσημη αναφορά.",
-    officialLink: "Δήμος του Plovdiv",
+    officialLink: "Δήμος Πλόβντιβ",
     statusLabel: "Κατάσταση",
     nearbyProjects: "Κοντινά έργα",
     noNearbyRadius: "Κανένα έργο εντός της επιλεγμένης ακτίνας.",
@@ -5132,7 +5132,7 @@ const el: typeof bg = {
       "Η ΤΝ αναζητά δημόσιες πηγές, εξάγει καρτέλες έργων και προϋπολογισμού και τις ελέγχει ως προς σχήματα, URL, ποσά και συντεταγμένες πριν τη δημοσίευση. Οι πηγές παραμένουν ορατές επειδή η ΤΝ μπορεί ακόμη να κάνει λάθος.",
     collectTitle: "Αναζήτηση με ΤΝ",
     collectText:
-      "Η ΤΝ βρίσκει και συγκρίνει δημόσιες πηγές — τον προϋπολογισμό και τις αποφάσεις του Δήμου του Plovdiv, το πρόγραμμα επενδύσεων και τα τοπικά ΜΜΕ — και κάθε καρτέλα περιλαμβάνει σύνδεσμο προς την πηγή που χρησιμοποιήθηκε.",
+      "Η ΤΝ βρίσκει και συγκρίνει δημόσιες πηγές — τον προϋπολογισμό και τις αποφάσεις του Δήμου Πλόβντιβ, το πρόγραμμα επενδύσεων και τα τοπικά ΜΜΕ — και κάθε καρτέλα περιλαμβάνει σύνδεσμο προς την πηγή που χρησιμοποιήθηκε.",
     verifyTitle: "Επαλήθευση με ΤΝ",
     verifyText:
       "Η ΤΝ εξάγει και ελέγχει πεδία, καταστάσεις, URL, ποσά, έτη, συντεταγμένες και την απουσία προσωπικών δεδομένων στις αναφορές. Στη συνέχεια τα σχήματα JSON επικυρώνουν τη δομή πριν την κατασκευή.",
@@ -5202,7 +5202,7 @@ const el: typeof bg = {
     errTitle: "Ο τίτλος πρέπει να έχει από 3 έως 120 χαρακτήρες.",
     errDescription: "Η περιγραφή πρέπει να έχει από 10 έως 1000 χαρακτήρες.",
     errPersonalData: "Το κείμενο περιέχει κάτι που μοιάζει με προσωπικό δεδομένο.",
-    errLocation: "Επιλέξτε ένα σημείο εντός του Plovdiv.",
+    errLocation: "Επιλέξτε ένα σημείο εντός του Πλόβντιβ.",
     errConfirmation: "Σημειώστε και τις δύο επιβεβαιώσεις.",
     errTooManyPhotos: "Ανεβάστε το πολύ 3 φωτογραφίες.",
     errPhotoLarge: "Κάθε φωτογραφία πρέπει να είναι 5 MB ή μικρότερη.",
@@ -5264,7 +5264,7 @@ const el: typeof bg = {
     discoveryLead:
       "Αναζητήστε δημόσιες σελίδες και αναρτήσεις. Τα αποτελέσματα μόνο προτείνουν πηγές· ο διαχειριστής επιλέγει τι θα αποθηκεύσει.",
     queryLabel: "Αναζήτηση",
-    queryPlaceholder: "π.χ. εθελοντές Plovdiv καθαρισμός στάσεων λεωφορείων",
+    queryPlaceholder: "π.χ. εθελοντές Πλόβντιβ καθαρισμός στάσεων λεωφορείων",
     find: "Αναζήτηση στο διαδίκτυο",
     sourceUrl: "URL πηγής",
     inspectUrl: "Επιθεώρηση URL",
@@ -5337,7 +5337,7 @@ const tl: typeof bg = {
     title: "Pangkalahatang-ideya sa mga Tsart",
     lead:
       "Isang buod ng mga sinusubaybayang proyekto at pampublikong pondo ng Plovdiv — ayon sa katayuan, kategorya, at taon, kasama ang mga pinagmulan.",
-    asOf: "Datos hanggang Hunyo 2026",
+    asOf: "Datos hanggang Disyembre 2026",
     statProjects: "sinusubaybayang proyekto",
     statPostponed: "ipinagpalibang proyekto",
     statCapital2025: "kapital na programa 2025",
@@ -5393,7 +5393,7 @@ const tl: typeof bg = {
   home: {
     eyebrow: "Isa sa mga pinakamatandang lungsod sa mundo",
     lead:
-      "Mahigit 8000 taon nang tuloy-tuloy na tinitirhan ang Plovdiv. Ipinapakita ng mga lumang pangalan nito ang iba't ibang pamumuno at kultura — Trakiang Eumolpias, Romanong Philippopolis/Trimontium, at Osmanling Filibe. Noong 1885, naging mahalaga ang lungsod sa Pagkakaisa ng Bulgaria, nang sumapi ang Silangang Rumelia sa Prinsipalidad ng Bulgaria.",
+      "Higit 8000 taon na ang mga bakas ng paninirahan sa paligid ng Plovdiv — mula sa mga nayong Neolitiko sa kapatagan hanggang sa mga napapaderang burol. Ipinapakita ng mga lumang pangalan nito ang iba't ibang pamumuno at kultura — Trakiang Eumolpias, Romanong Philippopolis/Trimontium, at Osmanling Filibe. Noong 1885, naging mahalaga ang lungsod sa Pagkakaisa ng Bulgaria, nang sumapi ang Silangang Rumelia sa Prinsipalidad ng Bulgaria.",
     ctaHistory: "Tuklasin ang talaan ng kasaysayan",
     ctaMayors: "Ang mga Alkalde ng Plovdiv",
     statYearsValue: "8000+",
@@ -5440,7 +5440,7 @@ const tl: typeof bg = {
     viewAll: "Tingnan Lahat",
     noticeTitle: "Datos at Pinagmulan",
     notice:
-      "Napapanahon ang datos hanggang Hunyo 2026. Naaprubahan na ang badyet para sa 2025, habang paunang tantiya pa ang kapital na programa para sa 2026. Bawat talaan ay may nakalagay na pampublikong pinagmulan.",
+      "Napapanahon ang datos hanggang Disyembre 2026. Noong 17 Setyembre 2026 inaprubahan ng Plovdiv ang unang badyet munisipal sa euro (kasunod ng paglipat sa euro noong 1 Enero 2026); nakalagay ang petsa ng pinagmulan sa naunang mga talaan ng 2026.",
     noticeSources: "Tingnan ang mga pinagmulan",
     noticeMethodology: "metodolohiya"
   },
@@ -5499,7 +5499,7 @@ const tl: typeof bg = {
     currentMayor: "Kasalukuyang Alkalde",
     financeTitle: "Makasaysayang Halaga sa Pananalapi",
     financeLead:
-      "Nominal na halaga mula sa makasaysayang pinagmulan. Ang lumang lev ay hindi direktang maihahambing sa modernong BGN at ipinapakita bilang panuntunang pang-arkibo.",
+      "Nominal na halaga mula sa makasaysayang pinagmulan. Hindi direktang maihahambing ang lev bago ang 1999 sa BGN noong 1999–2025 (bago lumipat sa euro noong 1 Enero 2026 sa 1.95583 BGN/EUR) at hiwalay na ipinapakita bilang pananda.",
     programmesTitle: "Ano ang Inorganisa ng Munisipalidad",
     programmesLead:
       "Piniling mga talaan ng panlipunan, pangkultura, at pamahalaang aksyon na nag-uugnay sa mga namuno sa lungsod sa tunay na pampublikong programa.",
@@ -5983,7 +5983,7 @@ const uk: typeof bg = {
     title: "Огляд у графіках",
     lead:
       "Узагальнений погляд на проєкти, що відстежуються, та публічні кошти Пловдива — за статусом, категорією та роком, із джерелами.",
-    asOf: "Дані станом на червень 2026 р.",
+    asOf: "Дані станом на грудень 2026 р.",
     statProjects: "проєктів, що відстежуються",
     statPostponed: "відкладених проєктів",
     statCapital2025: "капітальна програма 2025",
@@ -6039,7 +6039,7 @@ const uk: typeof bg = {
   home: {
     eyebrow: "Одне з найдавніших міст світу",
     lead:
-      "Пловдив безперервно заселений уже понад 8000 років. Його давні назви позначають різні влади й культури — фракійську Евмолпію, римський Філіппополь/Трімонцій та османське Філібе. У 1885 році місто стало одним із центрів Об'єднання Болгарії, коли Східна Румелія приєдналася до Князівства Болгарія.",
+      "Сліди поселень у районі Пловдива охоплюють понад 8000 років — від неолітичних сіл у долині до укріплених пагорбів. Його давні назви позначають різні влади й культури — фракійську Евмолпію, римський Філіппополь/Трімонцій та османське Філібе. У 1885 році місто стало одним із центрів Об'єднання Болгарії, коли Східна Румелія приєдналася до Князівства Болгарія.",
     ctaHistory: "Дослідити хронологію",
     ctaMayors: "Мери Пловдива",
     statYearsValue: "8000+",
@@ -6086,7 +6086,7 @@ const uk: typeof bg = {
     viewAll: "Переглянути всі",
     noticeTitle: "Дані та джерела",
     notice:
-      "Дані актуальні станом на червень 2026 р. Бюджет на 2025 рік затверджено, тоді як капітальна програма на 2026 рік є прогнозною. Кожен запис має публічне джерело.",
+      "Дані актуальні станом на грудень 2026 р. 17 вересня 2026 р. Пловдив ухвалив перший муніципальний бюджет у євро (після переходу на євро 1 січня 2026 р.); раніші проєктні оцінки 2026 року зберігають дату свого джерела.",
     noticeSources: "Переглянути джерела",
     noticeMethodology: "методологію"
   },
@@ -6145,7 +6145,7 @@ const uk: typeof bg = {
     currentMayor: "Чинний мер",
     financeTitle: "Історичні фінансові показники",
     financeLead:
-      "Номінальні значення з історичних джерел. Старі леви не є прямо порівнянними із сучасним BGN і подані як архівні орієнтири.",
+      "Номінальні значення з історичних джерел. Леви до 1999 року не можна прямо порівнювати з BGN 1999–2025 рр. (до переходу Болгарії на євро 1 січня 2026 р. за курсом 1,95583 BGN/EUR), тому їх подано окремо як архівні орієнтири.",
     programmesTitle: "Що організувала громада",
     programmesLead:
       "Вибрані записи соціальних, культурних і управлінських дій, що пов'язують керівників міста з реальними публічними програмами.",
@@ -6629,7 +6629,7 @@ const ru: typeof bg = {
     title: "Обзор в графиках",
     lead:
       "Обобщённый взгляд на отслеживаемые проекты и публичные средства Пловдива — по статусу, категории и году, с указанием источников.",
-    asOf: "Данные по состоянию на июнь 2026 г.",
+    asOf: "Данные по состоянию на декабрь 2026 г.",
     statProjects: "отслеживаемых проектов",
     statPostponed: "отложенных проектов",
     statCapital2025: "капитальная программа 2025",
@@ -6685,7 +6685,7 @@ const ru: typeof bg = {
   home: {
     eyebrow: "Один из старейших городов мира",
     lead:
-      "Пловдив непрерывно заселён уже более 8000 лет. Его старые названия показывают разные власти и культуры — фракийскую Эвмолпию, римский Филиппополь/Тримонциум и османский Филибе. В 1885 году город стал одним из центров Объединения Болгарии, когда Восточная Румелия присоединилась к Княжеству Болгария.",
+      "Следы поселений в районе Пловдива охватывают более 8000 лет — от неолитических селений в долине до укреплённых холмов. Его старые названия показывают разные власти и культуры — фракийскую Эвмолпию, римский Филиппополь/Тримонциум и османский Филибе. В 1885 году город стал одним из центров Объединения Болгарии, когда Восточная Румелия присоединилась к Княжеству Болгария.",
     ctaHistory: "Исследовать хронологию",
     ctaMayors: "Мэры Пловдива",
     statYearsValue: "8000+",
@@ -6732,7 +6732,7 @@ const ru: typeof bg = {
     viewAll: "Посмотреть все",
     noticeTitle: "Данные и источники",
     notice:
-      "Данные актуальны по состоянию на июнь 2026 г. Бюджет на 2025 год утверждён, тогда как капитальная программа на 2026 год является прогнозной. Каждая запись имеет публичный источник.",
+      "Данные актуальны по состоянию на декабрь 2026 г. 17 сентября 2026 г. Пловдив утвердил первый муниципальный бюджет в евро (после перехода на евро 1 января 2026 г.); более ранние проектные оценки 2026 года сохраняют дату источника.",
     noticeSources: "Просмотреть источники",
     noticeMethodology: "методологию"
   },
@@ -6791,7 +6791,7 @@ const ru: typeof bg = {
     currentMayor: "Действующий мэр",
     financeTitle: "Исторические финансовые показатели",
     financeLead:
-      "Номинальные значения из исторических источников. Старые левы не сопоставимы напрямую с современным BGN и приведены как архивные ориентиры.",
+      "Номинальные значения из исторических источников. Левы до 1999 года несопоставимы напрямую с BGN 1999–2025 гг. (до перехода Болгарии на евро 1 января 2026 г. по курсу 1,95583 BGN/EUR) и приведены отдельно как архивные ориентиры.",
     programmesTitle: "Что организовала община",
     programmesLead:
       "Избранные записи социальных, культурных и управленческих действий, связывающие руководителей города с реальными публичными программами.",
@@ -7275,7 +7275,7 @@ const pl: typeof bg = {
     title: "Przegląd w wykresach",
     lead:
       "Zbiorcze zestawienie monitorowanych projektów i publicznych pieniędzy Płowdiwu — według statusu, kategorii i roku, wraz ze źródłami.",
-    asOf: "Dane na czerwiec 2026",
+    asOf: "Dane na grudzień 2026",
     statProjects: "monitorowanych projektów",
     statPostponed: "odłożonych projektów",
     statCapital2025: "program inwestycyjny 2025",
@@ -7293,7 +7293,7 @@ const pl: typeof bg = {
       "Program inwestycyjny według lat (w lewach). Dane za lata 2013-2018 pochodzą z uchwał Rady Miejskiej; nowsze lata opierają się na oficjalnych stronach i publicznych raportach. Rok 2026 jest wstępny i przeliczony z około 87 mln EUR po kursie 1,95583.",
     totalTrendTitle: "Całkowity budżet Płowdiwu według lat",
     totalTrendNote:
-      "Całkowity roczny budżet gminy Plovdiv (w lewach). Archiwum zawiera wykonane dane za 2010 rok oraz uchwalone budżety na lata 2011-2018; lata 2020, 2022 i 2024 pozostają przybliżone/zaokrąglone. Każdy rok odsyła do publicznego źródła.",
+      "Całkowity roczny budżet gminy Płowdiw (w lewach, przed przyjęciem euro w 2026 r.). Archiwum zawiera wykonane dane za 2010 rok oraz uchwalone budżety na lata 2011-2018; lata 2020, 2022 i 2024 pozostają przybliżone/zaokrąglone. Każdy rok odsyła do publicznego źródła.",
     historyNote:
       "Dane pochodzą ze źródeł publicznych (budżety gminy i doniesienia mediów). Przed zacytowaniem konkretnej wartości sprawdź ją w dokumentach oryginalnych.",
     year2025: "2025",
@@ -7331,7 +7331,7 @@ const pl: typeof bg = {
   home: {
     eyebrow: "Jedno z najstarszych miast świata",
     lead:
-      "Plovdiv jest nieprzerwanie zamieszkany od ponad 8000 lat. Jego dawne nazwy odzwierciedlają kolejnych władców i kultury — trackie Eumolpias, rzymskie Philippopolis i Trimontium oraz osmańskie Filibe. W 1885 roku miasto stało się centrum zjednoczenia Bułgarii, gdy Rumelia Wschodnia połączyła się z Księstwem Bułgarii.",
+      "Ślady osadnictwa w rejonie Płowdiwu sięgają ponad 8000 lat — od neolitycznych osad na równinie po ufortyfikowane wzgórza. Jego dawne nazwy odzwierciedlają kolejnych władców i kultury — trackie Eumolpias, rzymskie Philippopolis i Trimontium oraz osmańskie Filibe. W 1885 roku miasto stało się centrum zjednoczenia Bułgarii, gdy Rumelia Wschodnia połączyła się z Księstwem Bułgarii.",
     ctaHistory: "Poznaj oś czasu",
     ctaMayors: "Burmistrzowie Płowdiwu",
     statYearsValue: "8000+",
@@ -7378,7 +7378,7 @@ const pl: typeof bg = {
     viewAll: "Zobacz wszystko",
     noticeTitle: "Dane i źródła",
     notice:
-      "Dane są aktualne na czerwiec 2026. Budżet na 2025 rok został uchwalony, a program inwestycyjny na 2026 rok jest wstępny. Każdy wpis odsyła do publicznego źródła.",
+      "Dane są aktualne na grudzień 2026. 17 września 2026 r. Płowdiw uchwalił swój pierwszy budżet miejski w euro (po przyjęciu euro 1 stycznia 2026 r.); wcześniejsze szacunki projektów z 2026 r. zachowują datę źródła.",
     noticeSources: "Zobacz źródła",
     noticeMethodology: "metodykę"
   },
@@ -7437,7 +7437,7 @@ const pl: typeof bg = {
     currentMayor: "Obecny burmistrz",
     financeTitle: "Historyczne dane finansowe",
     financeLead:
-      "Wartości nominalne z historycznych źródeł. Kwoty w dawnych lewach nie są bezpośrednio porównywalne ze współczesnymi lewami i są podane jako znaczniki archiwalne.",
+      "Wartości nominalne ze źródeł historycznych. Kwoty w lewach sprzed 1999 r. nie są bezpośrednio porównywalne z BGN z lat 1999–2025 (do przyjęcia euro 1 stycznia 2026 r. po kursie 1,95583 BGN/EUR) i są podane osobno jako znaczniki archiwalne.",
     programmesTitle: "Co organizowała gmina",
     programmesLead:
       "Wybrane wpisy o działaniach społecznych, kulturalnych i administracyjnych, które łączą władze miasta z rzeczywistymi programami publicznymi.",
@@ -7461,7 +7461,7 @@ const pl: typeof bg = {
     },
     mayorsTitle: "Pełna chronologia burmistrzów",
     mayorsLead:
-      "To wewnętrzna kopia oficjalnego archiwum gminy Plovdiv, uzupełniona o obecną kadencję z Rejestru Administracyjnego.",
+      "To wewnętrzna kopia oficjalnego archiwum gminy Płowdiw, uzupełniona o obecną kadencję z Rejestru Administracyjnego.",
     amountLabel: "Kwota",
     yearLabel: "Rok",
     sourceLabel: "Źródło",
@@ -7473,7 +7473,7 @@ const pl: typeof bg = {
     lead:
       "Pełna chronologia kadencji burmistrzów od pierwszego burmistrza po wyzwoleniu w 1878 roku do obecnego burmistrza w 2026 roku.",
     sourceNote:
-      "Podstawą jest oficjalna strona gminy Plovdiv „Burmistrzowie Płowdiwu”. Obecna kadencja została dodana z bułgarskiego Rejestru Administracyjnego, ponieważ gminna lista historyczna wciąż kończy się na kadencji 2019-2023.",
+      "Podstawą jest oficjalna strona gminy Płowdiw „Burmistrzowie Płowdiwu”. Obecna kadencja została dodana z bułgarskiego Rejestru Administracyjnego, ponieważ gminna lista historyczna wciąż kończy się na kadencji 2019-2023.",
     statTerms: "kadencji burmistrzów",
     statPeople: "różnych osób",
     statYears: "objętych lat",
@@ -7580,7 +7580,7 @@ const pl: typeof bg = {
     dataNotice:
       "Wpisy są odnajdywane przez wyszukiwanie AI w źródłach publicznych albo dodawane przez administratora. Każda inicjatywa musi mieć widoczne linki do grupy, strony lub publicznego wpisu, aby nie została pomylona z nieudokumentowanym oficjalnym projektem gminy.",
     search: "Szukaj",
-    searchPlaceholder: "np. przystanki, Maritsa, Lauta",
+    searchPlaceholder: "np. przystanki, Marica, Łauta",
     category: "Kategoria",
     status: "Status",
     organizer: "Organizator",
@@ -7664,7 +7664,7 @@ const pl: typeof bg = {
     officialTitle: "Zgłoszenia oficjalne",
     officialText:
       "W przypadku realnych problemów korzystaj z oficjalnych kanałów gminy lub administracji rejonu. Open Plovdiv przyjmuje zgłoszenia mieszkańców, które są sprawdzane przed publikacją, ale nie zastępuje zgłoszeń oficjalnych.",
-    officialLink: "Gmina Plovdiv",
+    officialLink: "Gmina Płowdiw",
     statusLabel: "Status",
     nearbyProjects: "Projekty w pobliżu",
     noNearbyRadius: "Brak projektu w wybranym promieniu.",
@@ -7717,7 +7717,7 @@ const pl: typeof bg = {
       "AI przeszukuje źródła publiczne, wydobywa wpisy o projektach i budżetach oraz sprawdza je pod kątem schematów, adresów URL, kwot i współrzędnych przed publikacją. Źródła pozostają widoczne, bo AI wciąż może się mylić.",
     collectTitle: "Wyszukiwanie AI",
     collectText:
-      "AI odnajduje i porównuje źródła publiczne — budżet i uchwały gminy Plovdiv, program inwestycyjny oraz media lokalne — a każdy wpis zawiera link do wykorzystanego źródła.",
+      "AI odnajduje i porównuje źródła publiczne — budżet i uchwały gminy Płowdiw, program inwestycyjny oraz media lokalne — a każdy wpis zawiera link do wykorzystanego źródła.",
     verifyTitle: "Weryfikacja AI",
     verifyText:
       "AI wydobywa i sprawdza pola, statusy, adresy URL, kwoty, lata, współrzędne oraz brak danych osobowych w zgłoszeniach. Następnie schematy JSON weryfikują strukturę przed budowaniem strony.",
@@ -7849,7 +7849,7 @@ const pl: typeof bg = {
     discoveryLead:
       "Przeszukuj publiczne strony i wpisy. Wyniki jedynie sugerują źródła; administrator decyduje, co zapisać.",
     queryLabel: "Szukaj",
-    queryPlaceholder: "np. wolontariusze Plovdiv sprzątanie przystanków",
+    queryPlaceholder: "np. wolontariusze Płowdiw sprzątanie przystanków",
     find: "Znajdź online",
     sourceUrl: "Adres URL źródła",
     inspectUrl: "Sprawdź URL",
@@ -8945,7 +8945,7 @@ const sourceTitleLabelsBase: Record<Exclude<Lang, "zh">, Record<string, string>>
     "Plovdiv24 — търсят се доброволци за почистване на 11 км от река Марица": "Plovdiv24 — cercasi volontari per pulire 11 km del fiume Maritsa",
     "BG Be Active — контакт": "BG Be Active — contatto",
     "Красив Пловдив — будни граждани с кауза": "Krasiv Plovdiv — cittadini attivi con una causa",
-    "Красив Пловдив — начало": "Krasiv Plovdiv — home",
+    "Красив Пловдив — начало": "Krasiv Plovdiv — pagina iniziale",
     "Община Пловдив — „Мисия Лаута 5“": "Comune di Plovdiv — « Missione Lauta 5 »",
     "TrafficNews — рекорден брой доброволци на „Мисия Лаута“ 5": "TrafficNews — numero record di volontari alla « Missione Lauta » 5",
     "БНТ — почистват квартал „Столипиново“": "BNT — pulizia del quartiere Stolipinovo",
@@ -8988,19 +8988,19 @@ const sourceTitleLabelsBase: Record<Exclude<Lang, "zh">, Record<string, string>>
     "Радио Пловдив — доброволци чистят и облагородяват Столипиново": "Radio Plovdiv — voluntarios limpian y embellecen Stolipinovo"
   },
   el: {
-    "Община Пловдив — представяне на Бюджет 2025": "Δήμος του Plovdiv — παρουσίαση του προϋπολογισμού 2025",
-    "TrafficNews — бюджет на Пловдив за 2025 г.": "TrafficNews — προϋπολογισμός του Plovdiv για το 2025",
+    "Община Пловдив — представяне на Бюджет 2025": "Δήμος Πλόβντιβ — παρουσίαση του προϋπολογισμού 2025",
+    "TrafficNews — бюджет на Пловдив за 2025 г.": "TrafficNews — προϋπολογισμός του Πλόβντιβ για το 2025",
     "TrafficNews — проектобюджет 2026 и замразени проекти": "TrafficNews — σχέδιο προϋπολογισμού 2026 και παγωμένα έργα",
     "Под тепето — капиталова програма за 2026 г.": "Pod tepeto — πρόγραμμα επενδύσεων 2026",
-    "Община Пловдив - Кметове на Пловдив": "Δήμος του Plovdiv — Δήμαρχοι του Plovdiv",
-    "Административен регистър - кмет на Община Пловдив": "Διοικητικό Μητρώο — Δήμαρχος του Δήμου του Plovdiv",
+    "Община Пловдив - Кметове на Пловдив": "Δήμος Πλόβντιβ — Δήμαρχοι του Πλόβντιβ",
+    "Административен регистър - кмет на Община Пловдив": "Διοικητικό Μητρώο — Δήμαρχος του Δήμου Πλόβντιβ",
     "Plovdiv24 — доброволци се заемат с реновирането на спирки": "Plovdiv24 — εθελοντές αναλαμβάνουν την ανακαίνιση στάσεων",
     "NOVA — доброволци реновират автобусни спирки": "NOVA — εθελοντές ανακαινίζουν στάσεις λεωφορείων",
-    "Plovdiv24 — търсят се доброволци за почистване на 11 км от река Марица": "Plovdiv24 — ζητούνται εθελοντές για τον καθαρισμό 11 χλμ του ποταμού Maritsa",
+    "Plovdiv24 — търсят се доброволци за почистване на 11 км от река Марица": "Plovdiv24 — ζητούνται εθελοντές για τον καθαρισμό 11 χλμ του ποταμού Έβρου (Μαρίτσα)",
     "BG Be Active — контакт": "BG Be Active — επικοινωνία",
     "Красив Пловдив — будни граждани с кауза": "Krasiv Plovdiv — ενεργοί πολίτες με σκοπό",
     "Красив Пловдив — начало": "Krasiv Plovdiv — αρχική",
-    "Община Пловдив — „Мисия Лаута 5“": "Δήμος του Plovdiv — « Αποστολή Lauta 5 »",
+    "Община Пловдив — „Мисия Лаута 5“": "Δήμος Πλόβντιβ — « Αποστολή Λαούτα 5 »",
     "TrafficNews — рекорден брой доброволци на „Мисия Лаута“ 5": "TrafficNews — ρεκόρ αριθμού εθελοντών στην « Αποστολή Lauta » 5",
     "БНТ — почистват квартал „Столипиново“": "BNT — καθαρισμός της συνοικίας Stolipinovo",
     "Радио Пловдив — доброволци чистят и облагородяват Столипиново": "Radio Plovdiv — εθελοντές καθαρίζουν και εξωραΐζουν το Stolipinovo"
@@ -9026,7 +9026,7 @@ const sourceTitleLabelsBase: Record<Exclude<Lang, "zh">, Record<string, string>>
   tl: {
     "Община Пловдив — представяне на Бюджет 2025": "Munisipalidad ng Plovdiv — pagpapakilala sa Badyet 2025",
     "TrafficNews — бюджет на Пловдив за 2025 г.": "TrafficNews — badyet ng Plovdiv para sa 2025",
-    "TrafficNews — проектобюджет 2026 и замразени проекти": "TrafficNews — panukalang badyet 2026 at mga nakatiwangwang na proyekto",
+    "TrafficNews — проектобюджет 2026 и замразени проекти": "TrafficNews — panukalang badyet 2026 at mga ipinagpalibang proyekto",
     "Под тепето — капиталова програма за 2026 г.": "Pod tepeto — kapital na programa para sa 2026",
     "Община Пловдив - Кметове на Пловдив": "Munisipalidad ng Plovdiv — Mga Alkalde ng Plovdiv",
     "Административен регистър - кмет на Община Пловдив": "Administratibong Rehistro — Alkalde ng Munisipalidad ng Plovdiv",
@@ -9078,19 +9078,19 @@ const sourceTitleLabelsBase: Record<Exclude<Lang, "zh">, Record<string, string>>
     "Радио Пловдив — доброволци чистят и облагородяват Столипиново": "Радио Пловдив — волонтёры убирают и благоустраивают Столипиново"
   },
   pl: {
-    "Община Пловдив — представяне на Бюджет 2025": "Gmina Plovdiv — prezentacja budżetu na 2025 rok",
+    "Община Пловдив — представяне на Бюджет 2025": "Gmina Płowdiw — prezentacja budżetu na 2025 rok",
     "TrafficNews — бюджет на Пловдив за 2025 г.": "TrafficNews — budżet Płowdiwu na 2025 rok",
     "TrafficNews — проектобюджет 2026 и замразени проекти": "TrafficNews — projekt budżetu na 2026 rok i zamrożone projekty",
     "Под тепето — капиталова програма за 2026 г.": "Pod tepeto — program inwestycyjny na 2026 rok",
-    "Община Пловдив - Кметове на Пловдив": "Gmina Plovdiv — Burmistrzowie Płowdiwu",
-    "Административен регистър - кмет на Община Пловдив": "Rejestr Administracyjny — burmistrz gminy Plovdiv",
+    "Община Пловдив - Кметове на Пловдив": "Gmina Płowdiw — Burmistrzowie Płowdiwu",
+    "Административен регистър - кмет на Община Пловдив": "Rejestr Administracyjny — burmistrz gminy Płowdiw",
     "Plovdiv24 — доброволци се заемат с реновирането на спирки": "Plovdiv24 — wolontariusze biorą się za remont przystanków",
     "NOVA — доброволци реновират автобусни спирки": "NOVA — wolontariusze remontują przystanki autobusowe",
-    "Plovdiv24 — търсят се доброволци за почистване на 11 км от река Марица": "Plovdiv24 — poszukiwani wolontariusze do sprzątania 11 km rzeki Maritsy",
+    "Plovdiv24 — търсят се доброволци за почистване на 11 км от река Марица": "Plovdiv24 — poszukiwani wolontariusze do sprzątania 11 km rzeki Maricy",
     "BG Be Active — контакт": "BG Be Active — kontakt",
     "Красив Пловдив — будни граждани с кауза": "Krasiv Plovdiv — aktywni obywatele z misją",
     "Красив Пловдив — начало": "Krasiv Plovdiv — strona główna",
-    "Община Пловдив — „Мисия Лаута 5“": "Gmina Plovdiv — „Misja Lauta 5”",
+    "Община Пловдив — „Мисия Лаута 5“": "Gmina Płowdiw — „Misja Łauta 5”",
     "TrafficNews — рекорден брой доброволци на „Мисия Лаута“ 5": "TrafficNews — rekordowa liczba wolontariuszy na „Misji Lauta” 5",
     "БНТ — почистват квартал „Столипиново“": "BNT — sprzątanie dzielnicy Stolipinovo",
     "Радио Пловдив — доброволци чистят и облагородяват Столипиново": "Radio Plovdiv — wolontariusze sprzątają i upiększają Stolipinovo"
@@ -9106,7 +9106,7 @@ const sourceTitleLabelsBase: Record<Exclude<Lang, "zh">, Record<string, string>>
     "NOVA — доброволци реновират автобусни спирки": "NOVA — voluntários renovam paragens de autocarro",
     "Plovdiv24 — търсят се доброволци за почистване на 11 км от река Марица": "Plovdiv24 — Procuram-se voluntários para a limpeza de 11 km do rio Maritsa",
     "BG Be Active — контакт": "BG Be Active — contacto",
-    "Красив Пловдив — будни граждани с кауза": "Krasiv Plovdiv — cidadãos activos com uma causa",
+    "Красив Пловдив — будни граждани с кауза": "Krasiv Plovdiv — cidadãos ativos com uma causa",
     "Красив Пловдив — начало": "Krasiv Plovdiv — página inicial",
     "Община Пловдив — „Мисия Лаута 5“": "Município de Plovdiv – Missão Lauta 5",
     "TrafficNews — рекорден брой доброволци на „Мисия Лаута“ 5": "TrafficNews — número recorde de voluntários na Missão Lauta 5",

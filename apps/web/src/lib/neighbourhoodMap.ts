@@ -64,7 +64,7 @@ export function neighbourhoodMap(el: HTMLElement, fitLabel: string, area?: { cen
           return;
         }
         card.scrollIntoView({ block: "center" });
-        card.querySelector<HTMLAnchorElement>("h3 a")?.focus({preventScroll: true});
+        card.querySelector<HTMLAnchorElement>("h2 a, h3 a")?.focus({preventScroll: true});
         card.classList.remove("nb-card-flash");
         void card.offsetWidth;
         card.classList.add("nb-card-flash");

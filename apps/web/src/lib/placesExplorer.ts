@@ -27,7 +27,7 @@ type Config = {
   entries: Entry[];
   groups: Record<string, string[]>;
   routes: Walk[];
-  words: { minutes: string; stops: string; nearRoute: string; nearPlusDetours: string; hideNearby: string };
+  words: { km: string; minutes: string; stops: string; nearRoute: string; nearPlusDetours: string; hideNearby: string };
 };
 
 export function initPlaces() {
@@ -87,7 +87,7 @@ export function initPlaces() {
     if (!walk) return;
     el("route-active-title").textContent = walk.title;
     el("route-active-stats").textContent = [
-      walk.km && walk.km + " km", walk.minutes + " " + words.minutes, walk.stops.length + " " + words.stops
+      walk.km && walk.km + " " + words.km, walk.minutes + " " + words.minutes, walk.stops.length + " " + words.stops
     ].filter(Boolean).join(" · ");
     (el("route-active-open") as HTMLAnchorElement).href = walk.href;
     near.hidden = !walk.nearbyIds.length;

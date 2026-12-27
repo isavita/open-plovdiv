@@ -554,7 +554,7 @@ const structuredData = {
 
   </article>
 
-  <script type="application/json" id="route-detail-config" set:html={JSON.stringify(mapConfig)}></script>
+  <script type="application/json" id="route-detail-config" set:html={JSON.stringify(mapConfig).replaceAll("<", "\\u003c")}></script>
   <script>
     import { mapWhenVisible } from "@lib/mapLoading";
     import { addCityMap } from "@lib/cityMap";
@@ -655,6 +655,8 @@ const structuredData = {
     // Share: native share sheet when available, clipboard fallback with a
     // brief "copied" confirmation on the button label.
     document.querySelectorAll<HTMLButtonElement>("[data-route-share]").forEach((button) => {
+      const original = button.textContent;
+      let timer: number | undefined;
       button.addEventListener("click", async () => {
         const shareData = { title: document.title, url: window.location.href };
         if (navigator.share) {
@@ -667,9 +669,9 @@ const structuredData = {
         }
         try {
           await navigator.clipboard.writeText(shareData.url);
-          const original = button.textContent;
+          window.clearTimeout(timer);
           button.textContent = button.dataset.copiedLabel ?? original;
-          window.setTimeout(() => {
+          timer = window.setTimeout(() => {
             button.textContent = original;
           }, 1600);
         } catch {

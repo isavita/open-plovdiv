@@ -10,7 +10,7 @@ const names = new Set(["Artin Gidikov", "Botev Plovdiv", "Georgi Fingov", "Lucie
 
 export function publicRecordLabel(values: Labels, lang: Lang): string {
   if (values[lang] && (lang === "en" || values[lang] !== values.en)) return values[lang];
-  if (!values.en) return values.bg ? romanizeBulgarian(values.bg) : "";
+  if (!values.en) return values.bg ? (lang === "uk" || lang === "ru" ? values.bg : romanizeBulgarian(values.bg)) : "";
   if (names.has(values.en)) return values.en;
   const key = values.en === "quarter" ? "neighborhood" : values.en;
   return recordTerms[key]?.[lang] ?? "";
@@ -116,6 +116,13 @@ export function publicRecordDescription(values: Labels | undefined, lang: Lang):
   if (!location) return label;
   const country = recordTerms.Bulgaria[lang];
   const city = recordTerms.Plovdiv[lang];
-  const place = location === "country" ? country : lang === "ja" || lang === "zh" ? country + "・" + city : city + ", " + country;
+  const place =
+    location === "country"
+      ? country
+      : lang === "ja"
+        ? country + "・" + city
+        : lang === "zh"
+          ? country + "·" + city
+          : city + ", " + country;
   return label + " · " + place;
 }

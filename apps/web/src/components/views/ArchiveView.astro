@@ -9,7 +9,7 @@ import {
   historyKnowledgeOrganizations,
   primaryDocuments
 } from "@lib/data";
-import { formatMoney } from "@lib/format";
+import { formatMoney, formatPlainNumber } from "@lib/format";
 import { sectionMotifs } from "@lib/motifs";
 
 type Props = { lang: Lang };
@@ -26,7 +26,38 @@ const mayorChronology = [...mayorTerms].sort(
 const financeRecords = cityArchive
   .filter((record) => record.kind === "historical_finance" && record.amount_bgn != null)
   .sort((a, b) => a.year_start - b.year_start || (a.amount_bgn ?? 0) - (b.amount_bgn ?? 0));
-const financeMax = Math.max(...financeRecords.map((record) => record.amount_bgn ?? 0), 1);
+// Only 1999-2025 redenominated BGN records share a comparable nominal unit for
+// bar height; earlier pre-1999 historical leva (1897-1946) belong to different
+// currency regimes and are listed in the archive cards below with their nominal
+// historical unit rather than plotted on the same linear scale.
+const modernFinanceRecords = financeRecords.filter((record) => record.year_start >= 1999);
+const financeMax = Math.max(...modernFinanceRecords.map((record) => record.amount_bgn ?? 0), 1);
+
+const historicalLevUnit: Record<Lang, string> = {
+  bg: "лв. (ист.)",
+  en: "levs (hist.)",
+  de: "Lewa (hist.)",
+  fr: "levs (hist.)",
+  it: "lev (stor.)",
+  tr: "leva (tar.)",
+  es: "levs (hist.)",
+  el: "λέβα (ιστ.)",
+  ja: "レフ（旧貨）",
+  zh: "列弗（旧币）",
+  tl: "lev (hist.)",
+  uk: "лв (іст.)",
+  ru: "лв (ист.)",
+  pl: "lewów (hist.)",
+  pt: "levs (hist.)"
+};
+
+function formatArchiveAmount(record: { year_start: number; amount_bgn: number | null }): string {
+  const amount = record.amount_bgn ?? 0;
+  if (record.year_start < 1999) {
+    return `${formatPlainNumber(amount, lang)} ${historicalLevUnit[lang]}`;
+  }
+  return formatMoney(amount, lang, "BGN");
+}
 
 const programmeRecords = cityArchive
   .filter((record) => record.kind !== "mayor_term" && record.kind !== "historical_finance")
@@ -140,22 +171,24 @@ function transcriptionText(
         </div>
       </div>
 
-      <div class="chart-card">
-        <div class="compare-cols" data-dense>
-          {financeRecords.map((record) => (
-            <div class="compare-col">
-              <div
-                class="compare-bar archive"
-                style={`height:${((record.amount_bgn ?? 0) / financeMax) * 100}%`}
-              ></div>
-              <div class="compare-meta">
-                <strong>{formatMoney(record.amount_bgn ?? 0, lang, "BGN")}</strong>
-                <span>{record.year_start}</span>
+      {modernFinanceRecords.length > 0 && (
+        <div class="chart-card">
+          <div class="compare-cols" data-dense>
+            {modernFinanceRecords.map((record) => (
+              <div class="compare-col">
+                <div
+                  class="compare-bar archive"
+                  style={`height:${((record.amount_bgn ?? 0) / financeMax) * 100}%`}
+                ></div>
+                <div class="compare-meta">
+                  <strong>{formatArchiveAmount(record)}</strong>
+                  <span>{record.year_start}</span>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       <div class="grid grid-2" style="margin-top:22px">
         {financeRecords.map((record) => (
@@ -165,7 +198,7 @@ function transcriptionText(
                 <p class="eyebrow">{field(record, "period", lang)}</p>
                 <h3>{field(record, "title", lang)}</h3>
               </div>
-              <span class="badge no-dot">{formatMoney(record.amount_bgn ?? 0, lang, "BGN")}</span>
+              <span class="badge no-dot">{formatArchiveAmount(record)}</span>
             </header>
             <p>{field(record, "summary", lang)}</p>
             <div class="pill-row">
@@ -197,7 +230,7 @@ function transcriptionText(
                 <h3>{field(record, "title", lang)}</h3>
               </div>
               {record.amount_bgn ? (
-                <span class="badge no-dot">{formatMoney(record.amount_bgn, lang, "BGN")}</span>
+                <span class="badge no-dot">{formatArchiveAmount(record)}</span>
               ) : (
                 <span class="meta">{t.archive.noAmount}</span>
               )}

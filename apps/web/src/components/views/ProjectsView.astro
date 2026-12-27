@@ -19,9 +19,25 @@ const statuses = Object.keys(projectStatusLabels[lang]);
 const years = Array.from(new Set(projects.map((p) => p.budget.year))).sort((a, b) => b - a);
 
 const config = {
+  lang,
   of: lang === "zh" ? "/" : lang === "bg" ? "от" : lang === "de" ? "von" : lang === "fr" ? "sur" : lang === "it" ? "di" : lang === "tr" ? "/" : lang === "es" ? "de" : lang === "el" ? "από" : lang === "ja" ? "/" : lang === "tl" ? "sa" : lang === "uk" ? "з" : lang === "ru" ? "из" : lang === "pl" ? "z" : lang === "pt" ? "de" : "of",
-  one: lang === "zh" ? "个项目" : lang === "bg" ? "проект" : lang === "de" ? "Projekt" : lang === "fr" ? "projet" : lang === "it" ? "progetto" : lang === "tr" ? "proje" : lang === "es" ? "proyecto" : lang === "el" ? "έργο" : lang === "ja" ? "プロジェクト" : lang === "tl" ? "proyekto" : lang === "uk" ? "проєкт" : lang === "ru" ? "проект" : lang === "pl" ? "projekt" : lang === "pt" ? "projeto" : "project",
-  many: lang === "zh" ? "个项目" : lang === "bg" ? "проекта" : lang === "de" ? "Projekte" : lang === "fr" ? "projets" : lang === "it" ? "progetti" : lang === "tr" ? "proje" : lang === "es" ? "proyectos" : lang === "el" ? "έργα" : lang === "ja" ? "プロジェクト" : lang === "tl" ? "proyekto" : lang === "uk" ? "проєктів" : lang === "ru" ? "проектов" : lang === "pl" ? "projektów" : lang === "pt" ? "projetos" : "projects",
+  forms: {
+    bg: { one: "проект", other: "проекта" },
+    en: { one: "project", other: "projects" },
+    de: { one: "Projekt", other: "Projekte" },
+    fr: { one: "projet", other: "projets" },
+    it: { one: "progetto", other: "progetti" },
+    tr: { one: "proje", other: "proje" },
+    es: { one: "proyecto", other: "proyectos" },
+    el: { one: "έργο", other: "έργα" },
+    ja: { one: "プロジェクト", other: "プロジェクト" },
+    zh: { one: "个项目", other: "个项目" },
+    tl: { one: "proyekto", other: "proyekto" },
+    uk: { one: "проєкт", few: "проєкти", many: "проєктів", other: "проєктів" },
+    ru: { one: "проект", few: "проекта", many: "проектов", other: "проектов" },
+    pl: { one: "projekt", few: "projekty", many: "projektów", other: "projektów" },
+    pt: { one: "projeto", other: "projetos" }
+  }[lang],
   empty: t.projects.empty
 };
 
@@ -131,7 +147,7 @@ function searchable(p: (typeof projects)[number]): string {
     </div>
   </section>
 
-  <script type="application/json" id="projects-config" set:html={JSON.stringify(config)}></script>
+  <script type="application/json" id="projects-config" set:html={JSON.stringify(config).replaceAll("<", "\\u003c")}></script>
 
   <script>
     import { matchesSearchText } from "@lib/searchCore";
@@ -150,8 +166,10 @@ function searchable(p: (typeof projects)[number]): string {
     const count = document.querySelector<HTMLElement>("#project-count")!;
     const empty = document.querySelector<HTMLElement>("#project-empty")!;
 
+    const pluralRules = new Intl.PluralRules(config.lang || "en");
     function noun(n: number): string {
-      return n === 1 ? config.one : config.many;
+      const rule = pluralRules.select(n);
+      return config.forms[rule] ?? config.forms.other;
     }
 
     function applyFilters() {

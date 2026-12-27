@@ -568,7 +568,7 @@ const clientConfig = {
     </div>
   </section>
 
-  <script type="application/json" id="community-config" set:html={JSON.stringify(clientConfig)}></script>
+  <script type="application/json" id="community-config" set:html={JSON.stringify(clientConfig).replaceAll("<", "\\u003c")}></script>
   <script>
     import { matchesSearchText } from "@lib/searchCore";
 
@@ -619,12 +619,31 @@ const clientConfig = {
       search?.focus();
     }
 
+    function revealTargetedCard() {
+      const targetId = window.location.hash.slice(1);
+      if (!targetId) return;
+      const target = cards.find((card) => card.id === targetId);
+      if (!target) return;
+      if (target.hidden) {
+        if (search) search.value = "";
+        const all = chips.find((chip) => chip.dataset.communityCategory === "all");
+        if (all) chooseCategory(all);
+        else {
+          selectedCategory = "all";
+          applyFilters();
+        }
+      }
+      target.scrollIntoView({ block: "start" });
+    }
+
     search?.addEventListener("input", applyFilters);
     chips.forEach((chip) => chip.addEventListener("click", () => chooseCategory(chip)));
     document.querySelectorAll<HTMLButtonElement>("[data-community-reset]").forEach((button) => {
       button.addEventListener("click", resetFilters);
     });
+    window.addEventListener("hashchange", revealTargetedCard);
     applyFilters();
+    revealTargetedCard();
   </script>
 </Layout>
 

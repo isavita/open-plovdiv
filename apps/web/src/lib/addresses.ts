@@ -82,7 +82,12 @@ export function localizeLatinAddress(address: string, lang: Lang): string {
   if (address === "Youth Hill Park") return t.park;
   return address.split(" & ").map(part => {
     const street = part.match(/^(?:(\d+[A-Z]?) )?(.+) (Blvd|St|Sq\.)$/);
-    if (!street) return part.replace(/, floor (\d+)$/, (_, n) => ", " + t.floor.replace("#", n));
+    if (!street) {
+      return part.replace(/, floor (\d+)$/, (_, n) => {
+        const floorLabel = lang === "fr" && n === "1" ? "1er étage" : t.floor.replace("#", n);
+        return ", " + floorLabel;
+      });
+    }
     const [, number, name, kind] = street;
     const template = kind === "Blvd" ? t.boulevard : kind === "St" ? t.street : t.square;
     const label = template.replace("#", name);
@@ -96,6 +101,18 @@ export function localizeBulgarianAddress(text: string, lang: Lang): string {
   if (lang === "bg" || !/[А-Яа-я]/.test(text)) return text;
   if (lang === "en") return englishBulgarianAddress(text);
   const t = terms[lang];
+  if (lang === "uk" || lang === "ru") {
+    const readableCyr = text
+      .replace(/Старинен Пловдив/g, t.oldTown)
+      .replace(/(?:(?:гр\.|град)\s*)?Пловдив\b/g, t.city)
+      .replace(/\b(ул|бул|площад|ж\.?к\.?)(?:\.\s*|\s+)("[^"]+"|„[^“]+“|[^№,]+)/giu, (_, kind, street) => {
+        const k = kind.toLowerCase().replace(/\./g, "");
+        const tmpl = k === "бул" ? t.boulevard : k === "площад" ? t.square : k === "жк" ? t.district : t.street;
+        return tmpl.replace("#", street.trim()) + " ";
+      })
+      .replace(/\s+/g, " ").replace(/,\s*/g, ", ").replace(/ ,/g, ",").trim();
+    return readableCyr + " (" + t.bulgarian + ": " + text + ")";
+  }
   const kinds: Record<string, string> = { ul: t.street, bul: t.boulevard, ploshtad: t.square, ZhR: t.district };
   const readable = romanizeBulgarian(text)
     .replace(/Starinen Plovdiv/g, t.oldTown)

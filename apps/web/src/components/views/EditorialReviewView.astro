@@ -1262,6 +1262,20 @@ const collectionLabelsPl: Record<string, string> = {
   editorial_review: "Przegląd redakcyjny"
 };
 
+const collectionLabelsDe: Record<string, string> = {
+  events: "Ereignisse", people: "Personen", person_relationships: "Beziehungen zwischen Personen",
+  places: "Orte", organizations: "Organisationen", sources: "Quellen", archive_items: "Archivobjekte",
+  then_now_pairs: "Damals-und-heute-Vergleiche", primary_documents: "Primärdokumente",
+  story_longreads: "Vertiefende Geschichten", education_resources: "Bildungsmaterialien",
+  editorial_signoffs: "Redaktionelle Freigaben", editorial_review: "Redaktionelle Prüfung"
+};
+const collectionLabelsZh: Record<string, string> = {
+  events: "历史事件", people: "人物", person_relationships: "人物关系",
+  places: "地点", organizations: "机构组织", sources: "资料来源", archive_items: "档案条目",
+  then_now_pairs: "今昔对比", primary_documents: "原始文献",
+  story_longreads: "深度专题故事", education_resources: "教育资源",
+  editorial_signoffs: "编辑审定", editorial_review: "编辑审校"
+};
 const collectionLabelsPt: Record<string, string> = {
   events: "Acontecimentos", people: "Pessoas", person_relationships: "Relações entre pessoas",
   places: "Lugares", organizations: "Organizações", sources: "Fontes", archive_items: "Registos de arquivo",
@@ -1272,6 +1286,8 @@ const collectionLabelsPt: Record<string, string> = {
 
 function collectionLabel(id: string) {
   const collection = historyEditorialReview.collections[id];
+  if (lang === "de" && collectionLabelsDe[id]) return collectionLabelsDe[id];
+  if (lang === "zh" && collectionLabelsZh[id]) return collectionLabelsZh[id];
   if (lang === "fr" && collectionLabelsFr[id]) return collectionLabelsFr[id];
   if (lang === "it" && collectionLabelsIt[id]) return collectionLabelsIt[id];
   if (lang === "tr" && collectionLabelsTr[id]) return collectionLabelsTr[id];
@@ -1331,7 +1347,8 @@ const roleOptions = [
   ])
 ].sort();
 const generatedLabel = new Intl.DateTimeFormat(localeForLang(lang), {
-  dateStyle: "medium"
+  dateStyle: "medium",
+  timeZone: "Europe/Sofia"
 }).format(new Date(historyEditorialReview.generated_at));
 const htmlSafeLookupKey = (key: string) => (lang === "ja" ? key.replaceAll("_", "-") : key);
 
@@ -1699,8 +1716,14 @@ const reviewConfig = {
             ? config.labels.hasLicense
             : config.labels.missingLicense;
           const reviewUrl = record.review_url_bg
-            ? localizePath(record.review_url_bg, config.lang as Lang)
+            ? localizePath(record.review_url_bg.replace(/\/(?=#|$)/, ""), config.lang as Lang)
             : "";
+          const badgeClass =
+            record.editorial_status === "signed_off"
+              ? "status-completed"
+              : record.editorial_status === "needs_editorial_signoff"
+                ? "status-planned"
+                : "status-unverified";
           const recordTitle = reviewUrl
             ? `<a class="review-record-link" href="${escapeHtml(reviewUrl)}">${escapeHtml(localizedTitle(record))}</a>`
             : `<strong>${escapeHtml(localizedTitle(record))}</strong>`;
@@ -1722,7 +1745,7 @@ const reviewConfig = {
             <tr>
               <td><strong>${escapeHtml(labelFrom(config.collectionLabels, record.collection))}</strong><span class="meta">${escapeHtml(labelFrom(config.roleLabels, record.role))}</span></td>
               <td>${recordTitle}<span class="meta">${escapeHtml(record.id)}${apiUrl ? ` · ${apiUrl}` : ""}</span></td>
-              <td><span class="badge status-unverified">${escapeHtml(labelFrom(config.statusLabels, record.editorial_status))}</span></td>
+              <td><span class="badge ${badgeClass}">${escapeHtml(labelFrom(config.statusLabels, record.editorial_status))}</span></td>
               <td>
                 <strong>${escapeHtml(record.source_count)} · ${escapeHtml(license)}</strong>
                 <div class="review-source-list">${sourceLinks}${sourceMore}</div>
@@ -1756,8 +1779,8 @@ const reviewConfig = {
       search.focus();
     });
 
-    loadReviewRecords().catch((error) => {
-      list.innerHTML = `<tr><td colspan="6">${escapeHtml(error.message)}</td></tr>`;
+    loadReviewRecords().catch(() => {
+      list.innerHTML = `<tr><td colspan="6">${escapeHtml(config.labels.empty)}</td></tr>`;
       count.textContent = error.message;
     });
   </script>

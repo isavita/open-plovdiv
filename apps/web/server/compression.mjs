@@ -3,7 +3,8 @@ import { constants as zlibConstants, createBrotliCompress, createGzip } from "no
 
 // Keep the threshold small enough to cover the document and stylesheet payloads
 // that affect first render, while avoiding coding overhead for tiny API replies.
-const minimumBytes = Math.max(0, Number.parseInt(process.env.COMPRESSION_MIN_BYTES ?? "1024", 10) || 1024);
+const parsedMinBytes = Number.parseInt(process.env.COMPRESSION_MIN_BYTES ?? "1024", 10);
+const minimumBytes = Number.isNaN(parsedMinBytes) ? 1024 : Math.max(0, parsedMinBytes);
 
 function headerValue(value) {
   if (Array.isArray(value)) return value.join(", ");
@@ -212,7 +213,9 @@ export function applyCompression(req, response, { beforeCommit } = {}) {
 
   response.end = function end(...args) {
     if (!configured && !response.headersSent) {
-      commitHeaders(args.length === 0 || args[0] == null);
+      const first = args[0];
+      const isEmpty = args.length === 0 || first == null || typeof first === "function" || first === "" || (Buffer.isBuffer(first) && first.length === 0);
+      commitHeaders(isEmpty);
     }
     if (!activeCompressor) return originalEnd(...args);
 

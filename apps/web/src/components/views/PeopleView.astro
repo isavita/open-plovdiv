@@ -1479,6 +1479,8 @@ const nodeConfig = {
     noResults: labels.noResults,
     unavailable: catalogMessages.unavailable,
     born: labels.born,
+    died: ({ bg: "поч.", en: "d.", de: "gest.", fr: "m.", it: "m.", tr: "ö.", es: "m.", el: "θαν.", ja: "没", zh: "卒于", tl: "namatay", uk: "пом.", ru: "ум.", pl: "zm.", pt: "m." } satisfies Record<Lang, string>)[lang],
+    unknownDate: ({ bg: "няма данни", en: "n/a", de: "unbekannt", fr: "inconnu", it: "n.d.", tr: "bilinmiyor", es: "s. d.", el: "άγνωστο", ja: "不明", zh: "不详", tl: "walang datos", uk: "невідомо", ru: "неизвестно", pl: "brak danych", pt: "sem dados" } satisfies Record<Lang, string>)[lang],
     ledgerRows: labels.ledgerRows,
     source: labels.source,
     profile: labels.profile,
@@ -1921,7 +1923,8 @@ const nodeConfig = {
     function lifeLabel(person: any) {
       if (person.birth_year && person.death_year) return `${person.birth_year}-${person.death_year}`;
       if (person.birth_year) return `${config.labels.born ?? ""} ${person.birth_year}`.trim();
-      return "n/a";
+      if (person.death_year) return `${config.labels.died ?? "d."} ${person.death_year}`.trim();
+      return config.labels.unknownDate ?? "n/a";
     }
 
     function eventDateLabel(event: any) {
@@ -2290,6 +2293,7 @@ const nodeConfig = {
     const graphToggleText = document.querySelector<HTMLElement>("[data-graph-toggle-text]");
     let cyInstance: any = null;
     let graphLoaded = false;
+    let graphPromise: Promise<void> | null = null;
     let graphFitDefault: (() => void) | null = null;
 
     const graphDetail = document.querySelector<HTMLElement>("#graph-detail");
@@ -2554,154 +2558,180 @@ const nodeConfig = {
       }
     }
 
-    async function openGraph() {
-      if (!graphEl || !graphStatus) return;
+    function buildGraphStyles(isDark: boolean) {
+      const nodeText = isDark ? "#f7f4eb" : "#172329";
+      const edgeSucc = isDark ? "#75cabc" : "#1e6a62";
+      const edgeFamily = isDark ? "#e8b35f" : "#875510";
+      const labelBg = isDark ? "#14252c" : "#fffdf8";
+      const groupStyles = (config.groupOrder ?? []).map((groupKey: string) => ({
+        selector: `node[group='${groupKey}']`,
+        style: {
+          "background-color": isDark
+            ? shadeColor(graphColors[groupKey] ?? "#586a6e", 28)
+            : graphColors[groupKey] ?? "#586a6e",
+          "border-color": shadeColor(graphColors[groupKey] ?? "#586a6e", isDark ? 42 : -45)
+        }
+      }));
+      return [
+        {
+          selector: "node",
+          style: {
+            "background-color": isDark ? "#94a8ab" : "#586a6e",
+            label: "data(displayLabel)",
+            color: nodeText,
+            "text-valign": "bottom",
+            "text-halign": "center",
+            "text-margin-y": 5,
+            "font-size": 11,
+            "font-weight": 600,
+            width: 36,
+            height: 36,
+            "border-width": 3,
+            "text-wrap": "wrap",
+            "text-max-width": 96,
+            "text-background-color": labelBg,
+            "text-background-opacity": 0.82,
+            "text-background-padding": "2px",
+            "text-background-shape": "roundrectangle",
+            "min-zoomed-font-size": 11,
+            "z-index": 10
+          }
+        },
+        ...groupStyles,
+        {
+          selector: "node[image != '']",
+          style: {
+            "background-image": "data(image)",
+            "background-fit": "cover",
+            "background-clip": "node",
+            "background-image-crossorigin": "anonymous",
+            width: 48,
+            height: 48
+          }
+        },
+        { selector: "node[important = 1]", style: { width: 44, height: 44, "min-zoomed-font-size": 0 } },
+        { selector: "node[image != ''][important = 1]", style: { width: 52, height: 52 } },
+        {
+          selector: "edge",
+          style: {
+            width: 1.6,
+            "line-color": edgeFamily,
+            "curve-style": "bezier",
+            opacity: 0.55,
+            "target-arrow-shape": "none"
+          }
+        },
+        {
+          selector: "edge[category='succession']",
+          style: {
+            "line-color": edgeSucc,
+            "target-arrow-shape": "triangle",
+            "target-arrow-color": edgeSucc,
+            "arrow-scale": 0.85,
+            width: 2
+          }
+        },
+        { selector: "edge[category='family']", style: { "line-style": "dashed", width: 2.2 } },
+        { selector: "node.hl-label", style: { label: "data(name)", "min-zoomed-font-size": 0, "z-index": 30 } },
+        { selector: ".faded", style: { opacity: 0.12, "text-opacity": 0 } },
+        { selector: "node.group-dim", style: { opacity: 0.18, "text-opacity": 0 } },
+        { selector: "node.group-hot", style: { label: "data(name)", "border-width": 4, "min-zoomed-font-size": 0, "z-index": 30 } },
+        { selector: ".hidden-edge", style: { display: "none" } },
+        {
+          selector: "node:selected",
+          style: { label: "data(name)", "border-width": 4, "border-color": isDark ? "#e8b35f" : "#875510", "min-zoomed-font-size": 0 }
+        }
+      ];
+    }
+
+    function openGraph() {
+      if (!graphEl || !graphStatus) return Promise.resolve();
+      if (graphLoaded) return Promise.resolve();
+      if (graphPromise) return graphPromise;
       graphStatus.hidden = false;
       graphStatus.textContent = config.graph?.loading ?? "";
-      try {
-        const { nodes, edges } = await buildGraphData();
-        const positions = computeGraphPositions(nodes, edges, graphEl.clientWidth || 720);
-        const cyModule = await import("cytoscape");
-        const cytoscape = cyModule.default ?? cyModule;
-        const isDark = graphIsDark();
-        const nodeText = isDark ? "#f7f4eb" : "#172329";
-        const edgeSucc = isDark ? "#75cabc" : "#1e6a62";
-        const edgeFamily = isDark ? "#e8b35f" : "#875510";
-        const labelBg = isDark ? "#14252c" : "#fffdf8";
-        const groupStyles = (config.groupOrder ?? []).map((groupKey: string) => ({
-          selector: `node[group='${groupKey}']`,
-          style: {
-            "background-color": isDark
-              ? shadeColor(graphColors[groupKey] ?? "#586a6e", 28)
-              : graphColors[groupKey] ?? "#586a6e",
-            "border-color": shadeColor(graphColors[groupKey] ?? "#586a6e", isDark ? 42 : -45)
+      graphPromise = (async () => {
+        try {
+          const { nodes, edges } = await buildGraphData();
+          const positions = computeGraphPositions(nodes, edges, graphEl.clientWidth || 720);
+          const cyModule = await import("cytoscape");
+          const cytoscape = cyModule.default ?? cyModule;
+          if (graphPanel?.hidden) {
+            graphPromise = null;
+            return;
           }
-        }));
-        cyInstance = cytoscape({
-          container: graphEl,
-          elements: [
-            ...nodes.map((n: any) => ({ ...n, position: positions.get(n.data.id) })),
-            ...edges
-          ],
-          minZoom: 0.25,
-          maxZoom: 2.5,
-          wheelSensitivity: 0.25,
-          style: [
-            {
-              selector: "node",
-              style: {
-                "background-color": isDark ? "#94a8ab" : "#586a6e",
-                label: "data(displayLabel)",
-                color: nodeText,
-                "text-valign": "bottom",
-                "text-halign": "center",
-                "text-margin-y": 5,
-                "font-size": 11,
-                "font-weight": 600,
-                width: 36,
-                height: 36,
-                "border-width": 3,
-                "text-wrap": "wrap",
-                "text-max-width": 96,
-                "text-background-color": labelBg,
-                "text-background-opacity": 0.82,
-                "text-background-padding": "2px",
-                "text-background-shape": "roundrectangle",
-                "min-zoomed-font-size": 11,
-                "z-index": 10
-              }
-            },
-            ...groupStyles,
-            {
-              selector: "node[image != '']",
-              style: {
-                "background-image": "data(image)",
-                "background-fit": "cover",
-                "background-clip": "node",
-                "background-image-crossorigin": "anonymous",
-                width: 48,
-                height: 48
-              }
-            },
-            { selector: "node[important = 1]", style: { width: 44, height: 44, "min-zoomed-font-size": 0 } },
-            { selector: "node[image != ''][important = 1]", style: { width: 52, height: 52 } },
-            {
-              selector: "edge",
-              style: {
-                width: 1.6,
-                "line-color": edgeFamily,
-                "curve-style": "bezier",
-                opacity: 0.55,
-                "target-arrow-shape": "none"
-              }
-            },
-            {
-              selector: "edge[category='succession']",
-              style: {
-                "line-color": edgeSucc,
-                "target-arrow-shape": "triangle",
-                "target-arrow-color": edgeSucc,
-                "arrow-scale": 0.85,
-                width: 2
-              }
-            },
-            { selector: "edge[category='family']", style: { "line-style": "dashed", width: 2.2 } },
-            { selector: "node.hl-label", style: { label: "data(name)", "min-zoomed-font-size": 0, "z-index": 30 } },
-            { selector: ".faded", style: { opacity: 0.12, "text-opacity": 0 } },
-            { selector: "node.group-dim", style: { opacity: 0.18, "text-opacity": 0 } },
-            { selector: "node.group-hot", style: { label: "data(name)", "border-width": 4, "min-zoomed-font-size": 0, "z-index": 30 } },
-            { selector: ".hidden-edge", style: { display: "none" } },
-            {
-              selector: "node:selected",
-              style: { label: "data(name)", "border-width": 4, "border-color": isDark ? "#e8b35f" : "#875510", "min-zoomed-font-size": 0 }
+          cyInstance = cytoscape({
+            container: graphEl,
+            elements: [
+              ...nodes.map((n: any) => ({ ...n, position: positions.get(n.data.id) })),
+              ...edges
+            ],
+            minZoom: 0.25,
+            maxZoom: 2.5,
+            wheelSensitivity: 0.25,
+            style: buildGraphStyles(graphIsDark()),
+            layout: { name: "preset", fit: true, padding: 34 }
+          });
+          graphLoaded = true;
+          graphStatus.hidden = true;
+
+          cyInstance.on("tap", "node", (evt: any) => showGraphDetail(evt.target));
+          cyInstance.on("tap", (evt: any) => {
+            if (evt.target === cyInstance) {
+              cyInstance.$(":selected").unselect();
+              clearGraphDetail();
+              clearGraphFocus();
             }
-          ],
-          layout: { name: "preset", fit: true, padding: 34 }
-        });
-        graphLoaded = true;
-        graphStatus.hidden = true;
+          });
 
-        cyInstance.on("tap", "node", (evt: any) => showGraphDetail(evt.target));
-        cyInstance.on("tap", (evt: any) => {
-          if (evt.target === cyInstance) {
-            cyInstance.$(":selected").unselect();
-            clearGraphDetail();
-            clearGraphFocus();
-          }
-        });
-
-        const recentIds = nodes
-          .slice()
-          .sort((a: any, b: any) => b.data.year - a.data.year)
-          .slice(0, 18)
-          .map((node: any) => node.data.id);
-        graphFitDefault = () => {
-          if (!cyInstance) return;
-          if (window.matchMedia("(max-width: 760px)").matches) {
-            let recentCollection = cyInstance.collection();
-            for (const id of recentIds) recentCollection = recentCollection.union(cyInstance.getElementById(id));
-            recentCollection = recentCollection.union(recentCollection.connectedEdges());
-            cyInstance.fit(recentCollection, 28);
-          } else {
-            cyInstance.fit(undefined, 34);
-          }
-        };
-        const fit = () => graphFitDefault?.();
-        window.addEventListener("resize", fit);
-        cyInstance.on("destroy", () => window.removeEventListener("resize", fit));
-        applyEdgeVisibility();
-        graphFitDefault();
-      } catch (err) {
-        graphStatus.textContent = config.labels?.noResults ?? "";
-        console.error("graph load failed", err);
-      }
+          const recentIds = nodes
+            .slice()
+            .sort((a: any, b: any) => b.data.year - a.data.year)
+            .slice(0, 18)
+            .map((node: any) => node.data.id);
+          graphFitDefault = () => {
+            if (!cyInstance || graphPanel?.hidden) return;
+            cyInstance.resize();
+            if (window.matchMedia("(max-width: 760px)").matches) {
+              let recentCollection = cyInstance.collection();
+              for (const id of recentIds) recentCollection = recentCollection.union(cyInstance.getElementById(id));
+              recentCollection = recentCollection.union(recentCollection.connectedEdges());
+              cyInstance.fit(recentCollection, 28);
+            } else {
+              cyInstance.fit(undefined, 34);
+            }
+          };
+          const fit = () => graphFitDefault?.();
+          const restyleGraph = () => {
+            if (cyInstance) cyInstance.style(buildGraphStyles(graphIsDark()));
+          };
+          const themeObserver = new MutationObserver(restyleGraph);
+          themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+          const colorSchemeMq = window.matchMedia("(prefers-color-scheme: dark)");
+          colorSchemeMq.addEventListener?.("change", restyleGraph);
+          window.addEventListener("resize", fit);
+          cyInstance.on("destroy", () => {
+            window.removeEventListener("resize", fit);
+            themeObserver.disconnect();
+            colorSchemeMq.removeEventListener?.("change", restyleGraph);
+          });
+          applyEdgeVisibility();
+          graphFitDefault();
+        } catch (err) {
+          graphPromise = null;
+          graphStatus.textContent = config.labels?.noResults ?? "";
+          console.error("graph load failed", err);
+        }
+      })();
+      return graphPromise;
     }
 
     graphToggle?.addEventListener("click", () => {
       const open = graphPanel?.hasAttribute("hidden");
       if (open) {
         setGraphOpen(true);
-        if (!graphLoaded) openGraph();
+        if (!graphLoaded) void openGraph();
+        else requestAnimationFrame(() => graphFitDefault?.());
       } else {
         setGraphOpen(false);
       }

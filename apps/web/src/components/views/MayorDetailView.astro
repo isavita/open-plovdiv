@@ -34,7 +34,9 @@ const isActing =
   period.toLocaleLowerCase(locale).includes("amtierend");
 const yearLabel = mayor.year_end === mayor.year_start
   ? String(mayor.year_start)
-  : `${mayor.year_start}-${mayor.year_end ?? currentYear}`;
+  : mayor.year_end == null
+    ? `${mayor.year_start}–`
+    : `${mayor.year_start}-${mayor.year_end}`;
 const century = Math.floor((mayor.year_start - 1) / 100) + 1;
 
 const otherTerms = terms.filter((r) => r.id !== mayor.id && field(r, "actor", lang) === name);
@@ -56,18 +58,16 @@ const officialProfileUrl = officialProfile
     : officialProfile.url
   : null;
 const officialProfileTitle = officialProfile
-  ? lang !== "bg" && officialProfile.title_en
-    ? officialProfile.title_en
-    : officialProfile.title
+  ? sourceTitle(lang !== "bg" && officialProfile.title_en ? officialProfile.title_en : officialProfile.title, lang)
   : null;
 const referenceLinks =
   mayor.reference_links?.map((link) => ({
-    title: lang !== "bg" && link.title_en ? link.title_en : link.title,
+    title: sourceTitle(lang !== "bg" && link.title_en ? link.title_en : link.title, lang),
     url: lang !== "bg" && link.url_en ? link.url_en : link.url,
     accessed_at: link.accessed_at
   })) ?? [];
 const mono = name
-  .replace(/^(д-р|Д-р|инж\.|Mayor:)\s*/u, "")
+  .replace(/^(?:д-р|Д-р|инж\.|Dr\.?|Eng\.?|Engineer|Mayor:|Autarca:)\s*/iu, "")
   .trim()
   .split(/\s+/)
   .slice(0, 2)
@@ -92,7 +92,7 @@ const roles = (enrich?.positions ?? [])
   .map(enrichLink)
   .filter((x) => x.name && !/^list of /i.test(x.name) && !/^списък на /i.test(x.name));
 const birthplaceName = enrich
-  ? (lang === "zh" ? field(enrich, "birthplace_name", lang) || field(mayor, "birthplace", lang) || null : pick(enrich.birthplace_name_bg, enrich.birthplace_name_en))
+  ? field(enrich, "birthplace_name", lang) || field(mayor, "birthplace", lang) || null
   : field(mayor, "birthplace", lang) || null;
 const birthplaceUrl = enrich ? pick(enrich.birthplace_wikipedia_bg, enrich.birthplace_wikipedia_en) : null;
 const personWiki = enrich ? pick(enrich.person_wikipedia_bg, enrich.person_wikipedia_en) : null;

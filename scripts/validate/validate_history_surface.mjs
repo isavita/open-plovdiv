@@ -615,9 +615,11 @@ for (const prefix of localePrefixes) {
 for (const person of people) {
   const hooks = [
     `data-person-profile="${person.id}"`,
-    'class="profile-event-list"',
     'class="profile-source-list"'
   ];
+  if (person.term_events?.length || person.event_ids?.length) {
+    hooks.push('class="profile-event-list"');
+  }
   if (person.image_page_url || person.image_license || person.image_license_url) {
     hooks.push("data-person-portrait-source");
   }

@@ -38,7 +38,9 @@ export function localizeArchiveReferences(translations, landmarks, items, pairs,
     const place = names.get(pair.place_id);
     if (place && pair.caption_en.startsWith("Comparison between the archive image “") &&
         pair.caption_en.includes("” and a modern open-licensed image of ")) {
-      update(pair.caption_en, `${historical} · ${title} — ${current} (${open}) · ${place}`);
+      const refYear = pair.caption_en.match(/\(modern reference photograph from (\d{4})\)/)?.[1];
+      const currentMeta = refYear ? `${open}, ${refYear}` : open;
+      update(pair.caption_en, `${historical} · ${title} — ${current} (${currentMeta}) · ${place}`);
     }
     update(pair.title_en, `${title} — ${comparison}`);
     for (const [source, label] of [["Historical image", historical], ["Current comparison image", current]]) {

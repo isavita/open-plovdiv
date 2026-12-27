@@ -20,8 +20,8 @@
     "family_friendly": true,
     "rainy_day_ok": false,
     "transit_required": false,
-    "best_time_bg": "Тръгнете следобед, за да стигнете Небет тепе по залез.",
-    "best_time_en": "Start after lunch so you reach Nebet Tepe around sunset.",
+    "best_time_bg": "Тръгнете късно сутринта (около 10:30–11:00 ч.), за да обядвате в Капана, да влезете в музеите преди 17:30 ч. и да стигнете Небет тепе по залез.",
+    "best_time_en": "Start late morning (around 10:30–11:00) so lunch falls in Kapana, museums are open before 17:30, and you reach Nebet Tepe around sunset.",
     "accent": "#15657f",
     "story_id": "story-deep-time-seven-hills",
     "education_id": "education-seven-hills-deep-time",
@@ -71,8 +71,8 @@
       {
         "place_id": "place-nebet-tepe",
         "minutes": 40,
-        "note_bg": "Финал на северния край на Трихълмието: панорама към Марица и класическото място за залез.",
-        "note_en": "Finish at the northern tip of the Three Hills: a panorama over the Maritsa and the classic sunset spot."
+        "note_bg": "Финал на северния край на Трихълмието: откритият археологически хълм е безплатен, а посетителският център в къща „Баятова“ затваря около 17:30 ч. (носете фенерче/телефон за слабо осветения калдъръм след здрач).",
+        "note_en": "Finish at the northern tip of the Three Hills: the hilltop park is open and free, while the Bayatova House visitor centre closes around 17:30 (the steep cobbled paths are dimly lit after dusk)."
       }
     ],
     "detours": [
@@ -125,8 +125,8 @@
     "short_title_en": "Roman Plovdiv",
     "tagline_bg": "антични сцени, стадион и форум",
     "tagline_en": "ancient stages, stadium and forum",
-    "summary_bg": "Компактна обиколка на античния Филипопол: от акропола на Небет тепе през театъра и епископската базилика до форума, одеона и стадиона. Всеки етап стъпва върху публикуваните записи за римския град.",
-    "summary_en": "A compact circuit of ancient Philippopolis: from the Nebet Tepe acropolis past the theatre and the Bishop's Basilica to the forum, the odeon and the stadium. Every leg follows the published records of the Roman city.",
+    "summary_bg": "Компактна 90-минутна обиколка на античния Филипопол по екстериорите и основните гледки: от Небет тепе през театъра и Епископската базилика до форума, одеона и стадиона. Ако влизате с билет в базиликата и театъра, предвидете 2,5–3 часа.",
+    "summary_en": "A compact 90-minute exterior-and-highlights circuit of ancient Philippopolis: from Nebet Tepe past the theatre and Bishop's Basilica to the forum, odeon and stadium. Allow 2.5–3+ hours if visiting the ticketed interiors of the Basilica and Ancient Theatre.",
     "category": "history-layers",
     "duration_minutes": 90,
     "duration_band": "half-day",
@@ -234,7 +234,7 @@
     "wheelchair": "hard",
     "wheelchair_note_bg": "Целият маршрут е по калдъръм с наклони; количките и колелата се справят трудно.",
     "wheelchair_note_en": "The whole route is on sloping cobbles; wheels of any kind struggle here.",
-    "family_friendly": true,
+    "family_friendly": false,
     "rainy_day_ok": false,
     "transit_required": false,
     "best_time_bg": "Късният следобед дава най-мека светлина по фасадите.",
@@ -294,8 +294,8 @@
     ],
     "start_guidance_bg": "Стартът е на минута от площад Джумая — най-лесната входна точка към Стария град.",
     "start_guidance_en": "The start is a minute from Dzhumaya square — the easiest gateway into the Old Town.",
-    "end_guidance_bg": "От гимназията слизате към Капана за 5 минути; оттам центърът е пешеходен.",
-    "end_guidance_en": "From the high school it is a 5-minute descent to Kapana; from there the centre is pedestrian.",
+    "end_guidance_bg": "От гимназията са около 5–8 минути по равно и лек наклон нагоре до Капана; оттам центърът е пешеходен.",
+    "end_guidance_en": "From the high school it is a 5–8 minute level-to-slightly-uphill walk to Kapana; from there the centre is pedestrian.",
     "practical": [
       {
         "kind": "terrain",
@@ -357,8 +357,8 @@
       {
         "place_id": "place-chifte-hamam",
         "minutes": 15,
-        "note_bg": "Двойната баня на север от Капана днес е пространство за съвременно изкуство.",
-        "note_en": "The double bath north of Kapana now serves as a contemporary-art space."
+        "note_bg": "Османската двойна баня северно от Капана, по-късно център за съвременно изкуство „Баня Старинна“ — затворена за реставрация към 2026 г. (оглежда се отвън).",
+        "note_en": "The Ottoman double bath north of Kapana, later Banya Starinna contemporary-art hall — closed for restoration as of 2026 (exterior view only)."
       },
       {
         "place_id": "place-mevlevi-hane",
@@ -369,8 +369,8 @@
       {
         "place_id": "place-sahat-hill-in-plovdiv-q12293012",
         "minutes": 15,
-        "note_bg": "Финал при часовниковата кула — една от най-старите в Европа според свързаните записи.",
-        "note_en": "Finish at the clock tower — among Europe's oldest, per the linked records."
+        "note_bg": "Финал при часовниковата кула — сред най-старите запазени на Балканите и в Източна Европа.",
+        "note_en": "Finish at the clock tower — among the oldest surviving clock towers in the Balkans and Eastern Europe."
       }
     ],
     "detours": [
@@ -387,8 +387,8 @@
     ],
     "start_guidance_bg": "Площад Джумая е нулевата точка на центъра — всички пешеходни посоки минават оттук.",
     "start_guidance_en": "Dzhumaya square is the centre's zero point — every pedestrian axis passes through it.",
-    "end_guidance_bg": "От Сахат тепе слизате за 5 минути обратно до главната улица при Централна поща.",
-    "end_guidance_en": "From Sahat hill you descend in 5 minutes back to the main street by the Central Post Office.",
+    "end_guidance_bg": "От върха на Сахат тепе се слиза за около 10–12 минути обратно до главната улица при Централна поща.",
+    "end_guidance_en": "From the summit of Sahat Tepe it is a 10–12 minute descent back to the main street by the Central Post Office.",
     "practical": [
       {
         "kind": "terrain",
@@ -486,12 +486,12 @@
     "detours": [
       {
         "place_id": "place-evangelical-cathedral-plovdiv-q57275218",
-        "note_bg": "Протестантската катедрална църква е на две преки южно от синагогата.",
-        "note_en": "The Protestant cathedral church stands two blocks south of the synagogue."
+        "note_bg": "Евангелската съборна църква на Сахат тепе е на около 500 м югоизточно от синагогата през бул. „Шести септември“.",
+        "note_en": "The Evangelical Congregational Church on Sahat Tepe lies about 500 m south-east of the synagogue across Sixth of September boulevard."
       }
     ],
-    "start_guidance_bg": "Катедралата „Св. Лудвиг“ е на 10 минути пеша южно от площад Стамболов, по булеварда към гарата.",
-    "start_guidance_en": "St Louis Cathedral is a 10-minute walk south of Stambolov square, along the boulevard toward the station.",
+    "start_guidance_bg": "Катедрала „Св. Лудвиг“ е на около 4–5 минути пеша източно от площад „Стефан Стамболов“ по бул. „Княгиня Мария Луиза“.",
+    "start_guidance_en": "St Louis Cathedral is a 4–5 minute walk east of Stefan Stambolov square along Knyaginya Maria Luiza boulevard.",
     "end_guidance_bg": "От синагогата сте на 5 минути от площад Съединение и на 10 от Капана.",
     "end_guidance_en": "From the synagogue you are 5 minutes from Unification square and 10 from Kapana.",
     "practical": [
@@ -523,8 +523,8 @@
     "short_title_en": "Kapana",
     "tagline_bg": "занаятчийски улички, галерии и баня за изкуство",
     "tagline_en": "artisan lanes, galleries and an art-filled bathhouse",
-    "summary_bg": "Един час (или колкото решите) в квартала, който превърна Пловдив в Европейска столица на културата: уличките на занаятите, площадът при стадиона и старата баня, станала дом на съвременното изкуство.",
-    "summary_en": "One hour (or as long as you let it become) in the district that carried Plovdiv to European Capital of Culture: the artisan lanes, the stadium square and the old bathhouse reborn as a contemporary-art hall.",
+    "summary_bg": "Един час (или колкото решите) в квартала, който се превърна във витрина на Пловдив 2019: пешеходните улички на старите занаяти, площадът при стадиона и османската баня „Чифте хамам“ (към 2026 г. в реставрация, разглежда се отвън; при дъжд маршрутът разчита основно на кафенетата).",
+    "summary_en": "One hour (or as long as you let it become) in the district showcased by Plovdiv 2019: the old craft lanes, the stadium square and the Chifte Hamam bathhouse (closed for restoration as of 2026, exterior only; in rain shelter relies mostly on cafés).",
     "category": "creative",
     "duration_minutes": 70,
     "duration_band": "short",
@@ -533,7 +533,7 @@
     "wheelchair_note_bg": "Кварталът е равен, но с неравна калдъръмена настилка на места.",
     "wheelchair_note_en": "The quarter is level, though the paving is uneven in places.",
     "family_friendly": true,
-    "rainy_day_ok": true,
+    "rainy_day_ok": false,
     "transit_required": false,
     "best_time_bg": "Следобед и привечер, когато ателиетата и заведенията оживяват.",
     "best_time_en": "Afternoon into evening, when the studios and bars come alive.",
@@ -561,8 +561,8 @@
       {
         "place_id": "place-chifte-hamam",
         "minutes": 10,
-        "note_bg": "Финал при двойната баня — проверете каква изложба тече в купола ѝ.",
-        "note_en": "Finish at the double bath — see what exhibition currently fills its dome."
+        "note_bg": "Старата османска баня („Баня Старинна“) е затворена за реставрация към 2026 г. — огледайте куполите отвън.",
+        "note_en": "The old Ottoman bathhouse (Banya Starinna) is closed for restoration as of 2026 — view its domes from outside."
       }
     ],
     "detours": [
@@ -699,8 +699,8 @@
     "short_title_en": "Museum day",
     "tagline_bg": "къщи музеи, галерии и една аптека от XIX век",
     "tagline_en": "house museums, galleries and a 19th-century pharmacy",
-    "summary_bg": "Планът за лошо време: осем интериора на пешеходно разстояние в Стария град — етнографският музей, изписаните къщи, две галерии и аптеката музей „Хипократ“. Кратки отсечки навън, дълги престои вътре.",
-    "summary_en": "The bad-weather plan: eight interiors within footsteps of each other in the Old Town — the ethnographic museum, the painted houses, two galleries and the Hippocrates pharmacy museum. Short dashes outside, long stays inside.",
+    "summary_bg": "Планът за лошо време: осем интериора на пешеходно разстояние в Стария град — историческият и етнографският музей, изписаните къщи, две галерии и аптеката музей „Хипократ“. Предвидете половин ден (или изберете 3–4 обекта) и проверете зимните и понеделничните почивни дни.",
+    "summary_en": "The bad-weather plan: eight interiors within footsteps of each other in the Old Town — history and ethnographic museums, painted houses, two galleries and Hippocrates pharmacy. Allow half a day (or pick 3–4 stops) and check Monday/winter closures.",
     "category": "creative",
     "duration_minutes": 210,
     "duration_band": "half-day",
@@ -909,8 +909,8 @@
     "short_title_en": "Unification",
     "tagline_bg": "площад, институции и градска памет",
     "tagline_en": "square, institutions and urban memory",
-    "summary_bg": "Кратък маршрут за събитието, което Пловдив подари на България: Съединението от 1885 г. От площада с паметника през сградите на институциите до Стария град, където е обявено то.",
-    "summary_en": "A short route for the event Plovdiv gave Bulgaria: the 1885 Unification. From the memorial square past the civic institutions to the Old Town where it was proclaimed.",
+    "summary_bg": "Кратък маршрут за събитието, което Пловдив подари на България: Съединението от 1885 г. От площад „Съединение“ (където долу в конака е обявено Съединението) през сградите на институциите до Стария град.",
+    "summary_en": "A short route for the event Plovdiv gave Bulgaria: the 1885 Unification. From Unification Square (where the union was proclaimed at the former Konak) past the civic institutions up to the Old Town.",
     "category": "history-layers",
     "duration_minutes": 70,
     "duration_band": "short",
@@ -934,7 +934,7 @@
         "note_en": "The Unification memorial and its square are the point of departure."
       },
       {
-        "place_id": "place-plovdiv-city",
+        "place_id": "place-stefan-stambolov-square-plovdiv-q59441964",
         "minutes": 5,
         "note_bg": "Слезте по главната улица към сградата на общината на площад „Стефан Стамболов“.",
         "note_en": "Walk down the main street to the municipality building on Stefan Stambolov square."
@@ -942,8 +942,8 @@
       {
         "place_id": "place-old-town",
         "minutes": 15,
-        "note_bg": "Финал в Стария град — сцената, на която е обявено Съединението през 1885 г.",
-        "note_en": "Finish in the Old Town — the stage on which the Unification was proclaimed in 1885."
+        "note_bg": "Финал в Стария град — кварталът на възрожденските дейци и свидетел на дните около 6 септември 1885 г. (самото обявяване става долу в конака при днешния площад „Съединение“).",
+        "note_en": "Finish in the Old Town — home to many leaders of the movement (the proclamation itself took place below at the Konak by today's Unification Square)."
       }
     ],
     "detours": [
@@ -1000,8 +1000,8 @@
       {
         "place_id": "place-tzar-simeon-garden-q12298697",
         "minutes": 30,
-        "note_bg": "Градината с езерото и фонтаните е естественото начало — и мястото за тичане.",
-        "note_en": "The garden with the lake and fountains is the natural start — and the running-around spot."
+        "note_bg": "Градината с езерото и фонтаните е естественото начало — и мястото за тичане (вечерните светлинни шоута на Пеещите фонтани са само през топлите месеци, а през зимата езерото се източва).",
+        "note_en": "The garden with the lake and fountains is the natural start — and the running-around spot (Singing Fountains shows run in warm months only; the basin is drained in winter)."
       },
       {
         "place_id": "place-stefan-stambolov-square-plovdiv-q59441964",
@@ -1074,8 +1074,8 @@
     "duration_band": "half-day",
     "difficulty": "easy",
     "wheelchair": "good",
-    "wheelchair_note_bg": "Изцяло на едно ниво: паркови алеи, пешеходна улица и площади; настилката в Капана е с неравни фуги на места.",
-    "wheelchair_note_en": "Single-level throughout: park alleys, the pedestrian street and squares; Kapana's paving has uneven joints in places.",
+    "wheelchair_note_bg": "Равно по парковите алеи, главната улица и площадите. Избягвайте стълбищните подлези по бул. „Шести септември“ (ползвайте светофарите), а в Капана очаквайте неравни фуги и маси на заведения по тесните улички.",
+    "wheelchair_note_en": "Level along park alleys, the main street and squares. Avoid stairs-only underpasses along Sixth of September boulevard (use signalised surface crossings), and expect uneven cobble joints and outdoor café tables in Kapana.",
     "family_friendly": true,
     "rainy_day_ok": false,
     "transit_required": false,
@@ -1154,15 +1154,15 @@
     "short_title_en": "From the station",
     "tagline_bg": "маршрутът за пристигане — от перона до сърцето на града",
     "tagline_en": "the arrival walk — from the train platform into the heart of the city",
-    "summary_bg": "Пристигате с влак или автобус? Това е най-приятният път навътре: покрай „Иван Вазов“ до градината „Цар Симеон“, после по пешеходната главна улица до площад Джумая. Тридесет минути, изцяло по равно, с куфар в ръка.",
-    "summary_en": "Arriving by train or coach? This is the pleasantest way in: up Ivan Vazov street to Tzar Simeon Garden, then along the pedestrian main street to Dzhumaya square. Thirty minutes, dead flat, suitcase in tow.",
+    "summary_bg": "Пристигате с влак или автобус? Това е най-приятният път навътре: покрай „Иван Вазов“ до градината „Цар Симеон“, после по пешеходната главна улица до площад Джумая. Около 30 минути чисто ходене (55 минути с кратки спирания), по равен терен.",
+    "summary_en": "Arriving by train or coach? This is the pleasantest way in: up Ivan Vazov street to Tzar Simeon Garden, then along the pedestrian main street to Dzhumaya square. About 30 minutes of walking (55 minutes with brief pauses), on flat terrain.",
     "category": "first-visit",
     "duration_minutes": 55,
     "duration_band": "short",
     "difficulty": "easy",
-    "wheelchair": "good",
-    "wheelchair_note_bg": "Равен градски маршрут; при гарата има подлези — използвайте наземните пресичания по булеварда.",
-    "wheelchair_note_en": "A level city walk; underpasses exist near the station — use the surface crossings on the boulevard instead.",
+    "wheelchair": "partial",
+    "wheelchair_note_bg": "Равен градски маршрут, но активният строеж на пробива под Централна гара (планиран до първата половина на 2027 г.) налага временни обходи и неравни тротоари пред гарата; използвайте наземните пешеходни пътеки.",
+    "wheelchair_note_en": "Flat city terrain, though ongoing Central Station underpass works (scheduled through H1 2027) create temporary detours and uneven pavements outside the station; use surface crossings instead of stairs-only underpasses.",
     "family_friendly": true,
     "rainy_day_ok": false,
     "transit_required": false,
@@ -1293,8 +1293,8 @@
       {
         "place_id": "place-fairground-bridge-q56613441",
         "minutes": 15,
-        "note_bg": "Панаирният мост свързва бул. „Цар Борис III Обединител“ с входа на Панаира.",
-        "note_en": "Fairground Bridge carries Tsar Boris III Obedinitel Boulevard to the fairgrounds."
+        "note_bg": "Панаирният мост пресича Марица по бул. „Цар Борис III Обединител“ (по-удобно е да го минете на отиване към северния бряг или на връщане към центъра).",
+        "note_en": "Fairground Bridge carries Tsar Boris III Obedinitel Boulevard across the Maritsa (most practical to cross on the way to the north bank or returning south)."
       },
       {
         "place_id": "place-international-fair-plovdiv-q1667383",
@@ -1311,8 +1311,8 @@
       },
       {
         "place_id": "place-saint-ivan-of-rila-church-q57601813",
-        "note_bg": "Кварталната църква „Св. Иван Рилски“ е тиха отбивка северно от панаира.",
-        "note_en": "The neighbourhood church of St Ivan of Rila is a quiet detour north of the fair."
+        "note_bg": "Кварталната църква „Св. Иван Рилски“ е тиха отбивка западно от панаира в Кършияка.",
+        "note_en": "The neighbourhood church of St Ivan of Rila is a quiet detour west of the fairgrounds in Karshiyaka."
       }
     ],
     "start_guidance_bg": "Хотел „Тримонциум“ е на централния площад, срещу пощата — не можете да го пропуснете.",
@@ -1351,12 +1351,12 @@
     "summary_bg": "Любимият спортен следобед на пловдивчани: с автобус или такси до Гребната база, обиколка на канала по алеите, после спокойно връщане по южния бряг на Марица през Мараша до Дондуковата градина. Равно, зелено и без нито един паметник за отмятане.",
     "summary_en": "The locals' favourite sporting afternoon: bus or taxi out to the Rowing Canal, a lap of the water on its alleys, then an easy return along the Maritsa's southern riverbank through Marasha to the Dondukova garden. Flat, green and blissfully free of must-see monuments.",
     "category": "nature",
-    "duration_minutes": 150,
+    "duration_minutes": 165,
     "duration_band": "half-day",
     "difficulty": "easy",
     "wheelchair": "partial",
-    "wheelchair_note_bg": "Алеите са равни и гладки; разстоянието (7+ км общо) е основното предизвикателство.",
-    "wheelchair_note_en": "The alleys are level and smooth; the total distance (7+ km) is the real challenge.",
+    "wheelchair_note_bg": "Алеите край канала са равни и гладки, но общото разстояние (7–8 км, ~2,5–3 часа с паузи) е по-подходящо за спортна разходка; достъпът по някои участъци на южния бряг може да има бордюри.",
+    "wheelchair_note_en": "The canal alleys are level and smooth, though the total distance (7–8 km, ~2.5–3 hours with breaks) is demanding and some kerb transitions along the river path vary.",
     "family_friendly": true,
     "rainy_day_ok": false,
     "transit_required": true,
@@ -1569,8 +1569,8 @@
       {
         "place_id": "place-ancient-theatre",
         "minutes": 20,
-        "note_bg": "Театърът между Джамбаз и Таксим тепе е сцената на квартала от 19 века насам.",
-        "note_en": "The theatre between Dzhambaz and Taksim hills has been the quarter's stage for nineteen centuries."
+        "note_bg": "Построен преди 19 века между Джамбаз и Таксим тепе, театърът е върнат на сценичния живот след разкопките през 1968–1979 г.",
+        "note_en": "Built nineteen centuries ago between Dzhambaz and Taksim hills, the theatre returned to live performance after the 1968–1979 excavations."
       },
       {
         "place_id": "place-nebet-tepe",
@@ -1630,7 +1630,7 @@
     "duration_minutes": 120,
     "duration_band": "half-day",
     "difficulty": "easy",
-    "wheelchair": "good",
+    "wheelchair": "partial",
     "wheelchair_note_bg": "Равен маршрут по широки булеварди и алеи; достъпът с колела към моста не е проверен.",
     "wheelchair_note_en": "A level walk on wide boulevards and alleys; access onto the bridge with wheels has not been verified.",
     "family_friendly": true,
@@ -1728,9 +1728,9 @@
     "duration_minutes": 105,
     "duration_band": "half-day",
     "difficulty": "easy",
-    "wheelchair": "good",
-    "wheelchair_note_bg": "Равен маршрут по улици и паркови алеи.",
-    "wheelchair_note_en": "A level walk on streets and park alleys.",
+    "wheelchair": "partial",
+    "wheelchair_note_bg": "Равен маршрут по улици и паркови алеи, но част от тротоарите в Мараша и подходите към Зеления мост са тесни или с неравни бордюри.",
+    "wheelchair_note_en": "Mostly level along streets and park alleys, though several Marasha pavements and bridge approaches are narrow or have uneven kerbs.",
     "family_friendly": true,
     "rainy_day_ok": false,
     "transit_required": false,
@@ -1760,8 +1760,8 @@
       {
         "place_id": "place-orta-mezar-q37813975",
         "minutes": 10,
-        "note_bg": "Орта мезар пази името на някогашното мюсюлманско гробище — днес обикновен жилищен ъгъл на Мараша.",
-        "note_en": "Orta Mezar keeps the name of a former Muslim burial ground — today an ordinary residential corner of Marasha."
+        "note_bg": "Орта мезар пази името на някогашното мюсюлманско гробище и пострадалата от пожар през 2016 г. османска баня „Орта мезар“ — днес жилищен ъгъл на Мараша.",
+        "note_en": "Orta Mezar keeps the name of a former Muslim burial ground and the historic Ottoman bathhouse damaged by fire in 2016 — today a residential corner of Marasha."
       },
       {
         "place_id": "place-city-garden-dondukova-garden-q12279001",
@@ -1772,8 +1772,8 @@
       {
         "place_id": "place-green-bridge-in-plovdiv-q56632059",
         "minutes": 10,
-        "note_bg": "Финал на Зеления мост — жп мостът, станал пешеходна връзка над Марица.",
-        "note_en": "Finish on the Green Bridge — the rail bridge turned pedestrian link over the Maritsa."
+        "note_bg": "Финал при Зеления мост — четирилентовия пътен мост над Марица от 1977 г. с пешеходни тротоари, свързващ Мараша със северния бряг.",
+        "note_en": "Finish at the Green Bridge — the 1977 four-lane road bridge with pedestrian walkways linking Marasha to the north bank of the Maritsa."
       }
     ],
     "detours": [
@@ -1783,8 +1783,8 @@
         "note_en": "Unification square and its memorial are 5 minutes east of the synagogue."
       }
     ],
-    "start_guidance_bg": "Имарет джамия е на брега до Стария мост, 10 минути северозападно от площад Съединение.",
-    "start_guidance_en": "The Imaret Mosque stands by the riverbank near the Old Bridge, 10 minutes north-west of Unification square.",
+    "start_guidance_bg": "Имарет джамия стои край реката близо до Стария мост, на около 3 минути североизточно от площад „Съединение“.",
+    "start_guidance_en": "The Imaret Mosque stands by the riverbank near the Old Bridge, about 3 minutes north-east of Unification square.",
     "end_guidance_bg": "От Зеления мост поемете по крайречната алея на запад към Гребната база или се върнете през Мараша за 15 минути. Комбинирайте с маршрута „Гребната база и брегът на Марица“.",
     "end_guidance_en": "From the Green Bridge follow the riverside alley west toward the Rowing Canal, or return through Marasha in 15 minutes. Combine with the \"Rowing Canal and the Maritsa riverside\" route.",
     "practical": [
@@ -1796,7 +1796,7 @@
       {
         "kind": "food",
         "text_bg": "Кафенета има около Дондуковата градина и по „Иван Андонов“; останалото е жилищно.",
-        "text_en": "Cafés cluster around the Dondukova garden; the rest is residential."
+        "text_en": "Cafés cluster around the Dondukova garden and along Ivan Andonov street; the rest is residential."
       }
     ],
     "caveats": [
@@ -1842,8 +1842,8 @@
       {
         "place_id": "place-rhodope-overpass-in-plovdiv-q57069714",
         "minutes": 10,
-        "note_bg": "Надлезът над коловозите е наследникът на Бетонния мост от 1928 г. — гледката към депата е неочаквано фотогенична.",
-        "note_en": "The overpass above the tracks succeeds the 1928 Concrete Bridge — the railyard view is unexpectedly photogenic."
+        "note_bg": "Родопският надлез (1999 г.) е допълнителна връзка над жп коловозите наред с напълно обновения през 2024 г. Бетонен мост — гледката към депата е неочаквано фотогенична.",
+        "note_en": "The Rhodope Overpass (1999) is an additional rail crossing alongside the rebuilt 2024 Concrete Bridge — the railyard view is unexpectedly photogenic."
       },
       {
         "place_id": "place-our-lady-of-lourdes-church-q29035428",
@@ -1855,8 +1855,8 @@
     "detours": [],
     "start_guidance_bg": "Стартирате на самата Централна гара — при пристигане с влак маршрутът започва от перона.",
     "start_guidance_en": "You start at the Central Station itself — arriving by train, the walk begins on the platform.",
-    "end_guidance_bg": "Обратно към центъра сте на 20 минути пеша през гарата. Комбинирайте с маршрута „От гарата към Стария град“ за пълния ден на пристигане.",
-    "end_guidance_en": "The centre is 20 minutes back on foot via the station. Combine with \"From the station to the Old Town\" for a full arrival day.",
+    "end_guidance_bg": "Обратно до центъра пеша през гарата са около 30–35 минути (или по-бързо с автобус/такси по бул. „Македония“). Комбинирайте с „От гарата до Стария град“.",
+    "end_guidance_en": "Walking back to the centre via the station takes about 30–35 minutes (or faster by bus/taxi along Makedonia boulevard). Combine with \"From the station to the Old Town\".",
     "practical": [
       {
         "kind": "terrain",
@@ -1886,8 +1886,8 @@
     "short_title_en": "Kamenitsa",
     "tagline_bg": "индустриалният пласт, стадионът на „Ботев“ и тихият край на изтока",
     "tagline_en": "the industrial layer, Botev's stadium and the east's quiet edge",
-    "summary_bg": "Кварталска разходка в източния град: покрай пивоварната, варила бира от 1881 г. на мястото на изчезналото каменисто възвишение, през стадион „Христо Ботев“ — дома на жълто-черните от 1961 г., до еврейските гробища на Рогошко шосе, тихия завършек на източния Пловдив.",
-    "summary_en": "A quarter walk in the east city: past the brewery that has brewed since 1881 on the site of the vanished stony rise, via the Hristo Botev stadium — the yellow-and-blacks' home since 1961 — to the Jewish cemetery on Rogoshko Shose, the east's quiet closing note.",
+    "summary_bg": "Кварталска разходка в източния град: покрай мястото на пивоварната „Каменица“ от 1881 г. (старият завод е съборен през 2016 г., а при запазения комин днес работи микропивоварната FRIK&S), през обновения стадион „Христо Ботев“, до Еврейските гробища в Централните гробища на бул. „Княгиня Мария Луиза“ № 73.",
+    "summary_en": "A quarter walk in the east city: past the 1881 Kamenitza brewery site (industrial plant demolished in 2016; the FRIK&S microbrewery now operates by the preserved chimney), via the rebuilt Hristo Botev stadium, to the Jewish Cemetery inside the Central Cemetery at 73 Knyaginya Maria Luiza Boulevard.",
     "category": "quarters",
     "duration_minutes": 75,
     "duration_band": "short",
@@ -1895,7 +1895,7 @@
     "wheelchair": "good",
     "wheelchair_note_bg": "Равни улици и булеварди по целия маршрут.",
     "wheelchair_note_en": "Level streets and boulevards throughout.",
-    "family_friendly": true,
+    "family_friendly": false,
     "rainy_day_ok": false,
     "transit_required": false,
     "best_time_bg": "В мачов ден кварталът живее около стадиона; в останалите — тиха следобедна разходка.",
@@ -1905,20 +1905,20 @@
       {
         "place_id": "place-kamenitza-q12282497",
         "minutes": 10,
-        "note_bg": "Пивоварната носи името на квартала от 1881 г. — индустриалният корен на източния град (разглежда се отвън).",
-        "note_en": "The brewery has carried the quarter's name since 1881 — the east city's industrial root (viewed from outside)."
+        "note_bg": "На мястото на съборената през 2016 г. пивоварна от 1881 г. днес се издига запазеният комин с микропивоварната FRIK&S — индустриалният корен на източния град.",
+        "note_en": "On the site of the 1881 brewery demolished in 2016 stands the preserved chimney with the FRIK&S microbrewery — the east city's industrial root."
       },
       {
         "place_id": "place-hristo-botev-stadium-q849662",
         "minutes": 15,
-        "note_bg": "Стадионът на „Ботев“ от 1961 г. е южният котва на квартала; жълто-черното е кварталска идентичност.",
-        "note_en": "Botev's 1961 stadium anchors the quarter's south; yellow-and-black is a neighbourhood identity."
+        "note_bg": "Обновеният стадион на „Ботев“ (на мястото на игрището от 1961 г.) е южната котва на квартала; жълто-черното е кварталска идентичност.",
+        "note_en": "Botev's rebuilt stadium (on the 1961 site) anchors the quarter's south; yellow-and-black is a neighbourhood identity."
       },
       {
         "place_id": "place-jewish-cemetery-in-plovdiv-q64578596",
         "minutes": 15,
-        "note_bg": "Финал при еврейските гробища на Рогошко шосе — тихо място на паметта в източния край.",
-        "note_en": "Finish at the Jewish cemetery on Rogoshko Shose — a quiet place of memory at the eastern edge."
+        "note_bg": "Финал при Еврейските гробища в рамките на Централните гробища (бул. „Княгиня Мария Луиза“ № 73) — тихо място на паметта в източния край.",
+        "note_en": "Finish at the Jewish Cemetery inside the Central Cemetery (73 Knyaginya Maria Luiza Boulevard) — a quiet place of memory at the eastern edge."
       }
     ],
     "detours": [],
@@ -1965,9 +1965,9 @@
     "duration_minutes": 90,
     "duration_band": "half-day",
     "difficulty": "easy",
-    "wheelchair": "good",
-    "wheelchair_note_bg": "Широки равни алеи и булеварди; панелният район е плосък по проект.",
-    "wheelchair_note_en": "Wide level alleys and boulevards; the panel district is flat by design.",
+    "wheelchair": "partial",
+    "wheelchair_note_bg": "Булевардите и междублоковите алеи са равни, но част от пътеките в парк „Лаута“ са неасфалтирани, а около Централната трибуна на стадион „Христо Бонев“ продължават строителни дейности.",
+    "wheelchair_note_en": "Boulevards and paths between blocks are flat, but some Lauta Park trails are unpaved and Central Stand construction continues around Hristo Bonev Stadium.",
     "family_friendly": true,
     "rainy_day_ok": false,
     "transit_required": true,

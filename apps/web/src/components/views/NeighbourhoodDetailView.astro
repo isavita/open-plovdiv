@@ -338,7 +338,7 @@ const structuredData = {
 
           {mapConfig.places.length > 0 || neighbourhood.center ? (
             <figure class="card map-card nb-map-card">
-              <div class="nb-detail-map" id="nb-detail-map" data-map-canvas aria-label={t.mapTitle}></div>
+              <div class="nb-detail-map" id="nb-detail-map" role="region" data-map-canvas aria-label={t.mapTitle}></div>
               <figcaption class="meta">{t.approxNote}</figcaption>
             </figure>
           ) : null}

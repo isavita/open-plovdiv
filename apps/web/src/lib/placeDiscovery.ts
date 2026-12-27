@@ -12,6 +12,7 @@ const featuredPlaceIds = [
   "place-ancient-theatre",
   "place-nebet-tepe",
   "place-kapana-q12282547",
+  "place-bishop-s-basilica-of-philippopolis-q20500169",
   "place-ancient-stadium",
   "place-dzhumaya-mosque",
   "place-tzar-simeon-garden-q12298697",
@@ -75,7 +76,10 @@ export const discoveryGroups = {
     "place-hippocrates-pharmacy-plovdiv-q113632624", "place-house-of-hristo-g-danov-q29961385",
     "place-encho-pironkov-gallery-q12287461", "place-georgi-bojilov-house-museum-q20497770",
     "place-klianti-house-q50073497", "place-hindliyan-house-q19810343", "place-balabanov-house-q12272873",
-    "place-bishop-s-basilica-of-philippopolis-q20500169", "place-small-basilica-q16744679"
+    "place-bishop-s-basilica-of-philippopolis-q20500169", "place-small-basilica-q16744679",
+    "place-eirene-residence-q26898191", "place-nevena-atanasova-house-plovdiv-q117818220",
+    "place-atanas-krastev-house-q118497751", "place-house-of-kirkor-meserbovich-q29961194",
+    "place-veren-stambolyan-house-plovdiv-q105552912"
   ],
   family: [
     "place-childrens-railway", "place-natural-history-museum", "place-singing-fountains",
@@ -92,12 +96,20 @@ export const discoveryGroups = {
 export type DiscoveryGroup = keyof typeof discoveryGroups;
 export const discoveryKeys = Object.keys(discoveryGroups) as DiscoveryGroup[];
 
+const nonChurchReligious = new Set([
+  "place-jewish-cemetery-in-plovdiv-q64578596",
+  "place-plovdiv-synagogue-q7205169",
+  "place-dzhumaya-mosque",
+  "place-sahabettin-imaret-mosque-q3409168",
+  "place-tashkyopryu-mosque-q26258392"
+]);
+
 export function placeIcon(place: KnowledgePlace): keyof typeof guideIcons {
   if (place.id === "place-childrens-railway") return "family";
   if (discoveryGroups.outdoors.includes(place.id) || place.category === "hill") return "outdoors";
   if (discoveryGroups.museums.includes(place.id)) return "museums";
   if (place.category === "roman" || place.category === "thracian") return "antiquity";
-  if (place.category === "religious") return "church";
+  if (place.category === "religious" && !nonChurchReligious.has(place.id)) return "church";
   if (place.category === "monument") return "monument";
   if (discoveryGroups.oldTown.includes(place.id)) return "oldTown";
   return "pin";

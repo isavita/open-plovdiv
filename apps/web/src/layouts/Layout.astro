@@ -158,7 +158,7 @@ const structuredDataJson = serializeJsonLd(
       archive: t.nav.archive,
       overview: t.nav.overview,
       projects: t.nav.projects,
-      community: t.nav.community,
+      community: t.footer.community,
       "data-sources": t.footer.sources,
       privacy: t.footer.privacy
     }
@@ -262,7 +262,7 @@ const chromeI18n = localeDetect
       })
     )
   : null;
-const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
+const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n).replaceAll("<", "\\u003c") : "";
 ---
 
 <!doctype html>
@@ -383,7 +383,7 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
               <div class="nav-more-panel">
                 {menuGroups.map((group) => (
                   <div class="nav-more-group">
-                    <span class="nav-group-label">{group.label}</span>
+                    <span class="nav-group-label" data-menu-group={group.key}>{group.label}</span>
                     {group.items.map((item) => (
                       <a href={item.href} data-menu-key={item.base.slice(1)} aria-current={isActive(item.base) ? "page" : undefined}>
                         {item.label}
@@ -742,7 +742,7 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
             var c = all ? all[loc] : null;
             if (!c) return;
 
-            var lp = function (base) { return "/" + loc + base; };
+            var lp = function (base) { return base === "/" ? "/" + loc : "/" + loc + base; };
             var setText = function (el, value) { if (el) el.textContent = value; };
 
             document.querySelectorAll("[data-skip-link]").forEach(function (el) { setText(el, c.skip); });
@@ -772,7 +772,12 @@ const chromeI18nJson = chromeI18n ? JSON.stringify(chromeI18n) : "";
             document.querySelector(".mobile-dock")?.setAttribute("aria-label", c.groups.explore);
             document.querySelectorAll("[data-menu-aria]").forEach(function (el) { el.setAttribute("aria-label", c.menuAria); });
             document.querySelectorAll(".mobile-dock a").forEach(function (link) {
-              var key = link.getAttribute("href").slice(1);
+              var href = link.getAttribute("href") || "";
+              if (href.charAt(0) === "#") {
+                setText(link.querySelector("span"), c.menuAria);
+                return;
+              }
+              var key = href.slice(1);
               link.setAttribute("href", lp("/" + key));
               setText(link.querySelector("span"), key === "food" ? c.foodShort : c.nav[key] || c.homeAria);
             });

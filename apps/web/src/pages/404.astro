@@ -1,7 +1,7 @@
 ---
 import LinkIcon from "@components/LinkIcon.astro";
 import Layout from "@layouts/Layout.astro";
-import type { Lang } from "@i18n/utils";
+import { ui, type Lang } from "@i18n/ui";
 
 // This page is a single static, prerendered 404.html served as the fallback
 // for every unmatched route across every locale (the site is output:
@@ -47,7 +47,7 @@ const content: Record<Lang, Content> = {
     backHome: "Back home",
     placesLink: "Wander the places",
     historyLink: "Into the history",
-    bubbles: ["Five more minutes… 😎", "Shh. Aylyak.", "Come back tomorrow.", "Maybe later.", "Relax, friend."]
+    bubbles: ["Five more minutes… 😎", "Shh. Ailyak.", "Come back tomorrow.", "Maybe later.", "Relax, friend."]
   },
   zh: {
     eyebrow: "错误 404",
@@ -71,7 +71,7 @@ const content: Record<Lang, Content> = {
     backHome: "Zur Startseite",
     placesLink: "Orte erkunden",
     historyLink: "Zur Geschichte",
-    bubbles: ["Noch fünf Minuten… 😎", "Pssst. Aylyak.", "Komm morgen wieder.", "Vielleicht später.", "Entspann dich."]
+    bubbles: ["Noch fünf Minuten… 😎", "Pssst. Ailyak.", "Komm morgen wieder.", "Vielleicht später.", "Entspann dich."]
   },
   fr: {
     eyebrow: "Erreur 404",
@@ -83,7 +83,7 @@ const content: Record<Lang, Content> = {
     backHome: "Retour à l'accueil",
     placesLink: "Explorer les lieux",
     historyLink: "Dans l'histoire",
-    bubbles: ["Encore cinq minutes… 😎", "Chut. Aylyak.", "Reviens demain.", "Peut-être plus tard.", "Détends-toi."]
+    bubbles: ["Encore cinq minutes… 😎", "Chut. Aïlyak.", "Reviens demain.", "Peut-être plus tard.", "Détends-toi."]
   },
   it: {
     eyebrow: "Errore 404",
@@ -95,7 +95,7 @@ const content: Record<Lang, Content> = {
     backHome: "Torna alla home",
     placesLink: "Esplora i luoghi",
     historyLink: "Nella storia",
-    bubbles: ["Altri cinque minuti… 😎", "Shh. Aylyak.", "Torna domani.", "Magari più tardi.", "Rilassati."]
+    bubbles: ["Altri cinque minuti… 😎", "Shh. Ailyak.", "Torna domani.", "Magari più tardi.", "Rilassati."]
   },
   tr: {
     eyebrow: "Hata 404",
@@ -107,7 +107,7 @@ const content: Record<Lang, Content> = {
     backHome: "Ana sayfaya",
     placesLink: "Yerleri keşfet",
     historyLink: "Tarihe yolculuk",
-    bubbles: ["Beş dakika daha… 😎", "Şşş. Aylyak.", "Yarın tekrar gel.", "Belki sonra.", "Sakin ol."]
+    bubbles: ["Beş dakika daha… 😎", "Şşş. Ailyak.", "Yarın tekrar gel.", "Belki sonra.", "Sakin ol."]
   },
   es: {
     eyebrow: "Error 404",
@@ -119,7 +119,7 @@ const content: Record<Lang, Content> = {
     backHome: "Volver al inicio",
     placesLink: "Explorar los lugares",
     historyLink: "Hacia la historia",
-    bubbles: ["Cinco minutos más… 😎", "Shh. Aylyak.", "Vuelve mañana.", "Quizás luego.", "Relájate."]
+    bubbles: ["Cinco minutos más… 😎", "Shh. Ailyak.", "Vuelve mañana.", "Quizás luego.", "Relájate."]
   },
   el: {
     eyebrow: "Σφάλμα 404",
@@ -127,11 +127,11 @@ const content: Record<Lang, Content> = {
     sub: "Αυτή η σελίδα τα παίρνει χαλαρά — χάθηκε κάπου στους εφτά λόφους.",
     pathTemplate: "Πηγαίνατε προς {path} — αλλά κι αυτή αποφάσισε να ξεκουραστεί.",
     posLabel: "ουσιαστικό",
-    definition: "Η λεπτή τέχνη του Plovdiv να μην κάνεις απολύτως τίποτα, χωρίς άγχος και βιασύνη.",
+    definition: "Η λεπτή τέχνη του Πλόβντιβ να μην κάνεις απολύτως τίποτα, χωρίς άγχος και βιασύνη.",
     backHome: "Αρχική σελίδα",
     placesLink: "Εξερευνήστε τα μέρη",
     historyLink: "Στην ιστορία",
-    bubbles: ["Πέντε λεπτά ακόμα… 😎", "Σιωπή. Aylyak.", "Ξαναέλα αύριο.", "Ίσως αργότερα.", "Χαλάρωσε."]
+    bubbles: ["Πέντε λεπτά ακόμα… 😎", "Σιωπή. Αϊλιάκ.", "Ξαναέλα αύριο.", "Ίσως αργότερα.", "Χαλάρωσε."]
   },
   ja: {
     eyebrow: "エラー404",
@@ -195,21 +195,24 @@ const content: Record<Lang, Content> = {
   }
 , pt: {
     eyebrow: "Erro 404",
-    title: "Esta página está a facilitar.",
+    title: "Esta página está a descansar.",
     sub: "Esta página vagueou algures nas sete colinas.",
     pathTemplate: "Foi para {path} — mas também decidiu descansar.",
     posLabel: "substantivo",
     definition: "O hábito tranquilo de Plovdiv de abrandar sem preocupação.",
-    backHome: "De regresso a casa",
-    placesLink: "Passeie pelos locais",
+    backHome: "Voltar ao início",
+    placesLink: "Explorar os locais",
     historyLink: "Na história",
-    bubbles: ["Mais cinco minutos… 😎", "Shh. Aylyak.", "Volte amanhã.", "Talvez mais tarde.", "Relaxe, amigo."]
+    bubbles: ["Mais cinco minutos… 😎", "Shh. Ailyak.", "Volte amanhã.", "Talvez mais tarde.", "Relaxe, amigo."]
   }};
 
 // Server-rendered default for no-JS visitors and as the initial paint,
 // matching the site convention that an unprefixed path = Bulgarian.
 const c = content.bg;
-const contentJson = JSON.stringify(content);
+const contentWithSite = Object.fromEntries(
+  (Object.keys(content) as Lang[]).map((lang) => [lang, { ...content[lang], siteName: ui[lang].site.name }])
+);
+const contentJson = JSON.stringify(contentWithSite).replaceAll("<", "\\u003c");
 ---
 
 <Layout lang="bg" path="/" title={c.title} robots="noindex" localeDetect>
@@ -742,8 +745,12 @@ const contentJson = JSON.stringify(content);
         setText("[data-def]", c.definition);
         setText("[data-link-places]", c.placesLink);
         setText("[data-link-history]", c.historyLink);
+        var siteName = c.siteName || "Open Plovdiv";
+        document.title = c.title + " · " + siteName;
+        var scene = document.querySelector(".nf-scene");
+        if (scene) scene.setAttribute("aria-label", c.title);
         var posEl = document.querySelector("[data-pos]");
-        if (posEl) posEl.textContent = c.posLabel + " · PLOVDIVISM";
+        if (posEl) posEl.textContent = c.posLabel;
 
         var home = document.getElementById("nf-home");
         if (home) {
@@ -767,8 +774,13 @@ const contentJson = JSON.stringify(content);
       var pathEl = document.querySelector("[data-path]");
       var remaining = hasLocalePrefix ? segments.slice(1) : segments;
       if (pathEl && c && remaining.length > 0) {
-        var safePath = path.replace(/[<>&]/g, "");
-        pathEl.innerHTML = c.pathTemplate.replace("{path}", "<code>" + safePath + "</code>");
+        var parts = c.pathTemplate.split("{path}");
+        pathEl.textContent = "";
+        pathEl.appendChild(document.createTextNode(parts[0] || ""));
+        var codeEl = document.createElement("code");
+        codeEl.textContent = path;
+        pathEl.appendChild(codeEl);
+        if (parts.length > 1) pathEl.appendChild(document.createTextNode(parts.slice(1).join("{path}")));
         pathEl.removeAttribute("hidden");
       }
 

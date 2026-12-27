@@ -2,7 +2,7 @@ import { ptText } from "../i18n/ptUiTranslations";
 import { zhText } from "../i18n/zhUiTranslations";
 import type { Lang } from "@i18n/ui";
 
-// Keep new visitor-facing copy complete in all 13 supported languages.
+const ecbEuroLangs = new Set<Lang>(["bg", "de", "fr", "it", "es", "el", "pl", "pt"]);
 const langs: Lang[] = ["bg", "en", "de", "fr", "it", "tr", "es", "el", "ja", "tl", "uk", "ru", "pl"];
 type Translations = [string, string, string, string, string, string, string, string, string, string, string, string, string];
 const translated = (lang: Lang, values: Translations) => lang === "pt" ? ptText(values[1]) : lang === "zh" ? zhText(values[1]) : values[langs.indexOf(lang)];
@@ -44,7 +44,7 @@ export function visitorGuide(lang: Lang) {
         icon: "euro" as const,
         title: tr("Валута: евро", "Currency: euro", "Währung: Euro", "Monnaie : euro", "Valuta: euro", "Para birimi: avro", "Moneda: euro", "Νόμισμα: ευρώ", "通貨：ユーロ", "Pera: euro", "Валюта: євро", "Валюта: евро", "Waluta: euro"),
         text: tr("България използва еврото от 1 януари 2026 г.", "Bulgaria has used the euro since 1 January 2026.", "Bulgarien verwendet seit dem 1. Januar 2026 den Euro.", "La Bulgarie utilise l’euro depuis le 1er janvier 2026.", "La Bulgaria usa l’euro dal 1° gennaio 2026.", "Bulgaristan, 1 Ocak 2026’dan beri avro kullanıyor.", "Bulgaria utiliza el euro desde el 1 de enero de 2026.", "Η Βουλγαρία χρησιμοποιεί το ευρώ από την 1η Ιανουαρίου 2026.", "ブルガリアは2026年1月1日からユーロを使用しています。", "Ginagamit ng Bulgaria ang euro mula 1 Enero 2026.", "Болгарія використовує євро з 1 січня 2026 року.", "Болгария использует евро с 1 января 2026 года.", "Bułgaria używa euro od 1 stycznia 2026 r."),
-        href: "https://www.ecb.europa.eu/euro/changeover/bulgaria/html/index.en.html",
+        href: `https://www.ecb.europa.eu/euro/changeover/bulgaria/html/index.${ecbEuroLangs.has(lang) ? lang : "en"}.html`,
         link: tr("Европейска централна банка", "European Central Bank", "Europäische Zentralbank", "Banque centrale européenne", "Banca centrale europea", "Avrupa Merkez Bankası", "Banco Central Europeo", "Ευρωπαϊκή Κεντρική Τράπεζα", "欧州中央銀行", "Bangko Sentral ng Europa", "Європейський центральний банк", "Европейский центральный банк", "Europejski Bank Centralny")
       },
       {
@@ -52,7 +52,7 @@ export function visitorGuide(lang: Lang) {
         title: tr("Пристигане с влак", "Arriving by train", "Anreise mit dem Zug", "Arriver en train", "Arrivare in treno", "Trenle ulaşım", "Llegar en tren", "Άφιξη με τρένο", "鉄道でのアクセス", "Pagdating sakay ng tren", "Прибуття потягом", "Приезд на поезде", "Przyjazd pociągiem"),
         text: tr("Проверете разписанието на БДЖ за своята дата. От гарата можете да продължите пеша към центъра.", "Check BDZ for your travel date. From the station, follow our walk into the centre.", "Prüfen Sie bei BDZ Ihren Reisetag. Vom Bahnhof führt unsere Route zu Fuß ins Zentrum.", "Consultez BDZ pour votre date. Depuis la gare, suivez notre promenade vers le centre.", "Controllate gli orari BDZ per la vostra data. Dalla stazione, seguite il nostro percorso a piedi verso il centro.", "Seyahat tarihiniz için BDZ seferlerine bakın. Gardan merkeze yürüyüş rotamızı izleyebilirsiniz.", "Consulte BDZ para su fecha. Desde la estación, siga nuestro paseo hasta el centro.", "Ελέγξτε τα δρομολόγια της BDZ για την ημερομηνία σας. Από τον σταθμό, ακολουθήστε τη διαδρομή μας προς το κέντρο.", "旅行日の時刻表をBDZで確認しましょう。駅から中心部へは当サイトの散策ルートをどうぞ。", "Tingnan ang BDZ para sa petsa ng biyahe. Mula sa istasyon, sundan ang ruta naming palakad patungo sa sentro.", "Перевірте розклад БДЖ на свою дату. Від вокзалу пройдіть нашим маршрутом до центру.", "Проверьте расписание БДЖ на свою дату. От вокзала пройдите нашим маршрутом к центру.", "Sprawdź rozkład BDZ na dzień podróży. Z dworca przejdź naszą trasą do centrum."),
         href: `https://www.bdz.bg/${lang === "bg" ? "bg" : "en"}`,
-        link: "BDZ",
+        link: lang === "bg" || lang === "uk" || lang === "ru" ? "БДЖ" : "BDZ",
         route: "station-to-old-town"
       },
       {
@@ -66,7 +66,7 @@ export function visitorGuide(lang: Lang) {
         title: tr("Музеи и билети", "Museums and tickets", "Museen und Tickets", "Musées et billets", "Musei e biglietti", "Müzeler ve biletler", "Museos y entradas", "Μουσεία και εισιτήρια", "博物館とチケット", "Mga museo at tiket", "Музеї та квитки", "Музеи и билеты", "Muzea i bilety"),
         text: tr("Проверете работното време и цените преди посещението. За дъждовен ден изберете разходка с музеи.", "Check opening hours and admission before you go. A museum walk is a good starting point for a rainy day.", "Prüfen Sie Öffnungszeiten und Eintritt vor dem Besuch. Für Regentage bietet sich die Museumsroute an.", "Vérifiez les horaires et tarifs avant de partir. Le parcours des musées est une bonne idée pour un jour de pluie.", "Controllate orari e ingressi prima della visita. Il percorso dei musei è un buon punto di partenza per una giornata piovosa.", "Gitmeden önce açılış saatlerini ve giriş ücretlerini kontrol edin. Yağmurlu bir günde müze rotasıyla başlayabilirsiniz.", "Compruebe los horarios y las entradas antes de ir. La ruta de museos es un buen plan para un día lluvioso.", "Ελέγξτε ωράρια και εισιτήρια πριν πάτε. Η διαδρομή των μουσείων είναι μια καλή αρχή για μια βροχερή μέρα.", "訪問前に開館時間と入場料をご確認ください。雨の日には博物館めぐりのルートがおすすめです。", "Tingnan ang oras ng pagbubukas at bayad bago pumunta. Magandang panimula ang ruta ng mga museo kapag maulan.", "Перевірте години роботи та ціни перед візитом. У дощовий день почніть із музейного маршруту.", "Проверьте часы работы и цены перед визитом. В дождливый день начните с музейного маршрута.", "Przed wizytą sprawdź godziny otwarcia i ceny. Na deszczowy dzień dobrym pomysłem jest trasa muzealna."),
         href: `https://oldplovdiv.bg/${lang === "bg" ? "" : "en/"}tickets`,
-        link: tr("Старинен Пловдив", "Ancient Plovdiv", "Ancient Plovdiv", "Ancient Plovdiv", "Ancient Plovdiv", "Ancient Plovdiv", "Ancient Plovdiv", "Ancient Plovdiv", "Ancient Plovdiv", "Ancient Plovdiv", "Стародавній Пловдив", "Старинный Пловдив", "Ancient Plovdiv"),
+        link: tr("Старинен Пловдив", "Old Plovdiv Institute", "Institut Alt-Plovdiv", "Institut du Vieux Plovdiv", "Istituto Città Vecchia", "Eski Filibe Enstitüsü", "Instituto Casco Antiguo", "Ινστιτούτο Παλιάς Πόλης", "プロヴディフ旧市街管理局", "Instituto ng Lumang Plovdiv", "Стародавній Пловдив", "Старинный Пловдив", "Instytut Stary Płowdiw"),
         route: "rainy-day-museums"
       },
       {
@@ -74,7 +74,7 @@ export function visitorGuide(lang: Lang) {
         title: tr("Туристическа информация", "Tourist information", "Touristeninformation", "Office de tourisme", "Informazioni turistiche", "Turist danışma", "Información turística", "Τουριστικές πληροφορίες", "観光案内所", "Impormasyong panturista", "Туристична інформація", "Туристическая информация", "Informacja turystyczna"),
         text: tr("Карти, насоки и помощ на място. Намерете туристическите центрове и актуалните им контакти.", "Maps, local advice and help in person. Find the visitor centres and their current contact details.", "Karten, lokale Tipps und persönliche Hilfe. Finden Sie die Besucherzentren und ihre aktuellen Kontaktdaten.", "Plans, conseils locaux et accueil sur place. Retrouvez les offices de tourisme et leurs coordonnées à jour.", "Mappe, consigli locali e assistenza di persona. Trovate gli uffici turistici e i contatti aggiornati.", "Haritalar, yerel öneriler ve yüz yüze yardım. Danışma merkezlerini ve güncel iletişim bilgilerini bulun.", "Mapas, consejos locales y ayuda en persona. Encuentre las oficinas de turismo y sus contactos actuales.", "Χάρτες, τοπικές συμβουλές και βοήθεια από κοντά. Βρείτε τα κέντρα επισκεπτών και τα στοιχεία επικοινωνίας τους.", "地図、地元のアドバイス、対面でのサポート。観光案内所と最新の連絡先をご確認ください。", "Mga mapa, lokal na payo at personal na tulong. Hanapin ang mga sentro ng impormasyon at kasalukuyang kontak.", "Карти, місцеві поради й допомога на місці. Знайдіть туристичні центри та їхні актуальні контакти.", "Карты, местные советы и помощь на месте. Найдите туристические центры и их актуальные контакты.", "Mapy, lokalne wskazówki i pomoc na miejscu. Znajdź punkty informacji turystycznej i aktualne dane kontaktowe."),
         href: `https://www.plovdiv.bg/${lang === "bg" ? "" : "en/"}tourists/plan-your-trip/tourist-information/`,
-        link: "Visit Plovdiv"
+        link: tr("Община Пловдив", "Plovdiv Municipality", "Gemeinde Plovdiv", "Municipalité de Plovdiv", "Comune di Plovdiv", "Plovdiv Belediyesi", "Ayuntamiento de Plovdiv", "Δήμος Πλόβντιβ", "プロヴディフ市", "Munisipalidad ng Plovdiv", "Муніципалітет Пловдива", "Муниципалитет Пловдива", "Gmina Płowdiw")
       },
       {
         icon: "calendar" as const,

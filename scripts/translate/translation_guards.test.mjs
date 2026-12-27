@@ -12,14 +12,15 @@ test("keeps localized occupations, captions and periods in front of dates", () =
 
 test("uses local forms for the city while preserving brands, links and photo identifiers", () => {
   assert.equal(localizeCityName("στην Plovdiv", "el"), "στο Πλόβντιβ");
+  assert.equal(localizeCityName("της Πλόβντιβ και η Πλόβντιβ", "el"), "του Πλόβντιβ και το Πλόβντιβ");
   assert.equal(localizeCityName("У Plovdiv і поблизу Plovdiv", "uk"), "У Пловдиві і поблизу Пловдива");
   assert.equal(localizeCityName("Мэр Plovdiv живёт в Plovdiv", "ru"), "Мэр Пловдива живёт в Пловдиве");
   assert.equal(localizeCityName("Plovdivで Open Plovdiv", "ja"), "プロヴディフで Open Plovdiv");
   assert.equal(localizeCityName("Plovdiv https://example.org/?q=Plovdiv", "zh"), "普罗夫迪夫 https://example.org/?q=Plovdiv");
   assert.equal(localizeCityName("Plovdiv 2025.jpg", "ja"), "Plovdiv 2025.jpg");
   assert.equal(localizeCityName("写真 Plovdiv", "ja", "License: Plovdiv 2025.jpg."), "写真 Plovdiv");
-  assert.equal(localizeCityName("Plovdiv'nin, Plovdiv’ye, Plovdiv'yi ve Filibe’nin", "tr"), "Plovdiv’in, Plovdiv’e, Plovdiv’i ve Filibe’nin");
-  assert.equal(localizeCityName("z Plovdivu, w Plovdivie, nad Plovdivem", "pl"), "z Płowdiwu, w Płowdiwie, nad Płowdiwem");
+  assert.equal(localizeCityName("Plovdiv'nin, Plovdiv’ye, Plovdiv'yi, Plovdiv'sine ve Filibe’nin", "tr"), "Plovdiv’in, Plovdiv’e, Plovdiv’i, Plovdiv’ine ve Filibe’nin");
+  assert.equal(localizeCityName("Plovdiv, z Plovdivu, w Plovdivie, nad Plovdivem", "pl"), "Płowdiw, z Płowdiwu, w Płowdiwie, nad Płowdiwem");
   assert.equal(localizeCityName("Open Plovdiv https://example.org/Plovdivie", "pl"), "Open Plovdiv https://example.org/Plovdivie");
 });
 
@@ -50,15 +51,20 @@ test("uses the historic photo title and modern place name together without repla
     place_id: item.place_id,
     caption_en: "Comparison between the archive image “Old station” and a modern open-licensed image of Former name."
   };
+  const dated = {
+    ...pair,
+    caption_en: "Comparison between the archive image “Old station” and a modern open-licensed image of Former name (modern reference photograph from 2016)."
+  };
   const custom = { ...pair, caption_en: "Notice the new railway." };
   const map = {
     "New station": "Estación nueva", "Old station": "Estación antigua",
-    [note]: "", [pair.title_en]: "", [pair.caption_en]: "", [custom.caption_en]: "Fíjese en la nueva vía."
+    [note]: "", [pair.title_en]: "", [pair.caption_en]: "", [dated.caption_en]: "", [custom.caption_en]: "Fíjese en la nueva vía."
   };
-  localizeArchiveReferences(map, [{ id: "landmark-station", name_en: "New station" }], [item], [pair, custom], "es");
+  localizeArchiveReferences(map, [{ id: "landmark-station", name_en: "New station" }], [item], [pair, dated, custom], "es");
   assert.match(map[note], /Estación nueva/);
   assert.match(map[pair.title_en], /^Estación antigua — antes y ahora$/);
   assert.match(map[pair.caption_en], /Estación antigua.*licencia abierta.*Estación nueva/);
+  assert.match(map[dated.caption_en], /Estación antigua.*licencia abierta, 2016.*Estación nueva/);
   assert.equal(map[custom.caption_en], "Fíjese en la nueva vía.");
 });
 

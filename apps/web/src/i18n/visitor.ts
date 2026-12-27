@@ -35,7 +35,7 @@ const bg = {
   "cafes": "Кафе и сладкиши",
   "meals": "Обяд и вечеря",
   "quick": "Набързо",
-  "meatFree": "Без месо",
+  "meatFree": "Има безмесни ястия",
   "drinks": "Вино и бира",
   "kapana": "Капана",
   "centre": "Център",
@@ -419,7 +419,7 @@ export const visitor = {
     "savedMap": "Preferiti sulla mappa",
     "family": "Con i bambini",
     "west": "A ovest del centro",
-    "north": "A nord della Marica",
+    "north": "A nord della Maritsa",
     "south": "A sud del centro",
     "east": "A est del centro",
     "yourLocation": "La tua posizione"
@@ -839,7 +839,7 @@ export const visitor = {
     "savedMap": "收藏地点地图",
     "family": "亲子游",
     "west": "市中心以西",
-    "north": "马里查河以北",
+    "north": "马里察河以北",
     "south": "市中心以南",
     "east": "市中心以东",
     "yourLocation": "你的位置"

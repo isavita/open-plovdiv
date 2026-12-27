@@ -70,7 +70,7 @@ const config = {
 
 function initials(name: string): string {
   return name
-    .replace(/^(д-р|Д-р|инж\.|Mayor:)\s*/u, "")
+    .replace(/^(?:д-р|Д-р|инж\.|Dr\.?|Eng\.?|Engineer|Mayor:|Autarca:)\s*/iu, "")
     .trim()
     .split(/\s+/)
     .slice(0, 2)
@@ -92,12 +92,15 @@ const multiTerm = [...groups.values()]
 
 // sourced family ties between mayors (kept only when both members exist as terms)
 const familyPairs = [
-  { a: "Христо Г. Данов", b: "Милош Данов", label_bg: "баща и син", label_en: "father & son", label_de: "Vater und Sohn", label_fr: "père et fils", label_it: "padre e figlio", label_tr: "baba ve oğul", label_es: "padre e hijo", label_el: "πατέρας και γιος", label_ja: "父と息子", label_tl: "ama at anak", label_uk: "батько і син", label_ru: "отец и сын", label_pl: "ojciec i syn", label_pt: "pai e filho" }
+  { a: "Христо Г. Данов", b: "Милош Данов", label_bg: "баща и син", label_en: "father & son", label_de: "Vater und Sohn", label_fr: "père et fils", label_it: "padre e figlio", label_tr: "baba ve oğul", label_es: "padre e hijo", label_el: "πατέρας και γιος", label_ja: "父と息子", label_zh: "父子", label_tl: "ama at anak", label_uk: "батько і син", label_ru: "отец и сын", label_pl: "ojciec i syn", label_pt: "pai e filho" }
 ];
-const familyTies = familyPairs.filter(
-  (pair) =>
-    mayorTerms.some((m) => m.actor_bg === pair.a) && mayorTerms.some((m) => m.actor_bg === pair.b)
-);
+const familyTies = familyPairs
+  .map((pair) => {
+    const aTerm = mayorTerms.find((m) => m.actor_bg === pair.a);
+    const bTerm = mayorTerms.find((m) => m.actor_bg === pair.b);
+    return aTerm && bTerm ? { ...pair, aName: field(aTerm, "actor", lang), bName: field(bTerm, "actor", lang) } : null;
+  })
+  .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
 // --- birthplaces of mayors (from Wikidata: place of birth + coordinates) ---
 const birthPersons = new Map<string, (typeof mayorTerms)[number]>();
@@ -166,19 +169,19 @@ const periodBands = [
       "Po wyzwoleniu"
     ),
     blurb: tr(
-      "Изборни кметове градят модерния град — улици, водопровод, гимназии и паркове — между войни и стопански кризи.",
-      "Elected mayors build the modern city — streets, waterworks, schools and parks — between wars and economic crises.",
-      "Gewählte Bürgermeister bauen die moderne Stadt — Straßen, Wasserleitungen, Schulen und Parks — zwischen Kriegen und Wirtschaftskrisen.",
-      "Des maires élus bâtissent la ville moderne — rues, adduction d'eau, écoles et parcs — entre guerres et crises économiques.",
-      "Sindaci eletti costruiscono la città moderna — strade, acquedotti, scuole e parchi — tra guerre e crisi economiche.",
-      "Seçilmiş başkanlar modern şehri kurar — sokaklar, su şebekesi, okullar ve parklar — savaşlar ve ekonomik krizler arasında.",
-      "Alcaldes electos construyen la ciudad moderna — calles, acueductos, escuelas y parques — entre guerras y crisis económicas.",
-      "Εκλεγμένοι δήμαρχοι χτίζουν τη σύγχρονη πόλη — δρόμους, υδραγωγεία, σχολεία και πάρκα — ανάμεσα σε πολέμους και οικονομικές κρίσεις.",
-      "選挙で選ばれた市長たちが、戦争と経済危機の合間に、道路・水道・学校・公園と近代都市を築いた時代。",
-      "Ang mga inihalal na alkalde ang nagtayo ng makabagong lungsod — mga kalye, patubig, paaralan at parke — sa pagitan ng mga digmaan at krisis.",
-      "Виборні мери будують модерне місто — вулиці, водогін, гімназії та парки — поміж війнами та економічними кризами.",
-      "Выборные мэры строят современный город — улицы, водопровод, гимназии и парки — между войнами и экономическими кризисами.",
-      "Wybierani burmistrzowie budują nowoczesne miasto — ulice, wodociągi, gimnazja i parki — pomiędzy wojnami a kryzysami gospodarczymi."
+      "Изборни кметове — а след преврата от 1934 г. и назначавани управители и комисии — градят модерния град между войни и кризи.",
+      "Elected mayors — alongside appointed mayors and commissions after 1934 — build the modern city between wars and economic crises.",
+      "Gewählte Bürgermeister — und ab 1934 auch ernannte Stadtoberhäupter und Kommissionen — bauen die moderne Stadt zwischen Kriegen und Krisen.",
+      "Des maires élus — puis, après 1934, des maires et commissions nommés — bâtissent la ville moderne entre guerres et crises économiques.",
+      "Sindaci eletti — e dopo il 1934 anche sindaci e commissioni nominati — costruiscono la città moderna tra guerre e crisi economiche.",
+      "Seçilmiş belediye başkanları — 1934 sonrasında atanan başkanlar ve komisyonlarla birlikte — savaşlar ve krizler arasında modern şehri kurar.",
+      "Alcaldes electos — y, tras 1934, alcaldes y comisiones designados — construyen la ciudad moderna entre guerras y crisis económicas.",
+      "Εκλεγμένοι δήμαρχοι — καθώς και διορισμένοι δήμαρχοι και επιτροπές μετά το 1934 — χτίζουν τη σύγχρονη πόλη ανάμεσα σε πολέμους και κρίσεις.",
+      "選挙で選ばれた市長や1934年以降の任命市長・委員会が、戦争と危機の合間に近代都市を築いた時代。",
+      "Mga inihalal na alkalde — at mga itinalagang alkalde at komisyon pagkatapos ng 1934 — ang nagtayo ng makabagong lungsod sa gitna ng mga digmaan at krisis.",
+      "Виборні мери — а після 1934 року також призначувані міські голови й комісії — розбудовують модерне місто поміж війнами та кризами.",
+      "Выборные мэры — а после 1934 года и назначаемые градоначальники и комиссии — строят современный город между войнами и кризисами.",
+      "Wybierani burmistrzowie — a po 1934 roku także mianowani zarządcy i komisje — budują nowoczesne miasto między wojnami a kryzysami."
     )
   },
   {
@@ -291,7 +294,12 @@ const periodBands = [
 const periodGroups = periodBands
   .map((band) => ({
     ...band,
-    mayors: mayorTerms.filter((term) => term.year_start >= band.start && term.year_start <= band.end)
+    mayors: mayorTerms.filter((term) => {
+      const isPostSept1944 = term.year_start === 1944 && /септември\s+1944|9\.09\.1944|октомври\s+1944|ноември\s+1944|декември\s+1944/iu.test(term.period_bg ?? "");
+      if (band.key === "liberation") return term.year_start >= 1878 && term.year_start <= 1944 && !isPostSept1944;
+      if (band.key === "socialist") return (term.year_start >= 1945 && term.year_start <= 1989) || isPostSept1944;
+      return term.year_start >= band.start && term.year_start <= band.end;
+    })
   }))
   .filter((band) => band.mayors.length > 0);
 
@@ -335,8 +343,10 @@ const longestTerm = termsWithDays
   .sort((a, b) => b.days - a.days)[0];
 
 function birthYearOf(term: (typeof mayorTerms)[number]): number | null {
-  const bio = (term.bio_bg ?? "").slice(0, 220);
-  const match = bio.match(/\((\d{4})\s*[-–—]\s*(?:\d{4})\)/u) ?? bio.match(/\(р\.\s*(\d{4})\)/u);
+  const bio = (term.bio_bg ?? "").slice(0, 260);
+  const match =
+    bio.match(/\((\d{4})\s*[-–—]\s*(?:\d{4})\)/u) ??
+    bio.match(/(?:\(р\.|роден(?:а)?\s+на)[^.)]{0,40}?(\d{4})/iu);
   return match ? Number(match[1]) : null;
 }
 
@@ -366,8 +376,8 @@ function daysWord(n: number): string {
 
 const ageWord = tr("г.", "yrs", "J.", "ans", "anni", "yaş", "años", "ετών", "歳", "taon", "р.", "лет", "lat");
 const ofWord = tr("от", "of", "von", "sur", "di", "/", "de", "από", "／", "sa", "з", "из", "z");
-// Japanese counters attach directly to the numeral (21日, 68歳), no space.
-const withUnit = (value: number | string, unit: string) => (lang === "ja" ? `${value}${unit}` : `${value} ${unit}`);
+// Japanese and Chinese counters attach directly to the numeral (21日, 68歳, 68岁), no space.
+const withUnit = (value: number | string, unit: string) => (lang === "ja" || lang === "zh" ? `${value}${unit}` : `${value} ${unit}`);
 
 const chronicleL = {
   eyebrow: tr("Из архива", "From the archive", "Aus dem Archiv", "Tiré des archives", "Dall'archivio", "Arşivden", "Del archivo", "Από το αρχείο", "アーカイブから", "Mula sa archive", "З архіву", "Из архива", "Z archiwum"),
@@ -631,7 +641,7 @@ const sectionNavLabel = localizeChineseUi(lang, (lang === "bg" ? "Раздели
                   {g
                     .map((tm) =>
                       tm.year_end == null
-                        ? `${tm.year_start}–${currentYear}`
+                        ? `${tm.year_start}–`
                         : tm.year_end === tm.year_start
                           ? `${tm.year_start}`
                           : `${tm.year_start}–${tm.year_end}`
@@ -648,7 +658,7 @@ const sectionNavLabel = localizeChineseUi(lang, (lang === "bg" ? "Раздели
             <ul class="connect-list">
               {familyTies.map((pair) => (
                 <li>
-                  <span>{`${pair.a} — ${pair.b}`}</span>
+                  <span>{`${pair.aName} — ${pair.bName}`}</span>
                   <span class="connect-years">{pair[`label_${lang}`] || pair.label_en || (lang === "zh" ? "" : pair.label_bg)}</span>
                 </li>
               ))}
@@ -672,7 +682,7 @@ const sectionNavLabel = localizeChineseUi(lang, (lang === "bg" ? "Раздели
 
         <div class="grid grid-2 birth-layout">
           <div class="card map-card" style="padding:0;overflow:hidden">
-            <div id="mayor-birth-map" data-map-canvas class="birth-map"></div>
+            <div id="mayor-birth-map" role="region" aria-label={t.mayors.birthTitle} data-map-canvas class="birth-map"></div>
           </div>
           <div class="card">
             <h3>{t.mayors.birthByTown}</h3>
@@ -755,7 +765,7 @@ const sectionNavLabel = localizeChineseUi(lang, (lang === "bg" ? "Раздели
                       <span class="mt-cardtext">
                         <strong>{field(term, "actor", lang)}</strong>
                         <small>
-                          {term.year_start}{term.year_end ? `–${term.year_end}` : `–${currentYear}`}
+                          {term.year_start}{term.year_end ? `–${term.year_end}` : "–"}
                           {isCurrent && <em class="mt-now">{t.mayors.currentBadge}</em>}
                           {isActing && !isCurrent && <em class="mt-acting">{t.mayors.actingBadge}</em>}
                         </small>
@@ -890,14 +900,14 @@ const sectionNavLabel = localizeChineseUi(lang, (lang === "bg" ? "Раздели
                           <div class="pill-row">
                             {isCurrent && <span class="badge status-active">{t.mayors.currentBadge}</span>}
                             {isActing && <span class="badge no-dot">{t.mayors.actingBadge}</span>}
-                            {term.fate === "killed" && <span class="badge badge-killed">{t.mayors.fateLabels.killed}</span>}
+                            {term.fate && <span class="badge badge-killed">{t.mayors.fateLabels[term.fate]}</span>}
                             {term.bio_bg && <span class="badge no-dot">{t.mayors.biography}</span>}
                           </div>
                         </header>
                         <div class="mayor-facts">
                           <div>
                             <span>{t.mayors.years}</span>
-                            <strong>{term.year_start}{term.year_end ? `-${term.year_end}` : `-${currentYear}`}</strong>
+                            <strong>{term.year_start}{term.year_end ? `–${term.year_end}` : "–"}</strong>
                           </div>
                           <div>
                             <span>{t.mayors.duration}</span>
@@ -965,6 +975,10 @@ const sectionNavLabel = localizeChineseUi(lang, (lang === "bg" ? "Раздели
       document.querySelectorAll<HTMLElement>(".mayor-century").forEach((section) => {
         const visibleCards = section.querySelectorAll<HTMLElement>("[data-mayor-card]:not([hidden])").length;
         section.hidden = visibleCards === 0;
+      });
+      document.querySelectorAll<HTMLElement>(".mt-period").forEach((section) => {
+        const visibleChips = section.querySelectorAll<HTMLElement>("[data-mayor-chip]:not([hidden])").length;
+        section.hidden = visibleChips === 0;
       });
 
       const filtering = Boolean(query) || century.value !== "all" || status.value !== "all";

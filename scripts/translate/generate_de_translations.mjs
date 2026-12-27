@@ -115,9 +115,9 @@ const manualTranslationsByLang = {
     "Filibe / Ottoman layer": "Filibe / Osmanlı katmanı",
     "Filibe": "Filibe",
     "Hristo Milev (1867-1943) was a Bulgarian public figure and National Liberal Party politician born in Shipka. He graduated with distinction from the Plovdiv Boys' Gymnasium, then worked as an investigator and judge, later becoming secretary and district governor of Plovdiv Municipality. From 9 October to 3 December 1903 he chaired the three-member commission, then governed as mayor until 19 September 1905. After his term he was reappointed district governor of Stara Zagora. He authored The Killing of Hadzhi Dimitar's Detachment and Sketches from the Lives of the Insurgents and a Historical-Geographical Atlas of Bulgaria.":
-      "Hristo Milev (1867-1943), Shipka doğumlu Bulgar halk figürü ve Ulusal Liberal Parti politikacısıydı. Plovdiv Erkek Lisesi'ndan üstün başarı ile mezun oldu, ardından müfettiş ve yargıç olarak çalıştı, daha sonra Plovdiv Belediyesi'nde sekreter ve kaymakam oldu. 9 Ekim'den 3 Aralık 1903'e kadar üç üyeli komisyona başkanlık etti, ardından 19 Eylül 1905'e kadar belediye başkanı olarak görev yaptı. Görev süresinin ardından yeniden Stara Zagora kaymakamlığına atandı. Hacı Dimitar'ın Öldürülmesi ve İsyancıların Hayatlarından Taslaklar ile Bulgaristan Tarihsel-Coğrafya Atlası'nın yazarıdır.",
+      "Hristo Milev (1867-1943), Shipka doğumlu Bulgar halk figürü ve Ulusal Liberal Parti politikacısıydı. Plovdiv Erkek Lisesi'nden üstün başarı ile mezun oldu, ardından müfettiş ve yargıç olarak çalıştı, daha sonra Plovdiv Belediyesi'nde sekreter ve kaymakam oldu. 9 Ekim'den 3 Aralık 1903'e kadar üç üyeli komisyona başkanlık etti, ardından 19 Eylül 1905'e kadar belediye başkanı olarak görev yaptı. Görev süresinin ardından yeniden Stara Zagora kaymakamlığına atandı. Hacı Dimitar'ın Öldürülmesi ve İsyancıların Hayatlarından Taslaklar ile Bulgaristan Tarihsel-Coğrafya Atlası'nın yazarıdır.",
     "Milosh Hristov Danov (1874-1943) was a Bulgarian public figure and son of Hristo G. Danov. Born in Stara Zagora, he completed Bulgarian gymnasium in Thessaloniki and studied mathematical sciences in Leipzig without completing a doctorate, since his father's publishing house needed him back in Plovdiv by 1898. During the Balkan War of 1912 he volunteered in the Macedonian-Adrianopolitan Volunteer Corps. In the First World War he served as a junior officer and received an order for bravery. In 1908 he became deputy mayor of Plovdiv, and was mayor twice: in 1918-1919 as chair of a three-member commission and in 1928-1929 as chair of a seven-member commission. He was deputy chair of the Chamber of Commerce and Industry in Plovdiv and later moved his father's publishing house to Sofia.":
-      "Milosh Hristov Danov (1874-1943), Bulgar halk figürü ve Hristo G. Danov'un oğluydu. Stara Zagora'da doğdu, Selanik'teki Bulgar Lisesini tamamladı ve 1898'de babasının yayınevinin Plovdiv'ye geri dönmesine ihtiyaç duyduğu için doktorasını tamamlamadan Leipzig'de matematik bilimleri okudu. 1912 Balkan Savaşı sırasında Makedon-Adrianopolitan Gönüllü Kolordusu'nda gönüllü oldu. Birinci Dünya Savaşı'nda astsubay olarak görev yaptı ve cesaret nişanı aldı. 1908'de Plovdiv belediye başkan yardımcısı oldu ve iki kez belediye başkanı oldu: 1918-1919'da üç üyeli bir komisyonun başkanı olarak ve 1928-1929'da yedi üyeli bir komisyonun başkanı olarak. Plovdiv Ticaret ve Sanayi Odası'nın başkan yardımcısıydı ve daha sonra babasının yayınevini Sofya'ya taşıdı.",
+      "Milosh Hristov Danov (1874-1943), Bulgar halk figürü ve Hristo G. Danov'un oğluydu. Stara Zagora'da doğdu, Selanik'teki Bulgar Lisesini tamamladı ve 1898'de babasının yayınevinin Plovdiv'e geri dönmesine ihtiyaç duyduğu için doktorasını tamamlamadan Leipzig'de matematik bilimleri okudu. 1912 Balkan Savaşı sırasında Makedon-Adrianopolitan Gönüllü Kolordusu'nda gönüllü oldu. Birinci Dünya Savaşı'nda astsubay olarak görev yaptı ve cesaret nişanı aldı. 1908'de Plovdiv belediye başkan yardımcısı oldu ve iki kez belediye başkanı oldu: 1918-1919'da üç üyeli bir komisyonun başkanı olarak ve 1928-1929'da yedi üyeli bir komisyonun başkanı olarak. Plovdiv Ticaret ve Sanayi Odası'nın başkan yardımcısıydı ve daha sonra babasının yayınevini Sofya'ya taşıdı.",
     "Public web reference; reuse terms not verified":
       "Herkese açık web kaynağı; yeniden kullanım koşulları doğrulanmadı",
     "Wikimedia Commons file license, verify per file":
@@ -162,7 +162,7 @@ const manualTranslationsByLang = {
     "Zlatyu Boyadzhiev: The Two Lives of One Brush":
       "Zlatyu Boyadzhiev: οι δύο ζωές ενός πινέλου",
     "The Painters of Plovdiv: The City on Canvas":
-      "Οι ζωγράφοι του Plovdiv: η πόλη στον καμβά",
+      "Οι ζωγράφοι του Πλόβντιβ: η πόλη στον καμβά",
     // New-stories titles/deks: hand-corrected over the raw MT output.
     "Kapana: The 'Trap' the Crafts Built and Culture Brought Back":
       "Καπανά: η «παγίδα» που έχτισαν τα επαγγέλματα και επανέφερε ο πολιτισμός",
@@ -176,11 +176,11 @@ const manualTranslationsByLang = {
     "Smirnenski: hill to water": "Σμιρνένσκι: από τον λόφο στο νερό",
     // Story titles the machine keeps returning in English even solo.
     "Plovdiv Before the City: The Hills as Deep-Time Memory":
-      "Το Plovdiv πριν από την πόλη: οι λόφοι ως μνήμη του βαθέος χρόνου",
+      "Το Πλόβντιβ πριν από την πόλη: οι λόφοι ως μνήμη του βαθέος χρόνου",
     "Roman Philippopolis: A City of Stages, Games and Forums":
       "Ρωμαϊκή Φιλιππούπολη: πόλη σκηνών, αγώνων και αγορών",
     "The Fair City: Exhibition, Industry and Modernity":
-      "Η πόλη του πανηγυριού: έκθεση, βιομηχανία και νεωτερικότητα",
+      "Η πόλη της Έκθεσης: έκθεση, βιομηχανία και νεωτερικότητα",
     // Neighbourhood names: Greek transliterations for consistency with the
     // rest of the quarter names (the machine left these four in Latin).
     "Trakiya": "Τρακίγια",
@@ -189,7 +189,7 @@ const manualTranslationsByLang = {
     "Hadzhi Hasan Mahala": "Χατζή Χασάν μαχαλά",
     // Route title: "χωρίς βήμα" reads as "without a step (in a dance)";
     // stairs are what the route avoids.
-    "Plovdiv without stairs": "Plovdiv χωρίς σκαλοπάτια",
+    "Plovdiv without stairs": "Το Πλόβντιβ χωρίς σκαλοπάτια",
     "Public web reference; reuse terms not verified":
       "Δημόσια διαδικτυακή αναφορά· οι όροι επαναχρησιμοποίησης δεν επαληθεύτηκαν",
     "Wikimedia Commons file license, verify per file":

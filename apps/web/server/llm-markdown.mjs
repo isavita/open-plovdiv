@@ -29,8 +29,8 @@ function decodedMarkdownPath(requestUrl) {
 export function markdownPagePath(requestUrl) {
   const decoded = decodedMarkdownPath(requestUrl);
   if (!decoded) return null;
-  if (decoded.endsWith("/index.md")) return decoded.slice(0, -"index.md".length) + "index.html";
-  if (decoded.endsWith("/.md")) return null;
+  if (decoded.toLowerCase().endsWith("/index.md")) return decoded.slice(0, -"index.md".length) + "index.html";
+  if (decoded.toLowerCase().endsWith("/.md")) return null;
   return decoded.slice(0, -".md".length) + "/index.html";
 }
 
@@ -78,6 +78,12 @@ export function htmlToMarkdown(html, fallbackCanonical) {
 
   main.querySelectorAll("script, style, noscript, nav, svg, form, dialog, select, input, textarea, template, [hidden]")
     .forEach((node) => node.remove());
+  // Drop time-bounded notices whose expiry timestamp has passed (e.g. seasonal holiday hours).
+  const now = Date.now();
+  main.querySelectorAll("[data-expires]").forEach((node) => {
+    const expires = Date.parse(node.getAttribute("data-expires") || "");
+    if (!Number.isNaN(expires) && expires <= now) node.remove();
+  });
   // Empty-alt images are decorative, but retain nearby visible attribution.
   main.querySelectorAll('img[alt=""]').forEach((node) => node.remove());
   // Omit the toggle icon and the home banner's abbreviated byline.

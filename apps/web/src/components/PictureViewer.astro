@@ -73,7 +73,7 @@ const t = ui[lang];
   dialog.querySelector("[data-dismiss]")!.addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => { if (dialog === event.target) dialog.close(); });
   dialog.addEventListener("keydown", (event) => {
-    if (stage.classList.contains("magnified")) return;
+    if (images.length < 2 || stage.classList.contains("magnified")) return;
     if (event.key === "ArrowRight") show(index + 1);
     if (event.key === "ArrowLeft") show(index - 1);
   });
@@ -84,6 +84,7 @@ const t = ui[lang];
   stage.addEventListener("click", (event) => {
     if (!(event.target instanceof HTMLImageElement)) return;
     const image = event.target;
+    if (!image.naturalWidth || !image.naturalHeight) return;
     const box = image.getBoundingClientRect();
     // The fitted image can have empty space on either axis. Centre the
     // magnified view on the chosen detail rather than the padded box.

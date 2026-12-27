@@ -117,9 +117,9 @@ const knownHistoryText: Record<Lang, Record<string, string>> = {
     "Publicly documented historic site; detailed visiting status still needs verification.":
       "Δημόσια τεκμηριωμένος ιστορικός χώρος· η λεπτομερής κατάσταση επίσκεψης χρειάζεται ακόμη επαλήθευση.",
     "Publicly documented institution, building, or urban site in Plovdiv.":
-      "Δημόσια τεκμηριωμένο ίδρυμα, κτίριο ή αστικός χώρος στο Plovdiv.",
+      "Δημόσια τεκμηριωμένο ίδρυμα, κτίριο ή αστικός χώρος στο Πλόβντιβ.",
     "Building or urban site from Plovdiv's Revival and early modern heritage.":
-      "Κτίριο ή αστικός χώρος από την κληρονομιά της Αναγέννησης και της πρώιμης νεότερης εποχής του Plovdiv."
+      "Κτίριο ή αστικός χώρος από την κληρονομιά της Αναγέννησης και της πρώιμης νεότερης εποχής του Πλόβντιβ."
   },
   ja: {
     "district_centroid": "地区の中心点",
@@ -134,9 +134,9 @@ const knownHistoryText: Record<Lang, Record<string, string>> = {
     "Publicly documented historic site; detailed visiting status still needs verification.":
       "公開情報で確認できる史跡です。見学状況の詳細はまだ確認が必要です。",
     "Publicly documented institution, building, or urban site in Plovdiv.":
-      "Plovdivにある、公開情報で確認できる機関、建物、または都市空間です。",
+      "プロヴディフにある、公開情報で確認できる機関、建物、または都市空間です。",
     "Building or urban site from Plovdiv's Revival and early modern heritage.":
-      "Plovdivの民族復興期および近代初期の遺産に属する建物または都市空間です。"
+      "プロヴディフの民族復興期および近代初期の遺産に属する建物または都市空間です。"
   },
   tl: {
     "district_centroid": "gitna ng distrito",
@@ -247,7 +247,8 @@ export function formatDate(iso: string, lang: Lang = "bg"): string {
   return new Intl.DateTimeFormat(moneyLocale[lang], {
     year: "numeric",
     month: "short",
-    day: "numeric"
+    day: "numeric",
+    timeZone: /^\d{4}-\d{2}-\d{2}$/.test(iso) ? "UTC" : "Europe/Sofia"
   }).format(date);
 }
 
@@ -271,10 +272,26 @@ export function fundingSourceLabel(value: string, lang: Lang = "bg"): string {
   return fundingSourceLabels[lang][value] ?? value;
 }
 
+const localizedDistrictLabels: Partial<Record<Lang, Record<string, string>>> = {
+  de: { "Стар град": "Altstadt", Централен: "Zentral", Северен: "Nord", Южен: "Süd", Тракия: "Trakija", Западен: "West", Източен: "Ost" },
+  fr: { "Стар град": "Vieille ville" },
+  it: { "Стар град": "Città Vecchia" },
+  tr: { "Стар град": "Eski Şehir" },
+  es: { "Стар град": "Casco Antiguo" },
+  el: { "Стар град": "Παλιά Πόλη", Централен: "Τσεντράλεν", Северен: "Σέβερεν", Южен: "Γιούζεν", Тракия: "Τράκια", Западен: "Ζάπαντεν", Източен: "Ιζτότσεν" },
+  ja: { "Стар град": "旧市街", Централен: "ツェントラレン区", Северен: "セヴェレン区", Южен: "ユジェン区", Тракия: "トラキア区", Западен: "ザパデン区", Източен: "イズトチェン区" },
+  zh: { "Стар град": "老城", Централен: "中心区", Северен: "北区", Южен: "南区", Тракия: "特拉基亚区", Западен: "西区", Източен: "东区" },
+  tl: { "Стар град": "Lumang Bayan" },
+  uk: { "Стар град": "Старе місто", Централен: "Центральний", Северен: "Північний", Южен: "Південний", Тракия: "Тракія", Западен: "Західний", Източен: "Східний" },
+  ru: { "Стар град": "Старый город", Централен: "Центральный", Северен: "Северный", Южен: "Южный", Тракия: "Тракия", Западен: "Западный", Източен: "Восточный" },
+  pl: { "Стар град": "Stare Miasto", Тракия: "Trakija" },
+  pt: { "Стар град": "Cidade Velha" }
+};
+
 export function districtLabel(value: string | null, lang: Lang = "bg"): string {
   if (!value) return "";
-  // Non-Bulgarian locales show the romanised district name when one exists.
-  return lang === "bg" ? value : districtLabels[value] ?? value;
+  if (lang === "bg") return value;
+  return localizedDistrictLabels[lang]?.[value] ?? districtLabels[value] ?? value;
 }
 
 /** Preserve author names and license identifiers while localizing generic attribution terms. */

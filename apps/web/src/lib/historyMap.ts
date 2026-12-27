@@ -33,6 +33,7 @@ function link(title: string, href: string) {
 
 function image(record: Stop) {
   const { media } = record;
+  if (!media) return null;
   const figure = node("figure", "", "landmark-media detail-media");
   const photo = node("img");
   photo.alt = ["name" in record ? record.name : record.title, media.context].filter(Boolean).join(" · ");
@@ -74,7 +75,8 @@ export function setupHistoryMap() {
   function showPlace(place: Place) {
     const actions = node("div", "", "map-detail-actions");
     actions.append(link(labels.details, place.href), link(labels.directions, place.directions));
-    detail.replaceChildren(image(place), node("p", place.era, "guide-kicker"), node("h2", place.name),
+    const pic = image(place);
+    detail.replaceChildren(...(pic ? [pic] : []), node("p", place.era, "guide-kicker"), node("h2", place.name),
       actions, node("p", place.summary));
     if (place.built || place.architect || place.builder) {
       detail.append(facts([
@@ -93,7 +95,8 @@ export function setupHistoryMap() {
   }
 
   function showArchive(record: Archive) {
-    detail.replaceChildren(image(record), node("p", record.dateDisplay, "guide-kicker"),
+    const pic = image(record);
+    detail.replaceChildren(...(pic ? [pic] : []), node("p", record.dateDisplay, "guide-kicker"),
       node("h2", record.title), node("p", record.description),
       facts([[labels.archivePlace, record.place], [labels.license, record.source.license]]),
       node("p", record.overlayBounds ? labels.archiveOverlayNote : labels.georeference + " · " + record.georeference, "meta"),
@@ -220,8 +223,9 @@ export function setupHistoryMap() {
       survey = undefined;
       for (const record of oldMaps) {
         const b = record.overlayBounds!;
-        survey = L.latLngBounds([b.south, b.west], [b.north, b.east]);
-        L.imageOverlay(record.media.url, survey, {
+        const bounds = L.latLngBounds([b.south, b.west], [b.north, b.east]);
+        survey = survey ? survey.extend(bounds) : bounds;
+        L.imageOverlay(record.media.url, bounds, {
           alt: record.title, className: "historical-map-overlay", interactive: false,
           opacity: opacity.valueAsNumber / 100, zIndex: 180
         }).addTo(overlays);
