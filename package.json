@@ -27,11 +27,11 @@
     "test": "npm run validate && npm run validate:story-enrichment && node --test scripts/indexnow/indexnow.test.mjs scripts/translate/translation_guards.test.mjs && npm --workspace apps/web run test"
   },
   "dependencies": {
-    "ajv": "^8.17.1",
+    "ajv": "^8.21.0",
     "ajv-formats": "^3.0.1"
   },
   "devDependencies": {
-    "lighthouse": "^13.6.0",
-    "railway": "^3.16.0"
+    "lighthouse": "^13.9.1",
+    "railway": "^3.26.0"
   }
 }
